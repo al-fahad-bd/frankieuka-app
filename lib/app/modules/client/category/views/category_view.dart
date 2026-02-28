@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:frankieuka/app/shared_widgets/custom_search_bar.dart';
+import 'package:frankieuka/core/constants/app_icons.dart';
+import 'package:get/get.dart';
+import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/utils/utils.dart';
+import '../../../../shared_widgets/artist_card_image_view.dart';
+import '../../../../shared_widgets/artist_card_info.dart';
+import '../controllers/category_controller.dart';
+import '../../../../../app/routes/app_pages.dart'; // Added for Routes.FILTER
+
+class CategoryView extends GetView<CategoryController> {
+  const CategoryView({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      backgroundColor:
+          isDark ? AppColors.backgroundColor : AppColors.lightBackgroundColor,
+      appBar: AppBar(
+        backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
+        elevation: 0,
+        leading: Utils.backButton(
+          iconColor: isDark ? Colors.white : const Color(0xFF001A51),
+        ),
+        title: Text(
+          'Haircut',
+          style: textTheme.bodyLarge?.copyWith(
+            color: isDark ? Colors.white : const Color(0xFF001A51),
+            fontWeight: FontWeight.w700,
+            fontFamily: 'Urbanist',
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 20.h),
+            color: isDark ? AppColors.surfaceColor : Colors.white,
+            child: Row(
+              spacing: 12.w,
+              children: [
+                const Expanded(child: CustomSearchBar()),
+                GestureDetector(
+                  onTap: () => Get.toNamed(Routes.FILTER),
+                  child: Container(
+                    padding: EdgeInsets.all(12.r),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? const Color(0xFF323446).withAlpha(52)
+                          : const Color(0xFFF0F2F5),
+                      borderRadius: BorderRadius.circular(10.r),
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF7B80AC)
+                            : const Color(0xFFDCE2E9),
+                      ),
+                    ),
+                    child: Image.asset(
+                      AppIcons.filter,
+                      width: 24.w,
+                      height: 24.h,
+                      color: isDark ? Colors.white : const Color(0xFF001A51),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 10.h),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ListView.builder(
+                itemCount: 5,
+                padding: EdgeInsets.only(top: 10.h),
+                itemBuilder: (context, index) {
+                  return Container(
+                    width: double.infinity,
+                    margin: EdgeInsets.only(bottom: 20.h),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.surfaceColor : Colors.white,
+                      borderRadius: BorderRadius.circular(16.r),
+                      boxShadow: isDark
+                          ? null
+                          : [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              )
+                            ],
+                    ),
+                    child: const Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ArtistCardImageView(),
+                        ArtistCardInfo(),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:frankieuka/core/constants/app_icons.dart';
+import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:get/get.dart';
+
+// CLIENT SCREENS
+import '../../client/home/views/home_view.dart';
+import '../../client/near_by/views/near_by_view.dart';
+import '../../client/Booking_Invoice/views/booking_invoice_view.dart';
+import '../../client/profile/views/profile_view.dart';
+
+// PROFESSIONAL SCREENS
+import '../../Professionals/homeScreen/views/home_screen_view.dart';
+import '../../Professionals/bookingInfo/views/booking_info_view.dart';
+import '../../Professionals/earningScreen/views/earning_screen_view.dart';
+import '../../Professionals/ProfilePro/views/profile_pro_view.dart';
+
+class ParentScreenController extends GetxController {
+  final ApiService _apiService = ApiService();
+  
+  /// bottom nav bar controller
+  final RxInt selectedIndex = 0.obs;
+  final RxString userRole = 'CLIENT'.obs;
+
+  // CLIENT Navigation Icons
+  final List<Map<String, dynamic>> _clientNavIcons = const [
+    {'icon': AppIcons.home, 'title': 'Home'},
+    {'icon': AppIcons.booking, 'title': 'Booking'},
+    {'icon': AppIcons.nearBy, 'title': 'Near By'},
+    {'icon': AppIcons.profile, 'title': 'Profile'},
+  ];
+
+  // PROFESSIONAL Navigation Icons
+  final List<Map<String, dynamic>> _profNavIcons = const [
+    {'icon': AppIcons.home, 'title': 'Home'},
+    {'icon': AppIcons.booking, 'title': 'Booking'},
+    {'icon': AppIcons.earning, 'title': 'Earning'},
+    {'icon': AppIcons.setting, 'title': 'Settings'},
+  ];
+
+  void changeIndex(int index) {
+    selectedIndex.value = index;
+  }
+
+  // CLIENT SCREENS
+  final List<Widget> _clientScreens = [
+    const HomeView(),
+    const BookingInvoiceView(),
+    NearByView(),
+    ProfileView()
+  ];
+
+  // PROFESSIONAL SCREENS
+  final List<Widget> _profScreens = [
+    const HomeScreenView(),
+    BookingInfoView(),
+    EarningScreenView(),
+    ProfileProView()
+  ];
+
+  List<Map<String, dynamic>> get navIcons =>
+      userRole.value == 'CLIENT' ? _clientNavIcons : _profNavIcons;
+
+  List<Widget> get screens =>
+      userRole.value == 'CLIENT' ? _clientScreens : _profScreens;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _detectRole();
+  }
+
+  Future<void> _detectRole() async {
+    final token = await _apiService.getValidToken();
+    if (token != null) {
+      final role = _apiService.decodeTokenRole(token);
+      if (role != null) {
+        userRole.value = role.toUpperCase();
+        debugPrint('👤 ParentScreenController - Detected Role: ${userRole.value}');
+      }
+    }
+    debugPrint('📱 ParentScreenController initialized');
+    debugPrint('📱 Total screens: ${screens.length}');
+    debugPrint('📱 Current index: ${selectedIndex.value}');
+  }
+}

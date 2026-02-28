@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:frankieuka/app/modules/profile_setup/controllers/profile_setup_controller.dart';
+import 'package:get/get.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/app_icons.dart';
+import '../../../../../core/utils/utils.dart';
+import '../../../auth/sign_up/controllers/sign_up_controller.dart';
+
+class ProfileSetupInputFields extends StatelessWidget {
+  ProfileSetupInputFields({
+    super.key,
+    required this.controller,
+  });
+
+  final ProfileSetupController controller;
+
+  // Date mask for DD/MM/YYYY
+  final dateMask = MaskTextInputFormatter(
+    mask: '##/##/####',
+    filter: {"#": RegExp(r'[0-9]')},
+    type: MaskAutoCompletionType.lazy,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: 16.h,
+      children: [
+        Utils.customTextField(
+          context: context,
+          controller: controller.fullNameController,
+          radius: 25.r,
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 10.w),
+            child: Image.asset(
+              AppIcons.client,
+              color: AppColors.inputTextColor,
+              width: 24.w,
+              height: 24.h,
+            ),
+          ),
+          hintText: 'Full name',
+        ),
+        Utils.customTextField(
+          context: context,
+          controller: controller.phoneController,
+          radius: 25.r,
+          keyboardType: TextInputType.phone,
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 10.w),
+            child: Image.asset(
+              AppIcons.mobile,
+              width: 24.w,
+              height: 24.h,
+            ),
+          ),
+          hintText: 'Contact number',
+        ),
+        Utils.customTextField(
+          context: context,
+          controller: controller.dateOfBirthController,
+          radius: 25.r,
+          keyboardType: TextInputType.number,
+          inputFormatters: [dateMask],
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 10.w),
+            child: Image.asset(
+              AppIcons.calender,
+              width: 24.w,
+              height: 24.h,
+            ),
+          ),
+          hintText: 'DD/MM/YYYY',
+        ),
+        Obx(
+          () => Utils.customDropdownContainer(
+            context: context,
+            popupWidth: 200.w,
+            value: controller.selectedGender.value,
+            items: controller.genders,
+            onChanged: (value) {
+              controller.selectedGender.value = value!;
+            },
+          ),
+        ),
+        Utils.customTextField(
+          context: context,
+          controller: controller.addressController,
+          radius: 25.r,
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 10.w),
+            child: Image.asset(
+              AppIcons.locationOutlined,
+              width: 24.w,
+              height: 24.h,
+            ),
+          ),
+          hintText: 'Address',
+        ),
+        Obx(
+          () => Utils.customTextField(
+            context: context,
+            controller: controller.passwordController,
+            radius: 25.r,
+            suffixIcon: GestureDetector(
+              onTap: () {
+                controller.togglePasswordVisibility();
+              },
+              child: Padding(
+                padding: EdgeInsets.only(right: 10.w),
+                child: Image.asset(
+                  controller.isPasswordVisible.value
+                      ? AppIcons.password
+                      : AppIcons.viewOff,
+                  width: 24.w,
+                  height: 24.h,
+                ),
+              ),
+            ),
+            hintText: 'Password',
+            obscureText: !controller.isPasswordVisible.value,
+          ),
+        ),
+        Obx(
+          () => Utils.customTextField(
+            context: context,
+            controller: controller.confirmPasswordController,
+            radius: 25.r,
+            suffixIcon: GestureDetector(
+              onTap: () {
+                controller.toggleConfirmPasswordVisibility();
+              },
+              child: Padding(
+                padding: EdgeInsets.only(right: 10.w),
+                child: Image.asset(
+                  controller.isConfirmPasswordVisible.value
+                      ? AppIcons.password
+                      : AppIcons.viewOff,
+                  width: 24.w,
+                  height: 24.h,
+                ),
+              ),
+            ),
+            hintText: 'Confirm Password',
+            obscureText: !controller.isConfirmPasswordVisible.value,
+          ),
+        ),
+        if (Get.find<SignUpController>().userRole == 'PROFESSIONAL') ...[
+          Utils.customTextField(
+            context: context,
+            controller: controller.experienceController,
+            radius: 25.r,
+            keyboardType: TextInputType.number,
+            hintText: 'Experience (Years)',
+          ),
+          Utils.customTextField(
+            context: context,
+            controller: controller.bioController,
+            radius: 25.r,
+            maxLine: 3,
+            hintText: 'Bio',
+          ),
+        ],
+      ],
+    );
+  }
+}

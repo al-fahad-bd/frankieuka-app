@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/parent_screen/controllers/parent_screen_controller.dart';
+import 'package:frankieuka/core/services/theme_service.dart';
+import 'package:get/get.dart';
+
+
+class HomeHeaderWidget extends StatelessWidget {
+  const HomeHeaderWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.only(bottom: 20),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1F3265) : Colors.white,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 10),
+
+            /// ===============================
+            /// Top Bar
+            /// ===============================
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildProfile(context),
+
+                const Text(
+                  'Lavishly',
+                  style: TextStyle(
+                    color: Color(0xFFCCA76A),
+                    fontSize: 40,
+                    fontFamily: 'Black sans',
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: -0.50,
+                  ),
+                ),
+
+                Row(
+                  children: [
+                    _buildThemeToggle(),
+                    const SizedBox(width: 8),
+                    _buildNotification(),
+                  ],
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            /// ===============================
+            /// Welcome Text
+            /// ===============================
+            Text(
+              'Welcome back',
+              style: TextStyle(
+                color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182),
+                fontSize: 16,
+                fontFamily: 'Urbanist',
+                fontWeight: FontWeight.w600,
+                letterSpacing: -0.50,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Jessica Martinez',
+              style: TextStyle(
+                color: isDark ? Colors.white : const Color(0xFF001A51),
+                fontSize: 32,
+                fontFamily: 'Urbanist',
+                fontWeight: FontWeight.w600,
+                height: 1.20,
+              ),
+            ),
+            const SizedBox(height: 6),
+
+            /// ===============================
+            /// Status
+            /// ===============================
+            Row(
+              children: [
+                Container(
+                  width: 10,
+                  height: 10,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF00C950),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Text(
+                  'Available for bookings',
+                  style: TextStyle(
+                    color: Color(0xFF00C950),
+                    fontSize: 12,
+                    fontFamily: 'Urbanist',
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.50,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// ===============================
+  /// Profile (Clickable)
+  /// ===============================
+  Widget _buildProfile(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return GestureDetector(
+      onTap: () {
+        Get.find<ParentScreenController>().changeIndex(3);
+      },
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0x33323446) : Colors.white,
+          border: Border.all(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3)),
+          borderRadius: BorderRadius.circular(31),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(31),
+          child: Image.asset(
+            'assets/icons/profilepro.png',
+            fit: BoxFit.cover,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildThemeToggle() {
+    return GestureDetector(
+      onTap: () {
+        ThemeService().switchTheme();
+      },
+      child: Builder(
+        builder: (context) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          return Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0x33323446) : Colors.white,
+              border: Border.all(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3)),
+              borderRadius: BorderRadius.circular(31),
+            ),
+            child: Icon(
+              Get.isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+              size: 24,
+              color: isDark ? Colors.white : const Color(0xFF001A51),
+            ),
+          );
+        }
+      ),
+    );
+  }
+
+  /// ===============================
+  /// Notification
+  /// ===============================
+  Widget _buildNotification() {
+    return Builder(
+      builder: (context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        return Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0x33323446) : Colors.white,
+            border: Border.all(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3)),
+            borderRadius: BorderRadius.circular(31),
+          ),
+          child: Image.asset(
+            'assets/icons/notificationpro.png',
+            width: 24,
+            height: 24,
+            color: isDark ? Colors.white : const Color(0xFF001A51),
+          ),
+        );
+      }
+    );
+  }
+}

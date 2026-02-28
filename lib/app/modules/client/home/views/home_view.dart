@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:frankieuka/app/modules/client/home/views/widgets/artist_section.dart';
+import 'package:frankieuka/app/modules/client/home/views/widgets/find_and_book_section.dart';
+import 'package:frankieuka/app/modules/client/home/views/widgets/top_categories_section.dart';
+import 'package:frankieuka/app/routes/app_pages.dart';
+import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:frankieuka/core/utils/utils.dart';
+import 'package:get/get.dart';
+import '../../../../../core/constants/app_icons.dart';
+import '../controllers/home_controller.dart';
+
+class HomeView extends GetView<HomeController> {
+  const HomeView({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 60.h,
+        backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
+        elevation: 0,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Your location',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w400,
+                    color: isDark ? AppColors.inputTextColor : const Color(0xFF717182),
+                  ),
+            ),
+            SizedBox(height: 6.h),
+            GestureDetector(
+              onTap: () {
+                // Tap to refresh location
+                controller.refreshLocation();
+              },
+              child: Obx(() => Row(
+                    spacing: 6.w,
+                    children: [
+                      Image.asset(
+                        AppIcons.locationFilled,
+                        width: 20.w,
+                        height: 20.h,
+                        color: isDark ? null : const Color(0xFFCCA76A),
+                      ),
+                      Flexible(
+                        child: Text(
+                          controller.currentLocation.value,
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: isDark ? Colors.white : const Color(0xFF001A51),
+                              ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (controller.isLoadingLocation.value)
+                        SizedBox(
+                          width: 16.w,
+                          height: 16.h,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.primaryColor,
+                          ),
+                        ),
+                    ],
+                  )),
+            ),
+          ],
+        ),
+        actions: [
+          _buildAppBarIcon(
+            context: context,
+            iconPath: AppIcons.notification,
+            isDark: isDark,
+            onTap: () => Get.toNamed(Routes.NOTIFICATION),
+          ),
+          SizedBox(width: 12.w),
+          _buildAppBarIcon(
+            context: context,
+            iconPath: AppIcons.filter,
+            isDark: isDark,
+            onTap: () => Get.toNamed(Routes.FILTER),
+          ),
+          SizedBox(width: 20.w),
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            FindAndBookSection(),
+            SizedBox(height: 24.h),
+            TopCategoriesSection(),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ArtistSection(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppBarIcon({
+    required BuildContext context,
+    required String iconPath,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40.r,
+        height: 40.r,
+        padding: EdgeInsets.all(10.r),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: isDark ? Colors.white.withOpacity(0.1) : Colors.white,
+          border: isDark ? null : Border.all(color: Colors.grey[200]!),
+        ),
+        child: Image.asset(
+          iconPath,
+          color: isDark ? Colors.white : const Color(0xFF001A51),
+        ),
+      ),
+    );
+  }
+}
