@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/professional/working_time_days_view.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/utils/utils.dart';
 import 'package:get/get.dart';
@@ -8,7 +7,7 @@ import 'package:get/get.dart';
 import '../../controllers/expertise_controller.dart';
 
 class ExpertiseView extends StatelessWidget {
-  ExpertiseView({super.key});
+  const ExpertiseView({super.key});
 
 
 

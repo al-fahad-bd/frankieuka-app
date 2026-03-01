@@ -2,10 +2,11 @@ class ApiFields {
   ApiFields._();
 
   static const String file = 'file';
-  static const String image = 'image'; // In case some endpoints use this
-  
+  static const String image = 'profileImage';
+
   // Profile update fields
   static const String name = 'name';
+  static const String email = 'email';
   static const String phone = 'phone';
   static const String dateOfBirth = 'dateOfBirth';
   static const String gender = 'gender';

@@ -15,6 +15,14 @@ class ParentScreenView extends GetView<ParentScreenController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      if (controller.userRole.value == 'LOADING') {
+        return const Scaffold(
+          body: Center(
+            child: CircularProgressIndicator(color: AppColors.primaryColor),
+          ),
+        );
+      }
+
       final isProfessional = controller.userRole.value != 'CLIENT';
       final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -41,7 +49,9 @@ class ParentScreenView extends GetView<ParentScreenController> {
               }
             },
             child: ImageIcon(
-              AssetImage(isProfessional ? AppIcons.professional : AppIcons.aiChat),
+              AssetImage(
+                isProfessional ? AppIcons.professional : AppIcons.aiChat,
+              ),
               color: Colors.white,
             ),
           ),
@@ -57,26 +67,30 @@ class ParentScreenView extends GetView<ParentScreenController> {
             children: [
               // Items 0 to 1 (left side)
               ...List.generate(
-                  2,
-                  (index) => Expanded(
-                        child: buildNavItem(
-                            context: context,
-                            controller: controller,
-                            index: index),
-                      )),
+                2,
+                (index) => Expanded(
+                  child: buildNavItem(
+                    context: context,
+                    controller: controller,
+                    index: index,
+                  ),
+                ),
+              ),
 
               // Magic: this pushes left and right items to edges
               const Spacer(),
 
               // Items 2 to 3 (right side)
               ...List.generate(
-                  controller.navIcons.length - 2,
-                  (i) => Expanded(
-                        child: buildNavItem(
-                            context: context,
-                            controller: controller,
-                            index: i + 2),
-                      )),
+                controller.navIcons.length - 2,
+                (i) => Expanded(
+                  child: buildNavItem(
+                    context: context,
+                    controller: controller,
+                    index: i + 2,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -92,8 +106,8 @@ class ParentScreenView extends GetView<ParentScreenController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isProfessional = controller.userRole.value != 'CLIENT';
     final isSelected = controller.selectedIndex.value == index;
-    final unselectedColor = isProfessional 
-        ? const Color(0xFF8E98FF) 
+    final unselectedColor = isProfessional
+        ? const Color(0xFF8E98FF)
         : (isDark ? AppColors.inputTextColor : const Color(0xFF717182));
 
     return GestureDetector(
@@ -110,10 +124,10 @@ class ParentScreenView extends GetView<ParentScreenController> {
           Text(
             controller.navIcons[index]['title'],
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  fontSize: 10.sp,
-                  color: isSelected ? AppColors.primaryColor : unselectedColor,
-                ),
+              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+              fontSize: 10.sp,
+              color: isSelected ? AppColors.primaryColor : unselectedColor,
+            ),
           ),
         ],
       ),

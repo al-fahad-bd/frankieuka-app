@@ -8,10 +8,10 @@ import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/utils/utils.dart';
 import '../controllers/profile_controller.dart';
 import 'package:get/get.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:frankieuka/core/constants/app_icons.dart';
 
 class ProfileView extends GetView<ProfileController> {
+  const ProfileView({super.key});
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;

@@ -12,4 +12,7 @@ class Urls{
   static const String verifiedProfessionals = '/professionals/verified';
   static const String updateProfile = '/users/profile';
   static const String uploadImage = '/images/single';
+
+  /// get my profile
+  static const String getProfile = '/users/profile';
 }

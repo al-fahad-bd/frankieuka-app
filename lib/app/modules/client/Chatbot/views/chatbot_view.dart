@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/core/theme/app_theme.dart';
 import 'package:get/get.dart';
 
 import '../../../../../core/constants/app_colors.dart';

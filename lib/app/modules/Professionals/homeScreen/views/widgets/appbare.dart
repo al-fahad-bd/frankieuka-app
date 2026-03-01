@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 import 'package:frankieuka/app/modules/parent_screen/controllers/parent_screen_controller.dart';
 import 'package:frankieuka/core/services/theme_service.dart';
 import 'package:get/get.dart';
-
 
 class HomeHeaderWidget extends StatelessWidget {
   const HomeHeaderWidget({super.key});
@@ -10,7 +10,8 @@ class HomeHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+    final controller = Get.find<HomeScreenController>();
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.only(bottom: 20),
@@ -30,7 +31,7 @@ class HomeHeaderWidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildProfile(context),
+                _buildProfile(context, controller),
 
                 const Text(
                   'Lavishly',
@@ -61,7 +62,9 @@ class HomeHeaderWidget extends StatelessWidget {
             Text(
               'Welcome back',
               style: TextStyle(
-                color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182),
+                color: isDark
+                    ? const Color(0xFFE2E2E3)
+                    : const Color(0xFF717182),
                 fontSize: 16,
                 fontFamily: 'Urbanist',
                 fontWeight: FontWeight.w600,
@@ -69,14 +72,16 @@ class HomeHeaderWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              'Jessica Martinez',
-              style: TextStyle(
-                color: isDark ? Colors.white : const Color(0xFF001A51),
-                fontSize: 32,
-                fontFamily: 'Urbanist',
-                fontWeight: FontWeight.w600,
-                height: 1.20,
+            Obx(
+              () => Text(
+                controller.myProfile.value?.data?.name ?? 'Loading...',
+                style: TextStyle(
+                  color: isDark ? Colors.white : const Color(0xFF001A51),
+                  fontSize: 32,
+                  fontFamily: 'Urbanist',
+                  fontWeight: FontWeight.w600,
+                  height: 1.20,
+                ),
               ),
             ),
             const SizedBox(height: 6),
@@ -116,7 +121,7 @@ class HomeHeaderWidget extends StatelessWidget {
   /// ===============================
   /// Profile (Clickable)
   /// ===============================
-  Widget _buildProfile(BuildContext context) {
+  Widget _buildProfile(BuildContext context, HomeScreenController controller) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: () {
@@ -127,15 +132,31 @@ class HomeHeaderWidget extends StatelessWidget {
         height: 44,
         decoration: BoxDecoration(
           color: isDark ? const Color(0x33323446) : Colors.white,
-          border: Border.all(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3)),
+          border: Border.all(
+            color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3),
+          ),
           borderRadius: BorderRadius.circular(31),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(31),
-          child: Image.asset(
-            'assets/icons/profilepro.png',
-            fit: BoxFit.cover,
-          ),
+          child: Obx(() {
+            final profileImage = controller.myProfile.value?.data?.profileImage;
+            if (profileImage != null && profileImage.isNotEmpty) {
+              return Image.network(
+                profileImage,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Image.asset(
+                  'assets/icons/profilepro.png',
+                  fit: BoxFit.cover,
+                ),
+              );
+            } else {
+              return Image.asset(
+                'assets/icons/profilepro.png',
+                fit: BoxFit.cover,
+              );
+            }
+          }),
         ),
       ),
     );
@@ -153,16 +174,22 @@ class HomeHeaderWidget extends StatelessWidget {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: isDark ? const Color(0x33323446) : Colors.white,
-              border: Border.all(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3)),
+              border: Border.all(
+                color: isDark
+                    ? const Color(0xFF323446)
+                    : const Color(0xFFE2E2E3),
+              ),
               borderRadius: BorderRadius.circular(31),
             ),
             child: Icon(
-              Get.isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+              Get.isDarkMode
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
               size: 24,
               color: isDark ? Colors.white : const Color(0xFF001A51),
             ),
           );
-        }
+        },
       ),
     );
   }
@@ -178,7 +205,9 @@ class HomeHeaderWidget extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: isDark ? const Color(0x33323446) : Colors.white,
-            border: Border.all(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3)),
+            border: Border.all(
+              color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3),
+            ),
             borderRadius: BorderRadius.circular(31),
           ),
           child: Image.asset(
@@ -188,7 +217,7 @@ class HomeHeaderWidget extends StatelessWidget {
             color: isDark ? Colors.white : const Color(0xFF001A51),
           ),
         );
-      }
+      },
     );
   }
 }

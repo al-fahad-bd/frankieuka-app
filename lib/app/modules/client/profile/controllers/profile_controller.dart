@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:frankieuka/core/services/theme_service.dart';
 import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
   //TODO: Implement ProfileController
 
-  final ApiService _apiService = ApiService();
   final ThemeService _themeService = ThemeService();
   final RxBool isLoggingOut = false.obs;
 
@@ -34,18 +33,18 @@ class ProfileController extends GetxController {
   Future<void> logout() async {
     try {
       isLoggingOut.value = true;
-      
+
       debugPrint('🚪 Logging out user...');
-      
-      // Delete token from secure storage
-      await _apiService.logout();
-      
+
+      // Delete token from shared preferences
+      await SharedPreferencesHelper.logout();
+
       debugPrint('✅ Token deleted successfully');
       debugPrint('🔄 Redirecting to Sign In screen...');
-      
+
       // Navigate to sign in screen and clear all previous routes
       Get.offAllNamed(Routes.SIGN_IN);
-      
+
       // Show success message
       Get.snackbar(
         'Logged Out',
@@ -53,10 +52,9 @@ class ProfileController extends GetxController {
         snackPosition: SnackPosition.BOTTOM,
         duration: Duration(seconds: 2),
       );
-      
     } catch (e) {
       debugPrint('❌ Logout error: $e');
-      
+
       Get.snackbar(
         'Error',
         'Failed to logout. Please try again.',

@@ -1,29 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:frankieuka/core/services/api_services/api_exception.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 
 class ServiceController extends GetxController {
   // API Service
-  final ApiService _apiService = ApiService();
-  
+  final NetworkCaller _networkCaller = NetworkCaller();
+
   // Loading state
   final isCreatingService = false.obs;
-  
+
   // Dummy data for service toggles (will be replaced with real data)
   final isActive1 = true.obs;
   final isActive2 = true.obs;
   final isActive3 = true.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    // TODO: Fetch services from API
-  }
-
   /// Create a new service
-  /// 
+  ///
   /// Request body format:
   /// {
   ///   "title": "Hair Styling & Blow Dry",
@@ -59,66 +52,47 @@ class ServiceController extends GetxController {
       debugPrint('📤 Creating service with data: $requestBody');
 
       // Call API
-      final response = await _apiService.post<Map<String, dynamic>>(
-        path: Urls.services,
-        data: requestBody,
+      final response = await _networkCaller.postRequest(
+        url: '${Urls.baseUrl}${Urls.services}',
+        body: requestBody,
       );
 
-      debugPrint('✅ Service created successfully: $response');
+      debugPrint('✅ Service Response: ${response.responseData}');
 
       // Handle successful response
-      if (response != null && response['success'] == true) {
-        Get.snackbar(
-          'Success',
-          'Service created successfully!',
-          backgroundColor: Colors.green.withOpacity(0.8),
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: const Duration(seconds: 2),
-        );
-        
-        // TODO: Refresh services list
-        // fetchServices();
+      if (response.isSuccess && response.responseData != null) {
+        final responseData = response.responseData!;
+        if (responseData['success'] == true) {
+          Get.snackbar(
+            'Success',
+            'Service created successfully!',
+            backgroundColor: Colors.green.withOpacity(0.8),
+            colorText: Colors.white,
+            snackPosition: SnackPosition.TOP,
+            duration: const Duration(seconds: 2),
+          );
+
+          // TODO: Refresh services list
+          // fetchServices();
+        } else {
+          Get.snackbar(
+            'Error',
+            responseData['message'] ?? 'Failed to create service',
+            backgroundColor: Colors.red.withOpacity(0.8),
+            colorText: Colors.white,
+            snackPosition: SnackPosition.TOP,
+          );
+        }
       } else {
         Get.snackbar(
           'Error',
-          response?['message'] ?? 'Failed to create service',
+          response.errorMessage,
           backgroundColor: Colors.red.withOpacity(0.8),
           colorText: Colors.white,
           snackPosition: SnackPosition.TOP,
+          duration: const Duration(seconds: 3),
         );
       }
-    } on ApiException catch (e) {
-      debugPrint('❌ API Exception: ${e.message} | Status: ${e.statusCode}');
-
-      String errorMsg = 'Failed to create service';
-
-      if (e.data is Map<String, dynamic>) {
-        final data = e.data as Map<String, dynamic>;
-
-        // Handle Laravel-style validation errors
-        if (data.containsKey('errors') && data['errors'] is Map) {
-          final errors = data["errors"] as Map<String, dynamic>;
-          errorMsg = errors.values.first is List
-              ? (errors.values.first as List).first.toString()
-              : errors.values.first.toString();
-        }
-        // Fallback to message field
-        else if (data['message'] != null) {
-          errorMsg = data['message'].toString();
-        } else {
-          errorMsg = e.message;
-        }
-      }
-
-      Get.snackbar(
-        'Error',
-        errorMsg,
-        backgroundColor: Colors.red.withOpacity(0.8),
-        colorText: Colors.white,
-        snackPosition: SnackPosition.TOP,
-        duration: const Duration(seconds: 3),
-      );
     } catch (e, s) {
       debugPrint('❌ Unexpected error: $e\nStacktrace: $s');
       Get.snackbar(
@@ -131,10 +105,5 @@ class ServiceController extends GetxController {
     } finally {
       isCreatingService.value = false;
     }
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
   }
 }

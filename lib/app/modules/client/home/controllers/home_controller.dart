@@ -1,11 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/data/models/home/professional_model.dart';
 import 'package:frankieuka/app/data/models/home/top_category_item.dart';
 import 'package:frankieuka/core/constants/app_icons.dart';
-import 'package:frankieuka/core/services/api_services/api_exception.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
@@ -14,7 +11,7 @@ import 'package:get/get.dart';
 class HomeController extends GetxController {
   //TODO: Implement HomeController
 
-  final ApiService _apiService = ApiService();
+  final NetworkCaller _networkCaller = NetworkCaller();
 
   /// Professionals list
   final RxList<ProfessionalModel> professionals = <ProfessionalModel>[].obs;
@@ -29,11 +26,31 @@ class HomeController extends GetxController {
 
   /// top categories controller
   final List<TopCategoryItem> categories = [
-    TopCategoryItem(icon: AppIcons.hairCut, title: 'Haircut', color: Color(0xFFFD6C57)),
-    TopCategoryItem(icon: AppIcons.makeup, title: 'Makeup', color: Color(0xFF615DD9)),
-    TopCategoryItem(icon: AppIcons.nail, title: 'Nails', color: Color(0xFF00B2AE)),
-    TopCategoryItem(icon: AppIcons.skin, title: 'Skin', color: Color(0xFFFE457C)),
-    TopCategoryItem(icon: AppIcons.tattoo, title: 'Tattoo', color: Color(0xFFFE9654)),
+    TopCategoryItem(
+      icon: AppIcons.hairCut,
+      title: 'Haircut',
+      color: Color(0xFFFD6C57),
+    ),
+    TopCategoryItem(
+      icon: AppIcons.makeup,
+      title: 'Makeup',
+      color: Color(0xFF615DD9),
+    ),
+    TopCategoryItem(
+      icon: AppIcons.nail,
+      title: 'Nails',
+      color: Color(0xFF00B2AE),
+    ),
+    TopCategoryItem(
+      icon: AppIcons.skin,
+      title: 'Skin',
+      color: Color(0xFFFE457C),
+    ),
+    TopCategoryItem(
+      icon: AppIcons.tattoo,
+      title: 'Tattoo',
+      color: Color(0xFFFE9654),
+    ),
   ];
 
   @override
@@ -48,7 +65,7 @@ class HomeController extends GetxController {
   Future<void> fetchCurrentLocation() async {
     try {
       isLoadingLocation.value = true;
-      
+
       debugPrint('📍 Fetching current location...');
 
       // Check if location services are enabled
@@ -94,14 +111,16 @@ class HomeController extends GetxController {
 
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks[0];
-        
+
         // Format location: City, Country or Locality
         String location = '';
         if (place.locality != null && place.locality!.isNotEmpty) {
           location = place.locality!;
-        } else if (place.subAdministrativeArea != null && place.subAdministrativeArea!.isNotEmpty) {
+        } else if (place.subAdministrativeArea != null &&
+            place.subAdministrativeArea!.isNotEmpty) {
           location = place.subAdministrativeArea!;
-        } else if (place.administrativeArea != null && place.administrativeArea!.isNotEmpty) {
+        } else if (place.administrativeArea != null &&
+            place.administrativeArea!.isNotEmpty) {
           location = place.administrativeArea!;
         } else {
           location = 'Unknown Location';
@@ -109,12 +128,13 @@ class HomeController extends GetxController {
 
         currentLocation.value = location;
         debugPrint('✅ Current location: $location');
-        debugPrint('📍 Full address: ${place.street}, ${place.locality}, ${place.country}');
+        debugPrint(
+          '📍 Full address: ${place.street}, ${place.locality}, ${place.country}',
+        );
       } else {
         currentLocation.value = 'Unknown Location';
         debugPrint('⚠️ No placemarks found');
       }
-
     } catch (e) {
       currentLocation.value = 'San Francisco'; // Fallback
       debugPrint('❌ Error fetching location: $e');
@@ -136,30 +156,37 @@ class HomeController extends GetxController {
 
       debugPrint('📡 Fetching verified professionals from API...');
 
-      final response = await _apiService.get<Map<String, dynamic>>(
-        Urls.verifiedProfessionals,  // Changed to verified endpoint
+      final response = await _networkCaller.getRequest(
+        url:
+            '${Urls.baseUrl}${Urls.verifiedProfessionals}', // Changed to verified endpoint
       );
 
       debugPrint('✅ Professionals API Response received');
-      debugPrint('📊 Response success: ${response?['success']}');
-      debugPrint('📊 Response data length: ${(response?['data'] as List?)?.length}');
+      debugPrint('📊 Response success: ${response.isSuccess}');
+      debugPrint(
+        '📊 Response data length: ${(response.responseData?['data'] as List?)?.length}',
+      );
 
-      if (response != null && response['success'] == true) {
-        final List<dynamic> data = response['data'] ?? [];
-        
+      if (response.isSuccess && response.responseData != null) {
+        final List<dynamic> data = response.responseData!['data'] ?? [];
+
         debugPrint('📦 Parsing ${data.length} professionals...');
-        
+
         professionals.value = data
             .map((json) => ProfessionalModel.fromJson(json))
             .toList();
 
         debugPrint('✅ Loaded ${professionals.length} professionals');
-        
+
         // Count complete profiles
-        final completeProfiles = professionals.where((p) => p.isProfileComplete).length;
+        final completeProfiles = professionals
+            .where((p) => p.isProfileComplete)
+            .length;
         debugPrint('✅ Complete profiles: $completeProfiles');
-        debugPrint('⚠️ Incomplete profiles: ${professionals.length - completeProfiles}');
-        
+        debugPrint(
+          '⚠️ Incomplete profiles: ${professionals.length - completeProfiles}',
+        );
+
         // Log first professional for debugging
         if (professionals.isNotEmpty) {
           final first = professionals.first;
@@ -169,12 +196,9 @@ class HomeController extends GetxController {
           debugPrint('   - Is Complete: ${first.isProfileComplete}');
         }
       } else {
-        errorMessage.value = response?['message'] ?? 'Failed to load professionals';
+        errorMessage.value = response.errorMessage;
         debugPrint('❌ API Error: ${errorMessage.value}');
       }
-    } on ApiException catch (e) {
-      errorMessage.value = e.message;
-      debugPrint('❌ API Exception: ${e.message}');
     } catch (e, stackTrace) {
       errorMessage.value = 'An unexpected error occurred';
       debugPrint('❌ Unexpected Error: $e');
@@ -189,6 +213,3 @@ class HomeController extends GetxController {
     await fetchProfessionals();
   }
 }
-
-
-

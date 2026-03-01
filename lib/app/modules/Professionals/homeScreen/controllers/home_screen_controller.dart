@@ -1,23 +1,35 @@
+import 'dart:developer';
+
+import 'package:frankieuka/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
+import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 
 class HomeScreenController extends GetxController {
-  //TODO: Implement HomeScreenController
+  final Rxn<GetMyProfile> myProfile = Rxn<GetMyProfile>();
+  final isLoading = false.obs;
 
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
+    fetchMyProfile();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
+  Future<void> fetchMyProfile() async {
+    isLoading.value = true;
+    try {
+      final response = await NetworkCaller().getRequest(url: '${Urls.baseUrl}${Urls.getProfile}');
+      if(response.isSuccess){
+        final profileData = GetMyProfile.fromJson(response.responseData!);
+        myProfile.value = profileData;
+        log("Profile fetched successfully: $profileData");
+      } else {
+        log('Failed to fetch profile: ${response.errorMessage}');
+      }
+    }catch (e) {
+      log('Error fetching profile: $e');
+    } finally {
+      isLoading.value = false;
+    }
   }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }

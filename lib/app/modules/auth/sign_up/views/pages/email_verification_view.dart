@@ -4,10 +4,7 @@ import 'package:frankieuka/app/modules/auth/sign_up/controllers/email_verificati
 import 'package:frankieuka/app/modules/auth/sign_up/views/widgets/otp_fields.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/views/widgets/otp_timer.dart';
 import 'package:frankieuka/core/utils/utils.dart';
-
 import 'package:get/get.dart';
-
-import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_icons.dart';
 
 class EmailVerificationView extends StatefulWidget {

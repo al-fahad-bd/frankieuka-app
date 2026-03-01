@@ -1,36 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/data/models/home/professional_model.dart';
 import 'package:frankieuka/app/data/models/service/service_model.dart';
-import 'package:frankieuka/core/services/api_services/api_exception.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
+import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class ArtistDetailsController extends GetxController {
   //Implement ArtistDetailsController
 
-  final ApiService _apiService = ApiService();
+  final NetworkCaller _networkCaller = NetworkCaller();
 
   /// Professional data
   final Rx<ProfessionalModel?> professional = Rx<ProfessionalModel?>(null);
   final RxList<ServiceModel> services = <ServiceModel>[].obs;
   final RxBool isLoading = true.obs;
   final RxString errorMessage = ''.obs;
-  
+
   /// Professional ID from arguments
   String? professionalId;
 
   @override
   void onInit() {
     super.onInit();
-    
+
     // Get professional ID from arguments
     final args = Get.arguments as Map<String, dynamic>?;
     professionalId = args?['professionalId'];
-    
+
     debugPrint('🎨 ArtistDetailsController initialized');
     debugPrint('👤 Professional ID: $professionalId');
-    
+
     if (professionalId != null) {
       fetchProfessionalDetails();
     } else {
@@ -47,29 +47,30 @@ class ArtistDetailsController extends GetxController {
 
       debugPrint('📡 Fetching professional details for ID: $professionalId');
 
-      final response = await _apiService.get<Map<String, dynamic>>(
-        '/professionals/$professionalId',
+      final response = await _networkCaller.getRequest(
+        url: '${Urls.baseUrl}/professionals/$professionalId',
       );
 
       debugPrint('✅ Professional Details API Response received');
-      debugPrint('📊 Response success: ${response?['success']}');
+      debugPrint('📊 Response success: ${response.isSuccess}');
 
-      if (response != null && response['success'] == true) {
-        final data = response['data'];
-        
+      if (response.isSuccess && response.responseData != null) {
+        final responseData = response.responseData!;
+        final data = responseData['data'];
+
         // Parse professional data
         professional.value = ProfessionalModel.fromJson(data);
         debugPrint('✅ Professional: ${professional.value?.name}');
-        
+
         // Parse services
         if (data['services'] != null && data['services'] is List) {
           final List<dynamic> servicesData = data['services'];
           services.value = servicesData
               .map((json) => ServiceModel.fromJson(json))
               .toList();
-          
+
           debugPrint('✅ Loaded ${services.length} services');
-          
+
           // Log first service for debugging
           if (services.isNotEmpty) {
             final first = services.first;
@@ -82,12 +83,9 @@ class ArtistDetailsController extends GetxController {
           debugPrint('⚠️ No services found');
         }
       } else {
-        errorMessage.value = response?['message'] ?? 'Failed to load professional details';
+        errorMessage.value = response.errorMessage;
         debugPrint('❌ API Error: ${errorMessage.value}');
       }
-    } on ApiException catch (e) {
-      errorMessage.value = e.message;
-      debugPrint('❌ API Exception: ${e.message}');
     } catch (e, stackTrace) {
       errorMessage.value = 'An unexpected error occurred';
       debugPrint('❌ Unexpected Error: $e');
@@ -117,10 +115,8 @@ class ArtistDetailsController extends GetxController {
     selectedTabIndex.value = index;
   }
 
-
   /// service controller
   final RxBool isServiceSelected = false.obs;
-
 
   /// service at home controller
   final selectedServiceType = ''.obs;
@@ -170,5 +166,4 @@ class ArtistDetailsController extends GetxController {
   String getFormattedTime() {
     return selectedTime.value ?? '11:00 pm';
   }
-
 }

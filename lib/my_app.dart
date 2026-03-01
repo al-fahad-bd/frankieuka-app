@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/parent_screen/bindings/parent_screen_binding.dart';
-import 'package:frankieuka/app/modules/profile_setup/bindings/profile_setup_binding.dart';
 import 'package:frankieuka/app/modules/splash/bindings/splash_binding.dart';
 import 'package:get/get.dart';
 import 'app/routes/app_pages.dart';

@@ -4,16 +4,16 @@ import 'package:get/get.dart';
 
 import '../modules/ChatWithProf/bindings/chat_with_prof_binding.dart';
 import '../modules/ChatWithProf/views/chat_with_prof_view.dart';
-import '../modules/Professionals/ProfilePro/bindings/profile_pro_binding.dart';
-import '../modules/Professionals/ProfilePro/views/profile_pro_view.dart';
-import '../modules/Professionals/bookingInfo/bindings/booking_info_binding.dart';
-import '../modules/Professionals/bookingInfo/views/booking_info_view.dart';
-import '../modules/Professionals/earningScreen/bindings/earning_screen_binding.dart';
-import '../modules/Professionals/earningScreen/views/earning_screen_view.dart';
-import '../modules/Professionals/homeScreen/bindings/home_screen_binding.dart';
-import '../modules/Professionals/homeScreen/views/home_screen_view.dart';
-import '../modules/Professionals/settingpro/bindings/settingpro_binding.dart';
-import '../modules/Professionals/settingpro/views/settingpro_view.dart';
+import 'package:frankieuka/app/modules/Professionals/ProfilePro/bindings/profile_pro_binding.dart';
+import 'package:frankieuka/app/modules/Professionals/ProfilePro/views/profile_pro_view.dart';
+import 'package:frankieuka/app/modules/Professionals/bookingInfo/bindings/booking_info_binding.dart';
+import 'package:frankieuka/app/modules/Professionals/bookingInfo/views/booking_info_view.dart';
+import 'package:frankieuka/app/modules/Professionals/earningScreen/bindings/earning_screen_binding.dart';
+import 'package:frankieuka/app/modules/Professionals/earningScreen/views/earning_screen_view.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/bindings/home_screen_binding.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/views/home_screen_view.dart';
+import 'package:frankieuka/app/modules/Professionals/settingpro/bindings/settingpro_binding.dart';
+import 'package:frankieuka/app/modules/Professionals/settingpro/views/settingpro_view.dart';
 import '../modules/add_payment_method/bindings/add_payment_method_binding.dart';
 import '../modules/add_payment_method/views/add_payment_method_view.dart';
 import '../modules/auth/forgot_password/bindings/forgot_password_binding.dart';
@@ -96,7 +96,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PROFILE_SETUP,
-      page: () =>  ProfileSetupView(),
+      page: () => ProfileSetupView(),
       binding: ProfileSetupBinding(),
     ),
     GetPage(
@@ -126,7 +126,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PROFILE,
-      page: () =>  ProfileView(),
+      page: () => ProfileView(),
       binding: ProfileBinding(),
     ),
     GetPage(
@@ -183,7 +183,6 @@ class AppPages {
       name: _Paths.SERVICE,
       page: () => const ServiceView(),
       binding: ServiceBinding(),
-      
     ),
     GetPage(
       name: _Paths.HOME_SCREEN,
@@ -207,7 +206,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.SETTINGPRO,
-      page: () =>SettingproView(),
+      page: () => SettingproView(),
       binding: SettingproBinding(),
     ),
   ];

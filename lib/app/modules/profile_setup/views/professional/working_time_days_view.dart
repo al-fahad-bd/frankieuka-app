@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/professional/upload_certificate_portfolio_view.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/utils/utils.dart';
 import 'package:get/get.dart';
 
-import '../../controllers/expertise_controller.dart';
 import '../../controllers/working_time_days_controller.dart';
 import '../widgets/day_button.dart';
 import '../widgets/time_picer_field.dart';
