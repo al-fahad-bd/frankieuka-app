@@ -621,7 +621,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Colors.transparent,
                               border: Border.all(
                                 color: isDark
                                     ? Colors.white

@@ -1,6 +1,7 @@
 class Urls{
   Urls._();
 
+/// 5288coral@dollicons.com pass: 123456789
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -15,4 +16,5 @@ class Urls{
 
   /// get my profile
   static const String getProfile = '/users/profile';
+  static const String getDashboard = '/professionals/dashboard/me';
 }

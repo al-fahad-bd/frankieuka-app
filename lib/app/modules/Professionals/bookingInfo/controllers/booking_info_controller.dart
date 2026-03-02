@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 
-
 class BookingInfoController extends GetxController {
   final selectedTab = 0.obs;
   final expandedCards = <String>[].obs;

@@ -30,32 +30,33 @@ class HomeScreenView extends GetView<HomeScreenController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Stats Cards Row 1
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _buildStatCard(
-                                  icon: Icons.access_time,
-                                  iconBgColor: const Color(0x19FFFFFF),
-                                  value:
-                                      '0',
-                                  valueColor: const Color(0xFFFD6C57),
-                                  label: 'Pending Request',
+                          Obx(() {
+                            final stats =
+                                controller.dashboardData.value?.data?.stats;
+                            return Row(
+                              children: [
+                                Expanded(
+                                  child: _buildStatCard(
+                                    icon: Icons.access_time,
+                                    iconBgColor: const Color(0x19FFFFFF),
+                                    value: '${stats?.pendingCount ?? 0}',
+                                    valueColor: const Color(0xFFFD6C57),
+                                    label: 'Pending Request',
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: _buildStatCard(
-                                  icon: Icons.calendar_today,
-                                  iconBgColor: const Color(0x198E97FF),
-                                  value:
-                                      '0',
-                                  valueColor: const Color(0xFF8E98FF),
-                                  label: 'Today\'s Booking',
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: _buildStatCard(
+                                    icon: Icons.calendar_today,
+                                    iconBgColor: const Color(0x198E97FF),
+                                    value: '${stats?.todaysBookingCount ?? 0}',
+                                    valueColor: const Color(0xFF8E98FF),
+                                    label: 'Today\'s Booking',
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
+                              ],
+                            );
+                          }),
                           const SizedBox(height: 16),
 
                           // Stats Cards Row 2
@@ -340,21 +341,48 @@ class HomeScreenView extends GetView<HomeScreenController> {
                           const SizedBox(height: 14),
 
                           // Pending Booking Cards
-                          _buildPendingBookingCard(
-                            name: 'Jane Cooper',
-                            date: 'October 28, 2025',
-                            invoiceNumber: 'LV20251028110001',
-                            service: 'Men\'s Haircut & Styling',
-                            imagePath: 'assets/images/profile.png',
-                          ),
-                          const SizedBox(height: 16),
-                          _buildPendingBookingCard(
-                            name: 'Jane Cooper',
-                            date: 'October 28, 2025',
-                            invoiceNumber: 'LV20251028110001',
-                            service: 'Men\'s Haircut & Styling',
-                            imagePath: 'assets/images/profile.png',
-                          ),
+                          Obx(() {
+                            final pendingBookings =
+                                controller
+                                    .dashboardData
+                                    .value
+                                    ?.data
+                                    ?.bookings
+                                    ?.pending
+                                    ?.data ??
+                                [];
+                            if (pendingBookings.isEmpty) {
+                              return const Center(
+                                child: Padding(
+                                  padding: EdgeInsets.all(20.0),
+                                  child: Text("No pending requests"),
+                                ),
+                              );
+                            }
+                            return ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: pendingBookings.length,
+                              separatorBuilder: (context, index) =>
+                                  const SizedBox(height: 16),
+                              itemBuilder: (context, index) {
+                                final booking = pendingBookings[index];
+                                return _buildPendingBookingCard(
+                                  name: booking.client?.name ?? 'Unknown',
+                                  date: booking.scheduledAt ?? '',
+                                  invoiceNumber: booking.invoiceNumber ?? '',
+                                  service:
+                                      booking.services
+                                          ?.map((e) => e.title)
+                                          .join(", ") ??
+                                      '',
+                                  imagePath:
+                                      booking.client?.profileImage ??
+                                      'assets/images/profile.png',
+                                );
+                              },
+                            );
+                          }),
                         ],
                       ),
                     ),
@@ -486,7 +514,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                     children: [
                       CircleAvatar(
                         radius: 24,
-                        backgroundImage: AssetImage(imagePath),
+                        backgroundImage: imagePath.startsWith('http')
+                            ? NetworkImage(imagePath)
+                            : AssetImage(imagePath) as ImageProvider,
                       ),
                       const SizedBox(width: 10),
                       Column(

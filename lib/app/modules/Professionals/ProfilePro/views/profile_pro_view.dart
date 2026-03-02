@@ -771,7 +771,7 @@ class ProfileProView extends GetView<ProfileProController> {
         GestureDetector(
           onTap: () {
             // Add photo logic
-            Get.snackbar('Info', 'Add new photo functionality');
+            // controller.pickImage();
           },
           child: Builder(
             builder: (context) {

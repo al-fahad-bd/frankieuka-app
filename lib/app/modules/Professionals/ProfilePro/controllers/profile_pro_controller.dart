@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
@@ -56,6 +57,9 @@ class ProfileProController extends GetxController {
     }
   }
 
+  /// protfulio image update
+ 
+
   Future<void> updateProfileImage() async {
     if (selectedImage.value == null) return;
     isLoading.value = true;
@@ -67,6 +71,7 @@ class ProfileProController extends GetxController {
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to upload image');
+      log('Error: $e');
     } finally {
       isLoading.value = false;
     }

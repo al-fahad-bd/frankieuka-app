@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:http_parser/http_parser.dart';
 import 'package:logger/logger.dart';
 import 'package:mime/mime.dart';
 
