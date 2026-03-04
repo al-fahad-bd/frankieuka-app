@@ -57,8 +57,46 @@ class ProfileProController extends GetxController {
     }
   }
 
-  /// protfulio image update
- 
+  /// Portfolio image update
+  Future<void> pickPortfolioImage() async {
+    final XFile? image = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+
+    if (image != null) {
+      log("Image picked: ${image.path}");
+      await _uploadPortfolioImage(File(image.path));
+    }
+  }
+
+  Future<void> _uploadPortfolioImage(File file) async {
+    isLoading.value = true;
+    try {
+      // 1. Upload image to /images/single
+      final imageUrl = await _uploadSingleFile(file);
+
+      if (imageUrl != null) {
+        log("Image uploaded successfully: $imageUrl");
+
+        // 2. Patch profile with media array
+        final body = {
+          ApiFields.media: [
+            {ApiFields.mediaUrl: imageUrl},
+          ],
+        };
+
+        await updateProfile(body);
+      } else {
+        Get.snackbar('Error', 'Failed to upload image to server');
+      }
+    } catch (e) {
+      log('Error uploading portfolio image: $e');
+      Get.snackbar('Error', 'Something went wrong while uploading');
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   Future<void> updateProfileImage() async {
     if (selectedImage.value == null) return;
@@ -89,7 +127,7 @@ class ProfileProController extends GetxController {
       // URL format: /users/:id
       final url = '${Urls.baseUrl}/users/$id';
 
-      final response = await _networkCaller.putRequest(url: url, body: body);
+      final response = await _networkCaller.patchRequest(url: url, body: body);
 
       if (response.isSuccess) {
         Get.snackbar('Success', 'Profile updated successfully');
@@ -97,9 +135,11 @@ class ProfileProController extends GetxController {
         await _homeController.fetchMyProfile();
       } else {
         Get.snackbar('Error', response.errorMessage);
+        log('Failed to update profile: ${response.errorMessage}');
       }
     } catch (e) {
       Get.snackbar('Error', 'Something went wrong');
+      log('Error updating profile: $e');
     } finally {
       isLoading.value = false;
     }

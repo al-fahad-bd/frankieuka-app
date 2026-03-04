@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
-import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
+import 'package:http/http.dart' as http;
 import 'package:logger/logger.dart';
 import 'package:mime/mime.dart';
 
@@ -129,34 +129,45 @@ class NetworkCaller {
   }) async {
     try {
       Uri uri = Uri.parse(url);
+      String? rawToken = await SharedPreferencesHelper.getAccessToken();
+
+      // Sanitization: Remove double quotes and trim
+      final token = rawToken?.replaceAll('"', '').trim();
+
       Map<String, String> headers = {
         'content-type': 'application/json',
-        'Authorization':
-            'Bearer ${await SharedPreferencesHelper.getAccessToken()}',
+        'Authorization': '$token',
       };
-      _logRequest(url, headers);
+
+      if (kDebugMode) {
+        _logger.i('🚨 [PUT REQUEST] URL: $url');
+        _logger.i('🚨 [PUT REQUEST] TOKEN LENGTH: ${token?.length}');
+        _logger.i('🚨 [PUT REQUEST] HEADERS: $headers');
+      }
+
+      _logRequest(url, headers, requestBody: body);
+
       Response response = await put(
         uri,
         headers: headers,
         body: jsonEncode(body),
       );
+
       _logResponse(url, response);
+
+      final decodeData = jsonDecode(response.body);
+
       if (response.statusCode == 200 || response.statusCode == 201) {
-        final decodeData = jsonDecode(response.body);
         return NetworkResponse(
           statusCode: response.statusCode,
           isSuccess: true,
           responseData: decodeData,
         );
-      } else if (response.statusCode == 401) {
-        return NetworkResponse(
-          statusCode: response.statusCode,
-          isSuccess: false,
-        );
       } else {
         return NetworkResponse(
           statusCode: response.statusCode,
           isSuccess: false,
+          errorMessage: decodeData['message'] ?? 'Something went wrong',
         );
       }
     } catch (e) {
@@ -174,10 +185,10 @@ class NetworkCaller {
   }) async {
     try {
       Uri uri = Uri.parse(url);
+      final token = (await SharedPreferencesHelper.getAccessToken())?.trim();
       Map<String, String> headers = {
         'Content-Type': 'application/json',
-        'Authorization':
-            'Bearer ${await SharedPreferencesHelper.getAccessToken()}',
+        'Authorization': 'Bearer $token',
       };
 
       _logger.i(headers);

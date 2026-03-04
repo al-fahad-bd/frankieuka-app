@@ -34,18 +34,32 @@ class ProfileProView extends GetView<ProfileProController> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            'Profile',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: isDark
-                                  ? const Color(0xFFCCA76A)
-                                  : const Color(0xFF001A51),
-                              fontSize: 20,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.50,
-                            ),
+                          child: Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () => Get.back(),
+                                child: Icon(
+                                  Icons.arrow_back_ios,
+                                  color: isDark
+                                      ? const Color(0xFFCCA76A)
+                                      : const Color(0xFF001A51),
+                                  size: 28,
+                                ),
+                              ),
+                              Text(
+                                'Profile',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: isDark
+                                      ? const Color(0xFFCCA76A)
+                                      : const Color(0xFF001A51),
+                                  fontSize: 20,
+                                  fontFamily: 'Urbanist',
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.50,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -312,89 +326,89 @@ class ProfileProView extends GetView<ProfileProController> {
                                     '\$${profile?.earnings ?? 0}',
                                   ),
                                   const SizedBox(height: 20),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        'App Theme',
-                                        style: TextStyle(
-                                          color: isDark
-                                              ? Colors.white
-                                              : const Color(0xFF001A51),
-                                          fontSize: 16,
-                                          fontFamily: 'Urbanist',
-                                          fontWeight: FontWeight.w600,
-                                          letterSpacing: -0.50,
-                                        ),
-                                      ),
-                                      Obx(
-                                        () => Container(
-                                          padding: const EdgeInsets.all(4),
-                                          decoration: BoxDecoration(
-                                            color: isDark
-                                                ? const Color(0xFF1F3265)
-                                                : const Color(0xFFF0F2F5),
-                                            borderRadius: BorderRadius.circular(
-                                              30,
-                                            ),
-                                            border: isDark
-                                                ? null
-                                                : Border.all(
-                                                    color: const Color(
-                                                      0xFFE2E2E3,
-                                                    ),
-                                                  ),
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              _buildThemeOption(
-                                                'Light',
-                                                !controller.isDarkMode.value,
-                                                () => controller.toggleTheme(
-                                                  false,
-                                                ),
-                                                context,
-                                              ),
-                                              _buildThemeOption(
-                                                'Dark',
-                                                controller.isDarkMode.value,
-                                                () => controller.toggleTheme(
-                                                  true,
-                                                ),
-                                                context,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  // Row(
+                                  //   mainAxisAlignment:
+                                  //       MainAxisAlignment.spaceBetween,
+                                  //   children: [
+                                  //     Text(
+                                  //       'App Theme',
+                                  //       style: TextStyle(
+                                  //         color: isDark
+                                  //             ? Colors.white
+                                  //             : const Color(0xFF001A51),
+                                  //         fontSize: 16,
+                                  //         fontFamily: 'Urbanist',
+                                  //         fontWeight: FontWeight.w600,
+                                  //         letterSpacing: -0.50,
+                                  //       ),
+                                  //     ),
+                                  //     Obx(
+                                  //       () => Container(
+                                  //         padding: const EdgeInsets.all(4),
+                                  //         decoration: BoxDecoration(
+                                  //           color: isDark
+                                  //               ? const Color(0xFF1F3265)
+                                  //               : const Color(0xFFF0F2F5),
+                                  //           borderRadius: BorderRadius.circular(
+                                  //             30,
+                                  //           ),
+                                  //           border: isDark
+                                  //               ? null
+                                  //               : Border.all(
+                                  //                   color: const Color(
+                                  //                     0xFFE2E2E3,
+                                  //                   ),
+                                  //                 ),
+                                  //         ),
+                                  //         child: Row(
+                                  //           children: [
+                                  //             _buildThemeOption(
+                                  //               'Light',
+                                  //               !controller.isDarkMode.value,
+                                  //               () => controller.toggleTheme(
+                                  //                 false,
+                                  //               ),
+                                  //               context,
+                                  //             ),
+                                  //             _buildThemeOption(
+                                  //               'Dark',
+                                  //               controller.isDarkMode.value,
+                                  //               () => controller.toggleTheme(
+                                  //                 true,
+                                  //               ),
+                                  //               context,
+                                  //             ),
+                                  //           ],
+                                  //         ),
+                                  //       ),
+                                  //     ),
+                                  //   ],
+                                  // ),
                                   const SizedBox(height: 30),
                                   // Logout Button
-                                  GestureDetector(
-                                    onTap: () => controller.logout(),
-                                    child: Container(
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 16,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFFD6C57),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: const Text(
-                                        'Logout',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: -0.50,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                  // GestureDetector(
+                                  //   onTap: () => controller.logout(),
+                                  //   child: Container(
+                                  //     width: double.infinity,
+                                  //     padding: const EdgeInsets.symmetric(
+                                  //       vertical: 16,
+                                  //     ),
+                                  //     decoration: BoxDecoration(
+                                  //       color: const Color(0xFFFD6C57),
+                                  //       borderRadius: BorderRadius.circular(12),
+                                  //     ),
+                                  //     child: const Text(
+                                  //       'Logout',
+                                  //       textAlign: TextAlign.center,
+                                  //       style: TextStyle(
+                                  //         color: Colors.white,
+                                  //         fontSize: 16,
+                                  //         fontWeight: FontWeight.w700,
+                                  //         letterSpacing: -0.50,
+                                  //       ),
+                                  //     ),
+                                  //   ),
+                                  // ),
                                 ],
                               );
                             } else {
@@ -770,8 +784,7 @@ class ProfileProView extends GetView<ProfileProController> {
         // Add New Photo Button
         GestureDetector(
           onTap: () {
-            // Add photo logic
-            // controller.pickImage();
+            controller.pickPortfolioImage();
           },
           child: Builder(
             builder: (context) {
@@ -794,9 +807,9 @@ class ProfileProView extends GetView<ProfileProController> {
                     color: isDark ? Colors.transparent : Colors.white,
                     borderRadius: BorderRadius.circular(40),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                    children: const [
                       Icon(Icons.add, color: Color(0xFFCCA76A), size: 24),
                       SizedBox(width: 8),
                       Text(

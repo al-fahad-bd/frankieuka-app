@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/Professionals/setting/views/setting_view.dart';
 import 'package:frankieuka/core/constants/app_icons.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,6 @@ import '../../client/profile/views/profile_view.dart';
 import '../../Professionals/homeScreen/views/home_screen_view.dart';
 import '../../Professionals/bookingInfo/views/booking_info_view.dart';
 import '../../Professionals/earningScreen/views/earning_screen_view.dart';
-import '../../Professionals/ProfilePro/views/profile_pro_view.dart';
 
 class ParentScreenController extends GetxController {
   /// bottom nav bar controller
@@ -53,7 +53,8 @@ class ParentScreenController extends GetxController {
     const HomeScreenView(),
     BookingInfoView(),
     EarningScreenView(),
-    ProfileProView(),
+    // ProfileProView(),
+    SettingView(),
   ];
 
   List<Map<String, dynamic>> get navIcons => userRole.value == 'CLIENT'

@@ -13,8 +13,16 @@ class Urls{
   static const String verifiedProfessionals = '/professionals/verified';
   static const String updateProfile = '/users/profile';
   static const String uploadImage = '/images/single';
+  static const String changePass = '/auth/change-password';
 
   /// get my profile
   static const String getProfile = '/users/profile';
   static const String getDashboard = '/professionals/dashboard/me';
+  static const String getEarnings = '/professionals/earnings';
+  static const String getServices = '/services';
+
+  /// update requests
+  static const String editService = '/services/id';
+  static const String postService = '/services';
+  static const String deleteService = '/services/id';
 }

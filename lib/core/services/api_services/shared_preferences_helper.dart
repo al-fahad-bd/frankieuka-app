@@ -4,9 +4,6 @@ import 'package:get_storage/get_storage.dart';
 
 class SharedPreferencesHelper {
   static const String _accessTokenKey = 'token';
-  static const String _refreshTokenKey = 'refreshtoken';
-  static const String _fcmToken = 'fcmtoken';
-
   static final _box = GetStorage();
 
   static Future<void> init() async {
@@ -23,30 +20,9 @@ class SharedPreferencesHelper {
     return _box.read(_accessTokenKey);
   }
 
-  // Save FCM token
-  static Future<void> saveFCMToken(String token) async {
-    await _box.write(_fcmToken, token);
-  }
-
-  // Retrieve FCM token
-  static Future<String?> getFCMToken() async {
-    return _box.read(_fcmToken);
-  }
-
-  // Save refreash token
-  static Future<void> saveRefreshToken(String token) async {
-    await _box.write(_refreshTokenKey, token);
-  }
-
-  // Retrieve refreash token
-  static Future<String?> getRefreshToken() async {
-    return _box.read(_refreshTokenKey);
-  }
-
   // Clear access token
   static Future<void> clearAccessToken() async {
     await _box.remove(_accessTokenKey);
-    await _box.remove(_refreshTokenKey);
   }
 
   // Logout user and clear all data

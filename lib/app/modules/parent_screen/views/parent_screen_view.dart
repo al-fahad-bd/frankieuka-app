@@ -43,7 +43,7 @@ class ParentScreenView extends GetView<ParentScreenController> {
             elevation: 4,
             onPressed: () {
               if (isProfessional) {
-                controller.changeIndex(0);
+                Get.toNamed(Routes.SERVICE);
               } else {
                 Get.toNamed(Routes.CHATBOT);
               }

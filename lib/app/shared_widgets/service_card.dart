@@ -37,7 +37,7 @@ class ServiceCard extends StatelessWidget {
           border: Border.all(color: AppColors.surfaceColor),
           borderRadius: BorderRadius.circular(12.r),
         ),
-        padding: EdgeInsets.all(16.r),
+        padding: EdgeInsets.all(12.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

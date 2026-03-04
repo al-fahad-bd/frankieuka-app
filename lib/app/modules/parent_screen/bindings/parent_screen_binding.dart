@@ -10,6 +10,7 @@ import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home
 import 'package:frankieuka/app/modules/Professionals/bookingInfo/controllers/booking_info_controller.dart';
 import 'package:frankieuka/app/modules/Professionals/earningScreen/controllers/earning_screen_controller.dart';
 import 'package:frankieuka/app/modules/Professionals/ProfilePro/controllers/profile_pro_controller.dart';
+import 'package:frankieuka/app/modules/Professionals/setting/controllers/setting_controller.dart';
 
 class ParentScreenBinding extends Bindings {
   @override
@@ -25,6 +26,7 @@ class ParentScreenBinding extends Bindings {
     Get.lazyPut(() => BookingInfoController());
     Get.lazyPut(() => EarningScreenController());
     Get.lazyPut(() => ProfileProController());
+    Get.lazyPut(() => SettingController());
 
     // Parent Controller (instantiated last because its view builds sub-screens that depend on the above)
     Get.put<ParentScreenController>(ParentScreenController());

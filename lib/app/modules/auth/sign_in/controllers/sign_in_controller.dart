@@ -7,8 +7,6 @@ import 'package:get/get.dart';
 import '../../../../routes/app_pages.dart';
 
 class SignInController extends GetxController {
-  //TODO: Implement SignInController
-
   /// password visibility controller
   final RxBool isPasswordVisible = false.obs;
 
@@ -122,17 +120,9 @@ class SignInController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
     emailController = TextEditingController();
     passwordController = TextEditingController();
   }
 
-  // @override
-  // void onClose() {
-  //   // TODO: implement onClose
-  //   super.onClose();
-  //   emailController.dispose();
-  //   passwordController.dispose();
-  // }
 }
