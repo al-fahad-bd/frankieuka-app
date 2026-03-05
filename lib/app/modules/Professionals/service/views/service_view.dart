@@ -16,91 +16,94 @@ class ServiceView extends GetView<ServiceController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFFFFFFFF),
       appBar: AppBar(
-        leading: Utils.backButton(iconColor: AppColors.white),
-        backgroundColor: AppColors.surfaceColor,
+        backgroundColor: Color(0xFFFFFFFF),
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: Utils.backButton(
+          iconColor: const Color.fromARGB(255, 15, 13, 13),
+        ),
+        // backgroundColor: AppColors.surfaceColor,
         title: Text(
           'Services',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
             color: AppColors.primaryColor,
             fontFamily: 'Black Sans',
-            fontSize: 20.sp,
+            fontSize: 24.sp,
           ),
         ),
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Column(
-            children: [
-              SizedBox(height: 20.h),
-              Obx(
-                () => Utils.primaryButton(
-                  context: context,
-                  title: controller.isProcessing.value
-                      ? 'Processing...'
-                      : '+ Add New Service',
-                  onTap: controller.isProcessing.value
-                      ? null
-                      : () {
-                          _showAddEditDialog(context);
-                        },
-                ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.0),
+        child: Column(
+          children: [
+            SizedBox(height: 10.h),
+            Obx(
+              () => Utils.primaryButton(
+                context: context,
+                title: controller.isProcessing.value
+                    ? 'Processing...'
+                    : '+ Add New Service',
+                onTap: controller.isProcessing.value
+                    ? null
+                    : () {
+                        _showAddEditDialog(context);
+                      },
               ),
-              SizedBox(height: 20.h),
-              Expanded(
-                child: Obx(() {
-                  if (controller.isLoading.value) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
+            ),
+            SizedBox(height: 20.h),
+            Expanded(
+              child: Obx(() {
+                if (controller.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
 
-                  if (controller.servicesList.isEmpty) {
-                    return Center(
-                      child: Text(
-                        'No services found. Add one!',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.appGrey,
-                        ),
+                if (controller.servicesList.isEmpty) {
+                  return Center(
+                    child: Text(
+                      'No services found. Add one!',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.appGrey,
                       ),
-                    );
-                  }
-
-                  return ListView.builder(
-                    itemCount: controller.servicesList.length,
-                    padding: EdgeInsets.only(bottom: 20.h),
-                    itemBuilder: (context, index) {
-                      final service = controller.servicesList[index];
-                      // Map API strings to Display strings for UI
-                      final List<String> displayLocations =
-                          (service.serviceLocations ?? [])
-                              .map(
-                                (loc) => loc == 'MY_STUDIO'
-                                    ? 'Studio'
-                                    : 'Client Location',
-                              )
-                              .toList();
-
-                      return ServiceCard(
-                        title: service.title ?? '',
-                        description: service.description ?? '',
-                        price: service.price?.toString() ?? '0',
-                        duration: '${service.durationInMinutes ?? 0} mins',
-                        availableAt: displayLocations,
-                        isActive: (service.isActive ?? false).obs,
-                        onEdit: () =>
-                            _showAddEditDialog(context, service: service),
-                        onDelete: () =>
-                            _showDeleteConfirmation(context, service),
-                        onToggle: (value) =>
-                            controller.toggleServiceStatus(service.id!, value),
-                      );
-                    },
+                    ),
                   );
-                }),
-              ),
-            ],
-          ),
+                }
+
+                return ListView.builder(
+                  itemCount: controller.servicesList.length,
+                  padding: EdgeInsets.only(bottom: 20.h),
+                  itemBuilder: (context, index) {
+                    final service = controller.servicesList[index];
+                    // Map API strings to Display strings for UI
+                    final List<String> displayLocations =
+                        (service.serviceLocations ?? [])
+                            .map(
+                              (loc) => loc == 'MY_STUDIO'
+                                  ? 'Studio'
+                                  : 'Client Location',
+                            )
+                            .toList();
+
+                    return ServiceCard(
+                      title: service.title ?? '',
+                      description: service.description ?? '',
+                      price: service.price?.toString() ?? '0',
+                      duration: '${service.durationInMinutes ?? 0} mins',
+                      availableAt: displayLocations,
+                      isActive: (service.isActive ?? false).obs,
+                      onEdit: () =>
+                          _showAddEditDialog(context, service: service),
+                      onDelete: () => _showDeleteConfirmation(context, service),
+                      onToggle: (value) =>
+                          controller.toggleServiceStatus(service.id!, value),
+                    );
+                  },
+                );
+              }),
+            ),
+          ],
         ),
       ),
     );

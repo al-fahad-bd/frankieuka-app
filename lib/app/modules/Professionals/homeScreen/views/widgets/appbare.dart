@@ -46,7 +46,7 @@ class HomeHeaderWidget extends StatelessWidget {
 
                 Row(
                   children: [
-                    _buildThemeToggle(),
+                    //_buildThemeToggle(),
                     const SizedBox(width: 8),
                     _buildNotification(),
                   ],

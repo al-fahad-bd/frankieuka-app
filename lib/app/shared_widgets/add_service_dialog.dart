@@ -67,9 +67,9 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
 
       final locations = widget.service!.serviceLocations ?? [];
       for (var loc in locations) {
-        if (loc == 'MY_STUDIO')
+        if (loc == 'MY_STUDIO') {
           selectedLocations.add('My Studio');
-        else if (loc == 'CLIENT_LOCATION')
+        } else if (loc == 'CLIENT_LOCATION')
           selectedLocations.add('Client Location');
         else
           selectedLocations.add(loc);
