@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:frankieuka/app/modules/profile_setup/controllers/profile_setup_controller.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/professional/working_time_days_view.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
@@ -61,7 +62,7 @@ class ExpertiseController extends GetxController {
             : setupController.endTimeController.text,
       };
 
-      print(
+      log(
         "\n\n===== EXPERTISE UPDATE REQUEST =====\n${jsonEncode(requestBody)}",
       );
 
@@ -70,7 +71,7 @@ class ExpertiseController extends GetxController {
         body: requestBody,
       );
 
-      print(
+      log(
         "\n\n===== EXPERTISE UPDATE RESPONSE =====\n${jsonEncode(response.responseData)}",
       );
 
@@ -93,7 +94,7 @@ class ExpertiseController extends GetxController {
         );
       }
     } catch (e) {
-      print('Unexpected error: $e');
+      log('Unexpected error: $e');
       Get.snackbar(
         'Error',
         'Something went wrong. Please try again later',

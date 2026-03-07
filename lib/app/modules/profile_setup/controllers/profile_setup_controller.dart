@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/professional/expertise.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as lat_lng;
 import 'package:image_picker/image_picker.dart';
@@ -49,8 +50,7 @@ class ProfileSetupController extends GetxController {
   final RxString state = ''.obs;
   final RxString country = ''.obs;
 
-  final RxBool isLocationLoading =
-      false.obs; // separate from general isLoading if you prefer
+  final RxBool isLocationLoading = false.obs;
 
   /// STEP 1: Convert address text to LatLng
   Future<void> searchAddressOnMap() async {
@@ -87,6 +87,103 @@ class ProfileSetupController extends GetxController {
     }
   }
 
+  /// Get Current Live Location
+  Future<void> getCurrentLocation() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    // Check if location services are enabled
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      Get.snackbar(
+        'Location Service',
+        'Location services are disabled. Please enable them.',
+        backgroundColor: AppColors.primaryColor,
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
+    // Check for permissions
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        Get.snackbar(
+          'Permission Denied',
+          'Location permissions are denied.',
+          backgroundColor: AppColors.primaryColor,
+          colorText: AppColors.white,
+        );
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      Get.snackbar(
+        'Permission Denied',
+        'Location permissions are permanently denied. Please enable them from settings.',
+        backgroundColor: AppColors.primaryColor,
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
+    isLocationLoading.value = true;
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      latitude.value = position.latitude;
+      longitude.value = position.longitude;
+
+      // Reverse geocode to get the address and update controller
+      await _getLiveAddressDetails(position.latitude, position.longitude);
+    } catch (e) {
+      log('Error getting live location: $e');
+      Get.snackbar(
+        'Error',
+        'Failed to get current location.',
+        backgroundColor: AppColors.primaryColor,
+        colorText: AppColors.white,
+      );
+    } finally {
+      isLocationLoading.value = false;
+    }
+  }
+
+  /// Reverse Geocoding for live location
+  Future<void> _getLiveAddressDetails(double lat, double lng) async {
+    try {
+      final placemarks = await placemarkFromCoordinates(lat, lng);
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+
+        String formattedAddress = [
+          if (place.street != null && place.street!.isNotEmpty) place.street,
+          if (place.subLocality != null && place.subLocality!.isNotEmpty)
+            place.subLocality,
+          if (place.locality != null && place.locality!.isNotEmpty)
+            place.locality,
+          if (place.postalCode != null && place.postalCode!.isNotEmpty)
+            place.postalCode,
+          if (place.country != null && place.country!.isNotEmpty) place.country,
+        ].join(', ');
+
+        addressController.text = formattedAddress;
+        address.value = formattedAddress;
+        city.value = place.locality ?? '';
+        state.value = place.administrativeArea ?? '';
+        country.value = place.country ?? '';
+
+        log('✅ Live Address: $formattedAddress');
+      }
+    } catch (e) {
+      log('Reverse geocoding error: $e');
+    }
+  }
+
   /// Reverse Geocoding
   Future<void> _getAddressDetails(double latitude, double longitude) async {
     try {
@@ -100,7 +197,7 @@ class ProfileSetupController extends GetxController {
         country.value = place.country ?? '';
       }
     } catch (e) {
-      debugPrint('Reverse geocoding error: $e');
+      log('Reverse geocoding error: $e');
     }
   }
 
@@ -172,7 +269,7 @@ class ProfileSetupController extends GetxController {
       final response = await _networkCaller.multipartRequest(
         url: '${Urls.baseUrl}${Urls.uploadImage}',
         filePath: file.path,
-        fieldName: ApiFields.file, // Confirmed 'file' via Postman
+        fieldName: ApiFields.file,
       );
 
       log("===== UPLOAD RESPONSE =====\n${jsonEncode(response.responseData)}");
@@ -220,7 +317,7 @@ class ProfileSetupController extends GetxController {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        debugPrint('File upload error: $e');
+        log('File upload error: $e');
       }
       return null;
     }
@@ -360,7 +457,7 @@ class ProfileSetupController extends GetxController {
     passwordController.dispose();
     confirmPasswordController.dispose();
 
-    addressController.dispose(); // from location part
+    addressController.dispose();
 
     startTimeController.dispose();
     endTimeController.dispose();

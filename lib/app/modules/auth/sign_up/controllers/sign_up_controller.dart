@@ -40,7 +40,7 @@ class SignUpController extends GetxController {
       // prepare request body
       final Map<String, dynamic> requestBody = {"email": email, "role": role};
 
-      debugPrint(
+      log(
         '\n\n ========>> Sign up request: $requestBody to ${Urls.signUp}',
       );
 
@@ -51,13 +51,13 @@ class SignUpController extends GetxController {
         useToken: false,
       );
 
-      debugPrint('\n\n ========>> Sign up response: ${response.responseData}');
+      log('\n\n ========>> Sign up response: ${response.responseData}');
 
       // handle successful response
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
         if (responseData['success'] == true) {
-          debugPrint(
+          log(
             '\n\naccount created and a verification code is sent to your email',
           );
 

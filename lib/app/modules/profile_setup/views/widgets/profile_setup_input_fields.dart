@@ -9,10 +9,7 @@ import '../../../../../core/utils/utils.dart';
 import '../../../auth/sign_up/controllers/sign_up_controller.dart';
 
 class ProfileSetupInputFields extends StatelessWidget {
-  ProfileSetupInputFields({
-    super.key,
-    required this.controller,
-  });
+  ProfileSetupInputFields({super.key, required this.controller});
 
   final ProfileSetupController controller;
 
@@ -50,11 +47,7 @@ class ProfileSetupInputFields extends StatelessWidget {
           keyboardType: TextInputType.phone,
           suffixIcon: Padding(
             padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(
-              AppIcons.mobile,
-              width: 24.w,
-              height: 24.h,
-            ),
+            child: Image.asset(AppIcons.mobile, width: 24.w, height: 24.h),
           ),
           hintText: 'Contact number',
         ),
@@ -66,11 +59,7 @@ class ProfileSetupInputFields extends StatelessWidget {
           inputFormatters: [dateMask],
           suffixIcon: Padding(
             padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(
-              AppIcons.calender,
-              width: 24.w,
-              height: 24.h,
-            ),
+            child: Image.asset(AppIcons.calender, width: 24.w, height: 24.h),
           ),
           hintText: 'DD/MM/YYYY',
         ),
@@ -85,19 +74,38 @@ class ProfileSetupInputFields extends StatelessWidget {
             },
           ),
         ),
-        Utils.customTextField(
-          context: context,
-          controller: controller.addressController,
-          radius: 25.r,
-          suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(
-              AppIcons.locationOutlined,
-              width: 24.w,
-              height: 24.h,
-            ),
+        Obx(
+          () => Utils.customTextField(
+            context: context,
+            controller: controller.addressController,
+            radius: 25.r,
+            suffixIcon: controller.isLocationLoading.value
+                ? Padding(
+                    padding: EdgeInsets.all(12.r),
+                    child: SizedBox(
+                      width: 24.w,
+                      height: 24.h,
+                      child: const CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.primaryColor,
+                      ),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      controller.getCurrentLocation();
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 10.w),
+                      child: Image.asset(
+                        AppIcons.locationOutlined,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                    ),
+                  ),
+            hintText: 'Address',
           ),
-          hintText: 'Address',
         ),
         Obx(
           () => Utils.customTextField(

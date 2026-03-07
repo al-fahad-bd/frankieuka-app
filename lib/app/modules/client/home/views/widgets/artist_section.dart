@@ -7,11 +7,8 @@ import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../shared_widgets/artist_card_image_view.dart';
 import '../../../../../shared_widgets/artist_card_info.dart';
 
-
 class ArtistSection extends StatelessWidget {
-  const ArtistSection({
-    super.key,
-  });
+  const ArtistSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,21 +20,27 @@ class ArtistSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text('All Artist',style: textTheme.bodyLarge?.copyWith(
+            Text(
+              'All Artist',
+              style: textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: isDark ? AppColors.white : const Color(0xFF001A51),
-            ) ,),
+              ),
+            ),
             Spacer(),
             GestureDetector(
-              onTap: (){},
-              child: Text('View all',style: textTheme.bodyLarge?.copyWith(
+              onTap: () {},
+              child: Text(
+                'View all',
+                style: textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primaryColor
-              ) ,),
+                  color: AppColors.primaryColor,
+                ),
+              ),
             ),
           ],
         ),
-        SizedBox(height: 24.h,),
+        SizedBox(height: 24.h),
 
         // Show loading, error, or list
         Obx(() {
@@ -46,9 +49,7 @@ class ArtistSection extends StatelessWidget {
             return Center(
               child: Padding(
                 padding: EdgeInsets.all(40.h),
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryColor,
-                ),
+                child: CircularProgressIndicator(color: AppColors.primaryColor),
               ),
             );
           }
@@ -79,12 +80,12 @@ class ArtistSection extends StatelessWidget {
           }
 
           // Empty state
-          if (controller.professionals.isEmpty) {
+          if (controller.clientServices.isEmpty) {
             return Center(
               child: Padding(
                 padding: EdgeInsets.all(40.h),
                 child: Text(
-                  'No professionals found',
+                  'No artists found',
                   style: textTheme.bodyLarge?.copyWith(
                     color: isDark ? Colors.white : AppColors.paragraphColor,
                   ),
@@ -93,38 +94,45 @@ class ArtistSection extends StatelessWidget {
             );
           }
 
-          // List of professionals
+          // List of artists from services API
           return ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: controller.professionals.length,
+            itemCount: controller.clientServices.length,
             itemBuilder: (context, index) {
-              final professional = controller.professionals[index];
+              final item = controller.clientServices[index];
+              final user = item.user;
+              final name = user?.name ?? 'Unknown Artist';
+              final profileImage = user?.profileImage ?? '';
+              final specialization =
+                  item.specialization?.join(', ') ?? 'No specialization';
+              final rating = (item.rating ?? 0).toDouble();
 
-              // No need to filter - verified API returns only complete profiles
-              
               return GestureDetector(
                 onTap: () {
-                  // Navigate with professional profile ID
-                  Get.toNamed(
-                    Routes.ARTIST_DETAILS,
-                    arguments: {'professionalId': professional.id},
-                  );
+                  if (item.id != null) {
+                    Get.toNamed(
+                      Routes.ARTIST_DETAILS,
+                      arguments: {'professionalId': item.id},
+                    );
+                  }
                 },
                 child: Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(bottom: 20.h),
                   padding: EdgeInsets.zero,
                   decoration: BoxDecoration(
-                      color: isDark ? AppColors.surfaceColor : Colors.white,
-                      borderRadius: BorderRadius.circular(16.r),
-                      boxShadow: isDark ? null : [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        )
-                      ]
+                    color: isDark ? AppColors.surfaceColor : Colors.white,
+                    borderRadius: BorderRadius.circular(16.r),
+                    boxShadow: isDark
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -132,12 +140,12 @@ class ArtistSection extends StatelessWidget {
                     children: [
                       ArtistCardImageView(
                         gradientColor2: Colors.transparent,
-                        imageUrl: professional.profileImage,
+                        imageUrl: profileImage,
                       ),
                       ArtistCardInfo(
-                        name: professional.name,
-                        profession: professional.getFormattedSpecialization(),
-                        rating: professional.rating,
+                        name: name,
+                        profession: specialization,
+                        rating: rating,
                       ),
                     ],
                   ),
@@ -150,6 +158,3 @@ class ArtistSection extends StatelessWidget {
     );
   }
 }
-
-
-

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class HexagonAvatar extends StatelessWidget {
   final String imageUrl;
   final bool isAsset;
+  final bool isFile;
   final double size;
   final Color borderColor;
   final double borderWidth;
@@ -15,6 +17,7 @@ class HexagonAvatar extends StatelessWidget {
     super.key,
     required this.imageUrl,
     this.isAsset = false,
+    this.isFile = false,
     this.size = 110,
     this.borderColor = const Color(0xFFD4AF6A),
     this.borderWidth = 4,
@@ -31,11 +34,7 @@ class HexagonAvatar extends StatelessWidget {
         children: [
           CustomPaint(
             size: Size(size.w, size.w),
-            painter: _HexagonBorderPainter(
-              borderColor,
-              borderWidth,
-              radius,
-            ),
+            painter: _HexagonBorderPainter(borderColor, borderWidth, radius),
           ),
 
           Padding(
@@ -46,17 +45,23 @@ class HexagonAvatar extends StatelessWidget {
                 color: Colors.grey[300],
                 child: imageUrl.isEmpty
                     ? _defaultIcon()
+                    : isFile
+                    ? Image.file(
+                        File(imageUrl),
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _defaultIcon(),
+                      )
                     : isAsset
-                        ? Image.asset(
-                            imageUrl,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => _defaultIcon(),
-                          )
-                        : Image.network(
-                            imageUrl,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => _defaultIcon(),
-                          ),
+                    ? Image.asset(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _defaultIcon(),
+                      )
+                    : Image.network(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _defaultIcon(),
+                      ),
               ),
             ),
           ),
@@ -67,11 +72,7 @@ class HexagonAvatar extends StatelessWidget {
 
   Widget _defaultIcon() {
     return Center(
-      child: Icon(
-        Icons.person,
-        size: size * 0.5,
-        color: Colors.grey,
-      ),
+      child: Icon(Icons.person, size: size * 0.5, color: Colors.grey),
     );
   }
 }
@@ -106,10 +107,17 @@ Path _roundedRegularHexagon(Size size, double radius) {
     }
 
     final nextDirection = (points[(i + 2) % 6] - p2).direction;
-    final arcOffset = Offset(radius * cos(nextDirection), radius * sin(nextDirection));
+    final arcOffset = Offset(
+      radius * cos(nextDirection),
+      radius * sin(nextDirection),
+    );
 
     path.quadraticBezierTo(
-        p2.dx, p2.dy, p2.dx + arcOffset.dx, p2.dy + arcOffset.dy);
+      p2.dx,
+      p2.dy,
+      p2.dx + arcOffset.dx,
+      p2.dy + arcOffset.dy,
+    );
   }
 
   path.close();

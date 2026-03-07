@@ -1,23 +1,178 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
 import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
+import 'package:frankieuka/core/constants/api_fields.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/services/theme_service.dart';
+import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../../../../core/services/api_services/shared_preferences_helper.dart';
 
 class ProfileController extends GetxController {
-  //TODO: Implement ProfileController
-
   final ThemeService _themeService = ThemeService();
-  final RxBool isLoggingOut = false.obs;
+  final NetworkCaller _networkCaller = NetworkCaller();
+  final homeController = Get.find<HomeController>();
 
-  final count = 0.obs;
+  final RxBool isLoggingOut = false.obs;
+  final RxBool isLoading = false.obs;
+
+  // Edit profile controllers
+  late TextEditingController nameController;
+  late TextEditingController emailController;
+  final Rx<File?> selectedImage = Rx<File?>(null);
+
+  @override
+  void onInit() {
+    super.onInit();
+    final client = homeController.clientData.value?.data;
+    nameController = TextEditingController(text: client?.name ?? '');
+    emailController = TextEditingController(text: client?.email ?? '');
+  }
+
+  Future<void> pickImage() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+    if (image != null) {
+      selectedImage.value = File(image.path);
+    }
+  }
+
+  Future<void> updateProfile() async {
+    if (isLoading.value) return;
+
+    final userId = homeController.clientData.value?.data?.id;
+    if (userId == null) {
+      Get.snackbar('Error', 'User ID not found');
+      return;
+    }
+
+    isLoading.value = true;
+    try {
+      String? profileImageUrl;
+
+      // 1. Upload image if selected
+      if (selectedImage.value != null) {
+        debugPrint("===== UPLOADING PROFILE IMAGE =====");
+        final response = await _networkCaller.multipartRequest(
+          url: '${Urls.baseUrl}${Urls.uploadImage}',
+          filePath: selectedImage.value!.path,
+          fieldName: ApiFields.file,
+        );
+
+        if (response.isSuccess && response.responseData != null) {
+          final responseData = response.responseData!;
+          debugPrint("RAW UPLOAD RESPONSE: $responseData");
+
+          // Comprehensive extraction strategy
+          final data = responseData['data'];
+          if (data is String) {
+            profileImageUrl = data;
+          } else if (data is Map) {
+            profileImageUrl =
+                (data['profileImage'] ??
+                        data['url'] ??
+                        data['mediaUrl'] ??
+                        data['imageUrl'] ??
+                        data['path'] ??
+                        data['image'])
+                    ?.toString();
+          }
+
+          // fallback to root level keys if still null
+          profileImageUrl ??=
+              (responseData['profileImage'] ??
+                      responseData['url'] ??
+                      responseData['data'] ??
+                      responseData['imageUrl'] ??
+                      responseData['path'] ??
+                      responseData['image'])
+                  ?.toString();
+
+          debugPrint("✅ Extracted image URL: $profileImageUrl");
+        } else {
+          Get.snackbar('Upload Failed', response.errorMessage);
+          isLoading.value = false;
+          return;
+        }
+      }
+
+      // 2. Patch user data
+      final Map<String, dynamic> body = {
+        if (nameController.text.isNotEmpty) ApiFields.name: nameController.text,
+        if (emailController.text.isNotEmpty)
+          ApiFields.email: emailController.text,
+        if (profileImageUrl != null) ApiFields.image: profileImageUrl,
+      };
+
+      debugPrint("===== PATCHING USER: $userId =====");
+      debugPrint("Body: ${jsonEncode(body)}");
+
+      final updateResponse = await _networkCaller.patchRequest(
+        url: '${Urls.baseUrl}/users/$userId',
+        body: body,
+      );
+
+      if (updateResponse.isSuccess) {
+        Get.snackbar('Success', 'Profile updated successfully');
+        // Refresh home data
+        await homeController.clientMyProfile();
+        Get.back();
+      } else {
+        Get.snackbar('Update Failed', updateResponse.errorMessage);
+      }
+    } catch (e) {
+      debugPrint('❌ Error in updateProfile: $e');
+      Get.snackbar('Error', 'Something went wrong');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> changePassword(String oldPassword, String newPassword) async {
+    if (isLoading.value) return;
+    isLoading.value = true;
+    try {
+      final body = {
+        "oldPassword": oldPassword.trim(),
+        "newPassword": newPassword.trim(),
+      };
+
+      debugPrint("===== CHANGING PASSWORD =====");
+      final response = await _networkCaller.putRequest(
+        url: '${Urls.baseUrl}${Urls.changePass}',
+        body: body,
+      );
+
+      if (response.isSuccess) {
+        Get.snackbar('Success', 'Password changed successfully');
+        Get.back();
+      } else {
+        Get.snackbar('Error', response.errorMessage);
+      }
+    } catch (e) {
+      debugPrint('❌ Error in changePassword: $e');
+      Get.snackbar('Error', 'Something went wrong');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  @override
+  void onClose() {
+    nameController.dispose();
+    emailController.dispose();
+    super.onClose();
+  }
 
   var notificationsEnabled = true.obs;
   late var isDarkMode = _themeService.isDarkMode.obs;
 
   void toggleNotifications(bool value) {
     notificationsEnabled.value = value;
-    // Add any API calls or local storage updates here
   }
 
   void toggleTheme(bool value) {
@@ -27,25 +182,12 @@ class ProfileController extends GetxController {
     }
   }
 
-  void increment() => count.value++;
-
   /// Logout method - Deletes token and navigates to sign in
   Future<void> logout() async {
     try {
       isLoggingOut.value = true;
-
-      debugPrint('🚪 Logging out user...');
-
-      // Delete token from shared preferences
       await SharedPreferencesHelper.logout();
-
-      debugPrint('✅ Token deleted successfully');
-      debugPrint('🔄 Redirecting to Sign In screen...');
-
-      // Navigate to sign in screen and clear all previous routes
       Get.offAllNamed(Routes.SIGN_IN);
-
-      // Show success message
       Get.snackbar(
         'Logged Out',
         'You have been successfully logged out',
@@ -53,8 +195,6 @@ class ProfileController extends GetxController {
         duration: Duration(seconds: 2),
       );
     } catch (e) {
-      debugPrint('❌ Logout error: $e');
-
       Get.snackbar(
         'Error',
         'Failed to logout. Please try again.',

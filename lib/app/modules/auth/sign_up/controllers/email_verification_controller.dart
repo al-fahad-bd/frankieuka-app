@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:flutter/cupertino.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
@@ -58,7 +59,7 @@ class EmailVerificationController extends GetxController {
         body: requestBody,
         useToken: false,
       );
-      debugPrint('\n\n ========>> Sign up response: ${response.responseData}');
+      log('\n\n ========>> Sign up response: ${response.responseData}');
 
       // handle successful response
       if (response.isSuccess && response.responseData != null) {
@@ -73,11 +74,12 @@ class EmailVerificationController extends GetxController {
 
           // save token
           await SharedPreferencesHelper.saveAccessToken(token.toString());
-          debugPrint('\nsaved token: $token');
+          log('\nsaved token: $token');
 
           //navigate to profile setup screen
           Get.offAndToNamed(Routes.PROFILE_SETUP);
         } else {
+          log('\n\nEmail verification failed!!!');
           Get.snackbar(
             'Sign up error!',
             responseData['message'] ?? 'Unknown error',
@@ -85,14 +87,15 @@ class EmailVerificationController extends GetxController {
           );
         }
       } else {
+        log('\n\nEmail verification failed!!!');
         Get.snackbar(
-          'Verification Failed',
+          'Sign up failed!',
           response.errorMessage,
           colorText: AppColors.white,
         );
       }
     } catch (e, s) {
-      debugPrint('\nUnexpected Error: $e \n Stacktrace: $s');
+      log('\nUnexpected Error: $e \n Stacktrace: $s');
       Get.snackbar(
         'Error',
         'Something went wrong, Please try again later',

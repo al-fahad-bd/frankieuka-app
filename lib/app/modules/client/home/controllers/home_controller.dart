@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/data/models/home/professional_model.dart';
 import 'package:frankieuka/app/data/models/home/top_category_item.dart';
+import 'package:frankieuka/app/modules/client/home/model/client_profile_model.dart';
+import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart';
 import 'package:frankieuka/core/constants/app_icons.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -9,20 +12,20 @@ import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
-  //TODO: Implement HomeController
-
   final NetworkCaller _networkCaller = NetworkCaller();
 
-  /// Professionals list
-  final RxList<ProfessionalModel> professionals = <ProfessionalModel>[].obs;
+  /// Professionals list (from /services API)
+  final RxList<Data> clientServices = <Data>[].obs;
   final RxBool isLoadingProfessionals = false.obs;
   final RxString errorMessage = ''.obs;
+  final Rxn<ClientProfileModel> clientData = Rxn<ClientProfileModel>();
 
   /// Location
   final RxString currentLocation = 'Getting location...'.obs;
   final RxBool isLoadingLocation = true.obs;
   final RxDouble latitude = 0.0.obs;
   final RxDouble longitude = 0.0.obs;
+  final isLoading = false.obs;
 
   /// top categories controller
   final List<TopCategoryItem> categories = [
@@ -56,7 +59,8 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    debugPrint('🏠 CLIENT HomeController initialized');
+    log('🏠 CLIENT HomeController initialized');
+    clientMyProfile();
     fetchCurrentLocation();
     fetchProfessionals();
   }
@@ -66,13 +70,19 @@ class HomeController extends GetxController {
     try {
       isLoadingLocation.value = true;
 
-      debugPrint('📍 Fetching current location...');
+      log('📍 Fetching current location...');
 
       // Check if location services are enabled
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
         currentLocation.value = 'Location services disabled';
-        debugPrint('❌ Location services are disabled');
+        Get.snackbar(
+          'Location Service',
+          'Location services are disabled. Please enable them.',
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+        log('❌ Location services are disabled');
         return;
       }
 
@@ -82,14 +92,20 @@ class HomeController extends GetxController {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
           currentLocation.value = 'Location permission denied';
-          debugPrint('❌ Location permission denied');
+          log('❌ Location permission denied');
           return;
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-        currentLocation.value = 'Location permission denied';
-        debugPrint('❌ Location permissions are permanently denied');
+        currentLocation.value = 'Location (Permanent Deny)';
+        Get.snackbar(
+          'Location Permission',
+          'Location permissions are permanently denied. Please enable them from settings.',
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+        log('❌ Location permissions are permanently denied');
         return;
       }
 
@@ -101,7 +117,7 @@ class HomeController extends GetxController {
       latitude.value = position.latitude;
       longitude.value = position.longitude;
 
-      debugPrint('✅ Position: ${position.latitude}, ${position.longitude}');
+      log('✅ Position: ${position.latitude}, ${position.longitude}');
 
       // Get address from coordinates
       List<Placemark> placemarks = await placemarkFromCoordinates(
@@ -127,17 +143,28 @@ class HomeController extends GetxController {
         }
 
         currentLocation.value = location;
-        debugPrint('✅ Current location: $location');
-        debugPrint(
-          '📍 Full address: ${place.street}, ${place.locality}, ${place.country}',
+        log('✅ Current location: $location');
+        Get.snackbar(
+          'Location Updated',
+          'Current location: $location',
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+          snackPosition: SnackPosition.BOTTOM,
+          duration: const Duration(seconds: 2),
         );
       } else {
         currentLocation.value = 'Unknown Location';
-        debugPrint('⚠️ No placemarks found');
+        log('⚠️ No placemarks found');
       }
     } catch (e) {
       currentLocation.value = 'San Francisco'; // Fallback
-      debugPrint('❌ Error fetching location: $e');
+      log('❌ Error fetching location: $e');
+      Get.snackbar(
+        'Location Error',
+        'Could not refresh location. Using fallback.',
+        backgroundColor: Colors.orange,
+        colorText: Colors.white,
+      );
     } finally {
       isLoadingLocation.value = false;
     }
@@ -154,57 +181,54 @@ class HomeController extends GetxController {
       isLoadingProfessionals.value = true;
       errorMessage.value = '';
 
-      debugPrint('📡 Fetching verified professionals from API...');
+      log('📡 Fetching verified professionals from API...');
 
       final response = await _networkCaller.getRequest(
-        url:
-            '${Urls.baseUrl}${Urls.verifiedProfessionals}', // Changed to verified endpoint
+        url: '${Urls.baseUrl}${Urls.professionals}',
       );
 
-      debugPrint('✅ Professionals API Response received');
-      debugPrint('📊 Response success: ${response.isSuccess}');
-      debugPrint(
+      log('✅ Professionals API Response received');
+      log('📊 Response success: ${response.isSuccess}');
+      log(
         '📊 Response data length: ${(response.responseData?['data'] as List?)?.length}',
       );
 
       if (response.isSuccess && response.responseData != null) {
-        final List<dynamic> data = response.responseData!['data'] ?? [];
-
-        debugPrint('📦 Parsing ${data.length} professionals...');
-
-        professionals.value = data
-            .map((json) => ProfessionalModel.fromJson(json))
-            .toList();
-
-        debugPrint('✅ Loaded ${professionals.length} professionals');
-
-        // Count complete profiles
-        final completeProfiles = professionals
-            .where((p) => p.isProfileComplete)
-            .length;
-        debugPrint('✅ Complete profiles: $completeProfiles');
-        debugPrint(
-          '⚠️ Incomplete profiles: ${professionals.length - completeProfiles}',
+        final serviceResponse = ClientServiceModel.fromJson(
+          response.responseData!,
         );
-
-        // Log first professional for debugging
-        if (professionals.isNotEmpty) {
-          final first = professionals.first;
-          debugPrint('👤 First professional: ${first.name}');
-          debugPrint('   - Specialization: ${first.specialization}');
-          debugPrint('   - Profile Image: ${first.profileImage}');
-          debugPrint('   - Is Complete: ${first.isProfileComplete}');
-        }
+        clientServices.value = serviceResponse.data ?? [];
+        log('✅ Loaded ${clientServices.length} professionals from services');
       } else {
         errorMessage.value = response.errorMessage;
-        debugPrint('❌ API Error: ${errorMessage.value}');
+        log('❌ API Error: ${errorMessage.value}');
       }
     } catch (e, stackTrace) {
       errorMessage.value = 'An unexpected error occurred';
-      debugPrint('❌ Unexpected Error: $e');
-      debugPrint('Stack trace: $stackTrace');
+      log('❌ Unexpected Error: $e');
+      log('Stack trace: $stackTrace');
     } finally {
       isLoadingProfessionals.value = false;
+    }
+  }
+
+  Future<void> clientMyProfile() async {
+    isLoading.value = true;
+    try {
+      final response = await NetworkCaller().getRequest(
+        url: '${Urls.baseUrl}${Urls.getProfile}',
+      );
+      if (response.isSuccess) {
+        final profileData = ClientProfileModel.fromJson(response.responseData!);
+        clientData.value = profileData;
+        log("Client Profile fetched successfully: $profileData");
+      } else {
+        log('Client Profile fetch failed: ${response.errorMessage}');
+      }
+    } catch (e) {
+      log('Error fetching client profile: $e');
+    } finally {
+      isLoading.value = false;
     }
   }
 

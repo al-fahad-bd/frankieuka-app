@@ -18,6 +18,7 @@ class HomeView extends GetView<HomeController> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 60.h,
+        scrolledUnderElevation: 0,
         backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
         elevation: 0,
         title: Column(
