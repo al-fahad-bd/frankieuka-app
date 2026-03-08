@@ -1,7 +1,7 @@
-class Urls{
+class Urls {
   Urls._();
 
-/// 5288coral@dollicons.com pass: 123456789
+  /// 5288coral@dollicons.com pass: 123456789
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -20,9 +20,13 @@ class Urls{
   static const String getDashboard = '/professionals/dashboard/me';
   static const String getEarnings = '/professionals/earnings';
   static const String getServices = '/services';
+  static const String getfavourits = '/bookmarks';
 
   /// update requests
   static const String editService = '/services/id';
   static const String postService = '/services';
   static const String deleteService = '/services/id';
+  static const String review = '/reviews';
+  static const String favourite = '/bookmarks/user-id';
+  static const String deleteFavourite = '/bookmarks/user-id';
 }

@@ -5,11 +5,7 @@ class ReviewBar extends StatelessWidget {
   final String label;
   final double percent;
 
-  const ReviewBar({
-    super.key,
-    required this.label,
-    required this.percent,
-  });
+  const ReviewBar({super.key, required this.label, required this.percent});
 
   @override
   Widget build(BuildContext context) {
@@ -32,25 +28,34 @@ class ReviewBar extends StatelessWidget {
           SizedBox(width: 4.w),
           Icon(Icons.star_rounded, color: Colors.amber, size: 14.r),
           SizedBox(width: 8.w),
-          Stack(
-            children: [
-              Container(
-                width: 120.w,
-                height: 6.h,
-                decoration: BoxDecoration(
-                  color: isDark ? Colors.white12 : const Color(0xFFF0F2F5),
-                  borderRadius: BorderRadius.circular(4.r),
-                ),
-              ),
-              Container(
-                width: 120.w * percent,
-                height: 6.h,
-                decoration: BoxDecoration(
-                  color: Colors.amber,
-                  borderRadius: BorderRadius.circular(4.r),
-                ),
-              ),
-            ],
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final barWidth = constraints.maxWidth;
+                return Stack(
+                  children: [
+                    Container(
+                      width: barWidth,
+                      height: 6.h,
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? Colors.white12
+                            : const Color(0xFFF0F2F5),
+                        borderRadius: BorderRadius.circular(4.r),
+                      ),
+                    ),
+                    Container(
+                      width: barWidth * percent,
+                      height: 6.h,
+                      decoration: BoxDecoration(
+                        color: Colors.amber,
+                        borderRadius: BorderRadius.circular(4.r),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
           SizedBox(width: 10.w),
           SizedBox(
@@ -64,7 +69,7 @@ class ReviewBar extends StatelessWidget {
                 color: isDark ? Colors.white : const Color(0xFF001A51),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

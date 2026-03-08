@@ -29,7 +29,9 @@ class ArtistSection extends StatelessWidget {
             ),
             Spacer(),
             GestureDetector(
-              onTap: () {},
+              onTap: () {
+                Get.toNamed(Routes.SEE_ALL_VIEWS);
+              },
               child: Text(
                 'View all',
                 style: textTheme.bodyLarge?.copyWith(
@@ -94,13 +96,14 @@ class ArtistSection extends StatelessWidget {
             );
           }
 
-          // List of artists from services API
+          // List of artists from services API — show max 6 on home
+          final displayList = controller.clientServices.take(6).toList();
           return ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: controller.clientServices.length,
+            itemCount: displayList.length,
             itemBuilder: (context, index) {
-              final item = controller.clientServices[index];
+              final item = displayList[index];
               final user = item.user;
               final name = user?.name ?? 'Unknown Artist';
               final profileImage = user?.profileImage ?? '';
@@ -138,9 +141,16 @@ class ArtistSection extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ArtistCardImageView(
-                        gradientColor2: Colors.transparent,
-                        imageUrl: profileImage,
+                      Obx(
+                        () => ArtistCardImageView(
+                          gradientColor2: Colors.transparent,
+                          imageUrl: profileImage,
+                          isFavourite: controller.bookmarkedUserIds.contains(
+                            item.userId,
+                          ),
+                          onTapFavourite: () =>
+                              controller.toggleFavorite(item.userId ?? ''),
+                        ),
                       ),
                       ArtistCardInfo(
                         name: name,

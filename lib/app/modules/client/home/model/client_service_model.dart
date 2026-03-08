@@ -42,13 +42,14 @@ class Meta {
   String? sortBy;
   String? sortOrder;
 
-  Meta(
-      {this.page,
-      this.limit,
-      this.total,
-      this.pages,
-      this.sortBy,
-      this.sortOrder});
+  Meta({
+    this.page,
+    this.limit,
+    this.total,
+    this.pages,
+    this.sortBy,
+    this.sortOrder,
+  });
 
   Meta.fromJson(Map<String, dynamic> json) {
     page = json['page'];
@@ -66,7 +67,7 @@ class Meta {
       "total": total,
       "pages": pages,
       "sortBy": sortBy,
-      "sortOrder": sortOrder
+      "sortOrder": sortOrder,
     };
   }
 }
@@ -139,8 +140,9 @@ class Data {
     user = json['user'] != null ? User.fromJson(json['user']) : null;
 
     if (json['services'] != null) {
-      services =
-          List<Services>.from(json['services'].map((x) => Services.fromJson(x)));
+      services = List<Services>.from(
+        json['services'].map((x) => Services.fromJson(x)),
+      );
     }
 
     if (json['media'] != null) {
@@ -203,7 +205,7 @@ class User {
       "id": id,
       "name": name,
       "profileImage": profileImage,
-      "gender": gender
+      "gender": gender,
     };
   }
 }
@@ -265,8 +267,28 @@ class Services {
       "price": price,
       "isActive": isActive,
       "createdAt": createdAt,
-      "updatedAt": updatedAt
+      "updatedAt": updatedAt,
     };
+  }
+
+  /// Map API category to display title
+  String get displayCategory {
+    switch (category?.toUpperCase()) {
+      case 'HAIRCUT':
+      case 'HAIRTRANSPLANT':
+        return 'Haircut';
+      case 'EYELASH':
+        return 'Makeup';
+      case 'NAILS':
+      case 'MASSAGE':
+        return 'Nails';
+      case 'SKINCARE':
+        return 'Skin';
+      case 'TATTOO':
+        return 'Tattoo';
+      default:
+        return category ?? 'Other';
+    }
   }
 }
 
@@ -290,7 +312,7 @@ class Media {
       "id": id,
       "mediaUrl": mediaUrl,
       "uploadedAt": uploadedAt,
-      "profileId": profileId
+      "profileId": profileId,
     };
   }
 }

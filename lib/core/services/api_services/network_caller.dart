@@ -84,7 +84,7 @@ class NetworkCaller {
       Response response = await post(
         uri,
         headers: headers,
-        body: jsonEncode(body),
+        body: body == null ? null : jsonEncode(body),
       ).timeout(customTimeout ?? const Duration(seconds: 60));
       _logger.i('Reseponse decoded: ${response.body}');
       final decodeData = jsonDecode(response.body);

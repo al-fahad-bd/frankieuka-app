@@ -18,20 +18,23 @@ class CategoryView extends GetView<CategoryController> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.backgroundColor : AppColors.lightBackgroundColor,
+      backgroundColor: isDark
+          ? AppColors.backgroundColor
+          : AppColors.lightBackgroundColor,
       appBar: AppBar(
         backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
         elevation: 0,
         leading: Utils.backButton(
           iconColor: isDark ? Colors.white : const Color(0xFF001A51),
         ),
-        title: Text(
-          'Haircut',
-          style: textTheme.bodyLarge?.copyWith(
-            color: isDark ? Colors.white : const Color(0xFF001A51),
-            fontWeight: FontWeight.w700,
-            fontFamily: 'Urbanist',
+        title: Obx(
+          () => Text(
+            controller.categoryTitle.value,
+            style: textTheme.bodyLarge?.copyWith(
+              color: isDark ? Colors.white : const Color(0xFF001A51),
+              fontWeight: FontWeight.w700,
+              fontFamily: 'Urbanist',
+            ),
           ),
         ),
         centerTitle: true,
@@ -76,37 +79,81 @@ class CategoryView extends GetView<CategoryController> {
           Expanded(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: ListView.builder(
-                itemCount: 5,
-                padding: EdgeInsets.only(top: 10.h),
-                itemBuilder: (context, index) {
-                  return Container(
-                    width: double.infinity,
-                    margin: EdgeInsets.only(bottom: 20.h),
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.surfaceColor : Colors.white,
-                      borderRadius: BorderRadius.circular(16.r),
-                      boxShadow: isDark
-                          ? null
-                          : [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.05),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4),
-                              )
-                            ],
-                    ),
-                    child: const Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ArtistCardImageView(),
-                        ArtistCardInfo(),
-                      ],
+              child: Obx(() {
+                if (controller.filteredProfessionals.isEmpty) {
+                  return Center(
+                    child: Text(
+                      'No professionals found for ${controller.categoryTitle.value}',
+                      style: textTheme.bodyLarge?.copyWith(
+                        color: isDark ? Colors.white : const Color(0xFF717182),
+                      ),
                     ),
                   );
-                },
-              ),
+                }
+                return ListView.builder(
+                  itemCount: controller.filteredProfessionals.length,
+                  padding: EdgeInsets.only(top: 10.h),
+                  itemBuilder: (context, index) {
+                    final item = controller.filteredProfessionals[index];
+                    final user = item.user;
+                    final name = user?.name ?? 'Unknown Artist';
+                    final profileImage = user?.profileImage ?? '';
+                    final specialization =
+                        item.specialization?.join(', ') ?? 'No specialization';
+                    final rating = (item.rating ?? 0).toDouble();
+
+                    return GestureDetector(
+                      onTap: () {
+                        if (item.id != null) {
+                          Get.toNamed(
+                            Routes.ARTIST_DETAILS,
+                            arguments: {'professionalId': item.id},
+                          );
+                        }
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        margin: EdgeInsets.only(bottom: 20.h),
+                        decoration: BoxDecoration(
+                          color: isDark ? AppColors.surfaceColor : Colors.white,
+                          borderRadius: BorderRadius.circular(16.r),
+                          boxShadow: isDark
+                              ? null
+                              : [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Obx(
+                              () => ArtistCardImageView(
+                                imageUrl: profileImage,
+                                isFavourite: controller
+                                    .homeController
+                                    .bookmarkedUserIds
+                                    .contains(item.userId),
+                                onTapFavourite: () => controller.homeController
+                                    .toggleFavorite(item.userId ?? ''),
+                              ),
+                            ),
+                            ArtistCardInfo(
+                              name: name,
+                              profession: specialization,
+                              rating: rating,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }),
             ),
           ),
         ],

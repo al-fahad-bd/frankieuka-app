@@ -12,6 +12,7 @@ import 'package:frankieuka/app/shared_widgets/artist_card_info.dart';
 
 import 'package:get/get.dart';
 
+import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/utils/utils.dart';
 import '../controllers/artist_details_controller.dart';
@@ -24,85 +25,69 @@ class ArtistDetailsView extends GetView<ArtistDetailsController> {
       case 0:
         return ServiceDetails(controller: controller);
       case 1:
-        return  MapSection();
+        return const MapSection();
       case 2:
-        return Portfolios();
+        return Portfolios(controller: controller);
       case 3:
-        return ReviewSection();
+        return ReviewSection(controller: controller);
       case 4:
-        return ArtistAbout();
+        return ArtistAbout(controller: controller);
       case 5:
-        return BookingForm();
-
+        return const BookingForm();
       default:
-        return SizedBox.shrink(); // or any fallback widget
+        return const SizedBox.shrink();
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.backgroundColor : AppColors.lightBackgroundColor,
+      backgroundColor: isDark
+          ? AppColors.backgroundColor
+          : AppColors.lightBackgroundColor,
       body: SingleChildScrollView(
         child: Column(
           children: [
             Obx(() {
-              final prof = controller.professional.value;
-
+              final homeController = Get.find<HomeController>();
+              final userId = controller.professional.value?.userId;
               return ArtistCardImageView(
                 height: 230.h,
-                imageUrl: prof?.profileImage,
+                imageUrl: controller.artistProfileImage,
                 backButton: Utils.gradientCircularIcon(
                   icon: Icons.arrow_back_rounded,
                   themeContext: context,
-                  onTap: () {
-                    Get.back();
-                  },
+                  onTap: () => Get.back(),
                 ),
-                onTapFavourite: () {},
-                infoWidget: prof != null
-                    ? ArtistCardInfo(
-                        name: prof.name,
-                        profession: prof.getFormattedSpecialization(),
-                        rating: prof.rating,
-                        // distance: 'N/A',  // Can be calculated if needed
-                        // price: 'From \$400',  // Can be from services
-                      )
-                    : ArtistCardInfo(), // Fallback to default
+                isFavourite:
+                    userId != null &&
+                    homeController.bookmarkedUserIds.contains(userId),
+                onTapFavourite: () {
+                  if (userId != null) {
+                    homeController.toggleFavorite(userId);
+                  }
+                },
+                infoWidget: ArtistCardInfo(
+                  name: controller.artistName,
+                  profession: controller.formattedSpecialization,
+                  rating: controller.artistRating,
+                ),
               );
             }),
-            SizedBox(
-              height: 18.h,
-            ),
+            SizedBox(height: 18.h),
             Column(
               children: [
-                // controller.selectedTabIndex.value > controller.tabs.length ?  ArtistDetailsTapBar() : SizedBox.shrink(),
                 ArtistDetailsTapBar(),
-                SizedBox(
-                  height: 26.h,
-                ),
-                Obx(
-                  () => tabView(controller.selectedTabIndex.value),
-                ), // ServiceDetails(controller: controller),
-                SizedBox(
-                  height: 24.h,
-                ),
+                SizedBox(height: 26.h),
+                Obx(() => tabView(controller.selectedTabIndex.value)),
+                SizedBox(height: 24.h),
               ],
-            )
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
-

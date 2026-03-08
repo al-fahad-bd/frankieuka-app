@@ -7,10 +7,7 @@ import '../../../../../../core/utils/utils.dart';
 import '../../controllers/artist_details_controller.dart';
 
 class ServiceDetails extends StatelessWidget {
-  const ServiceDetails({
-    super.key,
-    required this.controller,
-  });
+  const ServiceDetails({super.key, required this.controller});
 
   final ArtistDetailsController controller;
 
@@ -27,9 +24,7 @@ class ServiceDetails extends StatelessWidget {
           return Center(
             child: Padding(
               padding: EdgeInsets.all(40.h),
-              child: CircularProgressIndicator(
-                color: AppColors.primaryColor,
-              ),
+              child: CircularProgressIndicator(color: AppColors.primaryColor),
             ),
           );
         }
@@ -43,14 +38,16 @@ class ServiceDetails extends StatelessWidget {
                 Text(
                   controller.errorMessage.value,
                   style: textTheme.bodyLarge?.copyWith(
-                    color: isDark ? AppColors.inputTextColor : const Color(0xFF717182),
+                    color: isDark
+                        ? AppColors.inputTextColor
+                        : const Color(0xFF717182),
                     fontFamily: 'Urbanist',
                   ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 16.h),
                 ElevatedButton(
-                  onPressed: () => controller.refreshProfessionalDetails(),
+                  onPressed: controller.refreshProfessionalDetails,
                   child: const Text('Retry'),
                 ),
               ],
@@ -58,15 +55,19 @@ class ServiceDetails extends StatelessWidget {
           );
         }
 
+        final services = controller.services;
+
         // Empty state
-        if (controller.services.isEmpty) {
+        if (services.isEmpty) {
           return Center(
             child: Padding(
               padding: EdgeInsets.all(40.h),
               child: Text(
                 'No services available',
                 style: textTheme.bodyLarge?.copyWith(
-                  color: isDark ? AppColors.inputTextColor : const Color(0xFF717182),
+                  color: isDark
+                      ? AppColors.inputTextColor
+                      : const Color(0xFF717182),
                   fontFamily: 'Urbanist',
                 ),
               ),
@@ -74,18 +75,27 @@ class ServiceDetails extends StatelessWidget {
           );
         }
 
-        // Services list
         return Column(
           children: [
             Column(
               spacing: 16.h,
-              children: List.generate(controller.services.length, (index) {
-                final service = controller.services[index];
+              children: List.generate(services.length, (index) {
+                final service = services[index];
+                final title = service.title ?? 'Unnamed Service';
+                final price = service.price != null
+                    ? '\$${service.price}'
+                    : 'N/A';
+                final duration = service.durationInMinutes != null
+                    ? '${service.durationInMinutes} min'
+                    : 'N/A';
+                final category = service.category ?? '';
 
                 return Container(
                   width: double.infinity,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 16.h,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16.r),
                     color: isDark ? AppColors.surfaceColor : Colors.white,
@@ -93,109 +103,140 @@ class ServiceDetails extends StatelessWidget {
                         ? null
                         : [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
-                            )
+                            ),
                           ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: 10.h,
                     children: [
+                      // Title + Price row
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: Text(
-                              service.title,
-                              style: textTheme.titleMedium?.copyWith(
-                                  color: isDark
-                                      ? AppColors.white
-                                      : const Color(0xFF001A51),
-                                  fontFamily: 'Urbanist',
-                                  fontWeight: FontWeight.w700),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  title,
+                                  style: textTheme.titleMedium?.copyWith(
+                                    color: isDark
+                                        ? AppColors.white
+                                        : const Color(0xFF001A51),
+                                    fontFamily: 'Urbanist',
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                if (category.isNotEmpty)
+                                  Text(
+                                    category,
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: AppColors.primaryColor,
+                                      fontFamily: 'Urbanist',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                           SizedBox(width: 8.w),
                           Text(
-                            service.getFormattedPrice(),
+                            price,
                             style: textTheme.titleMedium?.copyWith(
-                                color: AppColors.primaryColor,
-                                fontFamily: 'Urbanist',
-                                fontWeight: FontWeight.w700),
+                              color: AppColors.primaryColor,
+                              fontFamily: 'Urbanist',
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ],
                       ),
+
+                      // Duration + Select row
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Wrap(spacing: 6.w, children: [
-                            Icon(
-                              Icons.access_time,
-                              color: isDark
-                                  ? AppColors.inputTextColor
-                                  : const Color(0xFF717182),
-                              size: 16.r,
-                            ),
-                            Text(
-                              service.getFormattedDuration(),
-                              style: textTheme.bodyLarge?.copyWith(
+                          Wrap(
+                            spacing: 6.w,
+                            children: [
+                              Icon(
+                                Icons.access_time,
+                                color: isDark
+                                    ? AppColors.inputTextColor
+                                    : const Color(0xFF717182),
+                                size: 16.r,
+                              ),
+                              Text(
+                                duration,
+                                style: textTheme.bodyLarge?.copyWith(
                                   color: isDark
                                       ? AppColors.inputTextColor
                                       : const Color(0xFF717182),
                                   fontFamily: 'Urbanist',
                                   fontSize: 12.sp,
-                                  fontWeight: FontWeight.w500),
-                            ),
-                          ]),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
                           Container(
                             alignment: Alignment.center,
                             padding: EdgeInsets.only(left: 12.r),
                             decoration: BoxDecoration(
-                                border: Border.all(
-                                    color: isDark
-                                        ? AppColors.subTitleColor.withOpacity(0.3)
-                                        : const Color(0xFFDCE2E9)),
-                                borderRadius: BorderRadius.circular(8.r)),
+                              border: Border.all(
+                                color: isDark
+                                    ? AppColors.subTitleColor.withValues(
+                                        alpha: 0.3,
+                                      )
+                                    : const Color(0xFFDCE2E9),
+                              ),
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
                             child: Row(
                               spacing: 4.w,
                               children: [
                                 Text(
                                   'Select',
                                   style: textTheme.bodyLarge?.copyWith(
+                                    color: isDark
+                                        ? AppColors.subTitleColor
+                                        : const Color(0xFF717182),
+                                    fontFamily: 'Urbanist',
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Obx(
+                                  () => Checkbox(
+                                    splashRadius: 0,
+                                    visualDensity: VisualDensity.compact,
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    value: controller.isServiceSelected.value,
+                                    onChanged: (value) =>
+                                        controller.isServiceSelected.value =
+                                            value!,
+                                    checkColor: Colors.white,
+                                    activeColor: AppColors.primaryColor,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(4.r),
+                                    ),
+                                    side: BorderSide(
                                       color: isDark
                                           ? AppColors.subTitleColor
-                                          : const Color(0xFF717182),
-                                      fontFamily: 'Urbanist',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w600),
+                                          : const Color(0xFFDCE2E9),
+                                      width: 1.w,
+                                    ),
+                                  ),
                                 ),
-                                Obx(() => Checkbox(
-                                      splashRadius: 0,
-                                      visualDensity: VisualDensity.compact,
-                                      materialTapTargetSize:
-                                          MaterialTapTargetSize.shrinkWrap,
-                                      value: controller.isServiceSelected.value,
-                                      onChanged: (value) => controller
-                                          .isServiceSelected.value = value!,
-                                      checkColor: Colors.white,
-                                      activeColor: AppColors.primaryColor,
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(4.r)),
-                                      side: BorderSide(
-                                        color: isDark
-                                            ? AppColors.subTitleColor
-                                            : const Color(0xFFDCE2E9),
-                                        width: 1.w,
-                                      ),
-                                    )),
                               ],
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ],
@@ -205,11 +246,10 @@ class ServiceDetails extends StatelessWidget {
             ),
             SizedBox(height: 24.h),
             Utils.primaryButton(
-                context: context,
-                title: 'Continue',
-                onTap: () {
-                  controller.updateSelectedTabIndex(5);
-                }),
+              context: context,
+              title: 'Continue',
+              onTap: () => controller.updateSelectedTabIndex(5),
+            ),
             SizedBox(height: 40.h),
           ],
         );

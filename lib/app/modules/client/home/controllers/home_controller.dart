@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:frankieuka/app/data/models/home/top_category_item.dart';
 import 'package:frankieuka/app/modules/client/home/model/client_profile_model.dart';
 import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart';
+import 'package:frankieuka/app/modules/client/home/model/favourite_model.dart'
+    as fav;
 import 'package:frankieuka/core/constants/app_icons.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -20,6 +22,10 @@ class HomeController extends GetxController {
   final RxString errorMessage = ''.obs;
   final Rxn<ClientProfileModel> clientData = Rxn<ClientProfileModel>();
 
+  /// Bookmarks/Favorites
+  final RxSet<String> bookmarkedUserIds = <String>{}.obs;
+  final RxList<fav.Data> favoriteProfessionals = <fav.Data>[].obs;
+
   /// Location
   final RxString currentLocation = 'Getting location...'.obs;
   final RxBool isLoadingLocation = true.obs;
@@ -28,7 +34,7 @@ class HomeController extends GetxController {
   final isLoading = false.obs;
 
   /// top categories controller
-  final List<TopCategoryItem> categories = [
+  final List<TopCategoryItem> categories = const [
     TopCategoryItem(
       icon: AppIcons.hairCut,
       title: 'Haircut',
@@ -63,6 +69,7 @@ class HomeController extends GetxController {
     clientMyProfile();
     fetchCurrentLocation();
     fetchProfessionals();
+    fetchFavorites();
   }
 
   /// Fetch current location from device GPS
@@ -149,7 +156,7 @@ class HomeController extends GetxController {
           'Current location: $location',
           backgroundColor: Colors.green,
           colorText: Colors.white,
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           duration: const Duration(seconds: 2),
         );
       } else {
@@ -235,5 +242,81 @@ class HomeController extends GetxController {
   /// Refresh professionals
   Future<void> refreshProfessionals() async {
     await fetchProfessionals();
+  }
+
+  /// Toggle Favorite/Bookmark
+  Future<void> toggleFavorite(String userId) async {
+    if (userId.isEmpty) return;
+
+    // Optimistically toggle UI
+    final isCurrentlyBookmarked = bookmarkedUserIds.contains(userId);
+    if (isCurrentlyBookmarked) {
+      bookmarkedUserIds.remove(userId);
+    } else {
+      bookmarkedUserIds.add(userId);
+    }
+
+    try {
+      final String url = isCurrentlyBookmarked
+          ? '${Urls.baseUrl}${Urls.deleteFavourite.replaceAll('user-id', userId)}'
+          : '${Urls.baseUrl}${Urls.favourite.replaceAll('user-id', userId)}';
+
+      final response = isCurrentlyBookmarked
+          ? await _networkCaller.deleteRequest(url: url)
+          : await _networkCaller.postRequest(url: url);
+
+      if (!response.isSuccess) {
+        // Rollback on failure
+        if (isCurrentlyBookmarked) {
+          bookmarkedUserIds.add(userId);
+        } else {
+          bookmarkedUserIds.remove(userId);
+        }
+        log('❌ Favorite toggle failed: ${response.errorMessage}');
+        Get.snackbar(
+          'Error',
+          'Failed to update favorite',
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      } else {
+        log('✅ Favorite toggled for user: $userId');
+        fetchFavorites(); // Refresh list after toggle
+      }
+    } catch (e) {
+      // Rollback on catch
+      if (isCurrentlyBookmarked) {
+        bookmarkedUserIds.add(userId);
+      } else {
+        bookmarkedUserIds.remove(userId);
+      }
+      log('❌ Error toggling favorite: $e');
+    }
+  }
+
+  /// Fetch all favorite professionals
+  Future<void> fetchFavorites() async {
+    try {
+      final response = await _networkCaller.getRequest(
+        url: '${Urls.baseUrl}${Urls.getfavourits}',
+      );
+
+      if (response.isSuccess && response.responseData != null) {
+        final favResponse = fav.FavouriteModel.fromJson(response.responseData!);
+        final favList = favResponse.data ?? [];
+
+        favoriteProfessionals.assignAll(favList);
+
+        // Update the set of bookmarked user IDs for UI sync
+        bookmarkedUserIds.assignAll(
+          favList.where((e) => e.userId != null).map((e) => e.userId!).toSet(),
+        );
+
+        log('✅ Loaded ${bookmarkedUserIds.length} favorites');
+      }
+    } catch (e) {
+      log('❌ Error fetching favorites: $e');
+    }
   }
 }

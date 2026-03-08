@@ -5,5 +5,9 @@ class TopCategoryItem {
   final String title;
   final Color color;
 
-  const TopCategoryItem({required this.icon,required this.title,required this.color});
+  const TopCategoryItem({
+    required this.icon,
+    required this.title,
+    required this.color,
+  });
 }

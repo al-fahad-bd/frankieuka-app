@@ -43,8 +43,10 @@ import '../modules/client/payment/bindings/payment_binding.dart';
 import '../modules/client/payment/views/peyment_view.dart';
 import '../modules/client/profile/bindings/profile_binding.dart';
 import '../modules/client/profile/views/edit_profile.dart';
-import '../modules/client/profile/views/friend_list.dart';
+import '../modules/favourite_list/views/friend_list.dart';
 import '../modules/client/profile/views/profile_view.dart';
+import '../modules/client/see_all_views/bindings/see_all_views_binding.dart';
+import '../modules/client/see_all_views/views/see_all_views_view.dart';
 import '../modules/enable_location/bindings/enable_location_binding.dart';
 import '../modules/enable_location/views/enable_location_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
@@ -140,7 +142,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.FRIEND_LIST,
-      page: () => const FriendList(),
+      page: () => FriendList(),
       binding: ProfileBinding(),
     ),
     GetPage(
@@ -222,6 +224,11 @@ class AppPages {
       name: _Paths.CHANGE_PASSWORD,
       page: () => const ChangePasswordView(),
       binding: ChangePasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.SEE_ALL_VIEWS,
+      page: () => const SeeAllViewsView(),
+      binding: SeeAllViewsBinding(),
     ),
   ];
 }

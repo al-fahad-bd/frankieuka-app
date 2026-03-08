@@ -17,9 +17,7 @@ class ProfileView extends GetView<ProfileController> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: isDark
-          ? AppColors.backgroundColor
-          : AppColors.lightBackgroundColor,
+      backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -409,9 +407,9 @@ class ProfileView extends GetView<ProfileController> {
     required VoidCallback onTap,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12.r),
+      //borderRadius: BorderRadius.circular(12.r),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Row(

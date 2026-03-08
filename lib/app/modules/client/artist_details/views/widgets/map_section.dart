@@ -5,14 +5,13 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 
-
 class MapSection extends StatelessWidget {
-  const MapSection({
-    super.key,
-  });
+  final LatLng? initialCenter;
+  final List<Marker>? markers;
 
-// Twin Peaks, San Francisco
-  static const LatLng gymLocation = LatLng(37.755, -122.447);
+  const MapSection({super.key, this.initialCenter, this.markers});
+
+  static const LatLng defaultLocation = LatLng(37.755, -122.447);
   static const double initialZoom = 15.5;
 
   @override
@@ -32,14 +31,14 @@ class MapSection extends StatelessWidget {
                   color: Colors.black.withOpacity(0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
-                )
+                ),
               ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16.r),
         child: FlutterMap(
           options: MapOptions(
-            initialCenter: gymLocation,
+            initialCenter: initialCenter ?? defaultLocation,
             initialZoom: initialZoom,
             interactionOptions: const InteractionOptions(
               flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
@@ -52,14 +51,16 @@ class MapSection extends StatelessWidget {
               maxZoom: 20,
             ),
             MarkerLayer(
-              markers: [
-                Marker(
-                  point: gymLocation,
-                  width: 36,
-                  height: 36,
-                  child: const _GymPin(),
-                ),
-              ],
+              markers:
+                  markers ??
+                  [
+                    Marker(
+                      point: initialCenter ?? defaultLocation,
+                      width: 36,
+                      height: 36,
+                      child: const _GymPin(),
+                    ),
+                  ],
             ),
           ],
         ),
