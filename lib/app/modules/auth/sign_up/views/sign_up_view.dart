@@ -3,10 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/views/widgets/sign_up_page_footer.dart';
 import 'package:frankieuka/core/utils/utils.dart';
 import 'package:frankieuka/core/utils/validators.dart';
-
 import 'package:get/get.dart';
-
-import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import 'widgets/user_roles_bar.dart';
 import '../controllers/sign_up_controller.dart';

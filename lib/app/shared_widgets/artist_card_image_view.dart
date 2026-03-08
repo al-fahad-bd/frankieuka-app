@@ -5,17 +5,6 @@ import '../../core/constants/app_images.dart';
 import '../../core/utils/utils.dart';
 
 class ArtistCardImageView extends StatelessWidget {
-  const ArtistCardImageView({
-    super.key, 
-    this.backButton, 
-    this.infoWidget, 
-    this.height,  
-    this.gradientColor1, 
-    this.gradientColor2, 
-    this.onTapFavourite,
-    this.imageUrl,
-  });
-
   final Widget? backButton;
   final Widget? infoWidget;
   final double? height;
@@ -23,6 +12,19 @@ class ArtistCardImageView extends StatelessWidget {
   final Color? gradientColor2;
   final VoidCallback? onTapFavourite;
   final String? imageUrl;
+  final bool isFavourite;
+
+  const ArtistCardImageView({
+    super.key,
+    this.backButton,
+    this.infoWidget,
+    this.height,
+    this.gradientColor1,
+    this.gradientColor2,
+    this.onTapFavourite,
+    this.imageUrl,
+    this.isFavourite = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,17 +34,17 @@ class ArtistCardImageView extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(8.w),
-          topRight: Radius.circular(8.w)
+          topRight: Radius.circular(8.w),
         ),
         image: DecorationImage(
-          image: imageUrl != null && imageUrl!.isNotEmpty
+          image:
+              (imageUrl != null &&
+                  imageUrl!.isNotEmpty &&
+                  (imageUrl!.startsWith('http') ||
+                      imageUrl!.startsWith('https')))
               ? NetworkImage(imageUrl!) as ImageProvider
-              : AssetImage(AppImages.makeupArtist),
+              : const AssetImage(AppImages.makeupArtist),
           fit: BoxFit.cover,
-          onError: (exception, stackTrace) {
-            // Fallback to default image on error
-            debugPrint('Error loading image: $exception');
-          },
         ),
       ),
       child: Container(
@@ -55,8 +57,8 @@ class ArtistCardImageView extends StatelessWidget {
             colors: [
               gradientColor1 ?? Colors.transparent,
               gradientColor2 ?? Colors.black.withAlpha(150),
-            ]
-          )
+            ],
+          ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -71,13 +73,13 @@ class ArtistCardImageView extends StatelessWidget {
                   Utils.gradientCircularIcon(
                     icon: Icons.favorite,
                     onTap: onTapFavourite,
-                    iconColor: AppColors.appRed,
+                    iconColor: isFavourite ? AppColors.appRed : Colors.white,
                     themeContext: context,
                   ),
                 ],
               ),
             ),
-            infoWidget ?? SizedBox.shrink()
+            infoWidget ?? SizedBox.shrink(),
           ],
         ),
       ),

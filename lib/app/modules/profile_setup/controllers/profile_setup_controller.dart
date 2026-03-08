@@ -1,21 +1,20 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/professional/expertise.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio_lib;
 import 'package:google_maps_flutter/google_maps_flutter.dart' as lat_lng;
 import 'package:image_picker/image_picker.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/services/api_services/api_exception.dart';
-import '../../../../core/services/api_services/api_service.dart';
+import '../../../../core/services/api_services/network_caller.dart';
 import '../../../../core/urls/urls.dart';
 import '../../../../core/constants/api_fields.dart';
 import '../../../routes/app_pages.dart';
-
 
 class ProfileSetupController extends GetxController {
   /// ============================
@@ -35,7 +34,8 @@ class ProfileSetupController extends GetxController {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController dateOfBirthController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   /// ============================
   /// Location-related (merged from LocationController)
@@ -50,7 +50,7 @@ class ProfileSetupController extends GetxController {
   final RxString state = ''.obs;
   final RxString country = ''.obs;
 
-  final RxBool isLocationLoading = false.obs; // separate from general isLoading if you prefer
+  final RxBool isLocationLoading = false.obs;
 
   /// STEP 1: Convert address text to LatLng
   Future<void> searchAddressOnMap() async {
@@ -69,7 +69,10 @@ class ProfileSetupController extends GetxController {
       }
 
       final location = locations.first;
-      selectedLatLng.value = lat_lng.LatLng(location.latitude, location.longitude);
+      selectedLatLng.value = lat_lng.LatLng(
+        location.latitude,
+        location.longitude,
+      );
 
       // Update the fields used for API
       latitude.value = location.latitude;
@@ -81,6 +84,103 @@ class ProfileSetupController extends GetxController {
       Get.snackbar('Error', 'Failed to locate address');
     } finally {
       isLocationLoading.value = false;
+    }
+  }
+
+  /// Get Current Live Location
+  Future<void> getCurrentLocation() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    // Check if location services are enabled
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      Get.snackbar(
+        'Location Service',
+        'Location services are disabled. Please enable them.',
+        backgroundColor: AppColors.primaryColor,
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
+    // Check for permissions
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        Get.snackbar(
+          'Permission Denied',
+          'Location permissions are denied.',
+          backgroundColor: AppColors.primaryColor,
+          colorText: AppColors.white,
+        );
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      Get.snackbar(
+        'Permission Denied',
+        'Location permissions are permanently denied. Please enable them from settings.',
+        backgroundColor: AppColors.primaryColor,
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
+    isLocationLoading.value = true;
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      latitude.value = position.latitude;
+      longitude.value = position.longitude;
+
+      // Reverse geocode to get the address and update controller
+      await _getLiveAddressDetails(position.latitude, position.longitude);
+    } catch (e) {
+      log('Error getting live location: $e');
+      Get.snackbar(
+        'Error',
+        'Failed to get current location.',
+        backgroundColor: AppColors.primaryColor,
+        colorText: AppColors.white,
+      );
+    } finally {
+      isLocationLoading.value = false;
+    }
+  }
+
+  /// Reverse Geocoding for live location
+  Future<void> _getLiveAddressDetails(double lat, double lng) async {
+    try {
+      final placemarks = await placemarkFromCoordinates(lat, lng);
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+
+        String formattedAddress = [
+          if (place.street != null && place.street!.isNotEmpty) place.street,
+          if (place.subLocality != null && place.subLocality!.isNotEmpty)
+            place.subLocality,
+          if (place.locality != null && place.locality!.isNotEmpty)
+            place.locality,
+          if (place.postalCode != null && place.postalCode!.isNotEmpty)
+            place.postalCode,
+          if (place.country != null && place.country!.isNotEmpty) place.country,
+        ].join(', ');
+
+        addressController.text = formattedAddress;
+        address.value = formattedAddress;
+        city.value = place.locality ?? '';
+        state.value = place.administrativeArea ?? '';
+        country.value = place.country ?? '';
+
+        log('✅ Live Address: $formattedAddress');
+      }
+    } catch (e) {
+      log('Reverse geocoding error: $e');
     }
   }
 
@@ -97,7 +197,7 @@ class ProfileSetupController extends GetxController {
         country.value = place.country ?? '';
       }
     } catch (e) {
-      debugPrint('Reverse geocoding error: $e');
+      log('Reverse geocoding error: $e');
     }
   }
 
@@ -134,7 +234,7 @@ class ProfileSetupController extends GetxController {
   // API-related
   // ============================
   final signUpController = Get.find<SignUpController>();
-  final ApiService _apiService = ApiService();
+  final NetworkCaller _networkCaller = NetworkCaller();
 
   final isLoading = false.obs;
 
@@ -164,43 +264,63 @@ class ProfileSetupController extends GetxController {
     }
 
     try {
-      final response = await _apiService.retry(() async {
-        final formData = dio_lib.FormData.fromMap({
-          ApiFields.file: await dio_lib.MultipartFile.fromFile(
-            file.path,
-            filename: file.path.split('/').last,
-          ),
-        });
-        return await _apiService.post<Map<String, dynamic>>(
-          path: Urls.uploadImage,
-          data: formData,
-        );
-      });
+      log("===== UPLOADING PROFILE IMAGE: ${file.path.split('/').last} =====");
 
-      if (response?['success'] == true) {
-        final data = response?['data'];
-        if (data is String) return data;
-        if (data is Map) {
-          return (data['imageUrl'] ?? data['url'] ?? data['data'] ?? data['image'])?.toString();
+      final response = await _networkCaller.multipartRequest(
+        url: '${Urls.baseUrl}${Urls.uploadImage}',
+        filePath: file.path,
+        fieldName: ApiFields.file,
+      );
+
+      log("===== UPLOAD RESPONSE =====\n${jsonEncode(response.responseData)}");
+
+      if (response.isSuccess && response.responseData != null) {
+        final responseData = response.responseData!;
+        if (responseData['success'] == true) {
+          final data = responseData['data'];
+
+          if (data is String) return data;
+
+          if (data is Map) {
+            // Check common URL keys nested in 'data'
+            final url =
+                (data['profileImage'] ??
+                        data['mediaUrl'] ??
+                        data['imageUrl'] ??
+                        data['url'] ??
+                        data['image'] ??
+                        data['data'] ??
+                        data['path'])
+                    ?.toString();
+
+            if (url != null) return url;
+          }
+
+          // Check top level for the same keys
+          final topLevelUrl =
+              (responseData['profileImage'] ??
+                      responseData['mediaUrl'] ??
+                      responseData['imageUrl'] ??
+                      responseData['url'] ??
+                      responseData['image'] ??
+                      responseData['path'])
+                  ?.toString();
+          if (topLevelUrl != null) return topLevelUrl;
+
+          log('❌ Upload success but NO URL found in: $responseData');
+        } else {
+          log('❌ Upload server side error: ${responseData['message']}');
         }
+      } else {
+        log('❌ Upload network/request error: ${response.errorMessage}');
       }
       return null;
     } catch (e) {
       if (kDebugMode) {
-        debugPrint('File upload error: $e');
+        log('File upload error: $e');
       }
       return null;
     }
-  }
-
-  Future<List<String>> _uploadFiles(List<File> files) async {
-    if (files.isEmpty) return [];
-    List<String> uploadedUrls = [];
-    for (var file in files) {
-      final url = await _uploadSingleFile(file);
-      if (url != null) uploadedUrls.add(url);
-    }
-    return uploadedUrls;
   }
 
   // ============================
@@ -227,11 +347,19 @@ class ProfileSetupController extends GetxController {
       if (selectedImage.value != null) {
         profileImageUrl = await _uploadSingleFile(selectedImage.value!);
         if (profileImageUrl == null) {
-          Get.snackbar('Upload Failed', 'Failed to upload profile image. Please try again.',
-              colorText: AppColors.white, backgroundColor: AppColors.primaryColor);
+          Get.snackbar(
+            'Upload Failed',
+            'Failed to upload profile image. Please try again.',
+            colorText: AppColors.white,
+            backgroundColor: AppColors.primaryColor,
+          );
+          log(
+            'Profile image upload failed for file: ${selectedImage.value!.path}',
+          );
           isLoading.value = false;
           return;
         }
+        log('✅ Profile image uploaded successfully. URL: $profileImageUrl');
       }
 
       final Map<String, dynamic> requestBody = {
@@ -239,53 +367,74 @@ class ProfileSetupController extends GetxController {
         ApiFields.phone: phoneController.text.trim(),
         ApiFields.dateOfBirth: formattedDOB,
         ApiFields.gender: selectedGender.value,
-        ApiFields.location: {
-          ApiFields.address: addressController.text.trim(),
-        },
+        ApiFields.location: {ApiFields.address: addressController.text.trim()},
         ApiFields.password: passwordController.text.trim(),
-        ApiFields.image: profileImageUrl,
-        ApiFields.startTime: startTimeController.text.trim().isEmpty ? "10:00 AM" : startTimeController.text,
-        ApiFields.endTime: endTimeController.text.trim().isEmpty ? "11:00 PM" : endTimeController.text,
+        ApiFields.image: profileImageUrl, // Correctly assigning the URL here
+        ApiFields.startTime: startTimeController.text.trim().isEmpty
+            ? "10:00 AM"
+            : startTimeController.text,
+        ApiFields.endTime: endTimeController.text.trim().isEmpty
+            ? "11:00 PM"
+            : endTimeController.text,
         ApiFields.bio: bioController.text.trim(),
-        ApiFields.experience: int.tryParse(experienceController.text.trim()) ?? 0,
+        ApiFields.experience:
+            int.tryParse(experienceController.text.trim()) ?? 0,
       };
 
-      print("\n\n===== PROFILE SETUP REQUEST =====\n${jsonEncode(requestBody)}");
-
-      final response = await _apiService.put<Map<String, dynamic>>(
-        path: Urls.updateProfile,
-        data: requestBody,
+      log(
+        "\n\n===== PROFILE SETUP REQUEST (FINAL) =====\n${jsonEncode(requestBody)}",
       );
 
-      print("\n\n===== PROFILE SETUP RESPONSE =====\n${jsonEncode(response)}");
+      final response = await _networkCaller.putRequest(
+        url: '${Urls.baseUrl}${Urls.updateProfile}',
+        body: requestBody,
+      );
 
-      if (response?['success'] == true) {
-        Get.snackbar(
-          'Success',
-          response?['message'] ?? 'Profile updated successfully',
-          colorText: AppColors.white,
-        );
-        
-        final userRole = signUpController.userRole;
-        if (userRole == 'CLIENT') {
-          Get.offAllNamed(Routes.PARENT_SCREEN);
+      log(
+        "\n\n===== PROFILE SETUP RESPONSE =====\n${jsonEncode(response.responseData)}",
+      );
+
+      if (response.isSuccess && response.responseData != null) {
+        final responseData = response.responseData!;
+        if (responseData['success'] == true) {
+          Get.snackbar(
+            'Success',
+            responseData['message'] ?? 'Profile updated successfully',
+            colorText: AppColors.white,
+          );
+          log('Profile setup successful: ${response.responseData}');
+
+          final userRole = signUpController.userRole;
+          if (userRole == 'CLIENT') {
+            Get.offAllNamed(Routes.PARENT_SCREEN);
+          } else {
+            Get.to(() => ExpertiseView());
+          }
         } else {
-          Get.to(() => ExpertiseView());
+          Get.snackbar(
+            'Error',
+            responseData['message'] ?? 'Something went wrong',
+            colorText: AppColors.white,
+          );
+          log(
+            'Profile setup failed: ${responseData['message'] ?? 'Unknown error'}',
+          );
         }
       } else {
         Get.snackbar(
           'Error',
-          response?['message'] ?? 'Something went wrong',
+          response.errorMessage,
           colorText: AppColors.white,
         );
+        log('Profile setup failed: ${response.errorMessage}');
       }
-    } on ApiException catch (e) {
-      print('API Error: ${e.message} | Data: ${e.data}');
-      Get.snackbar('Error', e.message, colorText: AppColors.white);
     } catch (e, s) {
-      print('Unexpected error: $e\n$s');
-      Get.snackbar('Error', 'Something went wrong. Please try again later',
-          colorText: AppColors.white);
+      log('Unexpected error: $e\n$s');
+      Get.snackbar(
+        'Error',
+        'Something went wrong. Please try again later',
+        colorText: AppColors.white,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -308,7 +457,7 @@ class ProfileSetupController extends GetxController {
     passwordController.dispose();
     confirmPasswordController.dispose();
 
-    addressController.dispose(); // from location part
+    addressController.dispose();
 
     startTimeController.dispose();
     endTimeController.dispose();

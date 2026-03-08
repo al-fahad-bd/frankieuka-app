@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:frankieuka/app/modules/Professionals/service/model/service_model.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/utils/utils.dart';
 import 'package:get/get.dart';
 
 class AddServiceDialog extends StatefulWidget {
+  final ServiceData? service; // Added for editing
   final Function(Map<String, dynamic>) onSave;
   final VoidCallback onCancel;
 
   const AddServiceDialog({
     super.key,
+    this.service,
     required this.onSave,
     required this.onCancel,
   });
@@ -23,27 +26,56 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
   final _descriptionController = TextEditingController();
   final _priceController = TextEditingController();
   final _durationController = TextEditingController();
-  
+
   List<String> selectedLocations = [];
   String? selectedCategory; // API value (e.g., "HAIRCUT")
   String? selectedCategoryLabel; // Display value (e.g., "Haircut")
-  
+
   // Available locations matching API format
   final List<String> availableLocations = ['My Studio', 'Client Location'];
-  
-  // Available categories matching API enum values
+
+  // Available categories matching API ServiceCategory enum
   final List<Map<String, String>> categories = [
     {'value': 'HAIRCUT', 'label': 'Haircut'},
-    {'value': 'NAIL', 'label': 'Nail'},
-    {'value': 'MAKEUP', 'label': 'Makeup'},
-    {'value': 'SKIN', 'label': 'Skin'},
+    {'value': 'NAILS', 'label': 'Nails'},
     {'value': 'TATTOO', 'label': 'Tattoo'},
-    {'value': 'HAIR_STYLE', 'label': 'Hair Style'},
-    {'value': 'HAIR_TRANSPLANT', 'label': 'Hair Transplant'},
-    {'value': 'MASSAGE_EXPERT', 'label': 'Massage Expert'},
-    {'value': 'THERAPIST', 'label': 'Therapist'},
-    {'value': 'EYE_LASH', 'label': 'Eye Lash'},
+    {'value': 'MASSAGE', 'label': 'Massage'},
+    {'value': 'SKINCARE', 'label': 'Skincare'},
+    {'value': 'EYELASH', 'label': 'Eyelash'},
+    {'value': 'HAIRTRANSPLANT', 'label': 'Hair Transplant'},
+    {'value': 'OTHER', 'label': 'Other'},
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize if editing
+    if (widget.service != null) {
+      _titleController.text = widget.service!.title ?? '';
+      _descriptionController.text = widget.service!.description ?? '';
+      _priceController.text = widget.service!.price?.toString() ?? '';
+      _durationController.text =
+          widget.service!.durationInMinutes?.toString() ?? '';
+
+      selectedCategory = widget.service!.category;
+      if (selectedCategory != null) {
+        final cat = categories.firstWhereOrNull(
+          (c) => c['value'] == selectedCategory,
+        );
+        selectedCategoryLabel = cat?['label'];
+      }
+
+      final locations = widget.service!.serviceLocations ?? [];
+      for (var loc in locations) {
+        if (loc == 'MY_STUDIO') {
+          selectedLocations.add('My Studio');
+        } else if (loc == 'CLIENT_LOCATION')
+          selectedLocations.add('Client Location');
+        else
+          selectedLocations.add(loc);
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -64,27 +96,51 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
   /// Validate form before submission
   bool _validateForm() {
     if (_titleController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Please enter a service title');
+      Get.snackbar(
+        'Validation Error',
+        'Please enter a service title',
+        snackPosition: SnackPosition.TOP,
+      );
       return false;
     }
     if (_descriptionController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Please enter a description');
+      Get.snackbar(
+        'Validation Error',
+        'Please enter a description',
+        snackPosition: SnackPosition.TOP,
+      );
       return false;
     }
     if (_priceController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Please enter a price');
+      Get.snackbar(
+        'Validation Error',
+        'Please enter a price',
+        snackPosition: SnackPosition.TOP,
+      );
       return false;
     }
     if (_durationController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Please enter duration');
+      Get.snackbar(
+        'Validation Error',
+        'Please enter duration',
+        snackPosition: SnackPosition.TOP,
+      );
       return false;
     }
     if (selectedCategory == null) {
-      Get.snackbar('Validation Error', 'Please select a category');
+      Get.snackbar(
+        'Validation Error',
+        'Please select a category',
+        snackPosition: SnackPosition.TOP,
+      );
       return false;
     }
     if (selectedLocations.isEmpty) {
-      Get.snackbar('Validation Error', 'Please select at least one location');
+      Get.snackbar(
+        'Validation Error',
+        'Please select at least one location',
+        snackPosition: SnackPosition.TOP,
+      );
       return false;
     }
     return true;
@@ -92,14 +148,12 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final isEditing = widget.service != null;
     return Dialog(
-      backgroundColor: Color.fromARGB(255, 18, 29, 59),
+      backgroundColor: const Color.fromARGB(255, 18, 29, 59),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15.r),
-        side: BorderSide(
-          color: AppColors.surfaceColor,
-          width: 2,
-        ),
+        side: const BorderSide(color: AppColors.surfaceColor, width: 2),
       ),
       insetPadding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Padding(
@@ -110,7 +164,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
           children: [
             Center(
               child: Text(
-                'Add New Service',
+                isEditing ? 'Edit Service' : 'Add New Service',
                 style: Theme.of(
                   context,
                 ).textTheme.titleLarge?.copyWith(color: AppColors.primaryColor),
@@ -137,7 +191,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                       maxLine: 2,
                     ),
                     SizedBox(height: 12.h),
-                    
+
                     // Category Dropdown
                     Utils.customDropdownContainer(
                       context: context,
@@ -157,7 +211,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                       },
                     ),
                     SizedBox(height: 12.h),
-                    
+
                     Row(
                       children: [
                         Expanded(
@@ -166,6 +220,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                             title: 'Price (\$)',
                             hintText: '00.00',
                             context: context,
+                            keyboardType: TextInputType.number,
                           ),
                         ),
                         SizedBox(width: 10.w),
@@ -175,6 +230,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                             title: 'Duration (min)',
                             hintText: '00',
                             context: context,
+                            keyboardType: TextInputType.number,
                           ),
                         ),
                       ],
@@ -217,7 +273,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                                       width: 2,
                                     ),
                                     borderRadius: BorderRadius.circular(4.r),
-                                    color: Colors.transparent
+                                    color: Colors.transparent,
                                   ),
                                   child: isSelected
                                       ? Icon(
@@ -230,10 +286,11 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                                 SizedBox(width: 12.w),
                                 Text(
                                   location,
-                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                    color: AppColors.white,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleSmall
+                                      ?.copyWith(
+                                        color: AppColors.white,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                 ),
                               ],
                             ),
@@ -247,7 +304,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
             ),
             SizedBox(height: 16.h),
             Utils.primaryButton(
-              title: 'Add Service',
+              title: isEditing ? 'Save Changes' : 'Add Service',
               onTap: () {
                 if (!_validateForm()) return;
 
@@ -257,10 +314,13 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                     .toList();
 
                 // Parse numeric values
-                final price = double.tryParse(_priceController.text.trim()) ?? 0.0;
-                final duration = int.tryParse(_durationController.text.trim()) ?? 0;
+                final price =
+                    double.tryParse(_priceController.text.trim()) ?? 0.0;
+                final duration =
+                    int.tryParse(_durationController.text.trim()) ?? 0;
 
                 widget.onSave({
+                  if (isEditing) 'id': widget.service!.id,
                   'title': _titleController.text.trim(),
                   'description': _descriptionController.text.trim(),
                   'price': price,

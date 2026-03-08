@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../homeScreen/views/widgets/appbare.dart';
-import '../controllers/booking_info_controller.dart';
-
+import 'package:frankieuka/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
+import 'package:frankieuka/app/modules/Professionals/bookingInfo/controllers/booking_info_controller.dart';
 
 class BookingInfoView extends GetView<BookingInfoController> {
-  BookingInfoView({super.key});
-final BookingInfoController controller = Get.put(BookingInfoController());
+  const BookingInfoView({super.key});
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
 
       body: SafeArea(
         child: Column(
@@ -26,7 +28,7 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Obx(
-                    () => Row(
+                () => Row(
                   children: [
                     _buildTab('Pending', 0, context),
                     _buildTab('Upcoming', 1, context),
@@ -35,50 +37,101 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                 ),
               ),
             ),
-            
+
             // Section Header (Only for Pending tab as per design)
-            Obx(() => controller.selectedTab.value == 0 ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                   Text(
-                    'Pending Requests',
-                    style: TextStyle(
-                      color: isDark ? Colors.white : const Color(0xFF001A51),
-                      fontSize: 16,
-                      fontFamily: 'Urbanist',
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {},
-                    child: const Text(
-                      'View all',
-                      style: TextStyle(
-                        color: Color(0xFFCCA76A),
-                        fontSize: 14,
-                        fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w500,
+            Obx(
+              () => controller.selectedTab.value == 0
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 0,
                       ),
-                    ),
-                  ),
-                ],
-              ),
-            ) : const SizedBox.shrink()),
-            
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Pending Requests',
+                            style: TextStyle(
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF001A51),
+                              fontSize: 16,
+                              fontFamily: 'Urbanist',
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {},
+                            child: const Text(
+                              'View all',
+                              style: TextStyle(
+                                color: Color(0xFFCCA76A),
+                                fontSize: 14,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+
             const SizedBox(height: 14),
-        
+
             /// ===============================
             /// Booking List
             /// ===============================
             Expanded(
-              child: Obx(
-                () => ListView(
+              child: Obx(() {
+                if (controller.isLoading) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: Color(0xFFCCA76A)),
+                  );
+                }
+
+                final bookings = _getBookingsByTab();
+                if (bookings.isEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 64,
+                          color: isDark
+                              ? const Color(0xFF1F3265)
+                              : const Color(0xFFE2E2E3),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'No bookings found',
+                          style: TextStyle(
+                            color: isDark
+                                ? const Color(0xFFE2E2E3)
+                                : const Color(0xFF717182),
+                            fontSize: 16,
+                            fontFamily: 'Urbanist',
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                return ListView.builder(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  children: _getBookingsByTab(),
-                ),
-              ),
+                  itemCount: bookings.length,
+                  itemBuilder: (context, index) {
+                    return _buildBookingCard(
+                      booking: bookings[index],
+                      context: context,
+                    );
+                  },
+                );
+              }),
             ),
           ],
         ),
@@ -87,110 +140,14 @@ final BookingInfoController controller = Get.put(BookingInfoController());
   }
 
   /// Get bookings based on selected tab
-  List<Widget> _getBookingsByTab() {
+  List<Booking> _getBookingsByTab() {
     switch (controller.selectedTab.value) {
-      case 0: // Pending
-        return [
-          _buildBookingCard(
-            name: 'Jane Cooper',
-            date: 'October 28, 2025',
-            invoiceNumber: 'LV20251028110001',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Pending',
-            statusColor: const Color(0xFFFFA575),
-            showAcceptDecline: true,
-            isPastTab: false,
-          ),
-          const SizedBox(height: 16),
-          _buildBookingCard(
-            name: 'Albert Flores',
-            date: 'October 28, 2025',
-            invoiceNumber: 'LV20251028110002',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Pending',
-            statusColor: const Color(0xFFFFA575),
-            showAcceptDecline: true,
-            isPastTab: false,
-          ),
-        ];
-      case 1: // Upcoming
-        return [
-          _buildBookingCard(
-            name: 'Albert Flores',
-            date: 'October 28, 2025',
-            invoiceNumber: 'LV20251028110001',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Accepted',
-            statusColor: const Color(0xFF00C9A7),
-            showAcceptDecline: false,
-            isPastTab: false,
-          ),
-          const SizedBox(height: 16),
-          _buildBookingCard(
-            name: 'Jane Cooper',
-            date: 'October 29, 2025',
-            invoiceNumber: 'LV20251029110001',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Accepted',
-            statusColor: const Color(0xFF00C9A7),
-            showAcceptDecline: false,
-            isPastTab: false,
-          ),
-          const SizedBox(height: 16),
-          _buildBookingCard(
-            name: 'Robert Fox',
-            date: 'October 30, 2025',
-            invoiceNumber: 'LV20251030110001',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Accepted',
-            statusColor: const Color(0xFF00C9A7),
-            showAcceptDecline: false,
-            isPastTab: false,
-          ),
-        ];
-      case 2: // Past
-        return [
-          _buildBookingCard(
-            name: 'Albert Flores',
-            date: 'October 28, 2025',
-            invoiceNumber: 'LV20251028110001',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Canceled',
-            statusColor: const Color(0xFFFD6C57),
-            showAcceptDecline: false,
-            isPastTab: true,
-          ),
-          const SizedBox(height: 16),
-          _buildBookingCard(
-            name: 'Albert Flores',
-            date: 'October 28, 2025',
-            invoiceNumber: 'LV20251028110002',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Completed',
-            statusColor: const Color(0xFF8E98FF),
-            showAcceptDecline: false,
-            isPastTab: true,
-          ),
-          const SizedBox(height: 16),
-          _buildBookingCard(
-            name: 'Jane Cooper',
-            date: 'October 25, 2025',
-            invoiceNumber: 'LV20251025110001',
-            service: 'Men\'s Haircut & Styling',
-            imagePath: 'assets/images/profile.png',
-            status: 'Completed',
-            statusColor: const Color(0xFF8E98FF),
-            showAcceptDecline: false,
-            isPastTab: true,
-          ),
-        ];
+      case 0:
+        return controller.pendingBookings;
+      case 1:
+        return controller.upcomingBookings;
+      case 2:
+        return controller.pastBookings;
       default:
         return [];
     }
@@ -212,21 +169,23 @@ final BookingInfoController controller = Get.put(BookingInfoController());
             color: isSelected ? const Color(0xFFCCA76A) : Colors.transparent,
             borderRadius: index == 0
                 ? const BorderRadius.only(
-              topLeft: Radius.circular(7),
-              bottomLeft: Radius.circular(7),
-            )
+                    topLeft: Radius.circular(7),
+                    bottomLeft: Radius.circular(7),
+                  )
                 : index == 2
                 ? const BorderRadius.only(
-              topRight: Radius.circular(7),
-              bottomRight: Radius.circular(7),
-            )
+                    topRight: Radius.circular(7),
+                    bottomRight: Radius.circular(7),
+                  )
                 : null,
           ),
           child: Text(
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: isSelected ? Colors.white : (isDark ? Colors.white : const Color(0xFF001A51)),
+              color: isSelected
+                  ? Colors.white
+                  : (isDark ? Colors.white : const Color(0xFF001A51)),
               fontSize: 16,
               fontFamily: 'Urbanist',
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
@@ -238,152 +197,285 @@ final BookingInfoController controller = Get.put(BookingInfoController());
   }
 
   /// ===============================
-  /// Booking Card
+  /// Booking Card (Real Data)
   /// ===============================
   Widget _buildBookingCard({
-    required String name,
-    required String date,
-    required String invoiceNumber,
-    required String service,
-    required String imagePath,
-    required String status,
-    required Color statusColor,
-    required bool showAcceptDecline,
-    bool isPastTab = false,
+    required Booking booking,
+    required BuildContext context,
   }) {
-    final cardId = invoiceNumber;
-    
-    return Obx(
-      () {
-        final isExpanded = controller.isCardExpanded(cardId);
-        
-        return Builder(
-          builder: (context) {
-            final isDark = Theme.of(context).brightness == Brightness.dark;
-            return Container(
-              margin: const EdgeInsets.only(bottom: 16),
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF0E1836) : Colors.white,
-                border: Border.all(color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3)),
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: isDark ? [] : [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  )
-                ],
+    final cardId = booking.invoiceNumber ?? booking.id ?? '';
+    final status = booking.status ?? '';
+    final isPastTab = controller.selectedTab.value == 2;
+    final showAcceptDecline = controller.selectedTab.value == 0; // Pending tab
+
+    // Status color mapping
+    Color statusColor;
+    switch (status.toLowerCase()) {
+      case 'pending':
+        statusColor = const Color(0xFFFFA575);
+        break;
+      case 'accepted':
+      case 'upcoming':
+        statusColor = const Color(0xFF00C9A7);
+        break;
+      case 'completed':
+        statusColor = const Color(0xFF8E98FF);
+        break;
+      case 'canceled':
+      case 'cancelled':
+        statusColor = const Color(0xFFFD6C57);
+        break;
+      default:
+        statusColor = const Color(0xFFFFA575);
+    }
+
+    // Format date from scheduledAt
+    final scheduledAt = booking.scheduledAt ?? '';
+    String formattedDate = scheduledAt;
+    String formattedTime = '';
+    if (scheduledAt.isNotEmpty) {
+      try {
+        final dt = DateTime.parse(scheduledAt).toLocal();
+        final months = [
+          '',
+          'January',
+          'February',
+          'March',
+          'April',
+          'May',
+          'June',
+          'July',
+          'August',
+          'September',
+          'October',
+          'November',
+          'December',
+        ];
+        formattedDate = '${months[dt.month]} ${dt.day}, ${dt.year}';
+        final hour = dt.hour > 12
+            ? dt.hour - 12
+            : (dt.hour == 0 ? 12 : dt.hour);
+        final minute = dt.minute.toString().padLeft(2, '0');
+        final period = dt.hour >= 12 ? 'PM' : 'AM';
+        formattedTime = '$hour:$minute $period';
+      } catch (_) {}
+    }
+
+    // Location
+    final location = booking.location;
+    final locationText = [
+      location?.address,
+      location?.city,
+      location?.state,
+      location?.country,
+    ].where((e) => e != null && e.isNotEmpty).join(', ');
+
+    // Services summary (first service title for header row)
+    final services = booking.services ?? [];
+    final serviceTitle = services.isNotEmpty
+        ? services.map((s) => s.title ?? '').join(', ')
+        : 'N/A';
+
+    // Total amount
+    final totalAmount = booking.totalAmount ?? 0;
+
+    // Client info
+    final clientName = booking.client?.name ?? 'Unknown';
+    final clientImage = booking.client?.profileImage ?? '';
+
+    return Obx(() {
+      final isExpanded = controller.isCardExpanded(cardId);
+
+      return Builder(
+        builder: (context) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          return Container(
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF0E1836) : Colors.white,
+              border: Border.all(
+                color: isDark
+                    ? const Color(0xFF1F3265)
+                    : const Color(0xFFE2E2E3),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  /// Header
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              radius: 24,
-                              backgroundImage: AssetImage(imagePath),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF001A51),
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  Text(
-                                    date,
-                                    style: TextStyle(
-                                      color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182),
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: isDark
+                  ? []
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
                       ),
-                      const SizedBox(width: 8),
-                      Row(
+                    ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// Header Row
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: statusColor.withOpacity(isDark ? 1 : 0.2),
-                              borderRadius: BorderRadius.circular(24),
-                            ),
-                            child: Text(
-                              status,
-                              style: TextStyle(
-                                color: isDark ? const Color(0xFF000C2B) : statusColor,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+                          /// Client Image
+                          CircleAvatar(
+                            radius: 24,
+                            backgroundColor: isDark
+                                ? const Color(0xFF1F3265)
+                                : const Color(0xFFF5F7FF),
+                            backgroundImage: clientImage.isNotEmpty
+                                ? NetworkImage(clientImage) as ImageProvider
+                                : const AssetImage('assets/images/profile.png'),
+                            onBackgroundImageError: (_, __) {},
+                            child: clientImage.isEmpty
+                                ? Icon(
+                                    Icons.person,
+                                    color: isDark
+                                        ? Colors.white
+                                        : const Color(0xFF001A51),
+                                  )
+                                : null,
                           ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1F3265) : const Color(0xFFF5F7FF),
-                              border: isDark ? null : Border.all(color: const Color(0xFFE2E2E3)),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.message_outlined,
-                              color: isDark ? Colors.white : const Color(0xFF001A51),
-                              size: 20,
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  clientName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: isDark
+                                        ? const Color(0xFFE2E2E3)
+                                        : const Color(0xFF001A51),
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  formattedDate,
+                                  style: TextStyle(
+                                    color: isDark
+                                        ? const Color(0xFFE2E2E3)
+                                        : const Color(0xFF717182),
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 8),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: statusColor.withOpacity(isDark ? 1 : 0.2),
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          child: Text(
+                            _capitalize(status),
+                            style: TextStyle(
+                              color: isDark
+                                  ? const Color(0xFF000C2B)
+                                  : statusColor,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF1F3265)
+                                : const Color(0xFFF5F7FF),
+                            border: isDark
+                                ? null
+                                : Border.all(color: const Color(0xFFE2E2E3)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            Icons.message_outlined,
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF001A51),
+                            size: 20,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
 
-                  const SizedBox(height: 16),
-                  Divider(color: isDark ? const Color(0xFF1F3265) : const Color(0xFFF0F2F5)),
-                  const SizedBox(height: 16),
+                const SizedBox(height: 16),
+                Divider(
+                  color: isDark
+                      ? const Color(0xFF1F3265)
+                      : const Color(0xFFF0F2F5),
+                ),
+                const SizedBox(height: 16),
 
-                  _buildInfoRow('Invoice Number', invoiceNumber, context),
+                _buildInfoRow(
+                  'Invoice Number',
+                  booking.invoiceNumber ?? 'N/A',
+                  context,
+                ),
+                const SizedBox(height: 12),
+                _buildInfoRow('Service', serviceTitle, context),
+
+                // Expanded details
+                if (isExpanded) ...[
                   const SizedBox(height: 12),
-                  _buildInfoRow('Service', service, context),
-                  
-                  // Expanded details
-                  if (isExpanded) ...[
+                  _buildInfoRow(
+                    'Location',
+                    locationText.isNotEmpty ? locationText : 'N/A',
+                    context,
+                  ),
+                  const SizedBox(height: 12),
+                  _buildInfoRow(
+                    'Appointment Date',
+                    formattedDate.isNotEmpty ? formattedDate : 'N/A',
+                    context,
+                  ),
+                  if (formattedTime.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    _buildInfoRow('Location', '102/B, Gulshan, Dhaka', context),
+                    _buildInfoRow('Appointment Time', formattedTime, context),
+                  ],
+                  const SizedBox(height: 12),
+                  _buildInfoRow(
+                    'Payment',
+                    _capitalize(booking.paymentStatus ?? 'N/A'),
+                    context,
+                  ),
+                  if (booking.notes != null && booking.notes!.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    _buildInfoRow('Appointment Date', 'October 29, 2025', context),
-                    const SizedBox(height: 12),
-                    _buildInfoRow('Appointment Time', '11:00 AM', context),
-                    const SizedBox(height: 12),
-                    _buildInfoRow('Payment Method', 'Debit Card (Stripe)', context),
-                    const SizedBox(height: 12),
-                    _buildInfoRow('Transaction ID', '45GRE1290342', context),
-                    const SizedBox(height: 12),
-                    _buildInfoRow('Notes', 'No allergies mentioned', context),
-                    
-                    const SizedBox(height: 20),
-                    
-                    // Service breakdown table
+                    _buildInfoRow('Notes', booking.notes!, context),
+                  ],
+
+                  const SizedBox(height: 20),
+
+                  // Service breakdown table
+                  if (services.isNotEmpty)
                     Container(
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1F3265) : const Color(0xFFF5F7FF),
+                        color: isDark
+                            ? const Color(0xFF1F3265)
+                            : const Color(0xFFF5F7FF),
                         borderRadius: BorderRadius.circular(12),
-                        border: isDark ? null : Border.all(color: const Color(0xFFE2E2E3)),
+                        border: isDark
+                            ? null
+                            : Border.all(color: const Color(0xFFE2E2E3)),
                       ),
                       child: Column(
                         children: [
@@ -397,7 +489,9 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                                   child: Text(
                                     'Service',
                                     style: TextStyle(
-                                      color: isDark ? Colors.white : const Color(0xFF001A51),
+                                      color: isDark
+                                          ? Colors.white
+                                          : const Color(0xFF001A51),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -407,7 +501,9 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                                   child: Text(
                                     'Time',
                                     style: TextStyle(
-                                      color: isDark ? Colors.white : const Color(0xFF001A51),
+                                      color: isDark
+                                          ? Colors.white
+                                          : const Color(0xFF001A51),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -418,7 +514,9 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                                     'Price',
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
-                                      color: isDark ? Colors.white : const Color(0xFF001A51),
+                                      color: isDark
+                                          ? Colors.white
+                                          : const Color(0xFF001A51),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -427,13 +525,37 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                               ],
                             ),
                           ),
-                          Divider(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3), height: 1),
-                          _buildServiceRow('Haircut', '45m', '\$40', context),
-                          Divider(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3), height: 1),
-                          _buildServiceRow('Beard Trim', '20m', '\$20', context),
-                          Divider(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3), height: 1),
-                          _buildServiceRow('Haircoloring', '45m', '\$85', context),
-                          Divider(color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3), height: 1),
+                          Divider(
+                            color: isDark
+                                ? const Color(0xFF323446)
+                                : const Color(0xFFE2E2E3),
+                            height: 1,
+                          ),
+                          // Service rows from API
+                          ...services.map((svc) {
+                            final durationStr = svc.duration != null
+                                ? '${svc.duration}m'
+                                : 'N/A';
+                            final priceStr = svc.price != null
+                                ? '\$${svc.price}'
+                                : 'N/A';
+                            return Column(
+                              children: [
+                                _buildServiceRow(
+                                  svc.title ?? 'N/A',
+                                  durationStr,
+                                  priceStr,
+                                  context,
+                                ),
+                                Divider(
+                                  color: isDark
+                                      ? const Color(0xFF323446)
+                                      : const Color(0xFFE2E2E3),
+                                  height: 1,
+                                ),
+                              ],
+                            );
+                          }),
                           // Total
                           Container(
                             padding: const EdgeInsets.all(12),
@@ -444,7 +566,9 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                                   child: Text(
                                     'Amount Paid',
                                     style: TextStyle(
-                                      color: isDark ? Colors.white : const Color(0xFF001A51),
+                                      color: isDark
+                                          ? Colors.white
+                                          : const Color(0xFF001A51),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -453,10 +577,12 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                                 const Expanded(child: SizedBox()),
                                 Expanded(
                                   child: Text(
-                                    '\$145',
+                                    '\$$totalAmount',
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
-                                      color: isDark ? Colors.white : const Color(0xFFCCA76A),
+                                      color: isDark
+                                          ? Colors.white
+                                          : const Color(0xFFCCA76A),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -468,28 +594,195 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                         ],
                       ),
                     ),
-                  ],
-              
-              const SizedBox(height: 20),
-              
-              /// Buttons - Different based on status
-              if (isPastTab)
-                // Go back button for Past tab
+                ],
+
+                const SizedBox(height: 20),
+
+                /// Buttons - Different based on status
+                if (isPastTab)
+                  GestureDetector(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: const Color(0xFFCCA76A),
+                          width: 1,
+                        ),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: const Text(
+                        'Go back',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFFCCA76A),
+                          fontSize: 16,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  )
+                else if (showAcceptDecline)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.snackbar('Accept', 'Booking accepted');
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFCCA76A),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: const Text(
+                              'Accept',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.snackbar('Decline', 'Booking declined');
+                          },
+                          child: Builder(
+                            builder: (ctx) {
+                              final dark =
+                                  Theme.of(ctx).brightness == Brightness.dark;
+                              return Container(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.transparent,
+                                  border: Border.all(
+                                    color: dark
+                                        ? Colors.white
+                                        : const Color(0xFFE2E2E3),
+                                    width: 1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                                child: Text(
+                                  'Decline',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: dark
+                                        ? Colors.white
+                                        : const Color(0xFF717182),
+                                    fontSize: 16,
+                                    fontFamily: 'Urbanist',
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.snackbar(
+                              'Completed',
+                              'Booking marked as completed',
+                            );
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFCCA76A),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: const Text(
+                              'Completed',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.snackbar('Decline', 'Booking declined');
+                          },
+                          child: Builder(
+                            builder: (ctx) {
+                              final dark =
+                                  Theme.of(ctx).brightness == Brightness.dark;
+                              return Container(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: dark
+                                      ? Colors.transparent
+                                      : Colors.white,
+                                  border: Border.all(
+                                    color: dark
+                                        ? Colors.white
+                                        : const Color(0xFFE2E2E3),
+                                    width: 1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                                child: Text(
+                                  'Decline',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: dark
+                                        ? Colors.white
+                                        : const Color(0xFF717182),
+                                    fontSize: 16,
+                                    fontFamily: 'Urbanist',
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                const SizedBox(height: 20),
+
+                /// View Details Button
                 GestureDetector(
                   onTap: () {
-                    Get.back();
+                    controller.toggleCardExpansion(cardId);
                   },
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: const Color(0xFFCCA76A), width: 1),
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: const Text(
-                      'Go back',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
+                  child: Center(
+                    child: Text(
+                      isExpanded ? 'Hide Details' : 'View Details',
+                      style: const TextStyle(
                         color: Color(0xFFCCA76A),
                         fontSize: 16,
                         fontFamily: 'Urbanist',
@@ -497,152 +790,28 @@ final BookingInfoController controller = Get.put(BookingInfoController());
                       ),
                     ),
                   ),
-                )
-              else if (showAcceptDecline)
-                // Accept & Decline Buttons (for Pending)
-                Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Get.snackbar('Accept', 'Booking accepted');
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFCCA76A),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: const Text(
-                            'Accept',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Get.snackbar('Decline', 'Booking declined');
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            border: Border.all(color: isDark ? Colors.white : const Color(0xFFE2E2E3), width: 1),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Text(
-                            'Decline',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: isDark ? Colors.white : const Color(0xFF717182),
-                              fontSize: 16,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              else
-                // Completed & Decline Buttons (for Upcoming)
-                Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Get.snackbar('Completed', 'Booking marked as completed');
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFCCA76A),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: const Text(
-                            'Completed',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Get.snackbar('Decline', 'Booking declined');
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            border: Border.all(color: isDark ? Colors.white : const Color(0xFFE2E2E3), width: 1),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Text(
-                            'Decline',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: isDark ? Colors.white : const Color(0xFF717182),
-                              fontSize: 16,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
-              
-              const SizedBox(height: 20),
-              
-              /// View Details Button
-              GestureDetector(
-                onTap: () {
-                  controller.toggleCardExpansion(cardId);
-                },
-                child: Center(
-                  child: Text(
-                    isExpanded ? 'Hide Details' : 'View Details',
-                    style: const TextStyle(
-                      color: Color(0xFFCCA76A),
-                      fontSize: 16,
-                      fontFamily: 'Urbanist',
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-                ],
-              ),
-            );
-          }
-        );
-      },
-    );
+              ],
+            ),
+          );
+        },
+      );
+    });
   }
-  
-  /// Service row for the breakdown table
-  Widget _buildServiceRow(String service, String time, String price, BuildContext context) {
+
+  /// ===============================
+  /// Service Row
+  /// ===============================
+  Widget _buildServiceRow(
+    String service,
+    String time,
+    String price,
+    BuildContext context,
+  ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182);
+    final textColor = isDark
+        ? const Color(0xFFE2E2E3)
+        : const Color(0xFF717182);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -652,29 +821,17 @@ final BookingInfoController controller = Get.put(BookingInfoController());
             flex: 2,
             child: Text(
               service,
-              style: TextStyle(
-                color: textColor,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: textColor, fontSize: 16),
             ),
           ),
           Expanded(
-            child: Text(
-              time,
-              style: TextStyle(
-                color: textColor,
-                fontSize: 16,
-              ),
-            ),
+            child: Text(time, style: TextStyle(color: textColor, fontSize: 16)),
           ),
           Expanded(
             child: Text(
               price,
               textAlign: TextAlign.right,
-              style: TextStyle(
-                color: textColor,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: textColor, fontSize: 16),
             ),
           ),
         ],
@@ -683,12 +840,14 @@ final BookingInfoController controller = Get.put(BookingInfoController());
   }
 
   /// ===============================
-  /// Info Row (FIXED)
+  /// Info Row
   /// ===============================
   Widget _buildInfoRow(String label, String value, BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final labelColor = isDark ? Colors.white : const Color(0xFF001A51);
-    final valueColor = isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182);
+    final valueColor = isDark
+        ? const Color(0xFFE2E2E3)
+        : const Color(0xFF717182);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -699,24 +858,18 @@ final BookingInfoController controller = Get.put(BookingInfoController());
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
+              Flexible(
                 child: Text(
                   label,
                   style: TextStyle(
                     color: labelColor,
-                    fontSize: 16,
+                    fontSize: 14,
+                    fontFamily: 'Urbanist',
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
-              const SizedBox(width: 4),
-              Text(
-                ':',
-                style: TextStyle(
-                  color: labelColor,
-                  fontSize: 16,
-                ),
-              ),
+              Text(' :', style: TextStyle(color: labelColor, fontSize: 14)),
             ],
           ),
         ),
@@ -726,11 +879,19 @@ final BookingInfoController controller = Get.put(BookingInfoController());
             value,
             style: TextStyle(
               color: valueColor,
-              fontSize: 16,
+              fontSize: 14,
+              fontFamily: 'Urbanist',
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),
       ],
     );
+  }
+
+  /// Capitalize first letter
+  String _capitalize(String text) {
+    if (text.isEmpty) return text;
+    return text[0].toUpperCase() + text.substring(1).toLowerCase();
   }
 }

@@ -1,9 +1,28 @@
+import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
 import 'package:get/get.dart';
-
 
 class BookingInfoController extends GetxController {
   final selectedTab = 0.obs;
   final expandedCards = <String>[].obs;
+
+  /// HomeScreenController থেকে dashboardData নেওয়া হচ্ছে
+  final HomeScreenController _homeController = Get.find<HomeScreenController>();
+
+  DashboardModel? get dashboardData => _homeController.dashboardData.value;
+  bool get isLoading => _homeController.isLoading.value;
+
+  /// Pending bookings list
+  List<Booking> get pendingBookings =>
+      dashboardData?.data?.bookings?.pending?.data ?? [];
+
+  /// Upcoming bookings list
+  List<Booking> get upcomingBookings =>
+      dashboardData?.data?.bookings?.upcoming?.data ?? [];
+
+  /// Past bookings list
+  List<Booking> get pastBookings =>
+      dashboardData?.data?.bookings?.past?.data ?? [];
 
   void changeTab(int index) {
     selectedTab.value = index;

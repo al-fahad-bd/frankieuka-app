@@ -55,7 +55,12 @@ class UserCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20.r),
               image: DecorationImage(
-                image: AssetImage(avatarUrl),
+                image:
+                    (avatarUrl.isNotEmpty &&
+                        (avatarUrl.startsWith('http') ||
+                            avatarUrl.startsWith('https')))
+                    ? NetworkImage(avatarUrl) as ImageProvider
+                    : const AssetImage('assets/images/broken.png'),
                 fit: BoxFit.cover,
               ),
             ),
@@ -77,7 +82,9 @@ class UserCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: isDark ? Colors.white : const Color(0xFF001F54),
+                          color: isDark
+                              ? Colors.white
+                              : const Color(0xFF001F54),
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -96,16 +103,23 @@ class UserCard extends StatelessWidget {
                 // Profession
                 Row(
                   children: [
-                    Icon(Icons.work_outline,
-                        color: const Color(0xFF00B2AE), size: 16.r),
+                    Icon(
+                      Icons.work_outline,
+                      color: const Color(0xFF00B2AE),
+                      size: 16.r,
+                    ),
                     SizedBox(width: 6.w),
-                    Text(
-                      'Profation : $profession',
-                      style: TextStyle(
-                        color: isDark
-                            ? Colors.white.withOpacity(0.8)
-                            : const Color(0xFF001F54).withOpacity(0.8),
-                        fontSize: 12.sp,
+                    Expanded(
+                      child: Text(
+                        'Profation : $profession',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: isDark
+                              ? Colors.white.withOpacity(0.8)
+                              : const Color(0xFF001F54).withOpacity(0.8),
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ),
                   ],
@@ -114,7 +128,11 @@ class UserCard extends StatelessWidget {
                 // Rating
                 Row(
                   children: [
-                    Icon(Icons.star, color: const Color(0xFFFCD34D), size: 16.r),
+                    Icon(
+                      Icons.star,
+                      color: const Color(0xFFFCD34D),
+                      size: 16.r,
+                    ),
                     SizedBox(width: 6.w),
                     Text(
                       'Rating : $rating',

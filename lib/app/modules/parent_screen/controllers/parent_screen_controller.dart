@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/Professionals/setting/views/setting_view.dart';
 import 'package:frankieuka/core/constants/app_icons.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get/get.dart';
 
 // CLIENT SCREENS
@@ -13,14 +14,11 @@ import '../../client/profile/views/profile_view.dart';
 import '../../Professionals/homeScreen/views/home_screen_view.dart';
 import '../../Professionals/bookingInfo/views/booking_info_view.dart';
 import '../../Professionals/earningScreen/views/earning_screen_view.dart';
-import '../../Professionals/ProfilePro/views/profile_pro_view.dart';
 
 class ParentScreenController extends GetxController {
-  final ApiService _apiService = ApiService();
-  
   /// bottom nav bar controller
   final RxInt selectedIndex = 0.obs;
-  final RxString userRole = 'CLIENT'.obs;
+  final RxString userRole = 'LOADING'.obs;
 
   // CLIENT Navigation Icons
   final List<Map<String, dynamic>> _clientNavIcons = const [
@@ -47,7 +45,7 @@ class ParentScreenController extends GetxController {
     const HomeView(),
     const BookingInvoiceView(),
     NearByView(),
-    ProfileView()
+    ProfileView(),
   ];
 
   // PROFESSIONAL SCREENS
@@ -55,14 +53,17 @@ class ParentScreenController extends GetxController {
     const HomeScreenView(),
     BookingInfoView(),
     EarningScreenView(),
-    ProfileProView()
+    // ProfileProView(),
+    SettingView(),
   ];
 
-  List<Map<String, dynamic>> get navIcons =>
-      userRole.value == 'CLIENT' ? _clientNavIcons : _profNavIcons;
+  List<Map<String, dynamic>> get navIcons => userRole.value == 'CLIENT'
+      ? _clientNavIcons
+      : (userRole.value == 'LOADING' ? [] : _profNavIcons);
 
-  List<Widget> get screens =>
-      userRole.value == 'CLIENT' ? _clientScreens : _profScreens;
+  List<Widget> get screens => userRole.value == 'CLIENT'
+      ? _clientScreens
+      : (userRole.value == 'LOADING' ? [] : _profScreens);
 
   @override
   void onInit() {
@@ -71,12 +72,14 @@ class ParentScreenController extends GetxController {
   }
 
   Future<void> _detectRole() async {
-    final token = await _apiService.getValidToken();
+    final token = await SharedPreferencesHelper.getValidToken();
     if (token != null) {
-      final role = _apiService.decodeTokenRole(token);
+      final role = SharedPreferencesHelper.decodeTokenRole(token);
       if (role != null) {
         userRole.value = role.toUpperCase();
-        debugPrint('👤 ParentScreenController - Detected Role: ${userRole.value}');
+        debugPrint(
+          '👤 ParentScreenController - Detected Role: ${userRole.value}',
+        );
       }
     }
     debugPrint('📱 ParentScreenController initialized');

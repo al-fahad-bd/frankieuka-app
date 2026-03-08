@@ -1,14 +1,13 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/professional/upload_certificate_portfolio_view.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import '../../../../core/constants/api_fields.dart';
 
 class WorkingTimeDaysController extends GetxController {
-  final ApiService _apiService = ApiService();
+  final NetworkCaller _networkCaller = NetworkCaller();
   final isLoading = false.obs;
 
   // Observable list of selected days
@@ -16,7 +15,7 @@ class WorkingTimeDaysController extends GetxController {
 
   // Observable for start and end time
   var startTime = '10:00 am'.obs;
-  var endTime   = '11:00 pm'.obs;
+  var endTime = '11:00 pm'.obs;
 
   final List<String> daysOfWeek = [
     'Monday',
@@ -31,7 +30,7 @@ class WorkingTimeDaysController extends GetxController {
   // Generate time options
   List<String> generatePmTimeOptions() {
     List<String> times = [];
-    
+
     // AM
     for (int hour = 1; hour <= 12; hour++) {
       times.add('${hour.toString().padLeft(2, '0')}:00 am');
@@ -69,8 +68,11 @@ class WorkingTimeDaysController extends GetxController {
 
   Future<void> submitWorkingDays() async {
     if (selectedDays.isEmpty) {
-      Get.snackbar('Selection Required', 'Please select at least one working day',
-          colorText: AppColors.white);
+      Get.snackbar(
+        'Selection Required',
+        'Please select at least one working day',
+        colorText: AppColors.white,
+      );
       return;
     }
 
@@ -82,25 +84,44 @@ class WorkingTimeDaysController extends GetxController {
         ApiFields.endTime: endTime.value.toUpperCase(),
       };
 
-      print("\n\n===== WORKING DAYS UPDATE REQUEST =====\n${jsonEncode(requestBody)}");
-
-      final response = await _apiService.put<Map<String, dynamic>>(
-        path: Urls.updateProfile,
-        data: requestBody,
+      print(
+        "\n\n===== WORKING DAYS UPDATE REQUEST =====\n${jsonEncode(requestBody)}",
       );
 
-      print("\n\n===== WORKING DAYS UPDATE RESPONSE =====\n${jsonEncode(response)}");
+      final response = await _networkCaller.putRequest(
+        url: '${Urls.baseUrl}${Urls.updateProfile}',
+        body: requestBody,
+      );
 
-      if (response?['success'] == true) {
-        Get.to(() => const UploadCertificatePortfolioView());
+      print(
+        "\n\n===== WORKING DAYS UPDATE RESPONSE =====\n${jsonEncode(response.responseData)}",
+      );
+
+      if (response.isSuccess && response.responseData != null) {
+        final responseData = response.responseData!;
+        if (responseData['success'] == true) {
+          Get.to(() => const UploadCertificatePortfolioView());
+        } else {
+          Get.snackbar(
+            'Error',
+            responseData['message'] ?? 'Failed to update working days',
+            colorText: AppColors.white,
+          );
+        }
       } else {
-        Get.snackbar('Error', response?['message'] ?? 'Failed to update working days',
-            colorText: AppColors.white);
+        Get.snackbar(
+          'Error',
+          response.errorMessage,
+          colorText: AppColors.white,
+        );
       }
     } catch (e) {
       print('Unexpected error: $e');
-      Get.snackbar('Error', 'Something went wrong. Please try again later',
-          colorText: AppColors.white);
+      Get.snackbar(
+        'Error',
+        'Something went wrong. Please try again later',
+        colorText: AppColors.white,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -110,8 +131,12 @@ class WorkingTimeDaysController extends GetxController {
   void onInit() {
     super.onInit();
     // Initialize with Monday to Friday selected
-    selectedDays.addAll(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
+    selectedDays.addAll([
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+    ]);
   }
 }
-
-

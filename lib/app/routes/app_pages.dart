@@ -1,5 +1,3 @@
-// ignore_for_file: constant_identifier_names
-
 import 'package:get/get.dart';
 
 import '../modules/ChatWithProf/bindings/chat_with_prof_binding.dart';
@@ -12,10 +10,16 @@ import '../modules/Professionals/earningScreen/bindings/earning_screen_binding.d
 import '../modules/Professionals/earningScreen/views/earning_screen_view.dart';
 import '../modules/Professionals/homeScreen/bindings/home_screen_binding.dart';
 import '../modules/Professionals/homeScreen/views/home_screen_view.dart';
+import '../modules/Professionals/service/bindings/service_binding.dart';
+import '../modules/Professionals/service/views/service_view.dart';
+import '../modules/Professionals/setting/bindings/setting_binding.dart';
+import '../modules/Professionals/setting/views/setting_view.dart';
 import '../modules/Professionals/settingpro/bindings/settingpro_binding.dart';
 import '../modules/Professionals/settingpro/views/settingpro_view.dart';
 import '../modules/add_payment_method/bindings/add_payment_method_binding.dart';
 import '../modules/add_payment_method/views/add_payment_method_view.dart';
+import '../modules/auth/change_password/bindings/change_password_binding.dart';
+import '../modules/auth/change_password/views/change_password_view.dart';
 import '../modules/auth/forgot_password/bindings/forgot_password_binding.dart';
 import '../modules/auth/forgot_password/views/forgot_password_view.dart';
 import '../modules/auth/sign_in/bindings/sign_in_binding.dart';
@@ -39,8 +43,10 @@ import '../modules/client/payment/bindings/payment_binding.dart';
 import '../modules/client/payment/views/peyment_view.dart';
 import '../modules/client/profile/bindings/profile_binding.dart';
 import '../modules/client/profile/views/edit_profile.dart';
-import '../modules/client/profile/views/friend_list.dart';
+import '../modules/favourite_list/views/friend_list.dart';
 import '../modules/client/profile/views/profile_view.dart';
+import '../modules/client/see_all_views/bindings/see_all_views_binding.dart';
+import '../modules/client/see_all_views/views/see_all_views_view.dart';
 import '../modules/enable_location/bindings/enable_location_binding.dart';
 import '../modules/enable_location/views/enable_location_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
@@ -49,12 +55,12 @@ import '../modules/onboarding/bindings/onboarding_binding.dart';
 import '../modules/onboarding/views/onboarding_view.dart';
 import '../modules/parent_screen/bindings/parent_screen_binding.dart';
 import '../modules/parent_screen/views/parent_screen_view.dart';
-import '../modules/Professionals/service/bindings/service_binding.dart';
-import '../modules/Professionals/service/views/service_view.dart';
 import '../modules/profile_setup/bindings/profile_setup_binding.dart';
 import '../modules/profile_setup/views/profile_setup_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
+
+// ignore_for_file: constant_identifier_names
 
 part 'app_routes.dart';
 
@@ -96,7 +102,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PROFILE_SETUP,
-      page: () =>  ProfileSetupView(),
+      page: () => ProfileSetupView(),
       binding: ProfileSetupBinding(),
     ),
     GetPage(
@@ -126,7 +132,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PROFILE,
-      page: () =>  ProfileView(),
+      page: () => ProfileView(),
       binding: ProfileBinding(),
     ),
     GetPage(
@@ -136,7 +142,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.FRIEND_LIST,
-      page: () => const FriendList(),
+      page: () => FriendList(),
       binding: ProfileBinding(),
     ),
     GetPage(
@@ -183,7 +189,6 @@ class AppPages {
       name: _Paths.SERVICE,
       page: () => const ServiceView(),
       binding: ServiceBinding(),
-      
     ),
     GetPage(
       name: _Paths.HOME_SCREEN,
@@ -207,8 +212,23 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.SETTINGPRO,
-      page: () =>SettingproView(),
+      page: () => SettingproView(),
       binding: SettingproBinding(),
+    ),
+    GetPage(
+      name: _Paths.SETTING,
+      page: () => const SettingView(),
+      binding: SettingBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHANGE_PASSWORD,
+      page: () => const ChangePasswordView(),
+      binding: ChangePasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.SEE_ALL_VIEWS,
+      page: () => const SeeAllViewsView(),
+      binding: SeeAllViewsBinding(),
     ),
   ];
 }

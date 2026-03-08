@@ -1,16 +1,16 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'dart:developer';
 import 'package:frankieuka/app/modules/profile_setup/controllers/profile_setup_controller.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/professional/working_time_days_view.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:frankieuka/core/constants/app_icons.dart';
 import 'package:frankieuka/core/constants/api_fields.dart';
 
 class ExpertiseController extends GetxController {
-  final ApiService _apiService = ApiService();
+  final NetworkCaller _networkCaller = NetworkCaller();
   final isLoading = false.obs;
 
   final RxInt selectedIndex = 0.obs;
@@ -31,52 +31,80 @@ class ExpertiseController extends GetxController {
 
   Future<void> submitExpertise() async {
     if (selectedIndexes.isEmpty) {
-      Get.snackbar('Selection Required', 'Please select at least one expertise',
-          colorText: AppColors.white);
+      Get.snackbar(
+        'Selection Required',
+        'Please select at least one expertise',
+        colorText: AppColors.white,
+      );
       return;
     }
 
     isLoading.value = true;
     try {
       final setupController = Get.find<ProfileSetupController>();
-      
+
       final List<String> specializations = selectedIndexes
-          .map((index) => expertiseMapping[expertiseItems[index].title] ?? expertiseItems[index].title.toUpperCase())
+          .map(
+            (index) =>
+                expertiseMapping[expertiseItems[index].title] ??
+                expertiseItems[index].title.toUpperCase(),
+          )
           .toList();
 
       final Map<String, dynamic> requestBody = {
         ApiFields.specialization: specializations,
-        ApiFields.startTime: setupController.startTimeController.text.trim().isEmpty 
-            ? "10:00 AM" 
+        ApiFields.startTime:
+            setupController.startTimeController.text.trim().isEmpty
+            ? "10:00 AM"
             : setupController.startTimeController.text,
-        ApiFields.endTime: setupController.endTimeController.text.trim().isEmpty 
-            ? "11:00 PM" 
+        ApiFields.endTime: setupController.endTimeController.text.trim().isEmpty
+            ? "11:00 PM"
             : setupController.endTimeController.text,
       };
 
-      print("\n\n===== EXPERTISE UPDATE REQUEST =====\n${jsonEncode(requestBody)}");
-
-      final response = await _apiService.put<Map<String, dynamic>>(
-        path: Urls.updateProfile,
-        data: requestBody,
+      log(
+        "\n\n===== EXPERTISE UPDATE REQUEST =====\n${jsonEncode(requestBody)}",
       );
 
-      print("\n\n===== EXPERTISE UPDATE RESPONSE =====\n${jsonEncode(response)}");
+      final response = await _networkCaller.putRequest(
+        url: '${Urls.baseUrl}${Urls.updateProfile}',
+        body: requestBody,
+      );
 
-      if (response?['success'] == true) {
-        Get.to(() => WorkingTimeDaysView());
+      log(
+        "\n\n===== EXPERTISE UPDATE RESPONSE =====\n${jsonEncode(response.responseData)}",
+      );
+
+      if (response.isSuccess && response.responseData != null) {
+        final responseData = response.responseData!;
+        if (responseData['success'] == true) {
+          Get.to(() => WorkingTimeDaysView());
+        } else {
+          Get.snackbar(
+            'Error',
+            responseData['message'] ?? 'Failed to update expertise',
+            colorText: AppColors.white,
+          );
+        }
       } else {
-        Get.snackbar('Error', response?['message'] ?? 'Failed to update expertise',
-            colorText: AppColors.white);
+        Get.snackbar(
+          'Error',
+          response.errorMessage,
+          colorText: AppColors.white,
+        );
       }
     } catch (e) {
-      print('Unexpected error: $e');
-      Get.snackbar('Error', 'Something went wrong. Please try again later',
-          colorText: AppColors.white);
+      log('Unexpected error: $e');
+      Get.snackbar(
+        'Error',
+        'Something went wrong. Please try again later',
+        colorText: AppColors.white,
+      );
     } finally {
       isLoading.value = false;
     }
   }
+
   void toggleSelectedIndex(int index) {
     if (selectedIndexes.contains(index)) {
       selectedIndexes.remove(index);
@@ -85,13 +113,17 @@ class ExpertiseController extends GetxController {
     }
   }
 
-  void changeSelectedIndex(int index){
+  void changeSelectedIndex(int index) {
     selectedIndex.value = index;
   }
 
   final List<ExpertiseItem> expertiseItems = [
-    ExpertiseItem(title: 'Barbers', icon:AppIcons.hairCut, isSelected: false),
-    ExpertiseItem(title: 'Hairstylists', icon: AppIcons.hairStyle, isSelected: false),
+    ExpertiseItem(title: 'Barbers', icon: AppIcons.hairCut, isSelected: false),
+    ExpertiseItem(
+      title: 'Hairstylists',
+      icon: AppIcons.hairStyle,
+      isSelected: false,
+    ),
     ExpertiseItem(
       title: 'Nail Technicians',
       icon: AppIcons.nail,
@@ -99,16 +131,20 @@ class ExpertiseController extends GetxController {
     ),
     ExpertiseItem(
       title: 'Eyelash Specialists',
-      icon:  AppIcons.eyeLash,
+      icon: AppIcons.eyeLash,
       isSelected: false,
     ),
-    ExpertiseItem(title: 'Tattoo Artist', icon:  AppIcons.tattoo, isSelected: false),
-    ExpertiseItem(title: 'Massage Experts', icon:  AppIcons.massageExpert, isSelected: false),
     ExpertiseItem(
-      title: 'Skincare',
-      icon:  AppIcons.skin,
+      title: 'Tattoo Artist',
+      icon: AppIcons.tattoo,
       isSelected: false,
     ),
+    ExpertiseItem(
+      title: 'Massage Experts',
+      icon: AppIcons.massageExpert,
+      isSelected: false,
+    ),
+    ExpertiseItem(title: 'Skincare', icon: AppIcons.skin, isSelected: false),
     ExpertiseItem(
       title: 'Therapists',
       icon: AppIcons.therapist,

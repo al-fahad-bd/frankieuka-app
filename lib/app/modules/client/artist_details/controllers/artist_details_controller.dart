@@ -1,36 +1,31 @@
-import 'package:flutter/material.dart';
-import 'package:frankieuka/app/data/models/home/professional_model.dart';
-import 'package:frankieuka/app/data/models/service/service_model.dart';
-import 'package:frankieuka/core/services/api_services/api_exception.dart';
-import 'package:frankieuka/core/services/api_services/api_service.dart';
+import 'dart:developer';
+
+import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
+import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class ArtistDetailsController extends GetxController {
-  //Implement ArtistDetailsController
+  final NetworkCaller _networkCaller = NetworkCaller();
 
-  final ApiService _apiService = ApiService();
-
-  /// Professional data
-  final Rx<ProfessionalModel?> professional = Rx<ProfessionalModel?>(null);
-  final RxList<ServiceModel> services = <ServiceModel>[].obs;
+  /// Professional data (from ClientServiceModel -> Data)
+  final Rxn<Data> professional = Rxn<Data>();
   final RxBool isLoading = true.obs;
   final RxString errorMessage = ''.obs;
-  
+
   /// Professional ID from arguments
   String? professionalId;
 
   @override
   void onInit() {
     super.onInit();
-    
-    // Get professional ID from arguments
     final args = Get.arguments as Map<String, dynamic>?;
     professionalId = args?['professionalId'];
-    
-    debugPrint('🎨 ArtistDetailsController initialized');
-    debugPrint('👤 Professional ID: $professionalId');
-    
+
+    log('🎨 ArtistDetailsController initialized');
+    log('👤 Professional ID: $professionalId');
+
     if (professionalId != null) {
       fetchProfessionalDetails();
     } else {
@@ -39,70 +34,109 @@ class ArtistDetailsController extends GetxController {
     }
   }
 
-  /// Fetch professional details and services
+  /// Fetch professional details from API
   Future<void> fetchProfessionalDetails() async {
     try {
       isLoading.value = true;
       errorMessage.value = '';
 
-      debugPrint('📡 Fetching professional details for ID: $professionalId');
+      log('📡 Fetching professional details for ID: $professionalId');
 
-      final response = await _apiService.get<Map<String, dynamic>>(
-        '/professionals/$professionalId',
+      final response = await _networkCaller.getRequest(
+        url: '${Urls.baseUrl}/professionals/$professionalId',
       );
 
-      debugPrint('✅ Professional Details API Response received');
-      debugPrint('📊 Response success: ${response?['success']}');
+      log('📊 Response success: ${response.isSuccess}');
 
-      if (response != null && response['success'] == true) {
-        final data = response['data'];
-        
-        // Parse professional data
-        professional.value = ProfessionalModel.fromJson(data);
-        debugPrint('✅ Professional: ${professional.value?.name}');
-        
-        // Parse services
-        if (data['services'] != null && data['services'] is List) {
-          final List<dynamic> servicesData = data['services'];
-          services.value = servicesData
-              .map((json) => ServiceModel.fromJson(json))
-              .toList();
-          
-          debugPrint('✅ Loaded ${services.length} services');
-          
-          // Log first service for debugging
-          if (services.isNotEmpty) {
-            final first = services.first;
-            debugPrint('📦 First service: ${first.title}');
-            debugPrint('   - Duration: ${first.durationInMinutes} min');
-            debugPrint('   - Price: \$${first.price}');
-          }
-        } else {
-          services.value = [];
-          debugPrint('⚠️ No services found');
-        }
+      if (response.isSuccess && response.responseData != null) {
+        // API response: { "data": { "profile": { ... } } }
+        final rawData = response.responseData!['data']['profile'];
+        professional.value = Data.fromJson(rawData);
+        log('✅ Professional: ${professional.value?.user?.name}');
+        log('✅ Services: ${professional.value?.services?.length}');
+        log('✅ Media: ${professional.value?.media?.length}');
       } else {
-        errorMessage.value = response?['message'] ?? 'Failed to load professional details';
-        debugPrint('❌ API Error: ${errorMessage.value}');
+        errorMessage.value = response.errorMessage;
+        log('❌ API Error: ${errorMessage.value}');
       }
-    } on ApiException catch (e) {
-      errorMessage.value = e.message;
-      debugPrint('❌ API Exception: ${e.message}');
     } catch (e, stackTrace) {
       errorMessage.value = 'An unexpected error occurred';
-      debugPrint('❌ Unexpected Error: $e');
-      debugPrint('Stack trace: $stackTrace');
+      log('❌ Unexpected Error: $e');
+      log('Stack trace: $stackTrace');
     } finally {
       isLoading.value = false;
     }
   }
 
-  /// Refresh professional details
+  /// Refresh
   Future<void> refreshProfessionalDetails() async {
     await fetchProfessionalDetails();
   }
 
-  /// artis details tab bar controller
+  // ── Convenience getters ──────────────────────────────────────────────────
+
+  /// Artist's display name
+  String get artistName => professional.value?.user?.name ?? 'Unknown Artist';
+
+  /// Artist's profile image URL
+  String? get artistProfileImage => professional.value?.user?.profileImage;
+
+  /// Formatted specialization string
+  String get formattedSpecialization {
+    final specs = professional.value?.specialization ?? [];
+    if (specs.isEmpty) return 'No specialization';
+    return specs
+        .take(2)
+        .map((s) {
+          return s
+              .split('_')
+              .map((w) {
+                if (w.isEmpty) return w;
+                return w[0].toUpperCase() + w.substring(1).toLowerCase();
+              })
+              .join(' ');
+        })
+        .join(', ');
+  }
+
+  /// Rating as double
+  double get artistRating => (professional.value?.rating ?? 0).toDouble();
+
+  /// Total reviews count
+  int get totalReviews => professional.value?.totalReviews ?? 0;
+
+  /// Bio text
+  String get bio => professional.value?.bio ?? 'No bio available.';
+
+  /// Experience string
+  String get experienceText {
+    final exp = professional.value?.experience;
+    if (exp == null) return 'N/A';
+    return '$exp+ Years';
+  }
+
+  /// Working hours string
+  String get workingHours {
+    final start = professional.value?.startTime;
+    final end = professional.value?.endTime;
+    if (start == null && end == null) return 'N/A';
+    return '${start ?? '?'} – ${end ?? '?'}';
+  }
+
+  /// Working days formatted
+  String get workingDaysText {
+    final days = professional.value?.workingDays ?? [];
+    if (days.isEmpty) return 'N/A';
+    return days.map((d) => d.substring(0, 3)).join(', ');
+  }
+
+  /// Services list
+  List<Services> get services => professional.value?.services ?? [];
+
+  /// Media/portfolio list
+  List<Media> get mediaList => professional.value?.media ?? [];
+
+  // ── Tab bar ──────────────────────────────────────────────────────────────
   RxInt selectedTabIndex = 0.obs;
 
   final List<String> tabs = [
@@ -117,17 +151,15 @@ class ArtistDetailsController extends GetxController {
     selectedTabIndex.value = index;
   }
 
-
-  /// service controller
+  // ── Service selection ────────────────────────────────────────────────────
   final RxBool isServiceSelected = false.obs;
 
-
-  /// service at home controller
+  // ── Service-at-home type ─────────────────────────────────────────────────
   final selectedServiceType = ''.obs;
 
   void updateServiceType(String type) => selectedServiceType.value = type;
 
-  /// date and time controller
+  // ── Date & time picker ───────────────────────────────────────────────────
   Rx<DateTime?> selectedDate = Rx<DateTime?>(null);
   Rx<String?> selectedTime = Rx<String?>(null);
   Rx<DateTime> currentMonth = DateTime.now().obs;
@@ -147,13 +179,9 @@ class ArtistDetailsController extends GetxController {
     '09:00 pm',
   ]);
 
-  void selectDate(DateTime date) {
-    selectedDate.value = date;
-  }
+  void selectDate(DateTime date) => selectedDate.value = date;
 
-  void selectTime(String time) {
-    selectedTime.value = time;
-  }
+  void selectTime(String time) => selectedTime.value = time;
 
   void changeMonth(int monthOffset) {
     currentMonth.value = DateTime(
@@ -167,8 +195,5 @@ class ArtistDetailsController extends GetxController {
     return DateFormat('dd/MM/yy').format(selectedDate.value!);
   }
 
-  String getFormattedTime() {
-    return selectedTime.value ?? '11:00 pm';
-  }
-
+  String getFormattedTime() => selectedTime.value ?? '11:00 pm';
 }

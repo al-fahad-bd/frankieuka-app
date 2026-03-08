@@ -16,44 +16,58 @@ class NearByView extends GetView<NearByController> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar:  AppBar(
+      appBar: AppBar(
         toolbarHeight: 70.h,
-        backgroundColor:  isDark ? AppColors.surfaceColor : Colors.white,
+        backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Your location',style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            Text(
+              'Your location',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w400,
-                color: isDark ? AppColors.inputTextColor : const Color(0xFF717182)
-            ),),
-            SizedBox(height: 6.h,),
-            Row(
-              spacing: 6.w,
-              children: [
-                Image.asset(AppIcons.locationFilled,width: 20.w,height: 20.h, color: const Color(0xFFCCA76A),),
-                Text('San Fransisco',style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : const Color(0xFF001A51)
-                ) ,)
-              ],
-            )
+                color: isDark
+                    ? AppColors.inputTextColor
+                    : const Color(0xFF717182),
+              ),
+            ),
+            SizedBox(height: 6.h),
+            Obx(() {
+              return Row(
+                spacing: 6.w,
+                children: [
+                  Image.asset(
+                    AppIcons.locationFilled,
+                    width: 20.w,
+                    height: 20.h,
+                    color: const Color(0xFFCCA76A),
+                  ),
+                  Expanded(
+                    child: Text(
+                      controller.homeController.currentLocation.value,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white : const Color(0xFF001A51),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              );
+            }),
           ],
         ),
         actions: [
           Utils.gradientCircularIcon(
             iconPath: AppIcons.notification,
-            onTap: (){},
+            onTap: () {},
             iconColor: isDark ? Colors.white : const Color(0xFF001A51),
-            gradientColors: isDark ? null : [const Color(0xFFF0F2F5), const Color(0xFFF0F2F5)],
+            gradientColors: isDark
+                ? null
+                : [const Color(0xFFF0F2F5), const Color(0xFFF0F2F5)],
           ),
-          SizedBox(width: 8.w,),
-          Utils.gradientCircularIcon(
-            iconPath: AppIcons.filter,
-            onTap: (){},
-            iconColor: isDark ? Colors.white : const Color(0xFF001A51),
-            gradientColors: isDark ? null : [const Color(0xFFF0F2F5), const Color(0xFFF0F2F5)],
-          ),
-          SizedBox(width: 20.w,)
+          SizedBox(width: 8.w),
         ],
       ),
       body: Column(
@@ -61,9 +75,47 @@ class NearByView extends GetView<NearByController> {
           AppBar(
             toolbarHeight: 70.h,
             backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
-            title: CustomSearchBar(),
+            title: CustomSearchBar(
+              controller: controller.searchController,
+              onSubmitted: (query) => controller.searchLocation(query),
+            ),
           ),
-          Expanded(child: MapSection())
+          Expanded(
+            child: Stack(
+              children: [
+                Obx(
+                  () =>
+                      MapSection(initialCenter: controller.userPosition.value),
+                ),
+                Positioned(
+                  bottom: 20.h,
+                  right: 30.w,
+                  child: GestureDetector(
+                    onTap: () => controller.moveToCurrentLocation(),
+                    child: Container(
+                      padding: EdgeInsets.all(12.r),
+                      decoration: BoxDecoration(
+                        color: isDark ? AppColors.surfaceColor : Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.my_location,
+                        color: const Color(0xFFCCA76A),
+                        size: 24.r,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
       // body: Stack(

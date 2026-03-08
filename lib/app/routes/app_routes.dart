@@ -34,6 +34,9 @@ abstract class Routes {
   static const EARNING_SCREEN = _Paths.EARNING_SCREEN;
   static const PROFILE_PRO = _Paths.PROFILE_PRO;
   static const SETTINGPRO = _Paths.SETTINGPRO;
+  static const SETTING = _Paths.SETTING;
+  static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
+  static const SEE_ALL_VIEWS = _Paths.SEE_ALL_VIEWS;
 }
 
 abstract class _Paths {
@@ -67,5 +70,7 @@ abstract class _Paths {
   static const EARNING_SCREEN = '/earning-screen';
   static const PROFILE_PRO = '/profile-pro';
   static const SETTINGPRO = '/settingpro';
-
+  static const SETTING = '/setting';
+  static const CHANGE_PASSWORD = '/change-password';
+  static const SEE_ALL_VIEWS = '/see-all-views';
 }

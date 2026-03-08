@@ -33,11 +33,12 @@ class ServiceCard extends StatelessWidget {
       padding: EdgeInsets.only(bottom: 10.h),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surfaceColor.withAlpha(100),
+          // color: AppColors.surfaceColor.withAlpha(100),
+          color: Colors.white.withAlpha(20),
           border: Border.all(color: AppColors.surfaceColor),
           borderRadius: BorderRadius.circular(12.r),
         ),
-        padding: EdgeInsets.all(16.r),
+        padding: EdgeInsets.all(12.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -50,15 +51,20 @@ class ServiceCard extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(color: AppColors.white),
+                        // style: Theme.of(context).textTheme.titleMedium
+                        //     ?.copyWith(color: AppColors.white),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AppColors.black,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                      SizedBox(height: 4.h),
+                      SizedBox(height: 2.h),
                       Text(
                         description,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.appGrey,
-                          fontSize: 16.sp,
+                          fontSize: 14.sp,
                         ),
                       ),
                     ],
@@ -68,7 +74,7 @@ class ServiceCard extends StatelessWidget {
                   onPressed: onEdit,
                   icon: Icon(
                     Icons.edit_outlined,
-                    color: AppColors.white,
+                    color: AppColors.black,
                     size: 24.sp,
                   ),
                 ),
@@ -105,7 +111,7 @@ class ServiceCard extends StatelessWidget {
                       Text(
                         price,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.white,
+                          color: AppColors.black,
                           fontSize: 16.sp,
                         ),
                       ),
@@ -119,14 +125,14 @@ class ServiceCard extends StatelessWidget {
                       Text(
                         duration,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.white,
+                          color: AppColors.black,
                           fontSize: 16.sp,
                         ),
                       ),
                     ],
                   ),
 
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 4.h),
 
                   Text(
                     'Available At',
@@ -179,7 +185,7 @@ class ServiceCard extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 12.h),
+            SizedBox(height: 4.h),
 
             Obx(
               () => Row(
@@ -192,6 +198,7 @@ class ServiceCard extends StatelessWidget {
                           ? Color(0xFF00C950)
                           : AppColors.appGrey,
                       fontWeight: FontWeight.w500,
+                      fontSize: 16.sp,
                     ),
                   ),
                   Switch(

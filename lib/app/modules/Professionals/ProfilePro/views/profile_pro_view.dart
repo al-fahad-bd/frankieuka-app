@@ -5,296 +5,439 @@ import 'package:get/get.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../shared_widgets/hexagon_avator.dart';
-import '../controllers/profile_pro_controller.dart';
-
+import 'package:frankieuka/core/constants/api_fields.dart';
+import 'package:frankieuka/app/modules/Professionals/ProfilePro/controllers/profile_pro_controller.dart';
 
 class ProfileProView extends GetView<ProfileProController> {
-  ProfileProView({super.key});
-final controller = Get.put(ProfileProController());
+  const ProfileProView({super.key});
+  // Use the controller provided by the binding
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Row(
+        child: Obx(
+          () => Stack(
+            children: [
+              Column(
                 children: [
-                   Expanded(
-                    child: Text(
-                      'Profile',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: isDark ? const Color(0xFFCCA76A) : const Color(0xFF001A51),
-                        fontSize: 20,
-                        fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.50,
+                  // Header
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 16,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () => Get.back(),
+                                child: Icon(
+                                  Icons.arrow_back_ios,
+                                  color: isDark
+                                      ? const Color(0xFFCCA76A)
+                                      : const Color(0xFF001A51),
+                                  size: 28,
+                                ),
+                              ),
+                              Text(
+                                'Profile',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: isDark
+                                      ? const Color(0xFFCCA76A)
+                                      : const Color(0xFF001A51),
+                                  fontSize: 20,
+                                  fontFamily: 'Urbanist',
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.50,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        children: [
+                          // Profile Image
+                          Obx(() {
+                            final data = controller.myProfile.value?.data;
+                            return Column(
+                              children: [
+                                SizedBox(
+                                  height: 140,
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      // Hexagon Avatar
+                                      Center(
+                                        child: HexagonAvatar(
+                                          imageUrl:
+                                              data?.profileImage ??
+                                              'assets/images/profile.png',
+                                          isAsset: data?.profileImage == null,
+                                          borderColor: AppColors.primaryColor,
+                                          borderWidth: 2,
+                                          radius: 8,
+                                          innerPadding: 5,
+                                        ),
+                                      ),
+                                      // Plus Button
+                                      Positioned(
+                                        bottom: 3,
+                                        child: GestureDetector(
+                                          onTap: () => controller.pickImage(),
+                                          child: Container(
+                                            width: 34,
+                                            height: 34,
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFFCCA76A),
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            child: const Center(
+                                              child: Text(
+                                                '+',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 32,
+                                                  fontWeight: FontWeight.w500,
+                                                  height: 1,
+                                                  letterSpacing: -0.50,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // Verified Badge
+                                const SizedBox(height: 12),
+                                if (data?.isVerified ?? false)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isDark
+                                          ? const Color(0x1900C950)
+                                          : const Color(0xFFE7F9EE),
+                                      border: Border.all(
+                                        width: 1,
+                                        color: const Color(0xFF00C950),
+                                      ),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(
+                                          Icons.verified,
+                                          color: Color(0xFF00C950),
+                                          size: 20,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        const Text(
+                                          'Verified',
+                                          style: TextStyle(
+                                            color: Color(0xFF00C950),
+                                            fontSize: 14,
+                                            fontFamily: 'Urbanist',
+                                            fontWeight: FontWeight.w600,
+                                            letterSpacing: -0.50,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            );
+                          }),
+
+                          const SizedBox(height: 20),
+
+                          // Tab Selector
+                          Container(
+                            height: 40,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                width: 1,
+                                color: isDark
+                                    ? const Color(0xFFCCA76A)
+                                    : const Color(0xFFE2E2E3),
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Obx(
+                              () => Row(
+                                children: [
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () => controller.switchTab(0),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color:
+                                              controller.selectedTab.value == 0
+                                              ? const Color(0xFFCCA76A)
+                                              : Colors.transparent,
+                                          borderRadius: const BorderRadius.only(
+                                            topLeft: Radius.circular(7),
+                                            bottomLeft: Radius.circular(7),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            'Basic info',
+                                            style: TextStyle(
+                                              color:
+                                                  controller
+                                                          .selectedTab
+                                                          .value ==
+                                                      0
+                                                  ? Colors.white
+                                                  : (isDark
+                                                        ? Colors.white
+                                                        : const Color(
+                                                            0xFF001A51,
+                                                          )),
+                                              fontSize: 14,
+                                              fontFamily: 'Urbanist',
+                                              fontWeight: FontWeight.w600,
+                                              letterSpacing: -0.50,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () => controller.switchTab(1),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color:
+                                              controller.selectedTab.value == 1
+                                              ? const Color(0xFFCCA76A)
+                                              : Colors.transparent,
+                                          borderRadius: const BorderRadius.only(
+                                            topRight: Radius.circular(7),
+                                            bottomRight: Radius.circular(7),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            'Portfolio',
+                                            style: TextStyle(
+                                              color:
+                                                  controller
+                                                          .selectedTab
+                                                          .value ==
+                                                      1
+                                                  ? Colors.white
+                                                  : (isDark
+                                                        ? Colors.white
+                                                        : const Color(
+                                                            0xFF001A51,
+                                                          )),
+                                              fontSize: 14,
+                                              fontFamily: 'Urbanist',
+                                              fontWeight: FontWeight.w600,
+                                              letterSpacing: -0.50,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          // Content based on selected tab
+                          Obx(() {
+                            final data = controller.myProfile.value?.data;
+                            final profile = data?.professionalProfile;
+                            if (controller.selectedTab.value == 0) {
+                              // Basic Info Tab
+                              return Column(
+                                children: [
+                                  _buildProfileField(
+                                    'Name',
+                                    data?.name ?? 'No Name',
+                                    apiKey: ApiFields.name,
+                                  ),
+                                  _buildProfileField(
+                                    'Expertise',
+                                    profile?.specialization?.join(', ') ??
+                                        'No Specialization',
+                                    apiKey: ApiFields.specialization,
+                                  ),
+                                  _buildProfileField(
+                                    'Contact number',
+                                    data?.phone ?? 'No Phone',
+                                    apiKey: ApiFields.phone,
+                                  ),
+                                  _buildProfileField(
+                                    'Email',
+                                    data?.email ?? 'No Email',
+                                    apiKey: ApiFields.email,
+                                  ),
+                                  _buildProfileField(
+                                    'House address',
+                                    data?.location?.address ?? 'No Address',
+                                    apiKey: ApiFields.address,
+                                  ),
+                                  // _buildProfileField(
+                                  //   'Studio address',
+                                  //   profile?.bio ?? 'No Bio',
+                                  // ),
+                                  _buildProfileField(
+                                    'Gender',
+                                    data?.gender ?? 'No Gender',
+                                    apiKey: ApiFields.gender,
+                                  ),
+                                  _buildProfileField(
+                                    'Bio',
+                                    profile?.bio ?? 'No Bio',
+                                    apiKey: ApiFields.bio,
+                                  ),
+                                  _buildServiceLocationsField(),
+                                  _buildProfileField(
+                                    'Service start from',
+                                    '\$${profile?.earnings ?? 0}',
+                                  ),
+                                  const SizedBox(height: 20),
+                                  // Row(
+                                  //   mainAxisAlignment:
+                                  //       MainAxisAlignment.spaceBetween,
+                                  //   children: [
+                                  //     Text(
+                                  //       'App Theme',
+                                  //       style: TextStyle(
+                                  //         color: isDark
+                                  //             ? Colors.white
+                                  //             : const Color(0xFF001A51),
+                                  //         fontSize: 16,
+                                  //         fontFamily: 'Urbanist',
+                                  //         fontWeight: FontWeight.w600,
+                                  //         letterSpacing: -0.50,
+                                  //       ),
+                                  //     ),
+                                  //     Obx(
+                                  //       () => Container(
+                                  //         padding: const EdgeInsets.all(4),
+                                  //         decoration: BoxDecoration(
+                                  //           color: isDark
+                                  //               ? const Color(0xFF1F3265)
+                                  //               : const Color(0xFFF0F2F5),
+                                  //           borderRadius: BorderRadius.circular(
+                                  //             30,
+                                  //           ),
+                                  //           border: isDark
+                                  //               ? null
+                                  //               : Border.all(
+                                  //                   color: const Color(
+                                  //                     0xFFE2E2E3,
+                                  //                   ),
+                                  //                 ),
+                                  //         ),
+                                  //         child: Row(
+                                  //           children: [
+                                  //             _buildThemeOption(
+                                  //               'Light',
+                                  //               !controller.isDarkMode.value,
+                                  //               () => controller.toggleTheme(
+                                  //                 false,
+                                  //               ),
+                                  //               context,
+                                  //             ),
+                                  //             _buildThemeOption(
+                                  //               'Dark',
+                                  //               controller.isDarkMode.value,
+                                  //               () => controller.toggleTheme(
+                                  //                 true,
+                                  //               ),
+                                  //               context,
+                                  //             ),
+                                  //           ],
+                                  //         ),
+                                  //       ),
+                                  //     ),
+                                  //   ],
+                                  // ),
+                                  const SizedBox(height: 30),
+                                  // Logout Button
+                                  // GestureDetector(
+                                  //   onTap: () => controller.logout(),
+                                  //   child: Container(
+                                  //     width: double.infinity,
+                                  //     padding: const EdgeInsets.symmetric(
+                                  //       vertical: 16,
+                                  //     ),
+                                  //     decoration: BoxDecoration(
+                                  //       color: const Color(0xFFFD6C57),
+                                  //       borderRadius: BorderRadius.circular(12),
+                                  //     ),
+                                  //     child: const Text(
+                                  //       'Logout',
+                                  //       textAlign: TextAlign.center,
+                                  //       style: TextStyle(
+                                  //         color: Colors.white,
+                                  //         fontSize: 16,
+                                  //         fontWeight: FontWeight.w700,
+                                  //         letterSpacing: -0.50,
+                                  //       ),
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ],
+                              );
+                            } else {
+                              // Portfolio Tab
+                              return _buildPortfolioContent();
+                            }
+                          }),
+
+                          const SizedBox(height: 20),
+                        ],
                       ),
                     ),
                   ),
                 ],
               ),
-            ),
-
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                    // Profile Image
-                    SizedBox(
-                      height: 136,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          // Hexagon Avatar
-                          Center(
-                            child: HexagonAvatar(
-                              imageUrl: 'assets/images/profile.png',
-                              isAsset: true,
-                              borderColor: AppColors.primaryColor,
-                              borderWidth: 2,
-                              radius: 8,
-                              innerPadding: 8,
-                            ),
-                          ),
-                          // Plus Button
-                          Positioned(
-                            bottom: 3,
-                            child: Container(
-                              width: 34,
-                              height: 34,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFCCA76A),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  '+',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 32,
-                                    fontWeight: FontWeight.w500,
-                                    height: 1,
-                                    letterSpacing: -0.50,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Verified Badge
-                    const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0x1900C950) : const Color(0xFFE7F9EE),
-                        border: Border.all(
-                          width: 1,
-                          color: const Color(0xFF00C950),
-                        ),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.verified,
-                            color: Color(0xFF00C950),
-                            size: 20,
-                          ),
-                          const SizedBox(width: 4),
-                          const Text(
-                            'Verified',
-                            style: TextStyle(
-                              color: Color(0xFF00C950),
-                              fontSize: 14,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: -0.50,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // Tab Selector
-                    Container(
-                      height: 40,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 1,
-                          color: isDark ? const Color(0xFFCCA76A) : const Color(0xFFE2E2E3),
-                        ),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Obx(() => Row(
-                        children: [
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () => controller.switchTab(0),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: controller.selectedTab.value == 0
-                                      ? const Color(0xFFCCA76A)
-                                      : Colors.transparent,
-                                  borderRadius: const BorderRadius.only(
-                                    topLeft: Radius.circular(7),
-                                    bottomLeft: Radius.circular(7),
-                                  ),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    'Basic info',
-                                    style: TextStyle(
-                                      color: controller.selectedTab.value == 0
-                                          ? Colors.white
-                                          : (isDark ? Colors.white : const Color(0xFF001A51)),
-                                      fontSize: 14,
-                                      fontFamily: 'Urbanist',
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: -0.50,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () => controller.switchTab(1),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: controller.selectedTab.value == 1
-                                      ? const Color(0xFFCCA76A)
-                                      : Colors.transparent,
-                                  borderRadius: const BorderRadius.only(
-                                    topRight: Radius.circular(7),
-                                    bottomRight: Radius.circular(7),
-                                  ),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    'Portfolio',
-                                    style: TextStyle(
-                                      color: controller.selectedTab.value == 1
-                                          ? Colors.white
-                                          : (isDark ? Colors.white : const Color(0xFF001A51)),
-                                      fontSize: 14,
-                                      fontFamily: 'Urbanist',
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: -0.50,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      )),
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    // Content based on selected tab
-                    Obx(() {
-                      if (controller.selectedTab.value == 0) {
-                        // Basic Info Tab
-                        return Column(
-                          children: [
-                            _buildProfileField('Name', 'Jessica Martinez'),
-                            _buildProfileField('Expertise', 'Eyelash Specialists'),
-                            _buildProfileField('Contact number', '(316) 555-0116'),
-                            _buildProfileField('Email', 'nathan.roberts@example.com'),
-                            _buildProfileField('House address', '4517 Washington Ave. Manchester, Kentucky 39495'),
-                            _buildProfileField('Studio address', '2972 Westheimer Rd. Santa Ana, Illinois 85486'),
-                            _buildProfileField('Gender', 'Male'),
-                            _buildServiceLocationsField(),
-                            _buildProfileField('Service start from', '\$50'),
-                            const SizedBox(height: 20),
-                             Row(
-                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                               children: [
-                                 Text(
-                                   'App Theme',
-                                   style: TextStyle(
-                                     color: isDark ? Colors.white : const Color(0xFF001A51),
-                                     fontSize: 16,
-                                     fontFamily: 'Urbanist',
-                                     fontWeight: FontWeight.w600,
-                                     letterSpacing: -0.50,
-                                   ),
-                                 ),
-                                 Obx(() => Container(
-                                   padding: const EdgeInsets.all(4),
-                                   decoration: BoxDecoration(
-                                     color: isDark ? const Color(0xFF1F3265) : const Color(0xFFF0F2F5),
-                                     borderRadius: BorderRadius.circular(30),
-                                     border: isDark ? null : Border.all(color: const Color(0xFFE2E2E3)),
-                                   ),
-                                   child: Row(
-                                     children: [
-                                       _buildThemeOption('Light', !controller.isDarkMode.value, () => controller.toggleTheme(false), context),
-                                       _buildThemeOption('Dark', controller.isDarkMode.value, () => controller.toggleTheme(true), context),
-                                     ],
-                                   ),
-                                 )),
-                               ],
-                             ),
-                            const SizedBox(height: 30),
-                            // Logout Button
-                            GestureDetector(
-                              onTap: () => controller.logout(),
-                              child: Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.symmetric(vertical: 16),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFFD6C57),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Text(
-                                  'Logout',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: -0.50,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else {
-                        // Portfolio Tab
-                        return _buildPortfolioContent();
-                      }
-                    }),
-
-                    const SizedBox(height: 20),
-                  ],
+              // Loading Overlay
+              if (controller.isLoading.value)
+                Container(
+                  color: Colors.black.withOpacity(0.3),
+                  child: const Center(child: CircularProgressIndicator()),
                 ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildProfileField(String label, String value) {
+  Widget _buildProfileField(String label, String value, {String? apiKey}) {
     return Builder(
       builder: (context) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -305,7 +448,9 @@ final controller = Get.put(ProfileProController());
             border: Border(
               bottom: BorderSide(
                 width: 1,
-                color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+                color: isDark
+                    ? const Color(0xFF1F3265)
+                    : const Color(0xFFE2E2E3),
               ),
             ),
           ),
@@ -330,7 +475,9 @@ final controller = Get.put(ProfileProController());
                     Text(
                       value,
                       style: TextStyle(
-                        color: isDark ? const Color(0xFFC4C4C7) : const Color(0xFF717182),
+                        color: isDark
+                            ? const Color(0xFFC4C4C7)
+                            : const Color(0xFF717182),
                         fontSize: 15,
                         fontFamily: 'Urbanist',
                         fontWeight: FontWeight.w400,
@@ -342,23 +489,31 @@ final controller = Get.put(ProfileProController());
               ),
               const SizedBox(width: 8),
               GestureDetector(
-                onTap: () => _showEditDialog(label, value),
+                onTap: () {
+                  if (apiKey != null) {
+                    _showEditDialog(label, value, apiKey);
+                  }
+                },
                 child: Icon(
                   Icons.edit_note_rounded,
-                  color: isDark ? const Color(0xFFCCA76A) : const Color(0xFF001A51),
+                  color: isDark
+                      ? const Color(0xFFCCA76A)
+                      : const Color(0xFF001A51),
                   size: 24,
                 ),
               ),
             ],
           ),
         );
-      }
+      },
     );
   }
 
-  void _showEditDialog(String label, String currentValue) {
-    final TextEditingController textController = TextEditingController(text: currentValue);
-    
+  void _showEditDialog(String label, String currentValue, String apiKey) {
+    final TextEditingController textController = TextEditingController(
+      text: currentValue,
+    );
+
     Get.dialog(
       Dialog(
         backgroundColor: Colors.transparent,
@@ -367,7 +522,9 @@ final controller = Get.put(ProfileProController());
           padding: const EdgeInsets.all(10),
           decoration: ShapeDecoration(
             color: const Color(0xFF1F3265),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -393,13 +550,13 @@ final controller = Get.put(ProfileProController());
               const SizedBox(height: 10),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 10,
+                ),
                 decoration: ShapeDecoration(
                   shape: RoundedRectangleBorder(
-                    side: const BorderSide(
-                      width: 1,
-                      color: Color(0xFFE6ECFF),
-                    ),
+                    side: const BorderSide(width: 1, color: Color(0xFFE6ECFF)),
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
@@ -430,7 +587,9 @@ final controller = Get.put(ProfileProController());
                         padding: const EdgeInsets.all(10),
                         decoration: ShapeDecoration(
                           color: const Color(0xFFCCCCCC),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                         ),
                         child: const Text(
                           'Cancel',
@@ -450,16 +609,36 @@ final controller = Get.put(ProfileProController());
                   const SizedBox(width: 10),
                   Expanded(
                     child: GestureDetector(
-                      onTap: () {
-                        // Save logic here
+                      onTap: () async {
                         Get.back();
-                        Get.snackbar('Success', '$label updated to ${textController.text}');
+                        Map<String, dynamic> body = {};
+                        if (apiKey == ApiFields.address) {
+                          body = {
+                            ApiFields.location: {
+                              ApiFields.address: textController.text.trim(),
+                            },
+                          };
+                        } else if (apiKey == ApiFields.specialization) {
+                          // Expertise might be tricky if it expects a list
+                          body = {
+                            apiKey: textController.text
+                                .split(',')
+                                .map((e) => e.trim())
+                                .where((e) => e.isNotEmpty)
+                                .toList(),
+                          };
+                        } else {
+                          body = {apiKey: textController.text.trim()};
+                        }
+                        await controller.updateProfile(body);
                       },
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: ShapeDecoration(
                           color: const Color(0xFFCCA76A),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                         ),
                         child: const Text(
                           'Save',
@@ -490,7 +669,7 @@ final controller = Get.put(ProfileProController());
       builder: (context) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         final textColor = isDark ? Colors.white : const Color(0xFF001A51);
-        
+
         return Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -498,7 +677,9 @@ final controller = Get.put(ProfileProController());
             border: Border(
               bottom: BorderSide(
                 width: 1,
-                color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+                color: isDark
+                    ? const Color(0xFF1F3265)
+                    : const Color(0xFFE2E2E3),
               ),
             ),
           ),
@@ -526,7 +707,9 @@ final controller = Get.put(ProfileProController());
                         children: [
                           Icon(
                             Icons.check_circle_outline_rounded,
-                            color: isDark ? Colors.white : const Color(0xFF001A51),
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF001A51),
                             size: 20,
                           ),
                           const SizedBox(width: 8),
@@ -547,7 +730,9 @@ final controller = Get.put(ProfileProController());
                         children: [
                           Icon(
                             Icons.check_circle_outline_rounded,
-                            color: isDark ? Colors.white : const Color(0xFF001A51),
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF001A51),
                             size: 20,
                           ),
                           const SizedBox(width: 8),
@@ -569,7 +754,9 @@ final controller = Get.put(ProfileProController());
                     onTap: () {},
                     child: Icon(
                       Icons.edit_note_rounded,
-                      color: isDark ? const Color(0xFFCCA76A) : const Color(0xFF001A51),
+                      color: isDark
+                          ? const Color(0xFFCCA76A)
+                          : const Color(0xFF001A51),
                       size: 24,
                     ),
                   ),
@@ -578,31 +765,26 @@ final controller = Get.put(ProfileProController());
             ],
           ),
         );
-      }
+      },
     );
   }
 
   Widget _buildPortfolioContent() {
-    final List<String> portfolioImages = [
-      'assets/images/image1.png',
-      'assets/images/image2.png',
-      'assets/images/image3.png',
-      'assets/images/image4.png',
-      'assets/images/image5.png',
-      'assets/images/image6.png',
-      'assets/images/image7.png',
-      'assets/images/image8.png',
-      'assets/images/image9.png',
-      'assets/images/image10.png',
-    ];
+    final data = controller.myProfile.value?.data;
+    final profile = data?.professionalProfile;
+    final List<String> portfolioImages =
+        profile?.media
+            ?.map((m) => m.mediaUrl ?? '')
+            .where((url) => url.isNotEmpty)
+            .toList() ??
+        [];
 
     return Column(
       children: [
         // Add New Photo Button
         GestureDetector(
           onTap: () {
-            // Add photo logic
-            Get.snackbar('Info', 'Add new photo functionality');
+            controller.pickPortfolioImage();
           },
           child: Builder(
             builder: (context) {
@@ -617,19 +799,18 @@ final controller = Get.put(ProfileProController());
                 ),
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16,
+                    horizontal: 20,
+                  ),
                   decoration: BoxDecoration(
                     color: isDark ? Colors.transparent : Colors.white,
                     borderRadius: BorderRadius.circular(40),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.add,
-                        color: Color(0xFFCCA76A),
-                        size: 24,
-                      ),
+                    children: const [
+                      Icon(Icons.add, color: Color(0xFFCCA76A), size: 24),
                       SizedBox(width: 8),
                       Text(
                         'Add New Photo',
@@ -645,29 +826,37 @@ final controller = Get.put(ProfileProController());
                   ),
                 ),
               );
-            }
+            },
           ),
         ),
         const SizedBox(height: 16),
 
         // Portfolio Grid
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 0.85,
-          ),
-          itemCount: portfolioImages.length,
-          itemBuilder: (context, index) {
-            return _buildPortfolioItem(
-              portfolioImages[index],
-              index == 0, // First item shows size overlay
-            );
-          },
-        ),
+        portfolioImages.isEmpty
+            ? const Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Text(
+                  'No portfolio photos uploaded yet.',
+                  style: TextStyle(color: Colors.grey),
+                ),
+              )
+            : GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.85,
+                ),
+                itemCount: portfolioImages.length,
+                itemBuilder: (context, index) {
+                  return _buildPortfolioItem(
+                    portfolioImages[index],
+                    index == 0, // First item shows size overlay
+                  );
+                },
+              ),
       ],
     );
   }
@@ -691,12 +880,15 @@ final controller = Get.put(ProfileProController());
               fit: StackFit.expand,
               children: [
                 // Image
-                Image.asset(
-                  imagePath,
-                  fit: BoxFit.cover,
-                ),
-                
-    
+                imagePath.startsWith('http')
+                    ? Image.network(
+                        imagePath,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(Icons.broken_image),
+                      )
+                    : Image.asset(imagePath, fit: BoxFit.cover),
+
                 // Delete Icon
                 Positioned(
                   top: 8,
@@ -724,11 +916,16 @@ final controller = Get.put(ProfileProController());
             ),
           ),
         );
-      }
+      },
     );
   }
 
-  Widget _buildThemeOption(String label, bool isSelected, VoidCallback onTap, BuildContext context) {
+  Widget _buildThemeOption(
+    String label,
+    bool isSelected,
+    VoidCallback onTap,
+    BuildContext context,
+  ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: onTap,
@@ -741,7 +938,9 @@ final controller = Get.put(ProfileProController());
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? Colors.white : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
+            color: isSelected
+                ? Colors.white
+                : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
             fontSize: 14,
             fontFamily: 'Urbanist',
             fontWeight: FontWeight.w700,
@@ -776,10 +975,12 @@ class DashedBorderPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(
-        Rect.fromLTWH(0, 0, size.width, size.height),
-        Radius.circular(borderRadius),
-      ));
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(0, 0, size.width, size.height),
+          Radius.circular(borderRadius),
+        ),
+      );
 
     final dashPath = _createDashedPath(path, dashWidth, dashSpace);
     canvas.drawPath(dashPath, paint);

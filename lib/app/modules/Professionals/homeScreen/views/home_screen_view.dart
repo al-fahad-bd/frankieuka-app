@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
 import 'package:get/get.dart';
 
 import '../../../parent_screen/controllers/parent_screen_controller.dart';
-import '../../bookingInfo/views/booking_info_view.dart';
-
-class HomeScreenController extends GetxController {}
 
 class HomeScreenView extends GetView<HomeScreenController> {
   const HomeScreenView({super.key});
@@ -13,409 +11,391 @@ class HomeScreenView extends GetView<HomeScreenController> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
       body: SafeArea(
-        child: Column(
-          children: [
-            const HomeHeaderWidget(),
+        child: Obx(
+          () => Stack(
+            children: [
+              Column(
+                children: [
+                  const HomeHeaderWidget(),
+                  // Main Content
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Obx(() {
+                            final stats =
+                                controller.dashboardData.value?.data?.stats;
+                            return Row(
+                              children: [
+                                Expanded(
+                                  child: _buildStatCard(
+                                    icon: Icons.access_time,
+                                    iconBgColor: const Color(0x19FFFFFF),
+                                    value: '${stats?.pendingCount ?? 0}',
+                                    valueColor: const Color(0xFFFD6C57),
+                                    label: 'Pending Request',
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: _buildStatCard(
+                                    icon: Icons.calendar_today,
+                                    iconBgColor: const Color(0x198E97FF),
+                                    value: '${stats?.todaysBookingCount ?? 0}',
+                                    valueColor: const Color(0xFF8E98FF),
+                                    label: 'Today\'s Booking',
+                                  ),
+                                ),
+                              ],
+                            );
+                          }),
+                          const SizedBox(height: 16),
 
-            // Header Section
-            // Container(
-            //   width: double.infinity,
-            //   padding: const EdgeInsets.only(bottom: 20),
-            //   decoration: const BoxDecoration(color: Color(0xFF1F3265)),
-            //   child: Padding(
-            //     padding: const EdgeInsets.symmetric(horizontal: 20),
-            //     child: Column(
-            //       crossAxisAlignment: CrossAxisAlignment.start,
-            //       children: [
-            //         const SizedBox(height: 10),
-            //         // Top Bar with Profile, Logo, and Notification
-            //         Row(
-            //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //           children: [
-            //             Container(
-            //               width: 44,
-            //               height: 44,
-            //               decoration: BoxDecoration(
-            //                 border: Border.all(
-            //                   color: const Color(0xFF323446),
-            //                   width: 1,
-            //                 ),
-            //                 borderRadius: BorderRadius.circular(31),
-            //               ),
-            //               child: ClipRRect(
-            //                 borderRadius: BorderRadius.circular(31),
-            //                 child: Image.asset(
-            //                   'assets/icons/profilepro.png',
-            //                   fit: BoxFit.cover,
-            //                 ),
-            //               ),
-            //             ),
-            //             const Text(
-            //               'Lavishly',
-            //               style: TextStyle(
-            //                 color: Color(0xFFCCA76A),
-            //                 fontSize: 40,
-            //                 fontFamily: 'Black sans',
-            //                 fontWeight: FontWeight.bold,
-            //                 letterSpacing: -0.50,
-            //               ),
-            //             ),
-            //             Container(
-            //               padding: const EdgeInsets.all(10),
-            //               decoration: BoxDecoration(
-            //                 color: const Color(0x33323446),
-            //                 border: Border.all(
-            //                   color: const Color(0xFF323446),
-            //                   width: 1,
-            //                 ),
-            //                 borderRadius: BorderRadius.circular(31),
-            //               ),
-            //               child: Image.asset(
-            //                 'assets/icons/notificationpro.png',
-            //                 width: 24,
-            //                 height: 24,
-            //                 color: Colors.white,
-            //               ),
-            //             ),
-            //           ],
-            //         ),
-            //         const SizedBox(height: 16),
-            //         // Welcome Text
-            //         const Text(
-            //           'Welcome back',
-            //           style: TextStyle(
-            //             color: Color(0xFFE2E2E3),
-            //             fontSize: 16,
-            //             fontFamily: 'Urbanist',
-            //             fontWeight: FontWeight.w600,
-            //             letterSpacing: -0.50,
-            //           ),
-            //         ),
-            //         const SizedBox(height: 4),
-            //         const Text(
-            //           'Jessica Martinez',
-            //           style: TextStyle(
-            //             color: Colors.white,
-            //             fontSize: 32,
-            //             fontFamily: 'Urbanist',
-            //             fontWeight: FontWeight.w600,
-            //             height: 1.20,
-            //           ),
-            //         ),
-            //         const SizedBox(height: 4),
-            //         // Available Status
-            //         Row(
-            //           children: [
-            //             Container(
-            //               width: 10,
-            //               height: 10,
-            //               decoration: const BoxDecoration(
-            //                 color: Color(0xFF00C950),
-            //                 shape: BoxShape.circle,
-            //               ),
-            //             ),
-            //             const SizedBox(width: 4),
-            //             const Text(
-            //               'Available for bookings',
-            //               style: TextStyle(
-            //                 color: Color(0xFF00C950),
-            //                 fontSize: 12,
-            //                 fontFamily: 'Urbanist',
-            //                 fontWeight: FontWeight.w400,
-            //                 letterSpacing: -0.50,
-            //               ),
-            //             ),
-            //           ],
-            //         ),
-            //       ],
-            //     ),
-            //   ),
-            // ),
+                          // Stats Cards Row 2
+                          Obx(() {
+                            final profile = controller
+                                .myProfile
+                                .value
+                                ?.data
+                                ?.professionalProfile;
+                            return Row(
+                              children: [
+                                Expanded(
+                                  child: _buildStatCard(
+                                    icon: Icons.attach_money,
+                                    iconBgColor: const Color(0x1900C950),
+                                    value: '\$${profile?.earnings ?? 0}',
+                                    valueColor: const Color(0xFF00C950),
+                                    label: 'Total Earning',
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: _buildStatCard(
+                                    icon: Icons.star,
+                                    iconBgColor: const Color(0x19CCA76A),
+                                    value: '${profile?.rating ?? 0.0}',
+                                    valueColor: const Color(0xFFCCA76A),
+                                    label: 'Rating',
+                                  ),
+                                ),
+                              ],
+                            );
+                          }),
+                          const SizedBox(height: 20),
 
-            // Main Content
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Stats Cards Row 1
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildStatCard(
-                            icon: Icons.access_time,
-                            iconBgColor: const Color(0x19FFFFFF),
-                            value: '5',
-                            valueColor: const Color(0xFFFD6C57),
-                            label: 'Pending Request',
+                          // Quick Action Section
+                          Text(
+                            'Quick Action',
+                            style: TextStyle(
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF001A51),
+                              fontSize: 16,
+                              fontFamily: 'Urbanist',
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.50,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildStatCard(
-                            icon: Icons.calendar_today,
-                            iconBgColor: const Color(0x198E97FF),
-                            value: '3',
-                            valueColor: const Color(0xFF8E98FF),
-                            label: 'Today\'s Booking',
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
+                          const SizedBox(height: 14),
 
-                    // Stats Cards Row 2
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildStatCard(
-                            icon: Icons.attach_money,
-                            iconBgColor: const Color(0x1900C950),
-                            value: '\$1,240',
-                            valueColor: const Color(0xFF00C950),
-                            label: 'This week Earning',
+                          // Quick Action Cards
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: isDark
+                                        ? const Color(0xFF1F3265)
+                                        : Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: isDark
+                                        ? []
+                                        : [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                0.05,
+                                              ),
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ],
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          color: isDark
+                                              ? const Color(0xFF000C2B)
+                                              : const Color(0xFFF5F7FF),
+                                          borderRadius: BorderRadius.circular(
+                                            35,
+                                          ),
+                                        ),
+                                        child: Image.asset(
+                                          'assets/icons/mans.png',
+                                          width: 32,
+                                          height: 32,
+                                          color: isDark
+                                              ? Colors.white
+                                              : const Color(0xFF001A51),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        '5 New',
+                                        style: TextStyle(
+                                          color: isDark
+                                              ? const Color(0xFF8E98FF)
+                                              : const Color(0xFF717182),
+                                          fontSize: 16,
+                                          fontFamily: 'Urbanist',
+                                          fontWeight: FontWeight.w400,
+                                          letterSpacing: -0.50,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      GestureDetector(
+                                        onTap: () {
+                                          Get.find<ParentScreenController>()
+                                              .changeIndex(1);
+                                        },
+                                        child: Container(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.all(10),
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: isDark
+                                                  ? Colors.white
+                                                  : const Color(0xFFCCA76A),
+                                              width: 1,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              25,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            'View request',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              color: isDark
+                                                  ? Colors.white
+                                                  : const Color(0xFFCCA76A),
+                                              fontSize: 14,
+                                              fontFamily: 'Urbanist',
+                                              fontWeight: FontWeight.w600,
+                                              letterSpacing: -0.50,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: isDark
+                                        ? const Color(0xFF1F3265)
+                                        : Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: isDark
+                                        ? []
+                                        : [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                0.05,
+                                              ),
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ],
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          color: isDark
+                                              ? const Color(0xFF000C2B)
+                                              : const Color(0xFFF5F7FF),
+                                          borderRadius: BorderRadius.circular(
+                                            35,
+                                          ),
+                                        ),
+                                        child: Image.asset(
+                                          'assets/icons/servicepro.png',
+                                          width: 32,
+                                          height: 32,
+                                          color: isDark
+                                              ? Colors.white
+                                              : const Color(0xFF001A51),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        '5 New',
+                                        style: TextStyle(
+                                          color: isDark
+                                              ? const Color(0xFF8E98FF)
+                                              : const Color(0xFF717182),
+                                          fontSize: 16,
+                                          fontFamily: 'Urbanist',
+                                          fontWeight: FontWeight.w400,
+                                          letterSpacing: -0.50,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      GestureDetector(
+                                        onTap: () {
+                                          Get.find<ParentScreenController>()
+                                              .changeIndex(1);
+                                        },
+                                        child: Container(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.all(10),
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: isDark
+                                                  ? Colors.white
+                                                  : const Color(0xFFCCA76A),
+                                              width: 1,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              25,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            'Manage Services',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              color: isDark
+                                                  ? Colors.white
+                                                  : const Color(0xFFCCA76A),
+                                              fontSize: 14,
+                                              fontFamily: 'Urbanist',
+                                              fontWeight: FontWeight.w600,
+                                              letterSpacing: -0.50,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildStatCard(
-                            icon: Icons.star,
-                            iconBgColor: const Color(0x19CCA76A),
-                            value: '4.8',
-                            valueColor: const Color(0xFFCCA76A),
-                            label: 'Rating',
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
 
-                    // Quick Action Section
-                    Text(
-                      'Quick Action',
-                      style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xFF001A51),
-                        fontSize: 16,
-                        fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: -0.50,
+                          const SizedBox(height: 24),
+
+                          // Pending Requests Section
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Pending Requests',
+                                style: TextStyle(
+                                  color: isDark
+                                      ? Colors.white
+                                      : const Color(0xFF001A51),
+                                  fontSize: 16,
+                                  fontFamily: 'Urbanist',
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: -0.50,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  Get.find<ParentScreenController>()
+                                      .changeIndex(1);
+                                },
+                                child: const Text(
+                                  'View all',
+                                  style: TextStyle(
+                                    color: Color(0xFFCCA76A),
+                                    fontSize: 14,
+                                    fontFamily: 'Urbanist',
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+
+                          // Pending Booking Cards
+                          Obx(() {
+                            final pendingBookings =
+                                controller
+                                    .dashboardData
+                                    .value
+                                    ?.data
+                                    ?.bookings
+                                    ?.pending
+                                    ?.data ??
+                                [];
+                            if (pendingBookings.isEmpty) {
+                              return const Center(
+                                child: Padding(
+                                  padding: EdgeInsets.all(20.0),
+                                  child: Text("No pending requests"),
+                                ),
+                              );
+                            }
+                            return ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: pendingBookings.length,
+                              separatorBuilder: (context, index) =>
+                                  const SizedBox(height: 16),
+                              itemBuilder: (context, index) {
+                                final booking = pendingBookings[index];
+                                return _buildPendingBookingCard(
+                                  name: booking.client?.name ?? 'Unknown',
+                                  date: booking.scheduledAt ?? '',
+                                  invoiceNumber: booking.invoiceNumber ?? '',
+                                  service:
+                                      booking.services
+                                          ?.map((e) => e.title)
+                                          .join(", ") ??
+                                      '',
+                                  imagePath:
+                                      booking.client?.profileImage ??
+                                      'assets/images/profile.png',
+                                );
+                              },
+                            );
+                          }),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 14),
-
-                    // Quick Action Cards
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1F3265) : Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: isDark ? [] : [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                )
-                              ],
-                            ),
-                            child: Column(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: isDark ? const Color(0xFF000C2B) : const Color(0xFFF5F7FF),
-                                    borderRadius: BorderRadius.circular(35),
-                                  ),
-                                  child: Image.asset(
-                                    'assets/icons/mans.png',
-                                    width: 32,
-                                    height: 32,
-                                    color: isDark ? Colors.white : const Color(0xFF001A51),
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  '5 New',
-                                  style: TextStyle(
-                                    color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182),
-                                    fontSize: 16,
-                                    fontFamily: 'Urbanist',
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: -0.50,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                GestureDetector(
-                                  onTap: () {
-                                    Get.find<ParentScreenController>().changeIndex(1);
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    padding: const EdgeInsets.all(10),
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color: isDark ? Colors.white : const Color(0xFFCCA76A),
-                                        width: 1,
-                                      ),
-                                      borderRadius: BorderRadius.circular(25),
-                                    ),
-                                    child: Text(
-                                      'View request',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        color: isDark ? Colors.white : const Color(0xFFCCA76A),
-                                        fontSize: 14,
-                                        fontFamily: 'Urbanist',
-                                        fontWeight: FontWeight.w600,
-                                        letterSpacing: -0.50,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1F3265) : Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: isDark ? [] : [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                )
-                              ],
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: isDark ? const Color(0xFF000C2B) : const Color(0xFFF5F7FF),
-                                    borderRadius: BorderRadius.circular(35),
-                                  ),
-                                  child: Image.asset(
-                                    'assets/icons/servicepro.png',
-                                    width: 32,
-                                    height: 32,
-                                    color: isDark ? Colors.white : const Color(0xFF001A51),
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  '5 New',
-                                  style: TextStyle(
-                                    color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182),
-                                    fontSize: 16,
-                                    fontFamily: 'Urbanist',
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: -0.50,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                GestureDetector(
-                                  onTap: () {
-                                    Get.find<ParentScreenController>().changeIndex(1);
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    padding: const EdgeInsets.all(10),
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color: isDark ? Colors.white : const Color(0xFFCCA76A),
-                                        width: 1,
-                                      ),
-                                      borderRadius: BorderRadius.circular(25),
-                                    ),
-                                    child: Text(
-                                      'Manage Services',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        color: isDark ? Colors.white : const Color(0xFFCCA76A),
-                                        fontSize: 14,
-                                        fontFamily: 'Urbanist',
-                                        fontWeight: FontWeight.w600,
-                                        letterSpacing: -0.50,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    // Pending Requests Section
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Pending Requests',
-                          style: TextStyle(
-                            color: isDark ? Colors.white : const Color(0xFF001A51),
-                            fontSize: 16,
-                            fontFamily: 'Urbanist',
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.50,
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.find<ParentScreenController>().changeIndex(1);
-                          },
-                          child: const Text(
-                            'View all',
-                            style: TextStyle(
-                              color: Color(0xFFCCA76A),
-                              fontSize: 14,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-
-                    // Pending Booking Cards
-                    _buildPendingBookingCard(
-                      name: 'Jane Cooper',
-                      date: 'October 28, 2025',
-                      invoiceNumber: 'LV20251028110001',
-                      service: 'Men\'s Haircut & Styling',
-                      imagePath: 'assets/images/profile.png',
-                    ),
-                    const SizedBox(height: 16),
-                    _buildPendingBookingCard(
-                      name: 'Jane Cooper',
-                      date: 'October 28, 2025',
-                      invoiceNumber: 'LV20251028110001',
-                      service: 'Men\'s Haircut & Styling',
-                      imagePath: 'assets/images/profile.png',
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ),
-          ],
+              if (controller.isLoading.value)
+                Container(
+                  color: Colors.black.withOpacity(0.3),
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -436,13 +416,15 @@ class HomeScreenView extends GetView<HomeScreenController> {
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF1F3265) : Colors.white,
             borderRadius: BorderRadius.circular(8),
-            boxShadow: isDark ? [] : [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              )
-            ],
+            boxShadow: isDark
+                ? []
+                : [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -478,7 +460,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
               Text(
                 label,
                 style: TextStyle(
-                  color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182),
+                  color: isDark
+                      ? const Color(0xFFE2E2E3)
+                      : const Color(0xFF717182),
                   fontSize: 16,
                   fontFamily: 'Urbanist',
                   fontWeight: FontWeight.w500,
@@ -488,7 +472,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
             ],
           ),
         );
-      }
+      },
     );
   }
 
@@ -506,15 +490,19 @@ class HomeScreenView extends GetView<HomeScreenController> {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF0E1836) : Colors.white,
-            border: Border.all(color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3)),
+            border: Border.all(
+              color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+            ),
             borderRadius: BorderRadius.circular(16),
-            boxShadow: isDark ? [] : [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              )
-            ],
+            boxShadow: isDark
+                ? []
+                : [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -526,7 +514,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                     children: [
                       CircleAvatar(
                         radius: 24,
-                        backgroundImage: AssetImage(imagePath),
+                        backgroundImage: imagePath.startsWith('http')
+                            ? NetworkImage(imagePath)
+                            : AssetImage(imagePath) as ImageProvider,
                       ),
                       const SizedBox(width: 10),
                       Column(
@@ -535,7 +525,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                           Text(
                             name,
                             style: TextStyle(
-                              color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF001A51),
+                              color: isDark
+                                  ? const Color(0xFFE2E2E3)
+                                  : const Color(0xFF001A51),
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
                             ),
@@ -543,7 +535,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                           Text(
                             date,
                             style: TextStyle(
-                              color: isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182),
+                              color: isDark
+                                  ? const Color(0xFFE2E2E3)
+                                  : const Color(0xFF717182),
                               fontSize: 16,
                             ),
                           ),
@@ -554,15 +548,22 @@ class HomeScreenView extends GetView<HomeScreenController> {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFA575).withOpacity(isDark ? 1 : 0.2),
+                          color: const Color(
+                            0xFFFFA575,
+                          ).withOpacity(isDark ? 1 : 0.2),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: Text(
                           'Pending',
                           style: TextStyle(
-                            color: isDark ? const Color(0xFF000C2B) : const Color(0xFFFD6C57),
+                            color: isDark
+                                ? const Color(0xFF000C2B)
+                                : const Color(0xFFFD6C57),
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -571,13 +572,19 @@ class HomeScreenView extends GetView<HomeScreenController> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1F3265) : const Color(0xFFF5F7FF),
-                          border: isDark ? null : Border.all(color: const Color(0xFFE2E2E3)),
+                          color: isDark
+                              ? const Color(0xFF1F3265)
+                              : const Color(0xFFF5F7FF),
+                          border: isDark
+                              ? null
+                              : Border.all(color: const Color(0xFFE2E2E3)),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Icon(
                           Icons.message_outlined,
-                          color: isDark ? Colors.white : const Color(0xFF001A51),
+                          color: isDark
+                              ? Colors.white
+                              : const Color(0xFF001A51),
                           size: 20,
                         ),
                       ),
@@ -586,7 +593,11 @@ class HomeScreenView extends GetView<HomeScreenController> {
                 ],
               ),
               const SizedBox(height: 16),
-              Divider(color: isDark ? const Color(0xFF1F3265) : const Color(0xFFF0F2F5)),
+              Divider(
+                color: isDark
+                    ? const Color(0xFF1F3265)
+                    : const Color(0xFFF0F2F5),
+              ),
               const SizedBox(height: 16),
               _buildInfoRow('Invoice Number', invoiceNumber, context),
               const SizedBox(height: 12),
@@ -628,14 +639,21 @@ class HomeScreenView extends GetView<HomeScreenController> {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          border: Border.all(color: isDark ? Colors.white : const Color(0xFFE2E2E3), width: 1),
+                          border: Border.all(
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFFE2E2E3),
+                            width: 1,
+                          ),
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: Text(
                           'Decline',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: isDark ? Colors.white : const Color(0xFF717182),
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF717182),
                             fontSize: 16,
                             fontFamily: 'Urbanist',
                             fontWeight: FontWeight.w600,
@@ -666,14 +684,16 @@ class HomeScreenView extends GetView<HomeScreenController> {
             ],
           ),
         );
-      }
+      },
     );
   }
 
   Widget _buildInfoRow(String label, String value, BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final labelColor = isDark ? Colors.white : const Color(0xFF001A51);
-    final valueColor = isDark ? const Color(0xFFE2E2E3) : const Color(0xFF717182);
+    final valueColor = isDark
+        ? const Color(0xFFE2E2E3)
+        : const Color(0xFF717182);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -691,25 +711,13 @@ class HomeScreenView extends GetView<HomeScreenController> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              Text(
-                ':',
-                style: TextStyle(
-                  color: labelColor,
-                  fontSize: 16,
-                ),
-              ),
+              Text(':', style: TextStyle(color: labelColor, fontSize: 16)),
             ],
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            value,
-            style: TextStyle(
-              color: valueColor,
-              fontSize: 16,
-            ),
-          ),
+          child: Text(value, style: TextStyle(color: valueColor, fontSize: 16)),
         ),
       ],
     );
