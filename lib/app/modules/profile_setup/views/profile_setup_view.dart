@@ -11,12 +11,11 @@ import '../../../routes/app_pages.dart';
 import '../controllers/profile_setup_controller.dart';
 
 class ProfileSetupView extends GetView<ProfileSetupController> {
-  ProfileSetupView({super.key});
-
-  final signUpController = Get.find<SignUpController>();
+  const ProfileSetupView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final signUpController = Get.find<SignUpController>();
     final userRole = signUpController.userRole;
     final isClient = userRole == 'CLIENT';
     debugPrint('User role: $userRole');
@@ -45,7 +44,8 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               isClient
-                  ? SizedBox.shrink()
+                  ? ProfileImageSetupSection(controller: controller)
+                  // ? SizedBox.shrink()
                   : ProfileImageSetupSection(controller: controller),
               16.h.verticalSpace,
               ProfileSetupInputFields(controller: controller),

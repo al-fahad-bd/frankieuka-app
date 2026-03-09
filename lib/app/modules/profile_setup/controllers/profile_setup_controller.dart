@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/professional/expertise.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -406,9 +405,9 @@ class ProfileSetupController extends GetxController {
 
           final userRole = signUpController.userRole;
           if (userRole == 'CLIENT') {
-            Get.offAllNamed(Routes.PARENT_SCREEN);
+            Get.offAllNamed(Routes.CARD_ADD);
           } else {
-            Get.to(() => ExpertiseView());
+            Get.toNamed(Routes.EXPERTISE);
           }
         } else {
           Get.snackbar(

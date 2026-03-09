@@ -37,6 +37,10 @@ abstract class Routes {
   static const SETTING = _Paths.SETTING;
   static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
   static const SEE_ALL_VIEWS = _Paths.SEE_ALL_VIEWS;
+  static const CARD_ADD = _Paths.CARD_ADD;
+  static const EXPERTISE = _Paths.EXPERTISE;
+  static const WORKING_TIME = _Paths.WORKING_TIME;
+  static const UPLOAD_PORTFOLIO = _Paths.UPLOAD_PORTFOLIO;
 }
 
 abstract class _Paths {
@@ -73,4 +77,8 @@ abstract class _Paths {
   static const SETTING = '/setting';
   static const CHANGE_PASSWORD = '/change-password';
   static const SEE_ALL_VIEWS = '/see-all-views';
+  static const CARD_ADD = '/card-add';
+  static const EXPERTISE = '/expertise';
+  static const WORKING_TIME = '/working-time';
+  static const UPLOAD_PORTFOLIO = '/upload-portfolio';
 }

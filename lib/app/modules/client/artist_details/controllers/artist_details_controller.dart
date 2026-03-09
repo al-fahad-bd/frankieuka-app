@@ -1,10 +1,12 @@
 import 'dart:developer';
-
+import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart';
+import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:geocoding/geocoding.dart';
 
 class ArtistDetailsController extends GetxController {
   final NetworkCaller _networkCaller = NetworkCaller();
@@ -136,6 +138,10 @@ class ArtistDetailsController extends GetxController {
   /// Media/portfolio list
   List<Media> get mediaList => professional.value?.media ?? [];
 
+  /// Total price of all services
+  String get totalArtistPrice =>
+      (professional.value?.totalPrice ?? 0).toString();
+
   // ── Tab bar ──────────────────────────────────────────────────────────────
   RxInt selectedTabIndex = 0.obs;
 
@@ -152,12 +158,146 @@ class ArtistDetailsController extends GetxController {
   }
 
   // ── Service selection ────────────────────────────────────────────────────
-  final RxBool isServiceSelected = false.obs;
+  final RxList<String> selectedServiceIds = <String>[].obs;
+
+  void toggleService(String? id) {
+    if (id == null) return;
+    if (selectedServiceIds.contains(id)) {
+      selectedServiceIds.remove(id);
+    } else {
+      selectedServiceIds.add(id);
+    }
+  }
+
+  /// List of actual selected service objects
+  List<Services> get selectedServices {
+    return services.where((s) => selectedServiceIds.contains(s.id)).toList();
+  }
+
+  /// Total price of selected services
+  int get totalPriceOfSelectedServices {
+    return selectedServices.fold(0, (sum, s) => sum + (s.price ?? 0));
+  }
 
   // ── Service-at-home type ─────────────────────────────────────────────────
-  final selectedServiceType = ''.obs;
+  final selectedServiceType = 'visit'.obs; // Default to visit
+  final addressController = TextEditingController();
+  final notesController = TextEditingController();
 
   void updateServiceType(String type) => selectedServiceType.value = type;
+
+  // ── Booking submission ───────────────────────────────────────────────────
+  Future<void> submitBooking() async {
+    if (selectedServiceIds.isEmpty) {
+      Get.snackbar('Error', 'Please select at least one service');
+      return;
+    }
+
+    if (selectedDate.value == null) {
+      Get.snackbar('Error', 'Please select a date');
+      return;
+    }
+
+    if (selectedTime.value == null) {
+      Get.snackbar('Error', 'Please select a time');
+      return;
+    }
+
+    if (selectedServiceType.value == 'home' && addressController.text.isEmpty) {
+      Get.snackbar('Error', 'Please enter your address for home service');
+      return;
+    }
+
+    try {
+      isLoading.value = true;
+
+      // Format scheduledAt: Combine date and time
+      // Assume selectedTime is like "10:00 am"
+      final timeStr = selectedTime.value!;
+      final date = selectedDate.value!;
+
+      // Rough parsing for now - we can improve this if needed
+      final isPm = timeStr.toLowerCase().contains('pm');
+      final timeParts = timeStr.split(' ')[0].split(':');
+      int hour = int.parse(timeParts[0]);
+      int minute = int.parse(timeParts[1]);
+
+      if (isPm && hour < 12) hour += 12;
+      if (!isPm && hour == 12) hour = 0;
+
+      final scheduledAt = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        hour,
+        minute,
+      ).toUtc().toIso8601String();
+
+      final isHome = selectedServiceType.value == 'home';
+
+      double lat = 23.8103; // Default fallback
+      double lng = 90.4125;
+
+      if (isHome && addressController.text.isNotEmpty) {
+        try {
+          List<Location> locations = await locationFromAddress(
+            addressController.text,
+          );
+          if (locations.isNotEmpty) {
+            lat = locations.first.latitude;
+            lng = locations.first.longitude;
+            log('📍 Geolocated: $lat, $lng');
+          }
+        } catch (e) {
+          log(
+            '⚠️ Geocoding failed for address "${addressController.text}": $e',
+          );
+        }
+      }
+
+      final body = {
+        "professionalId":
+            professional.value?.userId, // As per user's professionalId = userId
+        "services": selectedServiceIds.map((id) => {"serviceId": id}).toList(),
+        "scheduledAt": scheduledAt,
+        "locationType": isHome ? "CLIENT_LOCATION" : "MY_STUDIO",
+        "location": {
+          "latitude": lat,
+          "longitude": lng,
+          "address": addressController.text.isEmpty
+              ? "Default Address"
+              : addressController.text,
+          "city": isHome ? "" : "Dhaka",
+          "state": isHome ? "" : "Dhaka",
+          "country": isHome ? "" : "Bangladesh",
+        },
+        "notes": notesController.text,
+        "currency": "USD",
+      };
+
+      log('📡 Submitting booking: $body');
+
+      final response = await _networkCaller.postRequest(
+        url: '${Urls.baseUrl}${Urls.postBooking}',
+        body: body,
+      );
+
+      if (response.isSuccess) {
+        log('✅ Booking successful');
+        Get.snackbar('Success', 'Booking placed successfully');
+        // Navigate or Clear form
+        Get.offAllNamed(Routes.PARENT_SCREEN); // Or some success screen
+      } else {
+        log('❌ Booking failed: ${response.errorMessage}');
+        Get.snackbar('Error', response.errorMessage);
+      }
+    } catch (e) {
+      log('❌ Unexpected Error during booking: $e');
+      Get.snackbar('Error', 'An unexpected error occurred');
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   // ── Date & time picker ───────────────────────────────────────────────────
   Rx<DateTime?> selectedDate = Rx<DateTime?>(null);

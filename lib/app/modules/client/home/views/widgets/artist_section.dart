@@ -156,6 +156,7 @@ class ArtistSection extends StatelessWidget {
                         name: name,
                         profession: specialization,
                         rating: rating,
+                        price: item.totalPrice.toString(),
                       ),
                     ],
                   ),

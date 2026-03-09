@@ -6,16 +6,11 @@ import 'package:get/get.dart';
 
 import '../../controllers/expertise_controller.dart';
 
-class ExpertiseView extends StatelessWidget {
+class ExpertiseView extends GetView<ExpertiseController> {
   const ExpertiseView({super.key});
-
-
 
   @override
   Widget build(BuildContext context) {
-    // final controller = Get.find<ExpertiseController>();
-    final controller = Get.put(ExpertiseController());
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -37,7 +32,6 @@ class ExpertiseView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-
               16.h.verticalSpace,
               GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -50,11 +44,11 @@ class ExpertiseView extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
-
-
-                  return Obx((){
+                  return Obx(() {
                     final item = controller.expertiseItems[index];
-                    final isSelected = controller.selectedIndexes.contains(index);
+                    final isSelected = controller.selectedIndexes.contains(
+                      index,
+                    );
                     return GestureDetector(
                       onTap: () {
                         // controller.changeSelectedIndex(index);
@@ -74,16 +68,24 @@ class ExpertiseView extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Image.asset(item.icon, width: 42.w, height: 42.h,color: isSelected ? AppColors.primaryColor : null,),
+                            Image.asset(
+                              item.icon,
+                              width: 42.w,
+                              height: 42.h,
+                              color: isSelected ? AppColors.primaryColor : null,
+                            ),
                             SizedBox(height: 8.h),
                             Text(
                               item.title,
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: 'Black Sans',
-                                  color: isSelected ? AppColors.primaryColor : AppColors.subTitleColor
-                              ),
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: 'Black Sans',
+                                    color: isSelected
+                                        ? AppColors.primaryColor
+                                        : AppColors.subTitleColor,
+                                  ),
                             ),
                           ],
                         ),
@@ -92,19 +94,22 @@ class ExpertiseView extends StatelessWidget {
                   });
                 },
               ),
-              // 24.h.verticalSpace,
 
-              Obx(() => Utils.primaryButton(
-                    context: context,
-                    title: controller.isLoading.value ? null : 'Continue',
-                    child: controller.isLoading.value
-                        ? CircularProgressIndicator(
-                            color: AppColors.backgroundColor)
-                        : null,
-                    onTap: () {
-                      controller.submitExpertise();
-                    },
-                  )),
+              // 24.h.verticalSpace,
+              Obx(
+                () => Utils.primaryButton(
+                  context: context,
+                  title: controller.isLoading.value ? null : 'Continue',
+                  child: controller.isLoading.value
+                      ? CircularProgressIndicator(
+                          color: AppColors.backgroundColor,
+                        )
+                      : null,
+                  onTap: () {
+                    controller.submitExpertise();
+                  },
+                ),
+              ),
               32.h.verticalSpace,
             ],
           ),

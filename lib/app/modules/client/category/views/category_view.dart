@@ -146,6 +146,7 @@ class CategoryView extends GetView<CategoryController> {
                               name: name,
                               profession: specialization,
                               rating: rating,
+                              price: item.totalPrice.toString(),
                             ),
                           ],
                         ),

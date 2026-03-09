@@ -38,7 +38,7 @@ class NearByController extends GetxController {
           profile?.location?.longitude != null) {
         userPosition.value = LatLng(
           profile!.location!.latitude!,
-          profile!.location!.longitude!,
+          profile.location!.longitude!,
         );
       }
     }

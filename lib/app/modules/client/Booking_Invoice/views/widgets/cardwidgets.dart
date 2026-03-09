@@ -1,47 +1,51 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:frankieuka/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:intl/intl.dart';
 
 class BookingCard extends StatefulWidget {
-  final String title;
-  final String date;
-  final String invoiceNumber;
-  final String status;
-  final Color statusColor;
-  final bool showCompleteButton;
-  final String clientName;
-  final String service;
-  final String provider;
-  final String location;
-  final String appointmentDate;
-  final String appointmentTime;
-  final String paymentMethod;
-  final String transactionId;
-  final String notes;
-  final List<ServiceItem> services;
-  final String totalAmount;
+  final String? title;
+  final String? date;
+  final String? invoiceNumber;
+  final String? status;
+  final Color? statusColor;
+  final bool? showCompleteButton;
+  final String? clientName;
+  final String? service;
+  final String? provider;
+  final String? location;
+  final String? appointmentDate;
+  final String? appointmentTime;
+  final String? paymentMethod;
+  final String? transactionId;
+  final String? notes;
+  final List<ServiceItem>? services;
+  final String? totalAmount;
+  final BookingData? bookingData;
 
   const BookingCard({
     super.key,
-    required this.title,
-    required this.date,
-    required this.invoiceNumber,
-    required this.status,
-    required this.statusColor,
-    required this.showCompleteButton,
-    required this.clientName,
-    required this.service,
-    required this.provider,
-    required this.location,
-    required this.appointmentDate,
-    required this.appointmentTime,
-    required this.paymentMethod,
-    required this.transactionId,
-    required this.notes,
-    required this.services,
-    required this.totalAmount,
+    this.title,
+    this.date,
+    this.invoiceNumber,
+    this.status,
+    this.statusColor,
+    this.showCompleteButton,
+    this.clientName,
+    this.service,
+    this.provider,
+    this.location,
+    this.appointmentDate,
+    this.appointmentTime,
+    this.paymentMethod,
+    this.transactionId,
+    this.notes,
+    this.services,
+    this.totalAmount,
+    this.bookingData,
   });
 
   @override
@@ -53,14 +57,11 @@ class ServiceItem {
   final String time;
   final String price;
 
-  ServiceItem({
-    required this.name,
-    required this.time,
-    required this.price,
-  });
+  ServiceItem({required this.name, required this.time, required this.price});
 }
 
-class _BookingCardState extends State<BookingCard> with SingleTickerProviderStateMixin {
+class _BookingCardState extends State<BookingCard>
+    with SingleTickerProviderStateMixin {
   bool _isExpanded = false;
   late AnimationController _animationController;
   late Animation<double> _expandAnimation;
@@ -95,9 +96,43 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
     });
   }
 
-  @override
+  Color _getStatusColor(String status) {
+    switch (status.toUpperCase()) {
+      case 'PENDING':
+        return const Color(0xFFFFA575);
+      case 'ACCEPTED':
+        return const Color(0xFF00B2AE);
+      case 'COMPLETED':
+        return const Color(0xFF9B9FFF);
+      case 'CANCELLED':
+      case 'CANCEL':
+        return const Color(0xFFFF6B6B);
+      default:
+        return const Color(0xFFFFA575);
+    }
+  }
+
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final data = widget.bookingData;
+    String displayTitle = widget.title ?? "Lavishly";
+    String displayDate = widget.date ?? "";
+    String displayStatus = widget.status ?? "Pending";
+    Color displayStatusColor = widget.statusColor ?? const Color(0xFFFFA575);
+    bool displayShowComplete = widget.showCompleteButton ?? false;
+
+    if (data != null) {
+      displayTitle = data.professionalProfile?.user?.name ?? "Artist";
+      // Format scheduledAt
+      if (data.scheduledAt != null) {
+        final dt = DateTime.parse(data.scheduledAt!);
+        displayDate = DateFormat('MMMM dd, yyyy').format(dt);
+      }
+      displayStatus = data.status ?? "Pending";
+      displayStatusColor = _getStatusColor(displayStatus);
+      displayShowComplete = displayStatus == 'Accepted';
+    }
 
     Widget cardContent = Container(
       padding: const EdgeInsets.all(20),
@@ -129,16 +164,18 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.title,
+                    displayTitle,
                     style: TextStyle(
-                      color: isDark ? AppColors.primaryColor : const Color(0xFF1F3265),
+                      color: isDark
+                          ? AppColors.primaryColor
+                          : const Color(0xFF1F3265),
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    widget.date,
+                    displayDate,
                     style: TextStyle(
                       color: isDark ? Colors.white70 : const Color(0xFF717182),
                       fontSize: 14,
@@ -146,17 +183,19 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                   ),
                 ],
               ),
-
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
-                      color: widget.statusColor,
+                      color: displayStatusColor,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      widget.status,
+                      displayStatus,
                       style: const TextStyle(
                         color: Color(0xFF0A1628),
                         fontSize: 12,
@@ -175,7 +214,9 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isDark ? Colors.white.withOpacity(0.12) : const Color(0xFF1F3265),
+                        color: isDark
+                            ? Colors.white.withOpacity(0.12)
+                            : const Color(0xFF1F3265),
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: Image.asset(
@@ -216,7 +257,7 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
               ),
               const SizedBox(width: 8),
               Text(
-                widget.invoiceNumber,
+                data?.id ?? widget.invoiceNumber ?? "",
                 style: TextStyle(
                   color: isDark ? Colors.white : const Color(0xFF717182),
                   fontSize: 14,
@@ -233,23 +274,76 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 16),
-                _buildDetailRow('Client Name', widget.clientName, isDark),
-                _buildDetailRow('Service', widget.service, isDark),
-                _buildDetailRow('Provider', widget.provider, isDark),
-                _buildDetailRow('Location', widget.location, isDark),
-                _buildDetailRow('Appointment Date', widget.appointmentDate, isDark),
-                _buildDetailRow('Appointment Time', widget.appointmentTime, isDark),
-                _buildDetailRow('Payment Method', widget.paymentMethod, isDark),
-                _buildDetailRow('Transaction ID', widget.transactionId, isDark),
-                _buildDetailRow('Notes', widget.notes, isDark),
-                
+                _buildDetailRow(
+                  'Client Name',
+                  data?.client?.name ?? widget.clientName ?? "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Service',
+                  (data?.items?.isNotEmpty == true
+                          ? data!.items!.first.title
+                          : widget.service) ??
+                      "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Artist',
+                  data?.professionalProfile?.user?.name ??
+                      widget.provider ??
+                      "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Location',
+                  data?.location?.address ?? widget.location ?? "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Appointment Date',
+                  (data?.scheduledAt != null
+                          ? DateFormat(
+                              'MMMM dd, yyyy',
+                            ).format(DateTime.parse(data!.scheduledAt!))
+                          : widget.appointmentDate) ??
+                      "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Appointment Time',
+                  (data?.scheduledAt != null
+                          ? DateFormat(
+                              'hh:mm a',
+                            ).format(DateTime.parse(data!.scheduledAt!))
+                          : widget.appointmentTime) ??
+                      "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Payment Status',
+                  data?.paymentStatus ?? widget.paymentMethod ?? "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Booking ID',
+                  data?.id ?? widget.transactionId ?? "",
+                  isDark,
+                ),
+                _buildDetailRow(
+                  'Notes',
+                  data?.notes ?? widget.notes ?? "No notes",
+                  isDark,
+                ),
+
                 const SizedBox(height: 16),
-                
+
                 // Service Details Table
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF0F1F35) : const Color(0xFFF8F6F9),
+                    color: isDark
+                        ? const Color(0xFF0F1F35)
+                        : const Color(0xFFF8F6F9),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
@@ -262,7 +356,9 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                             child: Text(
                               'Service',
                               style: TextStyle(
-                                color: isDark ? Colors.white : const Color(0xFF1F3265),
+                                color: isDark
+                                    ? Colors.white
+                                    : const Color(0xFF1F3265),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -273,7 +369,9 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                               'Time',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: isDark ? Colors.white : const Color(0xFF1F3265),
+                                color: isDark
+                                    ? Colors.white
+                                    : const Color(0xFF1F3265),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -284,7 +382,9 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                               'Price',
                               textAlign: TextAlign.right,
                               style: TextStyle(
-                                color: isDark ? Colors.white : const Color(0xFF1F3265),
+                                color: isDark
+                                    ? Colors.white
+                                    : const Color(0xFF1F3265),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -293,28 +393,51 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
                         ],
                       ),
                       const SizedBox(height: 12),
-                      ...widget.services.map((service) => _buildServiceRow(
-                        service.name,
-                        service.time,
-                        service.price,
-                        isDark,
-                      )),
-                      Divider(color: isDark ? const Color(0xFF2A3F5F) : Colors.grey.shade300, height: 24),
+                      if (data != null && data.items != null)
+                        ...data.items!.map(
+                          (item) => _buildServiceRow(
+                            item.title ?? "",
+                            '${item.durationInMinutes ?? 0}m',
+                            '\$${item.price ?? 0}',
+                            isDark,
+                          ),
+                        )
+                      else if (widget.services != null)
+                        ...widget.services!.map(
+                          (service) => _buildServiceRow(
+                            service.name,
+                            service.time,
+                            service.price,
+                            isDark,
+                          ),
+                        ),
+                      Divider(
+                        color: isDark
+                            ? const Color(0xFF2A3F5F)
+                            : Colors.grey.shade300,
+                        height: 24,
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Amount Paid',
+                            'Amount',
                             style: TextStyle(
-                              color: isDark ? Colors.white : const Color(0xFF1F3265),
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF1F3265),
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           Text(
-                            widget.totalAmount,
+                            data != null
+                                ? '\$${((data.totalAmountCents ?? 0) / 100).toStringAsFixed(0)}'
+                                : (widget.totalAmount ?? ""),
                             style: TextStyle(
-                              color: isDark ? Colors.white : const Color(0xFF1F3265),
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF1F3265),
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
@@ -331,7 +454,7 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
           const SizedBox(height: 16),
 
           // ⭐ COMPLETE BUTTON (IF TRUE)
-          if (widget.showCompleteButton) ...[
+          if (displayShowComplete) ...[
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -449,7 +572,12 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
     );
   }
 
-  Widget _buildServiceRow(String service, String time, String price, bool isDark) {
+  Widget _buildServiceRow(
+    String service,
+    String time,
+    String price,
+    bool isDark,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -490,4 +618,3 @@ class _BookingCardState extends State<BookingCard> with SingleTickerProviderStat
     );
   }
 }
-
