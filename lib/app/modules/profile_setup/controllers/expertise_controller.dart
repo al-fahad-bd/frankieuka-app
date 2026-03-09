@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:frankieuka/app/modules/profile_setup/controllers/profile_setup_controller.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/professional/working_time_days_view.dart';
+import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -78,7 +78,7 @@ class ExpertiseController extends GetxController {
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
         if (responseData['success'] == true) {
-          Get.to(() => WorkingTimeDaysView());
+          Get.toNamed(Routes.WORKING_TIME);
         } else {
           Get.snackbar(
             'Error',

@@ -3,20 +3,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/utils/utils.dart';
+import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
+import 'package:get/get.dart';
 
 class SpecialNote extends StatelessWidget {
-  const SpecialNote({
-    super.key,
-  });
+  const SpecialNote({super.key});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final controller = Get.find<ArtistDetailsController>();
     final textTheme = Theme.of(context).textTheme.bodyLarge?.copyWith(
-          fontFamily: 'Urbanist',
-          fontWeight: FontWeight.w700,
-          color: AppColors.primaryColor,
-        );
+      fontFamily: 'Urbanist',
+      fontWeight: FontWeight.w700,
+      color: AppColors.primaryColor,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,8 +41,11 @@ class SpecialNote extends StatelessWidget {
         SizedBox(height: 8.h),
         Utils.customTextField(
           context: context,
+          controller: controller.notesController,
           hintText: 'Write here',
-          borderColor: isDark ? AppColors.inputTextColor.withOpacity(0.3) : const Color(0xFFDCE2E9),
+          borderColor: isDark
+              ? AppColors.inputTextColor.withOpacity(0.3)
+              : const Color(0xFFDCE2E9),
           radius: 12.r,
           maxLine: 4,
           textColor: isDark ? Colors.white : const Color(0xFF001A51),

@@ -21,4 +21,6 @@ class ApiFields {
   static const String mediaUrl = 'mediaUrl';
   static const String specialization = 'specialization';
   static const String workingDays = 'workingDays';
+  static const String paymentMethodId = 'paymentMethodId';
+  static const String makeDefault = 'makeDefault';
 }

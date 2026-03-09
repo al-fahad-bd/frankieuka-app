@@ -50,7 +50,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                         color: Colors.black.withOpacity(0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
-                      )
+                      ),
                     ],
             ),
             child: Column(
@@ -70,14 +70,18 @@ class ServiceAtHomeSection extends StatelessWidget {
                             : Icons.radio_button_off,
                         color: isServiceAtHome
                             ? AppColors.primaryColor
-                            : (isDark ? AppColors.white : const Color(0xFFDCE2E9)),
+                            : (isDark
+                                  ? AppColors.white
+                                  : const Color(0xFFDCE2E9)),
                         size: 22.r,
                       ),
                       Text(
                         'Service at Home',
                         style: themeText?.copyWith(
                           fontFamily: 'Urbanist',
-                          color: isDark ? AppColors.white : const Color(0xFF001A51),
+                          color: isDark
+                              ? AppColors.white
+                              : const Color(0xFF001A51),
                           fontWeight: FontWeight.w600,
                           fontSize: 14.sp,
                         ),
@@ -89,11 +93,16 @@ class ServiceAtHomeSection extends StatelessWidget {
                   SizedBox(height: 12.h),
                   Utils.customTextField(
                     context: context,
+                    controller: controller.addressController,
                     hintText: 'Enter your address',
-                    borderColor: isDark ? const Color(0xFF495882) : const Color(0xFFDCE2E9),
+                    borderColor: isDark
+                        ? const Color(0xFF495882)
+                        : const Color(0xFFDCE2E9),
                     radius: 10.r,
                     textColor: isDark ? Colors.white : const Color(0xFF001A51),
-                    filledColor: isDark ? const Color(0xFF354674) : const Color(0xFFF0F2F5),
+                    filledColor: isDark
+                        ? const Color(0xFF354674)
+                        : const Color(0xFFF0F2F5),
                   ),
                 ],
               ],
@@ -113,7 +122,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                         color: Colors.black.withOpacity(0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
-                      )
+                      ),
                     ],
             ),
             child: GestureDetector(

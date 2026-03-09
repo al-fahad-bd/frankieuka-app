@@ -21,6 +21,7 @@ class Urls {
   static const String getEarnings = '/professionals/earnings';
   static const String getServices = '/services';
   static const String getfavourits = '/bookmarks';
+  static const String getBooking = '/bookings';
 
   /// update requests
   static const String editService = '/services/id';
@@ -29,4 +30,9 @@ class Urls {
   static const String review = '/reviews';
   static const String favourite = '/bookmarks/user-id';
   static const String deleteFavourite = '/bookmarks/user-id';
+  static const String postBooking = '/bookings';
+
+  /// payment requests
+  static const String createPaymentCard = 'https://api.stripe.com/v1/payment_methods';
+  static const String savePaymentCard = '/payments/payment-methods';
 }

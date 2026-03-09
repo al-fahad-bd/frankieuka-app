@@ -8,11 +8,8 @@ import '../../controllers/working_time_days_controller.dart';
 import '../widgets/day_button.dart';
 import '../widgets/time_picer_field.dart';
 
-class WorkingTimeDaysView extends StatelessWidget {
-  WorkingTimeDaysView({super.key});
-
-  final WorkingTimeDaysController controller = Get.put(WorkingTimeDaysController());
-
+class WorkingTimeDaysView extends GetView<WorkingTimeDaysController> {
+  const WorkingTimeDaysView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +35,10 @@ class WorkingTimeDaysView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-             24.h.verticalSpace,
+              24.h.verticalSpace,
 
               // Weekly Working Days label
-               Text(
+              Text(
                 'Weekly Working Days',
                 style: textTheme?.copyWith(
                   fontWeight: FontWeight.w600,
@@ -63,22 +60,24 @@ class WorkingTimeDaysView extends StatelessWidget {
                 itemCount: controller.daysOfWeek.length,
                 itemBuilder: (context, index) {
                   final day = controller.daysOfWeek[index];
-                  return Obx(() => DayButton(
-                    day: day,
-                    isSelected: controller.isDaySelected(day),
-                    onTap: () => controller.toggleDay(day),
-                  ));
+                  return Obx(
+                    () => DayButton(
+                      day: day,
+                      isSelected: controller.isDaySelected(day),
+                      onTap: () => controller.toggleDay(day),
+                    ),
+                  );
                 },
               ),
 
-             4.h.verticalSpace,
+              4.h.verticalSpace,
 
               // Weekly Working Hours label
-               Text(
+              Text(
                 'Weekly Working Hours',
                 style: textTheme?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color:AppColors.primaryColor,
+                  color: AppColors.primaryColor,
                 ),
               ),
               8.h.verticalSpace,
@@ -98,12 +97,14 @@ class WorkingTimeDaysView extends StatelessWidget {
                           ),
                         ),
                         6.h.verticalSpace,
-                        Obx(() => TimePickerField(
-                          title: 'Select start time',
-                          selectedTime: controller.startTime.value,
-                          onSelected: controller.updateStartTime,
-                          timeOptions: controller.generatePmTimeOptions(),
-                        )),
+                        Obx(
+                          () => TimePickerField(
+                            title: 'Select start time',
+                            selectedTime: controller.startTime.value,
+                            onSelected: controller.updateStartTime,
+                            timeOptions: controller.generatePmTimeOptions(),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -120,32 +121,36 @@ class WorkingTimeDaysView extends StatelessWidget {
                           ),
                         ),
                         6.h.verticalSpace,
-                        Obx(() => TimePickerField(
-                          title: 'Select end time',
-                          selectedTime: controller.endTime.value,
-                          onSelected: controller.updateEndTime,
-                          timeOptions: controller.generatePmTimeOptions(),
-                        )),
+                        Obx(
+                          () => TimePickerField(
+                            title: 'Select end time',
+                            selectedTime: controller.endTime.value,
+                            onSelected: controller.updateEndTime,
+                            timeOptions: controller.generatePmTimeOptions(),
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ],
               ),
 
-
               100.h.verticalSpace,
               // Continue button
-              Obx(() => Utils.primaryButton(
-                    context: context,
-                    title: controller.isLoading.value ? null : 'Continue',
-                    child: controller.isLoading.value
-                        ? CircularProgressIndicator(
-                            color: AppColors.backgroundColor)
-                        : null,
-                    onTap: () {
-                      controller.submitWorkingDays();
-                    },
-                  )),
+              Obx(
+                () => Utils.primaryButton(
+                  context: context,
+                  title: controller.isLoading.value ? null : 'Continue',
+                  child: controller.isLoading.value
+                      ? CircularProgressIndicator(
+                          color: AppColors.backgroundColor,
+                        )
+                      : null,
+                  onTap: () {
+                    controller.submitWorkingDays();
+                  },
+                ),
+              ),
               40.h.verticalSpace,
             ],
           ),
@@ -154,9 +159,3 @@ class WorkingTimeDaysView extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-

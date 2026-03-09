@@ -13,8 +13,9 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.backgroundColor : AppColors.lightBackgroundColor,
+      backgroundColor: isDark
+          ? AppColors.backgroundColor
+          : AppColors.lightBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -26,10 +27,7 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
                   decoration: BoxDecoration(
                     color: isDark ? Colors.transparent : Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: AppColors.primaryColor,
-                      width: 1,
-                    ),
+                    border: Border.all(color: AppColors.primaryColor, width: 1),
                   ),
                   child: Row(
                     children: [
@@ -50,11 +48,11 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
                               style: TextStyle(
                                 color: controller.selectedTab.value == 0
                                     ? (isDark
-                                        ? const Color(0xFF0A1628)
-                                        : const Color(0xFF1F3265))
+                                          ? const Color(0xFF0A1628)
+                                          : const Color(0xFF1F3265))
                                     : (isDark
-                                        ? Colors.white
-                                        : const Color(0xFF1F3265)),
+                                          ? Colors.white
+                                          : const Color(0xFF1F3265)),
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -79,11 +77,11 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
                               style: TextStyle(
                                 color: controller.selectedTab.value == 1
                                     ? (isDark
-                                        ? const Color(0xFF0A1628)
-                                        : const Color(0xFF1F3265))
+                                          ? const Color(0xFF0A1628)
+                                          : const Color(0xFF1F3265))
                                     : (isDark
-                                        ? Colors.white
-                                        : const Color(0xFF1F3265)),
+                                          ? Colors.white
+                                          : const Color(0xFF1F3265)),
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -97,11 +95,15 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
               ),
             ),
 
-            // Content
             Expanded(
-              child: Obx(() => controller.selectedTab.value == 0
-                  ? _buildUpcomingList()
-                  : _buildHistoryList()),
+              child: Obx(() {
+                if (controller.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return controller.selectedTab.value == 0
+                    ? _buildUpcomingList()
+                    : _buildHistoryList();
+              }),
             ),
           ],
         ),
@@ -110,112 +112,36 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
   }
 
   Widget _buildUpcomingList() {
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      children: [
-        BookingCard(
-          title: 'Lavishly',
-          date: 'October 28, 2025',
-          invoiceNumber: 'LV2025102811O001',
-          status: 'Pending',
-          statusColor: const Color(0xFFFFA575),
-          showCompleteButton: false,
-          clientName: 'Adnan Rahman',
-          service: 'Men\'s Haircut & Styling',
-          provider: 'Leslie Alexander',
-          location: '102/B, Gulshan, Dhaka',
-          appointmentDate: 'October 29, 2025',
-          appointmentTime: '11:00 AM',
-          paymentMethod: 'Debit Card (Stripe)',
-          transactionId: '45GRE1290342',
-          notes: 'No allergies mentioned.',
-          services: [
-            ServiceItem(name: 'Haircut', time: '45m', price: '\$40'),
-            ServiceItem(name: 'Beard Trim', time: '20m', price: '\$20'),
-            ServiceItem(name: 'Haircoloring', time: '45m', price: '\$85'),
-          ],
-          totalAmount: '\$145',
-        ),
-        const SizedBox(height: 16),
-        BookingCard(
-          title: 'Lavishly',
-          date: 'October 28, 2025',
-          invoiceNumber: 'LV2025102811O001',
-          status: 'Accepted',
-          statusColor: const Color(0xFF00B2AE),
-          showCompleteButton: true,
-          clientName: 'Adnan Rahman',
-          service: 'Men\'s Haircut & Styling',
-          provider: 'Leslie Alexander',
-          location: '102/B, Gulshan, Dhaka',
-          appointmentDate: 'October 29, 2025',
-          appointmentTime: '11:00 AM',
-          paymentMethod: 'Debit Card (Stripe)',
-          transactionId: '45GRE1290342',
-          notes: 'No allergies mentioned.',
-          services: [
-            ServiceItem(name: 'Haircut', time: '45m', price: '\$40'),
-            ServiceItem(name: 'Beard Trim', time: '20m', price: '\$20'),
-            ServiceItem(name: 'Haircoloring', time: '45m', price: '\$85'),
-          ],
-          totalAmount: '\$145',
-        ),
-      ],
-    );
+    return Obx(() {
+      if (controller.upcomingBookings.isEmpty) {
+        return const Center(child: Text("No upcoming bookings"));
+      }
+      return ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        itemCount: controller.upcomingBookings.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          final booking = controller.upcomingBookings[index];
+          return BookingCard(bookingData: booking);
+        },
+      );
+    });
   }
 
   Widget _buildHistoryList() {
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      children: [
-        BookingCard(
-          title: 'Lavishly',
-          date: 'October 28, 2025',
-          invoiceNumber: 'LV2025102811O001',
-          status: 'Completed',
-          statusColor: const Color(0xFF9B9FFF),
-          showCompleteButton: false,
-          clientName: 'Adnan Rahman',
-          service: 'Men\'s Haircut & Styling',
-          provider: 'Leslie Alexander',
-          location: '102/B, Gulshan, Dhaka',
-          appointmentDate: 'October 29, 2025',
-          appointmentTime: '11:00 AM',
-          paymentMethod: 'Debit Card (Stripe)',
-          transactionId: '45GRE1290342',
-          notes: 'No allergies mentioned.',
-          services: [
-            ServiceItem(name: 'Haircut', time: '45m', price: '\$40'),
-            ServiceItem(name: 'Beard Trim', time: '20m', price: '\$20'),
-            ServiceItem(name: 'Haircoloring', time: '45m', price: '\$85'),
-          ],
-          totalAmount: '\$145',
-        ),
-        const SizedBox(height: 16),
-        BookingCard(
-          title: 'Lavishly',
-          date: 'October 28, 2025',
-          invoiceNumber: 'LV2025102811O001',
-          status: 'Cancel',
-          statusColor: const Color(0xFFFF6B6B),
-          showCompleteButton: false,
-          clientName: 'Adnan Rahman',
-          service: 'Men\'s Haircut & Styling',
-          provider: 'Leslie Alexander',
-          location: '102/B, Gulshan, Dhaka',
-          appointmentDate: 'October 29, 2025',
-          appointmentTime: '11:00 AM',
-          paymentMethod: 'Debit Card (Stripe)',
-          transactionId: '45GRE1290342',
-          notes: 'No allergies mentioned.',
-          services: [
-            ServiceItem(name: 'Haircut', time: '45m', price: '\$40'),
-            ServiceItem(name: 'Beard Trim', time: '20m', price: '\$20'),
-            ServiceItem(name: 'Haircoloring', time: '45m', price: '\$85'),
-          ],
-          totalAmount: '\$145',
-        ),
-      ],
-    );
+    return Obx(() {
+      if (controller.historyBookings.isEmpty) {
+        return const Center(child: Text("No booking history"));
+      }
+      return ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        itemCount: controller.historyBookings.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          final booking = controller.historyBookings[index];
+          return BookingCard(bookingData: booking);
+        },
+      );
+    });
   }
 }

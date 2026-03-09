@@ -217,10 +217,10 @@ class ServiceDetails extends StatelessWidget {
                                     visualDensity: VisualDensity.compact,
                                     materialTapTargetSize:
                                         MaterialTapTargetSize.shrinkWrap,
-                                    value: controller.isServiceSelected.value,
+                                    value: controller.selectedServiceIds
+                                        .contains(service.id),
                                     onChanged: (value) =>
-                                        controller.isServiceSelected.value =
-                                            value!,
+                                        controller.toggleService(service.id),
                                     checkColor: Colors.white,
                                     activeColor: AppColors.primaryColor,
                                     shape: RoundedRectangleBorder(

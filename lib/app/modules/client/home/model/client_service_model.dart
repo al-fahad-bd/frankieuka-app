@@ -183,6 +183,12 @@ class Data {
 
     return dataMap;
   }
+
+  /// Sum of prices from all services
+  int get totalPrice {
+    if (services == null || services!.isEmpty) return 0;
+    return services!.fold(0, (sum, service) => sum + (service.price ?? 0));
+  }
 }
 
 class User {

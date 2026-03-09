@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:frankieuka/app/modules/profile_setup/views/professional/upload_certificate_portfolio_view.dart';
+import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -100,7 +100,7 @@ class WorkingTimeDaysController extends GetxController {
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
         if (responseData['success'] == true) {
-          Get.to(() => const UploadCertificatePortfolioView());
+          Get.toNamed(Routes.UPLOAD_PORTFOLIO);
         } else {
           Get.snackbar(
             'Error',

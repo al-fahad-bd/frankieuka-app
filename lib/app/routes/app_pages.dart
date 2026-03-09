@@ -1,5 +1,9 @@
 import 'package:get/get.dart';
 
+import '../modules/profile_setup/views/professional/expertise.dart';
+import '../modules/profile_setup/views/professional/upload_certificate_portfolio_view.dart';
+import '../modules/profile_setup/views/professional/working_time_days_view.dart';
+
 import '../modules/ChatWithProf/bindings/chat_with_prof_binding.dart';
 import '../modules/ChatWithProf/views/chat_with_prof_view.dart';
 import '../modules/Professionals/ProfilePro/bindings/profile_pro_binding.dart';
@@ -32,6 +36,8 @@ import '../modules/client/Chatbot/bindings/chatbot_binding.dart';
 import '../modules/client/Chatbot/views/chatbot_view.dart';
 import '../modules/client/artist_details/bindings/artist_details_binding.dart';
 import '../modules/client/artist_details/views/artist_details_view.dart';
+import '../modules/client/card_add/bindings/card_add_binding.dart';
+import '../modules/client/card_add/views/card_add_view.dart';
 import '../modules/client/category/bindings/category_binding.dart';
 import '../modules/client/category/views/category_view.dart';
 import '../modules/client/filter/bindings/filter_binding.dart';
@@ -43,12 +49,12 @@ import '../modules/client/payment/bindings/payment_binding.dart';
 import '../modules/client/payment/views/peyment_view.dart';
 import '../modules/client/profile/bindings/profile_binding.dart';
 import '../modules/client/profile/views/edit_profile.dart';
-import '../modules/favourite_list/views/friend_list.dart';
 import '../modules/client/profile/views/profile_view.dart';
 import '../modules/client/see_all_views/bindings/see_all_views_binding.dart';
 import '../modules/client/see_all_views/views/see_all_views_view.dart';
 import '../modules/enable_location/bindings/enable_location_binding.dart';
 import '../modules/enable_location/views/enable_location_view.dart';
+import '../modules/favourite_list/views/friend_list.dart';
 import '../modules/notification/bindings/notification_binding.dart';
 import '../modules/notification/views/notification_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
@@ -229,6 +235,26 @@ class AppPages {
       name: _Paths.SEE_ALL_VIEWS,
       page: () => const SeeAllViewsView(),
       binding: SeeAllViewsBinding(),
+    ),
+    GetPage(
+      name: _Paths.CARD_ADD,
+      page: () => const CardAddView(),
+      binding: CardAddBinding(),
+    ),
+    GetPage(
+      name: _Paths.EXPERTISE,
+      page: () => const ExpertiseView(),
+      binding: ProfileSetupBinding(),
+    ),
+    GetPage(
+      name: _Paths.WORKING_TIME,
+      page: () => const WorkingTimeDaysView(),
+      binding: ProfileSetupBinding(),
+    ),
+    GetPage(
+      name: _Paths.UPLOAD_PORTFOLIO,
+      page: () => const UploadCertificatePortfolioView(),
+      binding: ProfileSetupBinding(),
     ),
   ];
 }

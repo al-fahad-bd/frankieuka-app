@@ -226,6 +226,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                             name: name,
                             profession: specialization,
                             rating: rating,
+                            price: item.totalPrice.toString(),
                           ),
                         ],
                       ),

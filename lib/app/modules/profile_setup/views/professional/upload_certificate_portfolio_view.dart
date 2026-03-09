@@ -7,15 +7,13 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../routes/app_pages.dart';
 import '../../controllers/upload_certificate_porfolio_controller.dart';
 
-class UploadCertificatePortfolioView extends StatelessWidget {
+class UploadCertificatePortfolioView
+    extends GetView<UploadCertificatePorfolioController> {
   const UploadCertificatePortfolioView({super.key});
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final UploadCertificatePorfolioController controller = Get.put(
-      UploadCertificatePorfolioController(),
-    );
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -64,7 +62,8 @@ class UploadCertificatePortfolioView extends StatelessWidget {
                     title: controller.isUploading.value ? null : 'Continue',
                     child: controller.isUploading.value
                         ? CircularProgressIndicator(
-                            color: AppColors.backgroundColor)
+                            color: AppColors.backgroundColor,
+                          )
                         : null,
                     onTap: controller.isUploading.value
                         ? null
@@ -114,53 +113,53 @@ class UploadCertificatePortfolioView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-            // Icon
-            Container(
-              width: 76.w,
-              height: 76.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.primaryColor, width: 3.w),
-              ),
-              child: Icon(
-                Icons.workspace_premium,
-                size: 44.r,
-                color: AppColors.primaryColor,
-              ),
+          // Icon
+          Container(
+            width: 76.w,
+            height: 76.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.primaryColor, width: 3.w),
             ),
-            24.verticalSpace,
+            child: Icon(
+              Icons.workspace_premium,
+              size: 44.r,
+              color: AppColors.primaryColor,
+            ),
+          ),
+          24.verticalSpace,
 
-            // Text
-            Text(
-              'No Certificates or Portfolio\nadded',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primaryColor,
-                  ),
+          // Text
+          Text(
+            'No Certificates or Portfolio\nadded',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryColor,
             ),
-            12.verticalSpace,
+          ),
+          12.verticalSpace,
 
-            Text(
-              'Upload your certificates (JPG)',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textColorWhite,
-                  ),
+          Text(
+            'Upload your certificates (JPG)',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+              color: AppColors.textColorWhite,
             ),
-            30.verticalSpace,
+          ),
+          30.verticalSpace,
 
-            // Upload button
-            Utils.primaryButton(
-              context: context,
-              title: 'Upload',
-              onTap: () {
-                controller.showUploadOptions();
-                debugPrint('upload button : Tapped');
-              },
-            ),
-          ],
-        ),
+          // Upload button
+          Utils.primaryButton(
+            context: context,
+            title: 'Upload',
+            onTap: () {
+              controller.showUploadOptions();
+              debugPrint('upload button : Tapped');
+            },
+          ),
+        ],
+      ),
     );
   }
 
@@ -219,10 +218,7 @@ class UploadCertificatePortfolioView extends StatelessWidget {
                   Expanded(
                     child: Text(
                       fileName,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: Colors.white,
-                      ),
+                      style: const TextStyle(fontSize: 14, color: Colors.white),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
