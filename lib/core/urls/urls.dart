@@ -31,8 +31,14 @@ class Urls {
   static const String favourite = '/bookmarks/user-id';
   static const String deleteFavourite = '/bookmarks/user-id';
   static const String postBooking = '/bookings';
+  static const String aecceptBooking = '/professionals/bookings/id/accept';
+  static const String cancelBooking = '/professionals/bookings/id/decline';
+  static const String completeBooking = '/professionals/bookings/id/complete';
 
   /// payment requests
   static const String createPaymentCard = 'https://api.stripe.com/v1/payment_methods';
   static const String savePaymentCard = '/payments/payment-methods';
+
+  /// post api chat boot
+  static const String chatBoot = 'http://206.162.244.131:8011/chat';
 }

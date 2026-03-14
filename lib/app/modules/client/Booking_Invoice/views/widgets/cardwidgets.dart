@@ -112,6 +112,7 @@ class _BookingCardState extends State<BookingCard>
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 

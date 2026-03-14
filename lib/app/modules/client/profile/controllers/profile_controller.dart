@@ -5,7 +5,6 @@ import 'package:frankieuka/app/modules/client/home/controllers/home_controller.d
 import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/constants/api_fields.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/services/theme_service.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -13,7 +12,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../../core/services/api_services/shared_preferences_helper.dart';
 
 class ProfileController extends GetxController {
-  final ThemeService _themeService = ThemeService();
+  //final ThemeService _themeService = ThemeService();
   final NetworkCaller _networkCaller = NetworkCaller();
   final homeController = Get.find<HomeController>();
 
@@ -169,18 +168,18 @@ class ProfileController extends GetxController {
   }
 
   var notificationsEnabled = true.obs;
-  late var isDarkMode = _themeService.isDarkMode.obs;
+  //late var isDarkMode = _themeService.isDarkMode.obs;
 
   void toggleNotifications(bool value) {
     notificationsEnabled.value = value;
   }
 
-  void toggleTheme(bool value) {
-    if (isDarkMode.value != value) {
-      _themeService.switchTheme();
-      isDarkMode.value = value;
-    }
-  }
+  // void toggleTheme(bool value) {
+  //   if (isDarkMode.value != value) {
+  //     _themeService.switchTheme();
+  //     isDarkMode.value = value;
+  //   }
+  // }
 
   /// Logout method - Deletes token and navigates to sign in
   Future<void> logout() async {

@@ -4,7 +4,6 @@ import 'package:frankieuka/app/modules/splash/bindings/splash_binding.dart';
 import 'package:get/get.dart';
 import 'app/routes/app_pages.dart';
 import 'core/theme/app_theme.dart';
-import 'core/services/theme_service.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -19,7 +18,7 @@ class MyApp extends StatelessWidget {
           title: "Social AI Wizard",
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
-          themeMode: ThemeService().theme,
+          //themeMode: ThemeService().theme,
 
           // Routes
 

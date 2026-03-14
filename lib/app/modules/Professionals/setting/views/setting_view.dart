@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
 import 'package:frankieuka/app/modules/parent_screen/controllers/parent_screen_controller.dart';
@@ -138,59 +137,162 @@ class SettingView extends GetView<SettingController> {
                     ),
 
                     const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'App Theme',
-                          style: TextStyle(
-                            color: isDark
-                                ? Colors.white
-                                : const Color(0xFF001A51),
-                            fontSize: 16,
-                            fontFamily: 'Urbanist',
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.50,
-                          ),
-                        ),
-                        Obx(
-                          () => Container(
-                            padding: const EdgeInsets.all(4),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? const Color(0xFF1F3265)
-                                  : const Color(0xFFF0F2F5),
-                              borderRadius: BorderRadius.circular(30),
-                              border: isDark
-                                  ? null
-                                  : Border.all(color: const Color(0xFFE2E2E3)),
-                            ),
-                            child: Row(
-                              children: [
-                                _buildThemeOption(
-                                  'Light',
-                                  !controller.isDarkMode.value,
-                                  () => controller.toggleTheme(false),
-                                  context,
-                                ),
-                                _buildThemeOption(
-                                  'Dark',
-                                  controller.isDarkMode.value,
-                                  () => controller.toggleTheme(true),
-                                  context,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   children: [
+                    //     Text(
+                    //       'App Theme',
+                    //       style: TextStyle(
+                    //         color: isDark
+                    //             ? Colors.white
+                    //             : const Color(0xFF001A51),
+                    //         fontSize: 16,
+                    //         fontFamily: 'Urbanist',
+                    //         fontWeight: FontWeight.w600,
+                    //         letterSpacing: -0.50,
+                    //       ),
+                    //     ),
+                    //     Obx(
+                    //       () => Container(
+                    //         padding: const EdgeInsets.all(4),
+                    //         decoration: BoxDecoration(
+                    //           color: isDark
+                    //               ? const Color(0xFF1F3265)
+                    //               : const Color(0xFFF0F2F5),
+                    //           borderRadius: BorderRadius.circular(30),
+                    //           border: isDark
+                    //               ? null
+                    //               : Border.all(color: const Color(0xFFE2E2E3)),
+                    //         ),
+                    //         child: Row(
+                    //           children: [
+                    //             _buildThemeOption(
+                    //               'Light',
+                    //               !controller.isDarkMode.value,
+                    //               () => controller.toggleTheme(false),
+                    //               context,
+                    //             ),
+                    //             _buildThemeOption(
+                    //               'Dark',
+                    //               controller.isDarkMode.value,
+                    //               () => controller.toggleTheme(true),
+                    //               context,
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
 
                     const SizedBox(height: 20),
 
                     // Logout Button
                     GestureDetector(
-                      onTap: () => controller.logout(),
+                      onTap: () {
+                        Get.dialog(
+                          Dialog(
+                            backgroundColor: isDark
+                                ? const Color(0xFF1F3265)
+                                : Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Logout',
+                                    style: TextStyle(
+                                      color: isDark
+                                          ? Colors.white
+                                          : const Color(0xFF001A51),
+                                      fontSize: 20,
+                                      fontFamily: 'Urbanist',
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    'Are you sure you want to logout?',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: isDark
+                                          ? Colors.white70
+                                          : const Color(0xFF717182),
+                                      fontSize: 16,
+                                      fontFamily: 'Urbanist',
+                                    ),
+                                  ),
+                                  const SizedBox(height: 24),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: OutlinedButton(
+                                          onPressed: () => Get.back(),
+                                          style: OutlinedButton.styleFrom(
+                                            side: const BorderSide(
+                                              color: Color(0xFFFD6C57),
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                          ),
+                                          child: const Text(
+                                            'Cancel',
+                                            style: TextStyle(
+                                              color: Color(0xFFFD6C57),
+                                              fontSize: 16,
+                                              fontFamily: 'Urbanist',
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 16),
+                                      Expanded(
+                                        child: ElevatedButton(
+                                          onPressed: () {
+                                            Get.back();
+                                            controller.logout();
+                                          },
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                const Color(0xFFFD6C57),
+                                            elevation: 0,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                          ),
+                                          child: const Text(
+                                            'Logout',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 16,
+                                              fontFamily: 'Urbanist',
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
@@ -245,35 +347,35 @@ class SettingView extends GetView<SettingController> {
     );
   }
 
-  Widget _buildThemeOption(
-    String label,
-    bool isSelected,
-    VoidCallback onTap,
-    BuildContext context,
-  ) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFCCA76A) : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected
-                ? Colors.white
-                : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
-            fontSize: 14,
-            fontFamily: 'Urbanist',
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildThemeOption(
+  //   String label,
+  //   bool isSelected,
+  //   VoidCallback onTap,
+  //   BuildContext context,
+  // ) {
+  //   final isDark = Theme.of(context).brightness == Brightness.dark;
+  //   return GestureDetector(
+  //     onTap: onTap,
+  //     child: Container(
+  //       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  //       decoration: BoxDecoration(
+  //         color: isSelected ? const Color(0xFFCCA76A) : Colors.transparent,
+  //         borderRadius: BorderRadius.circular(20),
+  //       ),
+  //       child: Text(
+  //         label,
+  //         style: TextStyle(
+  //           color: isSelected
+  //               ? Colors.white
+  //               : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
+  //           fontSize: 14,
+  //           fontFamily: 'Urbanist',
+  //           fontWeight: FontWeight.w700,
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildSectionHeader(bool isDark, String title) {
     return Text(
@@ -362,39 +464,39 @@ class SettingView extends GetView<SettingController> {
     );
   }
 
-  Widget _buildSwitchTile(
-    bool isDark, {
-    required IconData icon,
-    required String title,
-    required RxBool value,
-  }) {
-    return Obx(
-      () => ListTile(
-        leading: Icon(
-          icon,
-          color: isDark ? Colors.white : const Color(0xFF717182),
-          size: 24,
-        ),
-        title: Text(
-          title,
-          style: TextStyle(
-            color: isDark ? Colors.white : const Color(0xFF001A51),
-            fontSize: 16,
-            fontFamily: 'Urbanist',
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        trailing: Transform.scale(
-          scale: 0.8,
-          child: CupertinoSwitch(
-            value: value.value,
-            activeTrackColor: const Color(0xFF00C950),
-            onChanged: (bool newValue) {
-              value.value = newValue;
-            },
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildSwitchTile(
+  //   bool isDark, {
+  //   required IconData icon,
+  //   required String title,
+  //   required RxBool value,
+  // }) {
+  //   return Obx(
+  //     () => ListTile(
+  //       leading: Icon(
+  //         icon,
+  //         color: isDark ? Colors.white : const Color(0xFF717182),
+  //         size: 24,
+  //       ),
+  //       title: Text(
+  //         title,
+  //         style: TextStyle(
+  //           color: isDark ? Colors.white : const Color(0xFF001A51),
+  //           fontSize: 16,
+  //           fontFamily: 'Urbanist',
+  //           fontWeight: FontWeight.w500,
+  //         ),
+  //       ),
+  //       trailing: Transform.scale(
+  //         scale: 0.8,
+  //         child: CupertinoSwitch(
+  //           value: value.value,
+  //           activeTrackColor: const Color(0xFF00C950),
+  //           onChanged: (bool newValue) {
+  //             value.value = newValue;
+  //           },
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 }

@@ -278,71 +278,71 @@ class ProfileView extends GetView<ProfileController> {
                       ],
                     ),
                   ),
-                  Divider(
-                    color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
-                    height: 1,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Utils.gradientCircularIcon(
-                                icon: Icons.dark_mode_outlined,
-                                iconColor: AppColors.primaryColor,
-                                themeContext: context,
-                              ),
-                              SizedBox(width: 15.w),
-                              Expanded(
-                                child: Text(
-                                  'Change Theme',
-                                  style: TextStyle(
-                                    fontSize: 15.sp,
-                                    fontFamily: 'Urbanist',
-                                    color: isDark
-                                        ? Colors.white
-                                        : const Color(0xFF001A51),
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(width: 10.w),
-                        Obx(
-                          () => Container(
-                            height: 32.h,
-                            padding: EdgeInsets.all(2.w),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? const Color(0xFF1F3265)
-                                  : const Color(0xFFF0F2F5),
-                              borderRadius: BorderRadius.circular(20.r),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _buildThemeToggleButton(
-                                  label: 'Light',
-                                  isSelected: !controller.isDarkMode.value,
-                                  onTap: () => controller.toggleTheme(false),
-                                ),
-                                _buildThemeToggleButton(
-                                  label: 'Dark',
-                                  isSelected: controller.isDarkMode.value,
-                                  onTap: () => controller.toggleTheme(true),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  // Divider(
+                  //   color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                  //   height: 1,
+                  // ),
+                  // Padding(
+                  //   padding: EdgeInsets.symmetric(vertical: 12.h),
+                  //   child: Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  //       Expanded(
+                  //         child: Row(
+                  //           children: [
+                  //             Utils.gradientCircularIcon(
+                  //               icon: Icons.dark_mode_outlined,
+                  //               iconColor: AppColors.primaryColor,
+                  //               themeContext: context,
+                  //             ),
+                  //             SizedBox(width: 15.w),
+                  //             Expanded(
+                  //               child: Text(
+                  //                 'Change Theme',
+                  //                 style: TextStyle(
+                  //                   fontSize: 15.sp,
+                  //                   fontFamily: 'Urbanist',
+                  //                   color: isDark
+                  //                       ? Colors.white
+                  //                       : const Color(0xFF001A51),
+                  //                   fontWeight: FontWeight.w600,
+                  //                 ),
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //       SizedBox(width: 10.w),
+                  //       Obx(
+                  //         () => Container(
+                  //           height: 32.h,
+                  //           padding: EdgeInsets.all(2.w),
+                  //           decoration: BoxDecoration(
+                  //             color: isDark
+                  //                 ? const Color(0xFF1F3265)
+                  //                 : const Color(0xFFF0F2F5),
+                  //             borderRadius: BorderRadius.circular(20.r),
+                  //           ),
+                  //           child: Row(
+                  //             mainAxisSize: MainAxisSize.min,
+                  //             children: [
+                  //               _buildThemeToggleButton(
+                  //                 label: 'Light',
+                  //                 isSelected: !controller.isDarkMode.value,
+                  //                 onTap: () => controller.toggleTheme(false),
+                  //               ),
+                  //               _buildThemeToggleButton(
+                  //                 label: 'Dark',
+                  //                 isSelected: controller.isDarkMode.value,
+                  //                 onTap: () => controller.toggleTheme(true),
+                  //               ),
+                  //             ],
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
                   Divider(
                     color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
                     height: 1,
@@ -373,32 +373,32 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  Widget _buildThemeToggleButton({
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryColor : Colors.transparent,
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 11.sp,
-            fontFamily: 'Urbanist',
-            color: isSelected ? Colors.white : const Color(0xFF717182),
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildThemeToggleButton({
+  //   required String label,
+  //   required bool isSelected,
+  //   required VoidCallback onTap,
+  // }) {
+  //   return GestureDetector(
+  //     onTap: onTap,
+  //     child: Container(
+  //       padding: EdgeInsets.symmetric(horizontal: 12.w),
+  //       alignment: Alignment.center,
+  //       decoration: BoxDecoration(
+  //         color: isSelected ? AppColors.primaryColor : Colors.transparent,
+  //         borderRadius: BorderRadius.circular(16.r),
+  //       ),
+  //       child: Text(
+  //         label,
+  //         style: TextStyle(
+  //           fontSize: 11.sp,
+  //           fontFamily: 'Urbanist',
+  //           color: isSelected ? Colors.white : const Color(0xFF717182),
+  //           fontWeight: FontWeight.w600,
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildSettingItem({
     required BuildContext context,

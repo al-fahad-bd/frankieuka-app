@@ -56,11 +56,12 @@ class ExpertiseView extends GetView<ExpertiseController> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.transparent,
+                          color: const Color.fromARGB(255, 228, 224, 224),
                           border: Border.all(
-                            color: isSelected
-                                ? AppColors.primaryColor
-                                : AppColors.white,
+                            // color: isSelected
+                            //     ? AppColors.primaryColor
+                            //     : AppColors.white,
+                            color: AppColors.appGrey,
                             width: 1.w,
                           ),
                           borderRadius: BorderRadius.circular(8.r),
@@ -72,7 +73,8 @@ class ExpertiseView extends GetView<ExpertiseController> {
                               item.icon,
                               width: 42.w,
                               height: 42.h,
-                              color: isSelected ? AppColors.primaryColor : null,
+                              // color: isSelected ? AppColors.primaryColor : null,
+                              color: AppColors.primaryColor,
                             ),
                             SizedBox(height: 8.h),
                             Text(
@@ -82,9 +84,10 @@ class ExpertiseView extends GetView<ExpertiseController> {
                                   ?.copyWith(
                                     fontWeight: FontWeight.w500,
                                     fontFamily: 'Black Sans',
-                                    color: isSelected
-                                        ? AppColors.primaryColor
-                                        : AppColors.subTitleColor,
+                                    // color: isSelected
+                                    //     ? AppColors.primaryColor
+                                    //     : AppColors.subTitleColor,
+                                    color: AppColors.primaryColor,
                                   ),
                             ),
                           ],

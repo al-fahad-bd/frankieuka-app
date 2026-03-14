@@ -39,7 +39,7 @@ class UploadCertificatePortfolioView
                   'Showcase your expertise and achievements by uploading your professional certificates or portfolio samples. This helps clients trust your skills and choose you for the right jobs.',
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
-                    color: AppColors.textColorWhite,
+                    color: Colors.black87,
                   ),
                 ),
                 40.h.verticalSpace,
