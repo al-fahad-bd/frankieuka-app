@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 import 'package:frankieuka/app/modules/parent_screen/controllers/parent_screen_controller.dart';
-import 'package:frankieuka/core/services/theme_service.dart';
 import 'package:get/get.dart';
 
 class HomeHeaderWidget extends StatelessWidget {
@@ -162,37 +161,37 @@ class HomeHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildThemeToggle() {
-    return GestureDetector(
-      onTap: () {
-        ThemeService().switchTheme();
-      },
-      child: Builder(
-        builder: (context) {
-          final isDark = Theme.of(context).brightness == Brightness.dark;
-          return Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0x33323446) : Colors.white,
-              border: Border.all(
-                color: isDark
-                    ? const Color(0xFF323446)
-                    : const Color(0xFFE2E2E3),
-              ),
-              borderRadius: BorderRadius.circular(31),
-            ),
-            child: Icon(
-              Get.isDarkMode
-                  ? Icons.light_mode_outlined
-                  : Icons.dark_mode_outlined,
-              size: 24,
-              color: isDark ? Colors.white : const Color(0xFF001A51),
-            ),
-          );
-        },
-      ),
-    );
-  }
+  // Widget _buildThemeToggle() {
+  //   return GestureDetector(
+  //     onTap: () {
+  //       ThemeService().switchTheme();
+  //     },
+  //     child: Builder(
+  //       builder: (context) {
+  //         final isDark = Theme.of(context).brightness == Brightness.dark;
+  //         return Container(
+  //           padding: const EdgeInsets.all(10),
+  //           decoration: BoxDecoration(
+  //             color: isDark ? const Color(0x33323446) : Colors.white,
+  //             border: Border.all(
+  //               color: isDark
+  //                   ? const Color(0xFF323446)
+  //                   : const Color(0xFFE2E2E3),
+  //             ),
+  //             borderRadius: BorderRadius.circular(31),
+  //           ),
+  //           child: Icon(
+  //             Get.isDarkMode
+  //                 ? Icons.light_mode_outlined
+  //                 : Icons.dark_mode_outlined,
+  //             size: 24,
+  //             color: isDark ? Colors.white : const Color(0xFF001A51),
+  //           ),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
 
   /// ===============================
   /// Notification

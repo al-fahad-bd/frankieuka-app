@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
 import 'package:frankieuka/app/modules/Professionals/bookingInfo/controllers/booking_info_controller.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 
 class BookingInfoView extends GetView<BookingInfoController> {
   const BookingInfoView({super.key});
@@ -632,7 +633,9 @@ class BookingInfoView extends GetView<BookingInfoController> {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            Get.snackbar('Accept', 'Booking accepted');
+                            if (booking.id != null) {
+                              Get.find<HomeScreenController>().acceptBooking(booking.id!);
+                            }
                           },
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -702,10 +705,9 @@ class BookingInfoView extends GetView<BookingInfoController> {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            Get.snackbar(
-                              'Completed',
-                              'Booking marked as completed',
-                            );
+                            if (booking.id != null) {
+                              Get.find<HomeScreenController>().completeBooking(booking.id!);
+                            }
                           },
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 12),

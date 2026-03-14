@@ -379,6 +379,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                   imagePath:
                                       booking.client?.profileImage ??
                                       'assets/images/profile.png',
+                                  bookingId: booking.id ?? "",
                                 );
                               },
                             );
@@ -482,6 +483,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
     required String invoiceNumber,
     required String service,
     required String imagePath,
+    required String bookingId,
   }) {
     return Builder(
       builder: (context) {
@@ -510,41 +512,50 @@ class HomeScreenView extends GetView<HomeScreenController> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 24,
-                        backgroundImage: imagePath.startsWith('http')
-                            ? NetworkImage(imagePath)
-                            : AssetImage(imagePath) as ImageProvider,
-                      ),
-                      const SizedBox(width: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name,
-                            style: TextStyle(
-                              color: isDark
-                                  ? const Color(0xFFE2E2E3)
-                                  : const Color(0xFF001A51),
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                            ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 24,
+                          backgroundImage: imagePath.startsWith('http')
+                              ? NetworkImage(imagePath)
+                              : AssetImage(imagePath) as ImageProvider,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                name,
+                                style: TextStyle(
+                                  color: isDark
+                                      ? const Color(0xFFE2E2E3)
+                                      : const Color(0xFF001A51),
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                date,
+                                style: TextStyle(
+                                  color: isDark
+                                      ? const Color(0xFFE2E2E3)
+                                      : const Color(0xFF717182),
+                                  fontSize: 16,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
                           ),
-                          Text(
-                            date,
-                            style: TextStyle(
-                              color: isDark
-                                  ? const Color(0xFFE2E2E3)
-                                  : const Color(0xFF717182),
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Row(
                     children: [
                       Container(
@@ -569,25 +580,25 @@ class HomeScreenView extends GetView<HomeScreenController> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF1F3265)
-                              : const Color(0xFFF5F7FF),
-                          border: isDark
-                              ? null
-                              : Border.all(color: const Color(0xFFE2E2E3)),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(
-                          Icons.message_outlined,
-                          color: isDark
-                              ? Colors.white
-                              : const Color(0xFF001A51),
-                          size: 20,
-                        ),
-                      ),
+                      // Container(
+                      //   padding: const EdgeInsets.all(8),
+                      //   decoration: BoxDecoration(
+                      //     color: isDark
+                      //         ? const Color(0xFF1F3265)
+                      //         : const Color(0xFFF5F7FF),
+                      //     border: isDark
+                      //         ? null
+                      //         : Border.all(color: const Color(0xFFE2E2E3)),
+                      //     borderRadius: BorderRadius.circular(8),
+                      //   ),
+                      //   child: Icon(
+                      //     Icons.message_outlined,
+                      //     color: isDark
+                      //         ? Colors.white
+                      //         : const Color(0xFF001A51),
+                      //     size: 20,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ],
@@ -608,7 +619,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
-                        Get.snackbar('Accept', 'Booking accepted');
+                        if (bookingId.isNotEmpty) {
+                          controller.acceptBooking(bookingId);
+                        }
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -633,7 +646,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
-                        Get.snackbar('Decline', 'Booking declined');
+                        if (bookingId.isNotEmpty) {
+                          controller.declineBooking(bookingId);
+                        }
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -665,22 +680,22 @@ class HomeScreenView extends GetView<HomeScreenController> {
                 ],
               ),
               const SizedBox(height: 16),
-              GestureDetector(
-                onTap: () {
-                  Get.snackbar('View Details', 'Showing booking details');
-                },
-                child: const Center(
-                  child: Text(
-                    'View Details',
-                    style: TextStyle(
-                      color: Color(0xFFCCA76A),
-                      fontSize: 16,
-                      fontFamily: 'Urbanist',
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
+              // GestureDetector(
+              //   onTap: () {
+              //     Get.snackbar('View Details', 'Showing booking details');
+              //   },
+              //   child: const Center(
+              //     child: Text(
+              //       'View Details',
+              //       style: TextStyle(
+              //         color: Color(0xFFCCA76A),
+              //         fontSize: 16,
+              //         fontFamily: 'Urbanist',
+              //         fontWeight: FontWeight.w700,
+              //       ),
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         );

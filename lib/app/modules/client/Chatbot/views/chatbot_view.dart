@@ -69,8 +69,47 @@ class ChatbotView extends GetView<ChatbotController> {
               () => ListView.builder(
                 controller: controller.scrollController,
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-                itemCount: controller.messages.length,
+                itemCount: controller.messages.length +
+                    (controller.isLoading.value ? 1 : 0),
                 itemBuilder: (context, index) {
+                  if (index == controller.messages.length &&
+                      controller.isLoading.value) {
+                    return Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        margin: EdgeInsets.symmetric(vertical: 8.h),
+                        padding: EdgeInsets.all(16.r),
+                        decoration: BoxDecoration(
+                          color:
+                              isDark ? const Color(0xFF293A61) : Colors.white,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(4.r),
+                            topRight: Radius.circular(16.r),
+                            bottomRight: Radius.circular(16.r),
+                            bottomLeft: Radius.circular(16.r),
+                          ),
+                          boxShadow: isDark
+                              ? null
+                              : [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    blurRadius: 5,
+                                    offset: const Offset(0, 2),
+                                  )
+                                ],
+                          border: isDark
+                              ? null
+                              : Border.all(color: const Color(0xFFE8E8E8)),
+                        ),
+                        child: SizedBox(
+                          width: 20.w,
+                          height: 20.w,
+                          child:
+                              const CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      ),
+                    );
+                  }
                   final message = controller.messages[index];
                   return ChatBubble(message: message);
                 },
@@ -94,59 +133,76 @@ class ChatbotView extends GetView<ChatbotController> {
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF1A2942) : const Color(0xFFF0F2F5),
+                      color: isDark
+                          ? const Color(0xFF1A2942)
+                          : const Color(0xFFF0F2F5),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
                         color: AppColors.primaryColor.withOpacity(0.5),
                         width: 1,
                       ),
                     ),
-                    child: TextField(
-                      controller: controller.messageController,
-                      style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xFF001A51),
-                        fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w500,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: 'Type your message',
-                        hintStyle: TextStyle(
-                          color: isDark ? Colors.white54 : const Color(0xFF717182),
+                    child: Obx(
+                      () => TextField(
+                        controller: controller.messageController,
+                        enabled: !controller.isLoading.value,
+                        style: TextStyle(
+                          color: isDark ? Colors.white : const Color(0xFF001A51),
                           fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w500,
                         ),
-                        border: InputBorder.none,
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                        decoration: InputDecoration(
+                          hintText: controller.isLoading.value
+                              ? 'AI is typing...'
+                              : 'Type your message',
+                          hintStyle: TextStyle(
+                            color: isDark
+                                ? Colors.white54
+                                : const Color(0xFF717182),
+                            fontFamily: 'Urbanist',
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 16.w, vertical: 12.h),
+                        ),
+                        onSubmitted: controller.sendMessage,
                       ),
-                      onSubmitted: controller.sendMessage,
                     ),
                   ),
                 ),
                 SizedBox(width: 12.w),
-                GestureDetector(
-                  onTap: () {
-                    controller.sendMessage(controller.messageController.text);
-                  },
-                  child: Container(
-                    width: 48.r,
-                    height: 48.r,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD4A574),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFFD4A574).withOpacity(0.3),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        )
-                      ],
-                    ),
-                    child: Center(
-                      child: Image.asset(
-                        "assets/icons/sends.png",
-                        width: 20.w,
-                        height: 20.h,
-                        color: Colors.white,
+                Obx(
+                  () => GestureDetector(
+                    onTap: controller.isLoading.value
+                        ? null
+                        : () {
+                            controller
+                                .sendMessage(controller.messageController.text);
+                          },
+                    child: Container(
+                      width: 48.r,
+                      height: 48.r,
+                      decoration: BoxDecoration(
+                        color: controller.isLoading.value
+                            ? Colors.grey
+                            : const Color(0xFFD4A574),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFFD4A574).withOpacity(
+                                controller.isLoading.value ? 0.0 : 0.3),
+                            blurRadius: 8,
+                            offset: const Offset(0, 4),
+                          )
+                        ],
+                      ),
+                      child: Center(
+                        child: Image.asset(
+                          "assets/icons/sends.png",
+                          width: 20.w,
+                          height: 20.h,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),

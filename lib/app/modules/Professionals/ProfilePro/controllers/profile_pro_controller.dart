@@ -7,16 +7,15 @@ import 'package:frankieuka/core/constants/api_fields.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
-import 'package:frankieuka/core/services/theme_service.dart';
 import 'package:get/get.dart';
 import '../../../../routes/app_pages.dart';
 
 class ProfileProController extends GetxController {
-  final ThemeService _themeService = ThemeService();
+  //final ThemeService _themeService = ThemeService();
   final HomeScreenController _homeController = Get.find<HomeScreenController>();
 
   var selectedTab = 0.obs;
-  late var isDarkMode = _themeService.isDarkMode.obs;
+ // late var isDarkMode = _themeService.isDarkMode.obs;
 
   final NetworkCaller _networkCaller = NetworkCaller();
   final ImagePicker _picker = ImagePicker();
@@ -29,12 +28,12 @@ class ProfileProController extends GetxController {
     selectedTab.value = index;
   }
 
-  void toggleTheme(bool value) {
-    if (isDarkMode.value != value) {
-      _themeService.switchTheme();
-      isDarkMode.value = value;
-    }
-  }
+  // void toggleTheme(bool value) {
+  //   if (isDarkMode.value != value) {
+  //     _themeService.switchTheme();
+  //     isDarkMode.value = value;
+  //   }
+  // }
 
   Future<void> logout() async {
     await SharedPreferencesHelper.logout();
