@@ -19,7 +19,6 @@ class _EmailVerificationViewState extends State<EmailVerificationView> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.startTimer();

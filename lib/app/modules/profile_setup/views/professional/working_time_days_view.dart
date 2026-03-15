@@ -22,7 +22,7 @@ class WorkingTimeDaysView extends GetView<WorkingTimeDaysController> {
         title: Text(
           'Working Time & Days',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            // fontSize: 32.sp,
+            //fontSize: 32.sp,
             color: AppColors.primaryColor,
             fontWeight: FontWeight.w700,
             fontFamily: 'Black Sans',
@@ -35,16 +35,17 @@ class WorkingTimeDaysView extends GetView<WorkingTimeDaysController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              24.h.verticalSpace,
+             // 24.h.verticalSpace,
 
               // Weekly Working Days label
-              Text(
-                'Weekly Working Days',
-                style: textTheme?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryColor,
-                ),
-              ),
+              // Text(
+              //   'Weekly Working Days',
+              //   style: textTheme?.copyWith(
+              //     fontWeight: FontWeight.w600,
+              //     color: AppColors.primaryColor,
+              //     fontSize: 18.sp,
+              //   ),
+              // ),
               16.h.verticalSpace,
 
               // Days Grid
@@ -78,6 +79,7 @@ class WorkingTimeDaysView extends GetView<WorkingTimeDaysController> {
                 style: textTheme?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: AppColors.primaryColor,
+                  fontSize: 18.sp,
                 ),
               ),
               8.h.verticalSpace,
@@ -93,7 +95,7 @@ class WorkingTimeDaysView extends GetView<WorkingTimeDaysController> {
                           'From',
                           style: textTheme?.copyWith(
                             fontWeight: FontWeight.w500,
-                            color: AppColors.white,
+                            color: AppColors.black70,
                           ),
                         ),
                         6.h.verticalSpace,
@@ -117,7 +119,7 @@ class WorkingTimeDaysView extends GetView<WorkingTimeDaysController> {
                           'To',
                           style: textTheme?.copyWith(
                             fontWeight: FontWeight.w500,
-                            color: AppColors.white,
+                            color: AppColors.black70,
                           ),
                         ),
                         6.h.verticalSpace,

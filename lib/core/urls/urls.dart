@@ -14,6 +14,9 @@ class Urls {
   static const String updateProfile = '/users/profile';
   static const String uploadImage = '/images/single';
   static const String changePass = '/auth/change-password';
+  static const String forgotPass = '/auth/forgot-password';
+  static const String resetPass = '/auth/reset-password';
+  static const String resendOtp = '/auth/resend-otp';
 
   /// get my profile
   static const String getProfile = '/users/profile';

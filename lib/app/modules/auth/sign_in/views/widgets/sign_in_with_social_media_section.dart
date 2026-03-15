@@ -20,30 +20,30 @@ class SignInWithSocialMediaSection extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Utils.primaryButton(
-          context: context,
-          onTap: () {},
-          height: 50.h,
-          radius: 12.r,
-          backgroundColor: buttonBgColor,
-          borderColor: borderColor,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(AppIcons.apple, width: 24.w, height: 24.h),
-              SizedBox(width: 12.w),
-              Text(
-                'Sign in with Apple',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Urbanist',
-                  fontSize: 16.sp,
-                  color: textColor,
-                ),
-              ),
-            ],
-          ),
-        ),
+        // Utils.primaryButton(
+        //   context: context,
+        //   onTap: () {},
+        //   height: 50.h,
+        //   radius: 12.r,
+        //   backgroundColor: buttonBgColor,
+        //   borderColor: borderColor,
+        //   child: Row(
+        //     mainAxisAlignment: MainAxisAlignment.center,
+        //     children: [
+        //       Image.asset(AppIcons.apple, width: 24.w, height: 24.h),
+        //       SizedBox(width: 12.w),
+        //       Text(
+        //         'Sign in with Apple',
+        //         style: TextStyle(
+        //           fontWeight: FontWeight.w600,
+        //           fontFamily: 'Urbanist',
+        //           fontSize: 16.sp,
+        //           color: textColor,
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
         SizedBox(height: 16.h),
         Utils.primaryButton(
           context: context,
@@ -70,30 +70,30 @@ class SignInWithSocialMediaSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: 16.h),
-        Utils.primaryButton(
-          context: context,
-          onTap: () {},
-          height: 50.h,
-          radius: 12.r,
-          backgroundColor: buttonBgColor,
-          borderColor: borderColor,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(AppIcons.facebook, width: 24.w, height: 24.h),
-              SizedBox(width: 12.w),
-              Text(
-                'Sign in with Facebook',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Urbanist',
-                  fontSize: 16.sp,
-                  color: textColor,
-                ),
-              ),
-            ],
-          ),
-        ),
+        // Utils.primaryButton(
+        //   context: context,
+        //   onTap: () {},
+        //   height: 50.h,
+        //   radius: 12.r,
+        //   backgroundColor: buttonBgColor,
+        //   borderColor: borderColor,
+        //   child: Row(
+        //     mainAxisAlignment: MainAxisAlignment.center,
+        //     children: [
+        //       Image.asset(AppIcons.facebook, width: 24.w, height: 24.h),
+        //       SizedBox(width: 12.w),
+        //       Text(
+        //         'Sign in with Facebook',
+        //         style: TextStyle(
+        //           fontWeight: FontWeight.w600,
+        //           fontFamily: 'Urbanist',
+        //           fontSize: 16.sp,
+        //           color: textColor,
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
       ],
     );
   }

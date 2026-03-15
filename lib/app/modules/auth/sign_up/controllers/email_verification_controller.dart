@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
@@ -30,7 +30,7 @@ class EmailVerificationController extends GetxController {
   void resendCode() {
     if (countdown.value == 0) {
       startTimer();
-      // resendOtp();
+      resendOtp();
     }
   }
 
@@ -59,7 +59,7 @@ class EmailVerificationController extends GetxController {
         body: requestBody,
         useToken: false,
       );
-      log('\n\n ========>> Sign up response: ${response.responseData}');
+      log('\n\n ========>> Sign up verification response: ${response.responseData}');
 
       // handle successful response
       if (response.isSuccess && response.responseData != null) {
@@ -81,7 +81,7 @@ class EmailVerificationController extends GetxController {
         } else {
           log('\n\nEmail verification failed!!!');
           Get.snackbar(
-            'Sign up error!',
+            'Verification error!',
             responseData['message'] ?? 'Unknown error',
             colorText: AppColors.white,
           );
@@ -89,7 +89,7 @@ class EmailVerificationController extends GetxController {
       } else {
         log('\n\nEmail verification failed!!!');
         Get.snackbar(
-          'Sign up failed!',
+          'Verification failed!',
           response.errorMessage,
           colorText: AppColors.white,
         );
@@ -103,6 +103,33 @@ class EmailVerificationController extends GetxController {
       );
     } finally {
       otpController.clear();
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> resendOtp() async {
+    if (countdown.value > 0) return;
+
+    isLoading.value = true;
+    try {
+      final response = await _networkCaller.postRequest(
+        url: '${Urls.baseUrl}${Urls.resendOtp}',
+        body: {'email': signUpController.userEmail},
+        useToken: false,
+      );
+
+      if (response.isSuccess) {
+        Get.snackbar('Success', 'OTP resent successfully',
+            backgroundColor: const Color(0xFFCCA76A), colorText: Colors.white);
+        startTimer();
+      } else {
+        Get.snackbar('Error', response.errorMessage,
+            backgroundColor: Colors.red, colorText: Colors.white);
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Something went wrong',
+          backgroundColor: Colors.red, colorText: Colors.white);
+    } finally {
       isLoading.value = false;
     }
   }

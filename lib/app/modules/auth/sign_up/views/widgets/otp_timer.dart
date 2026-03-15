@@ -1,18 +1,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/email_verification_controller.dart';
 import 'package:get/get.dart';
 
 
 class OtpTimer extends StatelessWidget {
   const OtpTimer({super.key, required this.controller});
 
-  final EmailVerificationController controller;
+  final dynamic controller;
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    //final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Align(
       alignment: Alignment.center,

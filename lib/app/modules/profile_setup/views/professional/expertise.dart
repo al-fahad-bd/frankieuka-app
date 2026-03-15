@@ -58,11 +58,11 @@ class ExpertiseView extends GetView<ExpertiseController> {
                         decoration: BoxDecoration(
                           color: const Color.fromARGB(255, 228, 224, 224),
                           border: Border.all(
-                            // color: isSelected
-                            //     ? AppColors.primaryColor
-                            //     : AppColors.white,
-                            color: AppColors.appGrey,
-                            width: 1.w,
+                            color: isSelected
+                                 ? AppColors.primaryColor
+                                 : AppColors.white,
+                            //color: AppColors.appGrey,
+                            width: 2.w,
                           ),
                           borderRadius: BorderRadius.circular(8.r),
                         ),
@@ -73,8 +73,8 @@ class ExpertiseView extends GetView<ExpertiseController> {
                               item.icon,
                               width: 42.w,
                               height: 42.h,
-                              // color: isSelected ? AppColors.primaryColor : null,
-                              color: AppColors.primaryColor,
+                              color: isSelected ? AppColors.primaryColor : null,
+                              //color: AppColors.primaryColor,
                             ),
                             SizedBox(height: 8.h),
                             Text(
