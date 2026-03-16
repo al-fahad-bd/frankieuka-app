@@ -8,10 +8,6 @@ class ForgotPasswordController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final isLoading = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   Future<void> forgotPass() async {
     if (emailController.text.isEmpty) {

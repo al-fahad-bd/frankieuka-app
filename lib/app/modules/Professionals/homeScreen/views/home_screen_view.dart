@@ -25,9 +25,13 @@ class HomeScreenView extends GetView<HomeScreenController> {
                   const HomeHeaderWidget(),
                   // Main Content
                   Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
+                    child: RefreshIndicator(
+                      onRefresh: () => controller.onRefresh(),
+                      color: const Color(0xFFCCA76A),
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Obx(() {
@@ -388,8 +392,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
               if (controller.isLoading.value)
                 Container(
                   color: Colors.black.withOpacity(0.3),

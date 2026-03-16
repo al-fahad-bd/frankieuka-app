@@ -78,12 +78,12 @@ class HomeView extends GetView<HomeController> {
           ],
         ),
         actions: [
-          _buildAppBarIcon(
-            context: context,
-            iconPath: AppIcons.notification,
-            isDark: isDark,
-            onTap: () => Get.toNamed(Routes.NOTIFICATION),
-          ),
+          // _buildAppBarIcon(
+          //   context: context,
+          //   iconPath: AppIcons.notification,
+          //   isDark: isDark,
+          //   onTap: () => Get.toNamed(Routes.NOTIFICATION),
+          // ),
           SizedBox(width: 12.w),
           // _buildAppBarIcon(
           //   context: context,
@@ -94,21 +94,26 @@ class HomeView extends GetView<HomeController> {
           // SizedBox(width: 20.w),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FindAndBookSection(),
-            SizedBox(height: 16.h),
-            TopCategoriesSection(),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [ArtistSection()],
+      body: RefreshIndicator(
+        onRefresh: () => controller.onRefresh(),
+        color: AppColors.primaryColor,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              FindAndBookSection(),
+              SizedBox(height: 16.h),
+              TopCategoriesSection(),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [ArtistSection()],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

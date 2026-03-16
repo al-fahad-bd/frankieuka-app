@@ -47,7 +47,7 @@ class HomeHeaderWidget extends StatelessWidget {
                   children: [
                     //_buildThemeToggle(),
                     const SizedBox(width: 8),
-                    _buildNotification(),
+                    //_buildNotification(),
                   ],
                 ),
               ],

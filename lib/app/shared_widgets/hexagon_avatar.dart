@@ -22,11 +22,11 @@ class HexagonAvatar extends StatelessWidget {
         width: 100.w,
         height: 100.h,
         cornerRadius: 16.r,
-        color: AppColors.backgroundColor,
+       // color: AppColors.backgroundColor,
         child: HexagonWidget.flat(
           width: 90.w,
           height: 90.h,
-          color: AppColors.surfaceColor,
+          //color: AppColors.surfaceColor,
           cornerRadius: 14.r,
           child: imageFile != null ? Image.file(imageFile!,fit: BoxFit.cover,height: 90.h,) : Icon(Icons.person,color: AppColors.white,size: 36.r,),
         ),

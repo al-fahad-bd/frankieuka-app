@@ -12,6 +12,13 @@ class HomeScreenController extends GetxController {
   final Rxn<DashboardModel> dashboardData = Rxn<DashboardModel>();
   final isLoading = false.obs;
 
+  Future<void> onRefresh() async {
+    await Future.wait([
+      fetchMyProfile(),
+      getDashboardData(),
+    ]);
+  }
+
   @override
   void onInit() {
     super.onInit();
