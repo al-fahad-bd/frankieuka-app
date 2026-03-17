@@ -41,6 +41,7 @@ class Urls {
   /// payment requests
   static const String createPaymentCard = 'https://api.stripe.com/v1/payment_methods';
   static const String savePaymentCard = '/payments/payment-methods';
+  static const String withdraw = '/payouts/request';
 
   /// post api chat boot
   static const String chatBoot = 'http://206.162.244.131:8011/chat';

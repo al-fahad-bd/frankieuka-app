@@ -96,7 +96,7 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                     ),
                                     const SizedBox(height: 12),
                                     GestureDetector(
-                                      onTap: () {},
+                                      onTap: () => _showWithdrawDialog(context),
                                       child: Container(
                                         width: double.infinity,
                                         padding: const EdgeInsets.symmetric(
@@ -620,6 +620,132 @@ class EarningScreenView extends GetView<EarningScreenController> {
           fontFamily: 'Urbanist',
           fontWeight: FontWeight.w500,
           letterSpacing: -0.50,
+        ),
+      ),
+    );
+  }
+
+  void _showWithdrawDialog(BuildContext context) {
+    final TextEditingController amountController = TextEditingController();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        backgroundColor: isDark ? const Color(0xFF0E1836) : Colors.white,
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Withdraw Funds',
+                style: TextStyle(
+                  color: isDark ? Colors.white : const Color(0xFF001A51),
+                  fontSize: 20,
+                  fontFamily: 'Urbanist',
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Available: \$${controller.earningData.value?.data?.summary?.availableBalance?.toStringAsFixed(2) ?? '0.00'}',
+                style: TextStyle(
+                  color: const Color(0xFF00B546),
+                  fontSize: 14,
+                  fontFamily: 'Urbanist',
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 20),
+              TextField(
+                controller: amountController,
+                keyboardType: TextInputType.number,
+                style: TextStyle(color: isDark ? Colors.white : Colors.black),
+                decoration: InputDecoration(
+                  hintText: 'Enter amount (e.g. 10.00)',
+                  hintStyle: TextStyle(
+                    color: isDark ? Colors.white54 : Colors.grey,
+                  ),
+                  prefixIcon: const Icon(Icons.attach_money, color: Color(0xFFCCA76A)),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Color(0xFFCCA76A)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Get.back(),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          color: isDark ? Colors.white70 : const Color(0xFF717182),
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Obx(() => ElevatedButton(
+                          onPressed: controller.isLoading.value
+                              ? null
+                              : () {
+                                  final amount = double.tryParse(amountController.text);
+                                  if (amount != null && amount > 0) {
+                                    final balance = controller.earningData.value?.data?.summary?.availableBalance ?? 0;
+                                    if (amount > balance) {
+                                      Get.snackbar('Error', 'Insufficient balance');
+                                      return;
+                                    }
+                                    Get.back();
+                                    controller.payoutRequest(amount);
+                                  } else {
+                                    Get.snackbar('Error', 'Please enter a valid amount');
+                                  }
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFCCA76A),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(25),
+                            ),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                          ),
+                          child: controller.isLoading.value
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Text(
+                                  'Withdraw',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontFamily: 'Urbanist',
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                        )),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
