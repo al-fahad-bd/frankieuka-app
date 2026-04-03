@@ -248,7 +248,12 @@ class ServiceDetails extends StatelessWidget {
             Utils.primaryButton(
               context: context,
               title: 'Continue',
-              onTap: () => controller.updateSelectedTabIndex(5),
+              backgroundColor: controller.selectedServiceIds.isNotEmpty
+                  ? AppColors.primaryColor
+                  : Colors.grey,
+              onTap: controller.selectedServiceIds.isEmpty
+                  ? null
+                  : () => controller.updateSelectedTabIndex(5),
             ),
             SizedBox(height: 40.h),
           ],

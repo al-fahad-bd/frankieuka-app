@@ -62,6 +62,15 @@ class HomeController extends GetxController {
     ),
   ];
 
+  Future<void> onRefresh() async {
+    await Future.wait([
+      refreshLocation(),
+      clientMyProfile(),
+      fetchProfessionals(),
+      fetchFavorites(),
+    ]);
+  }
+
   @override
   void onInit() {
     super.onInit();

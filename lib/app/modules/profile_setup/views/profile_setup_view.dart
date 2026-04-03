@@ -62,11 +62,15 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
                           color: AppColors.backgroundColor,
                         )
                       : null,
-                  backgroundColor: AppColors.primaryColor,
+                  backgroundColor: controller.isChecked.value
+                      ? AppColors.primaryColor
+                      : Colors.grey,
                   height: 45.h,
-                  onTap: () {
-                    controller.submitProfile();
-                  },
+                  onTap: !controller.isChecked.value || loading
+                      ? null
+                      : () {
+                          controller.submitProfile();
+                        },
                 );
               }),
               SizedBox(height: 56.h),

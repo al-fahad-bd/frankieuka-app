@@ -69,7 +69,7 @@ class OnboardingPage extends StatelessWidget {
                               .textTheme
                               .bodyLarge
                               ?.copyWith(
-                            color: AppColors.white,
+                            color: AppColors.black70,
                           ),
                           textAlign: TextAlign.center,
                         ),

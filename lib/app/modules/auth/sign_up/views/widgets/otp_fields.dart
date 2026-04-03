@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/email_verification_controller.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class OtpField extends StatelessWidget {
-  final EmailVerificationController controller;
+  final dynamic controller;
 
   const OtpField({super.key, required this.controller});
 

@@ -157,7 +157,7 @@ class ServiceView extends GetView<ServiceController> {
   void _showDeleteConfirmation(BuildContext context, ServiceData service) {
     Get.dialog(
       AlertDialog(
-        backgroundColor: const Color(0xFF101B37),
+       // backgroundColor: const Color(0xFF101B37),
         title: const Text(
           'Delete Service',
           style: TextStyle(color: Colors.white),

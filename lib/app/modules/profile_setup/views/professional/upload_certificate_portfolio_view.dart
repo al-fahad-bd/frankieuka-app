@@ -178,20 +178,28 @@ class UploadCertificatePortfolioView
 
             return Container(
               margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(12),
+              padding: EdgeInsets.all(4.r),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A2940),
-                borderRadius: BorderRadius.circular(12),
+                color: const Color(0xFFFFFFFF),
+                borderRadius: BorderRadius.circular(12.r),
+                border: Border.all(
+                  color: const Color(0xFFD4A574),
+                  width: 1.w,
+                ),
               ),
               child: Row(
                 children: [
                   // File preview or icon
                   Container(
-                    width: 50,
-                    height: 50,
+                    width: 50.w,
+                    height: 50.h,
                     decoration: BoxDecoration(
                       color: const Color(0xFF0A1628),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(8.r),
+                      border: Border.all(
+                        color: AppColors.inputTextColor,
+                        width: 1.w,
+                      ),
                     ),
                     child: fileName.toLowerCase().endsWith('.pdf')
                         ? const Icon(
@@ -199,7 +207,7 @@ class UploadCertificatePortfolioView
                             color: Color(0xFFD4A574),
                           )
                         : ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(8.r),
                             child: Image.file(
                               file,
                               fit: BoxFit.cover,
@@ -212,15 +220,16 @@ class UploadCertificatePortfolioView
                             ),
                           ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12.w),
 
                   // File name
                   Expanded(
                     child: Text(
                       fileName,
-                      style: const TextStyle(fontSize: 14, color: Colors.white),
+                      style: const TextStyle(fontSize: 14, color: Colors.black87),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
+
                     ),
                   ),
 

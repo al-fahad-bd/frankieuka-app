@@ -150,7 +150,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
   Widget build(BuildContext context) {
     final isEditing = widget.service != null;
     return Dialog(
-      backgroundColor: const Color.fromARGB(255, 18, 29, 59),
+      backgroundColor: Color(0xFFFFFFFF),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15.r),
         side: const BorderSide(color: AppColors.surfaceColor, width: 2),
@@ -241,8 +241,9 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                       child: Text(
                         'Service Available At',
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: AppColors.white,
+                          color: Colors.black87,
                           fontWeight: FontWeight.w500,
+                          fontSize: 14.sp,
                         ),
                       ),
                     ),
@@ -288,7 +289,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                                   location,
                                   style: Theme.of(context).textTheme.titleSmall
                                       ?.copyWith(
-                                        color: AppColors.white,
+                                        color: AppColors.primaryColor,
                                         fontWeight: FontWeight.w500,
                                       ),
                                 ),

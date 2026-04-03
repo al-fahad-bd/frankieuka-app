@@ -18,8 +18,7 @@ import '../modules/Professionals/service/bindings/service_binding.dart';
 import '../modules/Professionals/service/views/service_view.dart';
 import '../modules/Professionals/setting/bindings/setting_binding.dart';
 import '../modules/Professionals/setting/views/setting_view.dart';
-import '../modules/Professionals/settingpro/bindings/settingpro_binding.dart';
-import '../modules/Professionals/settingpro/views/settingpro_view.dart';
+
 import '../modules/add_payment_method/bindings/add_payment_method_binding.dart';
 import '../modules/add_payment_method/views/add_payment_method_view.dart';
 import '../modules/auth/change_password/bindings/change_password_binding.dart';
@@ -216,11 +215,7 @@ class AppPages {
       page: () => ProfileProView(),
       binding: ProfileProBinding(),
     ),
-    GetPage(
-      name: _Paths.SETTINGPRO,
-      page: () => SettingproView(),
-      binding: SettingproBinding(),
-    ),
+    
     GetPage(
       name: _Paths.SETTING,
       page: () => const SettingView(),

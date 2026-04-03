@@ -20,7 +20,7 @@ class TimePickerField extends StatelessWidget {
   void _showTimeSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surfaceColor,
+      backgroundColor: Color(0xFFFFFFFF),
       shape:  RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22.h)),
       ),
@@ -105,8 +105,12 @@ class TimePickerField extends StatelessWidget {
       onTap: () => _showTimeSheet(context),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surfaceColor,
+          color: const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(
+            color: AppColors.inputTextColor,
+            width: 1.w,
+          ),
         ),
         padding: EdgeInsets.symmetric(horizontal: 12.r, vertical: 14.h),
         child: Row(

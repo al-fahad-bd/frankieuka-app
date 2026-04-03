@@ -4,7 +4,7 @@ import 'package:frankieuka/app/modules/profile_setup/controllers/profile_setup_c
 import 'package:get/get.dart';
 
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../shared_widgets/hexagon_avatar.dart';
+import '../../../../shared_widgets/circle_avator.dart';
 
 class ProfileImageSetupSection extends StatelessWidget {
   const ProfileImageSetupSection({
@@ -18,7 +18,7 @@ class ProfileImageSetupSection extends StatelessWidget {
     return Stack(
       children: [
         SizedBox(height: 94.h,),
-        Obx(()=>HexagonAvatar(imageFile: controller.selectedImage.value ,),),
+        Obx(()=>Center(child: CircleAvator(imageFile: controller.selectedImage.value ,))),
         Positioned(
           left:MediaQuery.of(context).size.width/2 - 44,
           right: MediaQuery.of(context).size.width/2 - 44,

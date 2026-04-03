@@ -14,6 +14,9 @@ class Urls {
   static const String updateProfile = '/users/profile';
   static const String uploadImage = '/images/single';
   static const String changePass = '/auth/change-password';
+  static const String forgotPass = '/auth/forgot-password';
+  static const String resetPass = '/auth/reset-password';
+  static const String resendOtp = '/auth/resend-otp';
 
   /// get my profile
   static const String getProfile = '/users/profile';
@@ -38,6 +41,7 @@ class Urls {
   /// payment requests
   static const String createPaymentCard = 'https://api.stripe.com/v1/payment_methods';
   static const String savePaymentCard = '/payments/payment-methods';
+  static const String withdraw = '/payouts/request';
 
   /// post api chat boot
   static const String chatBoot = 'http://206.162.244.131:8011/chat';

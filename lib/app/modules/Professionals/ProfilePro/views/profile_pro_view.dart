@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../shared_widgets/hexagon_avator.dart';
+import '../../../../shared_widgets/circle_avator.dart';
 import 'package:frankieuka/core/constants/api_fields.dart';
 import 'package:frankieuka/app/modules/Professionals/ProfilePro/controllers/profile_pro_controller.dart';
 
@@ -81,16 +81,15 @@ class ProfileProView extends GetView<ProfileProController> {
                                   child: Stack(
                                     alignment: Alignment.center,
                                     children: [
-                                      // Hexagon Avatar
+                                      // Circle Avatar
                                       Center(
-                                        child: HexagonAvatar(
+                                        child: CircleAvator(
                                           imageUrl:
                                               data?.profileImage ??
                                               'assets/images/profile.png',
                                           isAsset: data?.profileImage == null,
                                           borderColor: AppColors.primaryColor,
                                           borderWidth: 2,
-                                          radius: 8,
                                           innerPadding: 5,
                                         ),
                                       ),

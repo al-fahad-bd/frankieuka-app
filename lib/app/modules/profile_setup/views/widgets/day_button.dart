@@ -23,12 +23,13 @@ class DayButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surfaceColor,
+          //color: AppColors.surfaceColor,
+          color: const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(4.r),
-          // border: Border.all(
-          //   color: isSelected ?AppColors.primaryColor : Colors.transparent,
-          //   width: 2,
-          // ),
+          border: Border.all(
+            color: isSelected ?AppColors.primaryColor : Colors.transparent,
+            width: 1.w,
+          ),
         ),
         child: Padding(
           padding:  EdgeInsets.all(10.r),

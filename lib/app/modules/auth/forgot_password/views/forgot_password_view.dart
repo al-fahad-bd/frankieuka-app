@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/utils/utils.dart';
-import '../../../../routes/app_pages.dart';
 import '../controllers/forgot_password_controller.dart';
 
 class ForgotPasswordView extends GetView<ForgotPasswordController> {
@@ -38,6 +37,7 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                 SizedBox(height: 56.h),
                 Utils.customTextField(
                   context: context,
+                  controller: controller.emailController,
                   radius: 25.r,
                   suffixIcon: Padding(
                     padding: EdgeInsets.only(right: 10.w),
@@ -46,10 +46,18 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                   hintText: 'Email address',
                 ),
                 SizedBox(height: 40.h,),
-                Utils.primaryButton(context: context,title: 'Send OTP', backgroundColor: AppColors.primaryColor,height: 45.h, onTap: (){
-                  Get.toNamed(Routes.EMAIL_VARIFICATION);
-                  // controller.startTimer();
-                }),
+                Obx(() => Utils.primaryButton(
+                  context: context,
+                  title: controller.isLoading.value ? null : 'Send OTP',
+                  child: controller.isLoading.value 
+                      ? const CircularProgressIndicator(color: Colors.white) 
+                      : null,
+                  backgroundColor: AppColors.primaryColor,
+                  height: 45.h,
+                  onTap: controller.isLoading.value ? null : () {
+                    controller.forgotPass();
+                  },
+                )),
 
               ],
             ),

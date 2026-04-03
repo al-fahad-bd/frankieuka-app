@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/profile_setup/controllers/profile_setup_controller.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
@@ -328,7 +329,7 @@ class UploadCertificatePorfolioController extends GetxController {
     Get.bottomSheet(
       Container(
         decoration: const BoxDecoration(
-          color: Color(0xFF1A2940),
+          color: Color(0xFFFFFFFF),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(20),
             topRight: Radius.circular(20),
@@ -353,7 +354,7 @@ class UploadCertificatePorfolioController extends GetxController {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: Colors.black87,
                 ),
               ),
               const SizedBox(height: 24),
@@ -403,8 +404,12 @@ class UploadCertificatePorfolioController extends GetxController {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF0A1628),
+          color: const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: const Color(0xFFD4A574),
+            width: 1.w,
+          ),
         ),
         child: Row(
           children: [
@@ -415,7 +420,7 @@ class UploadCertificatePorfolioController extends GetxController {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: Colors.white,
+                color: Colors.black87,
               ),
             ),
           ],
