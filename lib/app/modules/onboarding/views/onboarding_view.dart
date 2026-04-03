@@ -45,9 +45,7 @@ class OnboardingView extends GetView<OnboardingController> {
           builder: (context, constraints) {
             return SingleChildScrollView(
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
-                ),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Column(
@@ -69,11 +67,10 @@ class OnboardingView extends GetView<OnboardingController> {
                         child: PageView.builder(
                           controller: controller.pageController,
                           onPageChanged: (index) =>
-                          controller.currentPage.value = index,
+                              controller.currentPage.value = index,
                           itemCount: pages.length,
-                          itemBuilder: (context, index) => OnboardingPage(
-                            data: pages[index],
-                          ),
+                          itemBuilder: (context, index) =>
+                              OnboardingPage(data: pages[index]),
                         ),
                       ),
                       // Page Indicator

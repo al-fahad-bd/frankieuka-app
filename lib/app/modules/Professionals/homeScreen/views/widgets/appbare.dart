@@ -47,7 +47,7 @@ class HomeHeaderWidget extends StatelessWidget {
                   children: [
                     //_buildThemeToggle(),
                     const SizedBox(width: 8),
-                    _buildNotification(),
+                    //_buildNotification(),
                   ],
                 ),
               ],
@@ -196,27 +196,27 @@ class HomeHeaderWidget extends StatelessWidget {
   /// ===============================
   /// Notification
   /// ===============================
-  Widget _buildNotification() {
-    return Builder(
-      builder: (context) {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
-        return Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0x33323446) : Colors.white,
-            border: Border.all(
-              color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3),
-            ),
-            borderRadius: BorderRadius.circular(31),
-          ),
-          child: Image.asset(
-            'assets/icons/notificationpro.png',
-            width: 24,
-            height: 24,
-            color: isDark ? Colors.white : const Color(0xFF001A51),
-          ),
-        );
-      },
-    );
-  }
+  // Widget _buildNotification() {
+  //   return Builder(
+  //     builder: (context) {
+  //       final isDark = Theme.of(context).brightness == Brightness.dark;
+  //       return Container(
+  //         padding: const EdgeInsets.all(10),
+  //         decoration: BoxDecoration(
+  //           color: isDark ? const Color(0x33323446) : Colors.white,
+  //           border: Border.all(
+  //             color: isDark ? const Color(0xFF323446) : const Color(0xFFE2E2E3),
+  //           ),
+  //           borderRadius: BorderRadius.circular(31),
+  //         ),
+  //         child: Image.asset(
+  //           'assets/icons/notificationpro.png',
+  //           width: 24,
+  //           height: 24,
+  //           color: isDark ? Colors.white : const Color(0xFF001A51),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 }
