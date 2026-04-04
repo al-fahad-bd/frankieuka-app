@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
@@ -61,18 +62,20 @@ class BookingInfoView extends GetView<BookingInfoController> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          GestureDetector(
-                            onTap: () {},
-                            child: const Text(
-                              'View all',
-                              style: TextStyle(
-                                color: Color(0xFFCCA76A),
-                                fontSize: 14,
-                                fontFamily: 'Urbanist',
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
+                          // GestureDetector(
+                          //   onTap: () {
+                          //     Get.to(() => ViewAllScreen());
+                          //   },
+                          //   child: const Text(
+                          //     'View all',
+                          //     style: TextStyle(
+                          //       color: Color(0xFFCCA76A),
+                          //       fontSize: 14,
+                          //       fontFamily: 'Urbanist',
+                          //       fontWeight: FontWeight.w500,
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       ),
                     )
@@ -395,25 +398,25 @@ class BookingInfoView extends GetView<BookingInfoController> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? const Color(0xFF1F3265)
-                                : const Color(0xFFF5F7FF),
-                            border: isDark
-                                ? null
-                                : Border.all(color: const Color(0xFFE2E2E3)),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Icon(
-                            Icons.message_outlined,
-                            color: isDark
-                                ? Colors.white
-                                : const Color(0xFF001A51),
-                            size: 20,
-                          ),
-                        ),
+                        // Container(
+                        //   padding: const EdgeInsets.all(8),
+                        //   decoration: BoxDecoration(
+                        //     color: isDark
+                        //         ? const Color(0xFF1F3265)
+                        //         : const Color(0xFFF5F7FF),
+                        //     border: isDark
+                        //         ? null
+                        //         : Border.all(color: const Color(0xFFE2E2E3)),
+                        //     borderRadius: BorderRadius.circular(8),
+                        //   ),
+                        //   child: Icon(
+                        //     Icons.message_outlined,
+                        //     color: isDark
+                        //         ? Colors.white
+                        //         : const Color(0xFF001A51),
+                        //     size: 20,
+                        //   ),
+                        // ),
                       ],
                     ),
                   ],
@@ -597,7 +600,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                     ),
                 ],
 
-                const SizedBox(height: 20),
+                SizedBox(height: 10.h),
 
                 /// Buttons - Different based on status
                 if (isPastTab)
@@ -607,11 +610,12 @@ class BookingInfoView extends GetView<BookingInfoController> {
                     },
                     child: Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 0),
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: const Color(0xFFCCA76A),
-                          width: 1,
+                          // color: const Color(0xFFCCA76A),
+                          color: Colors.white,
+                          width: 0,
                         ),
                         borderRadius: BorderRadius.circular(30),
                       ),
@@ -619,8 +623,9 @@ class BookingInfoView extends GetView<BookingInfoController> {
                         'Go back',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Color(0xFFCCA76A),
-                          fontSize: 16,
+                          // color: Color(0xFFCCA76A),
+                          color: Colors.white,
+                          fontSize: 0,
                           fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w700,
                         ),
@@ -634,7 +639,9 @@ class BookingInfoView extends GetView<BookingInfoController> {
                         child: GestureDetector(
                           onTap: () {
                             if (booking.id != null) {
-                              Get.find<HomeScreenController>().acceptBooking(booking.id!);
+                              Get.find<HomeScreenController>().acceptBooking(
+                                booking.id!,
+                              );
                             }
                           },
                           child: Container(
@@ -706,7 +713,9 @@ class BookingInfoView extends GetView<BookingInfoController> {
                         child: GestureDetector(
                           onTap: () {
                             if (booking.id != null) {
-                              Get.find<HomeScreenController>().completeBooking(booking.id!);
+                              Get.find<HomeScreenController>().completeBooking(
+                                booking.id!,
+                              );
                             }
                           },
                           child: Container(

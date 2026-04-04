@@ -17,12 +17,13 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: "Social AI Wizard",
           theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
+          themeMode: ThemeMode.light,
+
+          // darkTheme: AppTheme.darkTheme,
           //themeMode: ThemeService().theme,
 
           // Routes
-
-           initialBinding: SplashBinding(),
+          initialBinding: SplashBinding(),
           initialRoute: Routes.SPLASH,
 
           getPages: AppPages.routes,
