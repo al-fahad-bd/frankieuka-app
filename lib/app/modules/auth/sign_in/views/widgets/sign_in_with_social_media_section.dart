@@ -4,46 +4,50 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/constants/app_icons.dart';
 import '../../../../../../core/utils/utils.dart';
 
-
 class SignInWithSocialMediaSection extends StatelessWidget {
-  const SignInWithSocialMediaSection({
-    super.key,
-  });
+  const SignInWithSocialMediaSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final buttonBgColor = isDark ? Colors.transparent : Colors.white;
-    final borderColor = isDark ? const Color(0xFF323446) : const Color(0xFFDCE2E9);
+    final borderColor = isDark
+        ? const Color(0xFF323446)
+        : const Color(0xFFDCE2E9);
     final textColor = isDark ? Colors.white : const Color(0xFF001A51);
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Utils.primaryButton(
-        //   context: context,
-        //   onTap: () {},
-        //   height: 50.h,
-        //   radius: 12.r,
-        //   backgroundColor: buttonBgColor,
-        //   borderColor: borderColor,
-        //   child: Row(
-        //     mainAxisAlignment: MainAxisAlignment.center,
-        //     children: [
-        //       Image.asset(AppIcons.apple, width: 24.w, height: 24.h),
-        //       SizedBox(width: 12.w),
-        //       Text(
-        //         'Sign in with Apple',
-        //         style: TextStyle(
-        //           fontWeight: FontWeight.w600,
-        //           fontFamily: 'Urbanist',
-        //           fontSize: 16.sp,
-        //           color: textColor,
-        //         ),
-        //       ),
-        //     ],
-        //   ),
-        // ),
+        Utils.primaryButton(
+          context: context,
+          onTap: () {},
+          height: 50.h,
+          radius: 12.r,
+          backgroundColor: buttonBgColor,
+          borderColor: borderColor,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(
+                AppIcons.apple,
+                width: 24.w,
+                height: 24.h,
+                color: Colors.black,
+              ),
+              SizedBox(width: 12.w),
+              Text(
+                'Sign in with Apple',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Urbanist',
+                  fontSize: 16.sp,
+                  color: textColor,
+                ),
+              ),
+            ],
+          ),
+        ),
         SizedBox(height: 16.h),
         Utils.primaryButton(
           context: context,

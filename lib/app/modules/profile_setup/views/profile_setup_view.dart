@@ -35,7 +35,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
             color: AppColors.primaryColor,
           ),
         ),
-        backgroundColor: AppColors.backgroundColor,
+        backgroundColor: AppColors.lightBackgroundColor,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
