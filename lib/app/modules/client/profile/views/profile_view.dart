@@ -155,35 +155,35 @@ class ProfileView extends GetView<ProfileController> {
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Column(
                 children: [
-                  _buildSettingItem(
-                    context: context,
-                    icon: Icons.location_on_outlined,
-                    title: 'Location & Address',
-                    onTap: () {
-                      // Add location & address action
-                      showDialog(
-                        context: context,
-                        builder: (context) => ReusableAlertDialog(
-                          title: 'Change Location',
-                          textFields: [
-                            TextFieldConfig(
-                              hintText: 'Enter your location',
-                              initialValue:
-                                  '6391 Elgin St.  Celina, Delaware 10299',
-                            ),
-                          ],
-                          onSave: (values) {
-                            print('New location: ${values[0]}');
-                          },
-                          onCancel: () {},
-                        ),
-                      );
-                    },
-                  ),
-                  Divider(
-                    color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
-                    height: 1,
-                  ),
+                  // _buildSettingItem(
+                  //   context: context,
+                  //   icon: Icons.location_on_outlined,
+                  //   title: 'Location & Address',
+                  //   onTap: () {
+                  //     // Add location & address action
+                  //     showDialog(
+                  //       context: context,
+                  //       builder: (context) => ReusableAlertDialog(
+                  //         title: 'Change Location',
+                  //         textFields: [
+                  //           TextFieldConfig(
+                  //             hintText: 'Enter your location',
+                  //             initialValue:
+                  //                 '6391 Elgin St.  Celina, Delaware 10299',
+                  //           ),
+                  //         ],
+                  //         onSave: (values) {
+                  //           print('New location: ${values[0]}');
+                  //         },
+                  //         onCancel: () {},
+                  //       ),
+                  //     );
+                  //   },
+                  // ),
+                  // Divider(
+                  //   color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                  //   height: 1,
+                  // ),
                   _buildSettingItem(
                     context: context,
                     icon: Icons.favorite_outline,
@@ -232,52 +232,52 @@ class ProfileView extends GetView<ProfileController> {
                       );
                     },
                   ),
-                  Divider(
-                    color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
-                    height: 1,
-                  ),
-                  // Notification Preferences with Toggle
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Utils.gradientCircularIcon(
-                                icon: Icons.notifications_none_rounded,
-                                iconColor: AppColors.primaryColor,
-                                themeContext: context,
-                              ),
-                              SizedBox(width: 15.w),
-                              Expanded(
-                                child: Text(
-                                  'Notification preferences',
-                                  style: TextStyle(
-                                    fontSize: 15.sp,
-                                    fontFamily: 'Urbanist',
-                                    color: isDark
-                                        ? Colors.white
-                                        : const Color(0xFF001A51),
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(width: 10.w),
-                        Obx(
-                          () => Switch.adaptive(
-                            value: controller.notificationsEnabled.value,
-                            onChanged: controller.toggleNotifications,
-                            activeColor: AppColors.primaryColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  // Divider(
+                  //   color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                  //   height: 1,
+                  // ),
+                  // // Notification Preferences with Toggle
+                  // Padding(
+                  //   padding: EdgeInsets.symmetric(vertical: 12.h),
+                  //   child: Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  //       Expanded(
+                  //         child: Row(
+                  //           children: [
+                  //             Utils.gradientCircularIcon(
+                  //               icon: Icons.notifications_none_rounded,
+                  //               iconColor: AppColors.primaryColor,
+                  //               themeContext: context,
+                  //             ),
+                  //             SizedBox(width: 15.w),
+                  //             Expanded(
+                  //               child: Text(
+                  //                 'Notification preferences',
+                  //                 style: TextStyle(
+                  //                   fontSize: 15.sp,
+                  //                   fontFamily: 'Urbanist',
+                  //                   color: isDark
+                  //                       ? Colors.white
+                  //                       : const Color(0xFF001A51),
+                  //                   fontWeight: FontWeight.w600,
+                  //                 ),
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //       SizedBox(width: 10.w),
+                  //       Obx(
+                  //         () => Switch.adaptive(
+                  //           value: controller.notificationsEnabled.value,
+                  //           onChanged: controller.toggleNotifications,
+                  //           activeColor: AppColors.primaryColor,
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
                   // Divider(
                   //   color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
                   //   height: 1,

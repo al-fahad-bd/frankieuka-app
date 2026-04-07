@@ -919,35 +919,35 @@ class ProfileProView extends GetView<ProfileProController> {
     );
   }
 
-  Widget _buildThemeOption(
-    String label,
-    bool isSelected,
-    VoidCallback onTap,
-    BuildContext context,
-  ) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFCCA76A) : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected
-                ? Colors.white
-                : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
-            fontSize: 14,
-            fontFamily: 'Urbanist',
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildThemeOption(
+  //   String label,
+  //   bool isSelected,
+  //   VoidCallback onTap,
+  //   BuildContext context,
+  // ) {
+  //   final isDark = Theme.of(context).brightness == Brightness.dark;
+  //   return GestureDetector(
+  //     onTap: onTap,
+  //     child: Container(
+  //       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  //       decoration: BoxDecoration(
+  //         color: isSelected ? const Color(0xFFCCA76A) : Colors.transparent,
+  //         borderRadius: BorderRadius.circular(20),
+  //       ),
+  //       child: Text(
+  //         label,
+  //         style: TextStyle(
+  //           color: isSelected
+  //               ? Colors.white
+  //               : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
+  //           fontSize: 14,
+  //           fontFamily: 'Urbanist',
+  //           fontWeight: FontWeight.w700,
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 }
 
 // Custom Painter for Dashed Border

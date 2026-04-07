@@ -31,6 +31,7 @@ class Urls {
   static const String postService = '/services';
   static const String deleteService = '/services/id';
   static const String review = '/reviews';
+  static const String reviewById = '/reviews/professional/id';
   static const String favourite = '/bookmarks/user-id';
   static const String deleteFavourite = '/bookmarks/user-id';
   static const String postBooking = '/bookings';
@@ -39,10 +40,13 @@ class Urls {
   static const String completeBooking = '/professionals/bookings/id/complete';
 
   /// payment requests
-  static const String createPaymentCard = 'https://api.stripe.com/v1/payment_methods';
+  static const String createPaymentCard =
+      'https://api.stripe.com/v1/payment_methods';
   static const String savePaymentCard = '/payments/payment-methods';
   static const String withdraw = '/payouts/request';
 
   /// post api chat boot
   static const String chatBoot = 'http://206.162.244.131:8011/chat';
+  static const String google = '/auth/google';
+  static const String apple = '/auth/apple';
 }

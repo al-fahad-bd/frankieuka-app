@@ -118,28 +118,28 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  Widget _buildAppBarIcon({
-    required BuildContext context,
-    required String iconPath,
-    required bool isDark,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 40.r,
-        height: 40.r,
-        padding: EdgeInsets.all(10.r),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: isDark ? Colors.white.withOpacity(0.1) : Colors.white,
-          border: isDark ? null : Border.all(color: Colors.grey[200]!),
-        ),
-        child: Image.asset(
-          iconPath,
-          color: isDark ? Colors.white : const Color(0xFF001A51),
-        ),
-      ),
-    );
-  }
+  // Widget _buildAppBarIcon({
+  //   required BuildContext context,
+  //   required String iconPath,
+  //   required bool isDark,
+  //   required VoidCallback onTap,
+  // }) {
+  //   return GestureDetector(
+  //     onTap: onTap,
+  //     child: Container(
+  //       width: 40.r,
+  //       height: 40.r,
+  //       padding: EdgeInsets.all(10.r),
+  //       decoration: BoxDecoration(
+  //         shape: BoxShape.circle,
+  //         color: isDark ? Colors.white.withOpacity(0.1) : Colors.white,
+  //         border: isDark ? null : Border.all(color: Colors.grey[200]!),
+  //       ),
+  //       child: Image.asset(
+  //         iconPath,
+  //         color: isDark ? Colors.white : const Color(0xFF001A51),
+  //       ),
+  //     ),
+  //   );
+  // }
 }

@@ -4,7 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/constants/app_icons.dart';
 import '../../../../../../core/utils/utils.dart';
 
-class SignInWithSocialMediaSection extends StatelessWidget {
+import 'package:frankieuka/app/modules/auth/sign_in/controllers/sign_in_controller.dart';
+import 'package:get/get.dart';
+
+class SignInWithSocialMediaSection extends GetView<SignInController> {
   const SignInWithSocialMediaSection({super.key});
 
   @override
@@ -21,7 +24,7 @@ class SignInWithSocialMediaSection extends StatelessWidget {
       children: [
         Utils.primaryButton(
           context: context,
-          onTap: () {},
+          onTap: () => controller.signInWithApple(),
           height: 50.h,
           radius: 12.r,
           backgroundColor: buttonBgColor,
@@ -52,7 +55,7 @@ class SignInWithSocialMediaSection extends StatelessWidget {
         Utils.primaryButton(
           context: context,
           height: 50.h,
-          onTap: () {},
+          onTap: () => controller.signInWithGoogle(),
           radius: 12.r,
           backgroundColor: buttonBgColor,
           borderColor: borderColor,
