@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "/Users/shamsulhaque/Documents/Shamsul_Project/frankieuka-app/linux"
+    "cmake.sourceDirectory": "/Users/shamsulhaque/Documents/Shamsul_Project/frankieuka-app/linux",
+    "java.configuration.updateBuildConfiguration": "interactive"
 }
