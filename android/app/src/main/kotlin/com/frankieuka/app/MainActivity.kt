@@ -1,4 +1,4 @@
-package com.example.frankieuka
+package com.frankieuka.app
 
 import io.flutter.embedding.android.FlutterActivity
 
