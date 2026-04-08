@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
@@ -130,9 +132,9 @@ class SignInController extends GetxController {
 
       isSignInLoading.value = true;
 
-      // 2. Trigger Google Sign-In (v7.x.x uses authenticate())
+      // 2. Trigger Google Sign-In
       await GoogleSignIn.instance.initialize();
-      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
           .authenticate();
       if (googleUser == null) {
         isSignInLoading.value = false;
@@ -177,12 +179,14 @@ class SignInController extends GetxController {
             Get.toNamed(Routes.EXPERTISE);
           }
         } else {
+          log("error login ${responseData['message'] ?? 'Unknown error'}");
           Get.snackbar(
             'Login Error',
             responseData['message'] ?? 'Unknown error',
           );
         }
       } else {
+        log("error login faild ${response.errorMessage}");
         Get.snackbar('Login Failed', response.errorMessage);
       }
     } catch (e, s) {
@@ -212,7 +216,6 @@ class SignInController extends GetxController {
       );
 
       final String? idToken = credential.identityToken;
-      final String authCode = credential.authorizationCode;
 
       if (idToken == null) {
         Get.snackbar('Error', 'Failed to get Identity Token from Apple');
@@ -221,10 +224,7 @@ class SignInController extends GetxController {
       }
 
       // 3. Call backend API
-      final requestBody = {
-        "role": selectedRole,
-        "idToken": idToken,
-      };
+      final requestBody = {"role": selectedRole, "idToken": idToken};
 
       final response = await _networkCaller.postRequest(
         url: '${Urls.baseUrl}${Urls.apple}',
