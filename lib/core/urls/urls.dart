@@ -1,7 +1,8 @@
 class Urls {
   Urls._();
 
-  /// 5288coral@dollicons.com pass: 123456789
+  /// ph623dhbo1@yzcalo.com pass: 123456789 professional
+  /// p6zaq5xx9h@bwmyga.com pass: 123456789 client
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -49,4 +50,5 @@ class Urls {
   static const String chatBoot = 'http://206.162.244.131:8011/chat';
   static const String google = '/auth/google';
   static const String apple = '/auth/apple';
+  static const String nearBy = '/professionals/nearby';
 }

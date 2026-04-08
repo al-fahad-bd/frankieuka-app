@@ -132,14 +132,14 @@ class SignInController extends GetxController {
 
       // 2. Trigger Google Sign-In (v7.x.x uses authenticate())
       await GoogleSignIn.instance.initialize();
-      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance.authenticate();
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
       if (googleUser == null) {
         isSignInLoading.value = false;
         return;
       }
 
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
       final String? idToken = googleAuth.idToken;
 
       if (idToken == null) {
@@ -149,10 +149,7 @@ class SignInController extends GetxController {
       }
 
       // 3. Call backend API
-      final requestBody = {
-        "role": selectedRole,
-        "idToken": idToken,
-      };
+      final requestBody = {"role": selectedRole, "idToken": idToken};
 
       final response = await _networkCaller.postRequest(
         url: '${Urls.baseUrl}${Urls.google}',
@@ -160,7 +157,9 @@ class SignInController extends GetxController {
         useToken: false,
       );
 
-      debugPrint('\n==========>> Google Login response: ${response.responseData}');
+      debugPrint(
+        '\n==========>> Google Login response: ${response.responseData}',
+      );
 
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
@@ -172,8 +171,11 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Google token: $token');
 
-          // Navigate to Profile Setup as requested
-          Get.offAllNamed(Routes.PROFILE_SETUP);
+          if (selectedRole == 'CLIENT') {
+            Get.offAllNamed(Routes.CARD_ADD);
+          } else {
+            Get.toNamed(Routes.EXPERTISE);
+          }
         } else {
           Get.snackbar(
             'Login Error',
@@ -184,7 +186,9 @@ class SignInController extends GetxController {
         Get.snackbar('Login Failed', response.errorMessage);
       }
     } catch (e, s) {
-      debugPrint('\nUnexpected error during Google Sign-In: $e \nStacktrace: $s');
+      debugPrint(
+        '\nUnexpected error during Google Sign-In: $e \nStacktrace: $s',
+      );
       Get.snackbar('Error', 'Google Sign-In failed');
     } finally {
       isSignInLoading.value = false;
@@ -208,7 +212,7 @@ class SignInController extends GetxController {
       );
 
       final String? idToken = credential.identityToken;
-      final String? authCode = credential.authorizationCode;
+      final String authCode = credential.authorizationCode;
 
       if (idToken == null) {
         Get.snackbar('Error', 'Failed to get Identity Token from Apple');
@@ -229,7 +233,9 @@ class SignInController extends GetxController {
         useToken: false,
       );
 
-      debugPrint('\n==========>> Apple Login response: ${response.responseData}');
+      debugPrint(
+        '\n==========>> Apple Login response: ${response.responseData}',
+      );
 
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
@@ -241,8 +247,11 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Apple token: $token');
 
-          // Navigate to Profile Setup
-          Get.offAllNamed(Routes.PROFILE_SETUP);
+          if (selectedRole == 'CLIENT') {
+            Get.offAllNamed(Routes.CARD_ADD);
+          } else {
+            Get.toNamed(Routes.EXPERTISE);
+          }
         } else {
           Get.snackbar(
             'Login Error',
@@ -253,7 +262,9 @@ class SignInController extends GetxController {
         Get.snackbar('Login Failed', response.errorMessage);
       }
     } catch (e, s) {
-      debugPrint('\nUnexpected error during Apple Sign-In: $e \nStacktrace: $s');
+      debugPrint(
+        '\nUnexpected error during Apple Sign-In: $e \nStacktrace: $s',
+      );
       Get.snackbar('Error', 'Apple Sign-In failed');
     } finally {
       isSignInLoading.value = false;
@@ -263,7 +274,9 @@ class SignInController extends GetxController {
   Future<String?> _showRoleSelectionDialog() async {
     return await Get.dialog<String>(
       Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
         child: Padding(
           padding: EdgeInsets.all(20.w),
           child: Column(

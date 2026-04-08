@@ -8,8 +8,14 @@ import '../../../../../../core/constants/app_colors.dart';
 class MapSection extends StatelessWidget {
   final LatLng? initialCenter;
   final List<Marker>? markers;
+  final List<Polyline>? polylines;
 
-  const MapSection({super.key, this.initialCenter, this.markers});
+  const MapSection({
+    super.key,
+    this.initialCenter,
+    this.markers,
+    this.polylines,
+  });
 
   static const LatLng defaultLocation = LatLng(37.755, -122.447);
   static const double initialZoom = 15.5;
@@ -19,7 +25,8 @@ class MapSection extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      height: 350.h,
+      // height: 350.h,
+      height: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceColor : Colors.white,
@@ -50,6 +57,8 @@ class MapSection extends StatelessWidget {
               userAgentPackageName: 'com.gym.app',
               maxZoom: 20,
             ),
+            if (polylines != null && polylines!.isNotEmpty)
+              PolylineLayer(polylines: polylines!),
             MarkerLayer(
               markers:
                   markers ??

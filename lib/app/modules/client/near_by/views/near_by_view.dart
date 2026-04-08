@@ -3,10 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/client/artist_details/views/widgets/map_section.dart';
 import 'package:frankieuka/app/shared_widgets/custom_search_bar.dart';
 import 'package:get/get.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/utils/utils.dart';
 import '../controllers/near_by_controller.dart';
 
 class NearByView extends GetView<NearByController> {
@@ -58,35 +59,118 @@ class NearByView extends GetView<NearByController> {
             }),
           ],
         ),
-        actions: [
-          Utils.gradientCircularIcon(
-            iconPath: AppIcons.notification,
-            onTap: () {},
-            iconColor: isDark ? Colors.white : const Color(0xFF001A51),
-            gradientColors: isDark
-                ? null
-                : [const Color(0xFFF0F2F5), const Color(0xFFF0F2F5)],
-          ),
-          SizedBox(width: 8.w),
-        ],
+        // actions: [
+        //   Utils.gradientCircularIcon(
+        //     iconPath: AppIcons.notification,
+        //     onTap: () {},
+        //     iconColor: isDark ? Colors.white : const Color(0xFF001A51),
+        //     gradientColors: isDark
+        //         ? null
+        //         : [const Color(0xFFF0F2F5), const Color(0xFFF0F2F5)],
+        //   ),
+        //   SizedBox(width: 8.w),
+        // ],
       ),
       body: Column(
         children: [
-          AppBar(
-            toolbarHeight: 70.h,
-            backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
-            title: CustomSearchBar(
-              controller: controller.searchController,
-              onSubmitted: (query) => controller.searchLocation(query),
-            ),
-          ),
+          // AppBar(
+          //   toolbarHeight: 70.h,
+          //   backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
+          //   title: CustomSearchBar(
+          //     controller: controller.searchController,
+          //     onSubmitted: (query) => controller.searchLocation(query),
+          //   ),
+          // ),
           Expanded(
             child: Stack(
               children: [
-                Obx(
-                  () =>
-                      MapSection(initialCenter: controller.userPosition.value),
-                ),
+                Obx(() {
+                  List<Marker> markers = [
+                    Marker(
+                      point: controller.userPosition.value,
+                      width: 36,
+                      height: 36,
+                      child: const _UserPin(),
+                    ),
+                  ];
+
+                  List<Polyline> polylines = [];
+
+                  for (var prof in controller.nearbyProfessionals) {
+                    if (prof.user?.location?.latitude != null &&
+                        prof.user?.location?.longitude != null) {
+                        
+                      final pt = LatLng(
+                        prof.user!.location!.latitude!,
+                        prof.user!.location!.longitude!,
+                      );
+                      
+                      final isSelected = controller.selectedProfessional.value?.id == prof.id;
+                      final dist = (prof.distance ?? 0.0).toStringAsFixed(2);
+                      
+                      if (isSelected) {
+                        polylines.add(
+                          Polyline(
+                            points: [controller.userPosition.value, pt],
+                            color: Colors.yellow,
+                            strokeWidth: 4.0,
+                          ),
+                        );
+                      }
+
+                      markers.add(
+                        Marker(
+                          point: pt,
+                          width: 80,
+                          height: 60,
+                          child: GestureDetector(
+                            onTap: () {
+                              controller.selectedProfessional.value = prof;
+                            },
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (isSelected)
+                                  Container(
+                                    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                                    decoration: BoxDecoration(
+                                      color: isDark ? const Color(0xFF333333) : Colors.white,
+                                      borderRadius: BorderRadius.circular(4.r),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.1),
+                                          blurRadius: 4,
+                                        ),
+                                      ],
+                                    ),
+                                    child: Text(
+                                      '$dist km',
+                                      style: TextStyle(
+                                        fontSize: 10.sp,
+                                        fontWeight: FontWeight.bold,
+                                        color: isDark ? Colors.white : Colors.black87,
+                                      ),
+                                    ),
+                                  ),
+                                Icon(
+                                  Icons.location_on,
+                                  color: isSelected ? Colors.yellow : Colors.red,
+                                  size: 30,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  }
+
+                  return MapSection(
+                    initialCenter: controller.userPosition.value,
+                    markers: markers,
+                    polylines: polylines,
+                  );
+                }),
                 Positioned(
                   bottom: 20.h,
                   right: 30.w,
@@ -289,4 +373,18 @@ class NearByView extends GetView<NearByController> {
   //     );
   //   });
   // }
+}
+
+class _UserPin extends StatelessWidget {
+  const _UserPin();
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Transform.translate(
+        offset: const Offset(0, -15), // optional adjustment if needed
+        child: Icon(Icons.my_location, color: Colors.blue, size: 30.r),
+      ),
+    );
+  }
 }
