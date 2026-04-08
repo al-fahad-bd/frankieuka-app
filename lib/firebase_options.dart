@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '161882925143',
     projectId: 'frankieuka-10dc4',
     storageBucket: 'frankieuka-10dc4.firebasestorage.app',
-    iosBundleId: 'com.example.frankieuka',
+    iosBundleId: 'com.frankieuka.frankieukaapp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -73,7 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '161882925143',
     projectId: 'frankieuka-10dc4',
     storageBucket: 'frankieuka-10dc4.firebasestorage.app',
-    iosBundleId: 'com.example.frankieuka',
+    iosBundleId: 'com.frankieuka.frankieukaapp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(

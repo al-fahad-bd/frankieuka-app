@@ -220,7 +220,6 @@ class SignInController extends GetxController {
       final requestBody = {
         "role": selectedRole,
         "idToken": idToken,
-        "authorizationCode": authCode,
       };
 
       final response = await _networkCaller.postRequest(
