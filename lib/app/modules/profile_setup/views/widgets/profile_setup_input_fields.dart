@@ -6,7 +6,6 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/utils/utils.dart';
-import '../../../auth/sign_up/controllers/sign_up_controller.dart';
 
 class ProfileSetupInputFields extends StatelessWidget {
   ProfileSetupInputFields({super.key, required this.controller});
@@ -155,22 +154,30 @@ class ProfileSetupInputFields extends StatelessWidget {
             obscureText: !controller.isConfirmPasswordVisible.value,
           ),
         ),
-        if (Get.find<SignUpController>().userRole == 'PROFESSIONAL') ...[
-          Utils.customTextField(
-            context: context,
-            controller: controller.experienceController,
-            radius: 25.r,
-            keyboardType: TextInputType.number,
-            hintText: 'Experience (Years)',
+        Obx(
+          () => Visibility(
+            visible: controller.userRole.value == 'PROFESSIONAL',
+            child: Column(
+              spacing: 16.h,
+              children: [
+                Utils.customTextField(
+                  context: context,
+                  controller: controller.experienceController,
+                  radius: 25.r,
+                  keyboardType: TextInputType.number,
+                  hintText: 'Experience (Years)',
+                ),
+                Utils.customTextField(
+                  context: context,
+                  controller: controller.bioController,
+                  radius: 25.r,
+                  maxLine: 3,
+                  hintText: 'Bio',
+                ),
+              ],
+            ),
           ),
-          Utils.customTextField(
-            context: context,
-            controller: controller.bioController,
-            radius: 25.r,
-            maxLine: 3,
-            hintText: 'Bio',
-          ),
-        ],
+        ),
       ],
     );
   }

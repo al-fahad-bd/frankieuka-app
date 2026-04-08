@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/widgets/profile_image_setup_section.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/widgets/profile_setup_input_fields.dart';
 import 'package:frankieuka/app/modules/profile_setup/views/widgets/terms_checkbox_widget.dart';
@@ -15,10 +14,6 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
 
   @override
   Widget build(BuildContext context) {
-    final signUpController = Get.find<SignUpController>();
-    final userRole = signUpController.userRole;
-    final isClient = userRole == 'CLIENT';
-    debugPrint('User role: $userRole');
     return Scaffold(
       appBar: AppBar(
         leading: Utils.backButton(
@@ -35,7 +30,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
             color: AppColors.primaryColor,
           ),
         ),
-        backgroundColor: AppColors.backgroundColor,
+        backgroundColor: AppColors.lightBackgroundColor,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -43,10 +38,9 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              isClient
+              Obx(() => controller.userRole.value == 'CLIENT'
                   ? ProfileImageSetupSection(controller: controller)
-                  // ? SizedBox.shrink()
-                  : ProfileImageSetupSection(controller: controller),
+                  : ProfileImageSetupSection(controller: controller)),
               16.h.verticalSpace,
               ProfileSetupInputFields(controller: controller),
               SizedBox(height: 16.h),

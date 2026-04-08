@@ -1,17 +1,25 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
+import 'package:frankieuka/core/services/api_services/network_caller.dart';
+import 'package:frankieuka/core/urls/urls.dart';
 import 'package:geocoding/geocoding.dart' as geocoding;
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../../data/models/near_by/artist_model.dart';
+import '../model/nearby_professional_model.dart';
 
 class NearByController extends GetxController {
   final HomeController homeController = Get.find<HomeController>();
   final TextEditingController searchController = TextEditingController();
+  final NetworkCaller _networkCaller = NetworkCaller();
 
   final artists = <Artist>[].obs;
+  final nearbyProfessionals = <NearbyProfessionalData>[].obs;
+  final Rx<NearbyProfessionalData?> selectedProfessional = Rx<NearbyProfessionalData?>(null);
   final selectedArtistIndex = 0.obs;
+  final isFetchingNearby = false.obs;
 
   final Rx<LatLng> userPosition = const LatLng(37.755, -122.447).obs;
 
@@ -94,13 +102,53 @@ class NearByController extends GetxController {
     userPosition.value = artists[index].position;
   }
 
-  void moveToCurrentLocation() {
+  Future<void> moveToCurrentLocation() async {
     if (homeController.latitude.value != 0.0 &&
         homeController.longitude.value != 0.0) {
       userPosition.value = LatLng(
         homeController.latitude.value,
         homeController.longitude.value,
       );
+
+      await fetchNearbyProfessionals(
+        homeController.latitude.value,
+        homeController.longitude.value,
+      );
+    } else {
+      Get.snackbar('Location', 'Current location not found. Please enable location services.');
+    }
+  }
+
+  Future<void> fetchNearbyProfessionals(double latitude, double longitude) async {
+    try {
+      isFetchingNearby.value = true;
+      final body = {
+        "latitude": latitude,
+        "longitude": longitude,
+      };
+
+      log('📡 Fetching nearby professionals with body: $body');
+
+      final response = await _networkCaller.postRequest(
+        url: '${Urls.baseUrl}${Urls.nearBy}',
+        body: body,
+      );
+
+      if (response.isSuccess && response.responseData != null) {
+        log('✅ Nearby professionals fetched successfully');
+        final responseData = NearbyProfessionalResponse.fromJson(response.responseData!);
+        if (responseData.data != null) {
+          nearbyProfessionals.value = responseData.data!;
+        }
+      } else {
+        log('❌ Failed to fetch nearby professionals: ${response.errorMessage}');
+        Get.snackbar('Error', response.errorMessage);
+      }
+    } catch (e) {
+      log('❌ Unexpected error fetching nearby professionals: $e');
+      Get.snackbar('Error', 'An unexpected error occurred');
+    } finally {
+      isFetchingNearby.value = false;
     }
   }
 

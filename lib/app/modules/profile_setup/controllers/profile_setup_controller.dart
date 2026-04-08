@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
+import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -22,6 +22,8 @@ class ProfileSetupController extends GetxController {
   final RxBool isPasswordVisible = false.obs;
   final RxBool isConfirmPasswordVisible = false.obs;
   final RxBool isChecked = false.obs;
+
+  final RxString userRole = 'CLIENT'.obs;
 
   final RxString selectedGender = 'Select gender'.obs;
   final List<String> genders = ['Select gender', 'Male', 'Female'];
@@ -232,7 +234,6 @@ class ProfileSetupController extends GetxController {
   // ============================
   // API-related
   // ============================
-  final signUpController = Get.find<SignUpController>();
   final NetworkCaller _networkCaller = NetworkCaller();
 
   final isLoading = false.obs;
@@ -403,8 +404,8 @@ class ProfileSetupController extends GetxController {
           );
           log('Profile setup successful: ${response.responseData}');
 
-          final userRole = signUpController.userRole;
-          if (userRole == 'CLIENT') {
+          log('Profile setup successful: ${response.responseData}');
+          if (userRole.value == 'CLIENT') {
             Get.offAllNamed(Routes.CARD_ADD);
           } else {
             Get.toNamed(Routes.EXPERTISE);
@@ -447,6 +448,23 @@ class ProfileSetupController extends GetxController {
   void togglePasswordVisibility() => isPasswordVisible.toggle();
 
   void toggleConfirmPasswordVisibility() => isConfirmPasswordVisible.toggle();
+
+  @override
+  void onInit() {
+    super.onInit();
+    _initRole();
+  }
+
+  Future<void> _initRole() async {
+    final token = await SharedPreferencesHelper.getAccessToken();
+    if (token != null) {
+      final decodedRole = SharedPreferencesHelper.decodeTokenRole(token);
+      if (decodedRole != null) {
+        userRole.value = decodedRole.toUpperCase();
+        log('👤 ProfileSetupController: Role detected from token: ${userRole.value}');
+      }
+    }
+  }
 
   @override
   void onClose() {

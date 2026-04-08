@@ -7,6 +7,8 @@ import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:frankieuka/app/modules/client/artist_details/model/review_model.dart'
+    as rm;
 
 class ArtistDetailsController extends GetxController {
   final NetworkCaller _networkCaller = NetworkCaller();
@@ -15,6 +17,11 @@ class ArtistDetailsController extends GetxController {
   final Rxn<Data> professional = Rxn<Data>();
   final RxBool isLoading = true.obs;
   final RxString errorMessage = ''.obs;
+
+  /// Review form data
+  final RxDouble selectedReviewRating = 1.0.obs;
+  final TextEditingController reviewCommentController = TextEditingController();
+  final RxList<rm.ReviewModel> reviews = <rm.ReviewModel>[].obs;
 
   /// Professional ID from arguments
   String? professionalId;
@@ -54,8 +61,6 @@ class ArtistDetailsController extends GetxController {
         // API response: { "data": { "profile": { ... } } }
         final rawData = response.responseData!['data']['profile'];
         professional.value = Data.fromJson(rawData);
-        log('✅ Professional: ${professional.value?.user?.name}');
-        log('✅ Services: ${professional.value?.services?.length}');
         log('✅ Media: ${professional.value?.media?.length}');
       } else {
         errorMessage.value = response.errorMessage;
@@ -67,6 +72,35 @@ class ArtistDetailsController extends GetxController {
       log('Stack trace: $stackTrace');
     } finally {
       isLoading.value = false;
+      if (professionalId != null) fetchReviews();
+    }
+  }
+
+  /// Fetch professional reviews from API
+  Future<void> fetchReviews() async {
+    try {
+      log(
+        '📡 Fetching reviews for professional profile ID: ${professional.value?.id}',
+      );
+
+      final profileId = professional.value?.id;
+      if (profileId == null) return;
+
+      final response = await _networkCaller.getRequest(
+        url: '${Urls.baseUrl}${Urls.reviewById.replaceAll('id', profileId)}',
+      );
+
+      if (response.isSuccess && response.responseData != null) {
+        final List rawReviews = response.responseData!['data'];
+        reviews.value = rawReviews
+            .map((json) => rm.ReviewModel.fromJson(json))
+            .toList();
+        log('✅ Reviews fetched: ${reviews.length}');
+      } else {
+        log('❌ Reviews API Error: ${response.errorMessage}');
+      }
+    } catch (e) {
+      log('❌ Unexpected Error fetching reviews: $e');
     }
   }
 
@@ -141,6 +175,25 @@ class ArtistDetailsController extends GetxController {
   /// Total price of all services
   String get totalArtistPrice =>
       (professional.value?.totalPrice ?? 0).toString();
+
+  /// Map of star ratings to percentages (0.0 to 1.0)
+  Map<int, double> get ratingDistribution {
+    final Map<int, double> distribution = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
+    if (reviews.isEmpty) return distribution;
+
+    final Map<int, int> counts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
+    for (var r in reviews) {
+      final int rating = (r.rating ?? 0).clamp(1, 5);
+      counts[rating] = (counts[rating] ?? 0) + 1;
+    }
+
+    final int total = reviews.length;
+    counts.forEach((key, value) {
+      distribution[key] = value / total;
+    });
+
+    return distribution;
+  }
 
   // ── Tab bar ──────────────────────────────────────────────────────────────
   RxInt selectedTabIndex = 0.obs;
@@ -336,4 +389,62 @@ class ArtistDetailsController extends GetxController {
   }
 
   String getFormattedTime() => selectedTime.value ?? '11:00 pm';
+
+  // ── Review submission ───────────────────────────────────────────────────
+  Future<void> postReview() async {
+    final comment = reviewCommentController.text.trim();
+    if (comment.isEmpty) {
+      Get.snackbar('Error', 'Please write a comment');
+      return;
+    }
+
+    final profileId = professional.value?.id;
+    if (profileId == null) {
+      Get.snackbar('Error', 'Professional profile not found');
+      return;
+    }
+
+    try {
+      isLoading.value = true;
+
+      final body = {
+        "professionalProfileId": profileId,
+        "rating": selectedReviewRating.value.toInt(),
+        "comment": comment,
+      };
+
+      log('📡 Posting review: $body');
+
+      final response = await _networkCaller.postRequest(
+        url: '${Urls.baseUrl}${Urls.review}',
+        body: body,
+      );
+
+      if (response.isSuccess) {
+        log('✅ Review posted successfully');
+        Get.snackbar('Success', 'Review posted successfully');
+        reviewCommentController.clear();
+        selectedReviewRating.value = 3.0; // Reset
+        // Refresh details and reviews to show new data
+        fetchProfessionalDetails();
+        fetchReviews();
+      } else {
+        log('❌ Review failed: ${response.errorMessage}');
+        Get.snackbar('Error', response.errorMessage);
+      }
+    } catch (e) {
+      log('❌ Unexpected Error during review: $e');
+      Get.snackbar('Error', 'An unexpected error occurred');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  @override
+  void onClose() {
+    addressController.dispose();
+    notesController.dispose();
+    reviewCommentController.dispose();
+    super.onClose();
+  }
 }
