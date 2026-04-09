@@ -18,6 +18,7 @@ class Urls {
   static const String forgotPass = '/auth/forgot-password';
   static const String resetPass = '/auth/reset-password';
   static const String resendOtp = '/auth/resend-otp';
+  static const String forgotverifyOtp = '/auth/verify-otp';
 
   /// get my profile
   static const String getProfile = '/users/profile';
@@ -47,7 +48,7 @@ class Urls {
   static const String withdraw = '/payouts/request';
 
   /// post api chat boot
-  static const String chatBoot = 'http://206.162.244.131:8011/chat';
+  static const String chatBoot = 'http://206.162.244.134:8011/chat';
   static const String google = '/auth/google';
   static const String apple = '/auth/apple';
   static const String nearBy = '/professionals/nearby';

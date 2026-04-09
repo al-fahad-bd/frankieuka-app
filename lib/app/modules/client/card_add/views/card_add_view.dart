@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/constants/app_images.dart';
+import 'package:frankieuka/core/utils/card_input_formatter.dart';
 import 'package:frankieuka/core/utils/utils.dart';
 import 'package:get/get.dart';
 
@@ -99,7 +100,7 @@ class CardAddView extends GetView<CardAddController> {
       height: 45.h,
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceColor,
+        color: const Color.fromARGB(255, 224, 227, 234),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(22.w),
           topRight: Radius.circular(22.w),
@@ -111,11 +112,12 @@ class CardAddView extends GetView<CardAddController> {
             child: TextField(
               controller: controller.cardNumberController,
               keyboardType: TextInputType.number,
-              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: '**** **** **** ****',
+              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.black),
+                inputFormatters: [CardInputFormatters.cardNumber],
+                decoration: InputDecoration(
+                  hintText: '**** **** **** ****',
                 hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                  color: AppColors.inputTextColor,
+                  color: Colors.black,
                   fontWeight: FontWeight.w500,
                 ),
                 border: InputBorder.none,
@@ -137,17 +139,18 @@ class CardAddView extends GetView<CardAddController> {
       height: 45.h,
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceColor,
+        color: const Color.fromARGB(255, 224, 227, 234),
         borderRadius: BorderRadius.only(bottomLeft: Radius.circular(22.w)),
       ),
       child: TextField(
         controller: controller.expiryController,
         keyboardType: TextInputType.datetime,
-        style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+        style: theme.textTheme.bodyLarge?.copyWith(color: Colors.black),
+        inputFormatters: [CardInputFormatters.cardExpiry],
         decoration: InputDecoration(
           hintText: 'MM/YY',
           hintStyle: theme.textTheme.bodyLarge?.copyWith(
-            color: AppColors.inputTextColor,
+            color: Colors.black,
             fontWeight: FontWeight.w500,
           ),
           border: InputBorder.none,
@@ -163,18 +166,18 @@ class CardAddView extends GetView<CardAddController> {
       height: 45.h,
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceColor,
+        color: const Color.fromARGB(255, 224, 227, 234),
         borderRadius: BorderRadius.only(bottomRight: Radius.circular(22.w)),
       ),
       child: TextField(
         controller: controller.cvcController,
         keyboardType: TextInputType.number,
         obscureText: true,
-        style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+        style: theme.textTheme.bodyLarge?.copyWith(color: Colors.black),
         decoration: InputDecoration(
           hintText: 'CVC',
           hintStyle: theme.textTheme.bodyLarge?.copyWith(
-            color: AppColors.inputTextColor,
+            color: Colors.black,
             fontWeight: FontWeight.w500,
           ),
           border: InputBorder.none,

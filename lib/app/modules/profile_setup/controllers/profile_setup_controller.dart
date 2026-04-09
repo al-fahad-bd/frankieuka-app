@@ -461,7 +461,9 @@ class ProfileSetupController extends GetxController {
       final decodedRole = SharedPreferencesHelper.decodeTokenRole(token);
       if (decodedRole != null) {
         userRole.value = decodedRole.toUpperCase();
-        log('👤 ProfileSetupController: Role detected from token: ${userRole.value}');
+        log(
+          '👤 ProfileSetupController: Role detected from token: ${userRole.value}',
+        );
       }
     }
   }

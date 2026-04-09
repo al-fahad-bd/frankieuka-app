@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:flutter/cupertino.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -134,7 +133,7 @@ class SignInController extends GetxController {
 
       // 2. Trigger Google Sign-In
       await GoogleSignIn.instance.initialize();
-      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
@@ -169,11 +168,8 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Google token: $token');
 
-          if (selectedRole == 'CLIENT') {
-            Get.offAllNamed(Routes.CARD_ADD);
-          } else {
-            Get.toNamed(Routes.EXPERTISE);
-          }
+          // Navigate to Profile Setup (Matching standard Sign Up flow)
+          Get.offAllNamed(Routes.PROFILE_SETUP);
         } else {
           log("error login ${responseData['message'] ?? 'Unknown error'}");
           Get.snackbar(
@@ -242,11 +238,8 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Apple token: $token');
 
-          if (selectedRole == 'CLIENT') {
-            Get.offAllNamed(Routes.CARD_ADD);
-          } else {
-            Get.toNamed(Routes.EXPERTISE);
-          }
+          // Navigate to Profile Setup (Matching standard Sign Up flow)
+          Get.offAllNamed(Routes.PROFILE_SETUP);
         } else {
           Get.snackbar(
             'Login Error',

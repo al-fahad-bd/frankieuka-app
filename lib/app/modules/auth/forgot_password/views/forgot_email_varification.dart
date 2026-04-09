@@ -26,6 +26,13 @@ class _ForgotEmailVarificationState extends State<ForgotEmailVarification> {
   }
 
   @override
+  void dispose() {
+    controller.otpController.dispose();
+    Get.delete<ForgotEmailVariController>();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 

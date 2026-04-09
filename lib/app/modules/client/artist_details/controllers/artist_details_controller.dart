@@ -80,14 +80,14 @@ class ArtistDetailsController extends GetxController {
   Future<void> fetchReviews() async {
     try {
       log(
-        '📡 Fetching reviews for professional profile ID: ${professional.value?.id}',
+        '📡 Fetching reviews for professional user ID: ${professional.value?.userId}',
       );
 
-      final profileId = professional.value?.id;
-      if (profileId == null) return;
+      final userId = professional.value?.userId;
+      if (userId == null) return;
 
       final response = await _networkCaller.getRequest(
-        url: '${Urls.baseUrl}${Urls.reviewById.replaceAll('id', profileId)}',
+        url: '${Urls.baseUrl}${Urls.reviewById.replaceAll('id', userId)}',
       );
 
       if (response.isSuccess && response.responseData != null) {

@@ -207,27 +207,27 @@ class _BookingCardState extends State<BookingCard>
 
                   const SizedBox(width: 8),
 
-                  InkWell(
-                    onTap: () {
-                      Get.toNamed('/chat-with-prof');
-                    },
-                    borderRadius: BorderRadius.circular(30),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.white.withOpacity(0.12)
-                            : const Color(0xFF1F3265),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Image.asset(
-                        "assets/icons/chatIcon.png",
-                        width: 20,
-                        height: 20,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     Get.toNamed('/chat-with-prof');
+                  //   },
+                  //   borderRadius: BorderRadius.circular(30),
+                  //   child: Container(
+                  //     padding: const EdgeInsets.all(8),
+                  //     decoration: BoxDecoration(
+                  //       color: isDark
+                  //           ? Colors.white.withOpacity(0.12)
+                  //           : const Color(0xFF1F3265),
+                  //       borderRadius: BorderRadius.circular(30),
+                  //     ),
+                  //     child: Image.asset(
+                  //       "assets/icons/chatIcon.png",
+                  //       width: 20,
+                  //       height: 20,
+                  //       color: Colors.white,
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ],

@@ -79,15 +79,13 @@ class SignInInputSection extends StatelessWidget {
                           minHeight: 20.h,
                           minWidth: 20.w,
                         ),
-                      ),
+                      )
                     )
                   : null,
-              backgroundColor: controller.isRememberMe.value
-                  ? const Color(0xFFCCA76A)
-                  : Colors.grey,
+              backgroundColor: const Color(0xFFCCA76A),
               radius: 25.r,
               height: 50.h,
-              onTap: !controller.isRememberMe.value || controller.isSignInLoading.value
+              onTap: controller.isSignInLoading.value
                   ? null
                   : () async {
                       await controller.signIn();

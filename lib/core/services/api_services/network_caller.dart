@@ -42,17 +42,12 @@ class NetworkCaller {
           isSuccess: true,
           responseData: decodeResponse,
         );
-      } else if (response.statusCode == 401) {
-        return NetworkResponse(
-          statusCode: response.statusCode,
-          isSuccess: false,
-          errorMessage: decodeResponse['message'] ?? decodeResponse['detail'],
-        );
       } else {
         return NetworkResponse(
           statusCode: response.statusCode,
           isSuccess: false,
-          errorMessage: decodeResponse['message'] ?? decodeResponse['detail'],
+          responseData: decodeResponse,
+          errorMessage: decodeResponse['message'] ?? decodeResponse['detail'] ?? 'Something went wrong',
         );
       }
     } catch (e) {
@@ -94,24 +89,12 @@ class NetworkCaller {
           isSuccess: true,
           responseData: decodeData,
         );
-      } else if (response.statusCode == 401) {
-        return NetworkResponse(
-          statusCode: response.statusCode,
-          isSuccess: false,
-          errorMessage: decodeData['message'],
-        );
-      } else if (response.statusCode == 400) {
-        return NetworkResponse(
-          statusCode: response.statusCode,
-          isSuccess: false,
-          errorMessage: decodeData['message'],
-        );
       } else {
-        // showSnackBar(false, decodeData['message']);
         return NetworkResponse(
           statusCode: response.statusCode,
           isSuccess: false,
-          errorMessage: decodeData['message'],
+          responseData: decodeData,
+          errorMessage: decodeData['message'] ?? 'Something went wrong',
         );
       }
     } catch (e) {

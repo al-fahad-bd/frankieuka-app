@@ -30,10 +30,21 @@ class _EmailVerificationViewState extends State<EmailVerificationView> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
       appBar: AppBar(
-        leading: Utils.backButton(
-          iconColor: isDark ? Colors.white : const Color(0xFF001A51),
+        // leading: Utils.backButton(
+        //   iconColor: isDark ? Colors.white : const Color(0xFF001A51),
+        // ),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: isDark ? Colors.white : const Color(0xFF001A51),
+          ),
+          onPressed: () {
+            Get.back();
+          },
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -63,7 +74,9 @@ class _EmailVerificationViewState extends State<EmailVerificationView> {
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Urbanist',
-                    color: isDark ? const Color(0xFFC4C4C7) : const Color(0xFF717182),
+                    color: isDark
+                        ? const Color(0xFFC4C4C7)
+                        : const Color(0xFF717182),
                   ),
                 ),
                 SizedBox(height: 56.h),
@@ -73,7 +86,9 @@ class _EmailVerificationViewState extends State<EmailVerificationView> {
                   AppIcons.timer,
                   width: 54.w,
                   height: 54.h,
-                  color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                  color: isDark
+                      ? const Color(0xFF8E98FF)
+                      : const Color(0xFF001A51),
                 ),
                 SizedBox(height: 16.h),
                 OtpTimer(controller: controller),
