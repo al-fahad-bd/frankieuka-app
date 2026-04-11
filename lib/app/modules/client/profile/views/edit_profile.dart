@@ -16,33 +16,71 @@ class EditProfile extends GetView<ProfileController> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: Utils.backButton(),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: 30.h),
+              Text(
+                'Profile Update',
+                style: TextStyle(
+                  fontSize: 28.sp,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? Colors.white : const Color(0xFF2B3A67),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 12.h),
+
               // Profile Avatar with Plus Icon
               _buildProfileAvatar(),
-              SizedBox(height: 32.h),
+              SizedBox(height: 12.h),
 
-              // Name Field
-              _buildTextField(
-                context: context,
+              // Full name
+              _buildCustomTextField(
                 controller: controller.nameController,
-                hintText: 'Name',
+                hintText: 'Full name',
+                suffixIcon: Icons.person_outline,
                 isDark: isDark,
               ),
-              SizedBox(height: 28.h),
+              SizedBox(height: 12.h),
 
-              // Email Field
-              _buildTextField(
-                context: context,
-                controller: controller.emailController,
-                hintText: 'Email',
-                readOnly: true,
+              // Contact number
+              _buildCustomTextField(
+                controller: controller.phoneController,
+                hintText: 'Contact number',
+                suffixIcon: Icons.phone_android_outlined,
+                isDark: isDark,
+              ),
+              SizedBox(height: 12.h),
+
+              // Date of Birth
+              _buildCustomTextField(
+                controller: controller.dobController,
+                hintText: 'Date of Birth',
+                suffixIcon: Icons.calendar_today_outlined,
+                isDark: isDark,
+              ),
+              SizedBox(height: 12.h),
+
+              // Select Gender
+              _buildCustomTextField(
+                controller: controller.genderController,
+                hintText: 'Select Gender',
+                suffixIcon: Icons.arrow_drop_down,
+                isDark: isDark,
+              ),
+              SizedBox(height: 12.h),
+
+              // House address
+              _buildCustomTextField(
+                controller: controller.addressController,
+                hintText: 'House address',
+                suffixIcon: Icons.location_on_outlined,
                 isDark: isDark,
               ),
               SizedBox(height: 60.h),
@@ -50,8 +88,10 @@ class EditProfile extends GetView<ProfileController> {
               // Save Button
               Obx(
                 () => controller.isLoading.value
-                    ? const CircularProgressIndicator(
-                        color: AppColors.primaryColor,
+                    ? const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryColor,
+                        ),
                       )
                     : _buildSaveButton(context),
               ),
@@ -113,38 +153,48 @@ class EditProfile extends GetView<ProfileController> {
     );
   }
 
-  Widget _buildTextField({
-    required BuildContext context,
+  Widget _buildCustomTextField({
     required TextEditingController controller,
     required String hintText,
+    required IconData suffixIcon,
     required bool isDark,
-    bool readOnly = false,
   }) {
-    return TextField(
-      controller: controller,
-      readOnly: readOnly,
-      style: TextStyle(
-        color: isDark ? Colors.white : Colors.black,
-        fontSize: 16.sp,
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFEBEBEB),
+        borderRadius: BorderRadius.circular(30.r),
       ),
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextStyle(color: Colors.grey, fontSize: 16.sp),
-        border: InputBorder.none,
-        enabledBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: AppColors.surfaceColor, width: 1),
+      child: TextField(
+        controller: controller,
+        style: TextStyle(
+          color: isDark ? Colors.white : Colors.black87,
+          fontSize: 16.sp,
         ),
-        focusedBorder: UnderlineInputBorder(
-          borderSide: BorderSide(color: AppColors.primaryColor, width: 1.5),
+        decoration: InputDecoration(
+          hintText: hintText,
+          hintStyle: TextStyle(
+            color: isDark ? Colors.grey[400] : const Color(0xFF6B6B6B),
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w400,
+          ),
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 18.h,
+          ),
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 16.w),
+            child: Icon(
+              suffixIcon,
+              color: isDark ? Colors.white70 : const Color(0xFF2B3A67),
+              size: 24.sp,
+            ),
+          ),
+          suffixIconConstraints: BoxConstraints(
+            minWidth: 44.w,
+            minHeight: 44.w,
+          ),
         ),
-        suffixIcon: readOnly
-            ? null
-            : Icon(
-                Icons.edit,
-                color: isDark ? AppColors.white : AppColors.black,
-                size: 20.sp,
-              ),
-        contentPadding: EdgeInsets.symmetric(vertical: 12.h),
       ),
     );
   }
@@ -153,7 +203,7 @@ class EditProfile extends GetView<ProfileController> {
     return Utils.primaryButton(
       context: context,
       child: Text(
-        'Save',
+        'Update',
         style: Theme.of(context).textTheme.displayLarge?.copyWith(
           fontSize: 18.sp,
           fontWeight: FontWeight.w600,

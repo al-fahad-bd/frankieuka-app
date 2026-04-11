@@ -22,11 +22,7 @@ class CardAddView extends GetView<CardAddController> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        leading: Utils.backButton(iconColor: AppColors.white),
-        title: Text(
-          'Add Card',
-          style: textTheme?.copyWith(color: AppColors.white),
-        ),
+        leading: Utils.backButton(iconColor: AppColors.black),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -113,9 +109,9 @@ class CardAddView extends GetView<CardAddController> {
               controller: controller.cardNumberController,
               keyboardType: TextInputType.number,
               style: theme.textTheme.bodyLarge?.copyWith(color: Colors.black),
-                inputFormatters: [CardInputFormatters.cardNumber],
-                decoration: InputDecoration(
-                  hintText: '**** **** **** ****',
+              inputFormatters: [CardInputFormatters.cardNumber],
+              decoration: InputDecoration(
+                hintText: '**** **** **** ****',
                 hintStyle: theme.textTheme.bodyLarge?.copyWith(
                   color: Colors.black,
                   fontWeight: FontWeight.w500,

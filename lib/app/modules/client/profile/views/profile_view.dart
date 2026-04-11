@@ -198,6 +198,18 @@ class ProfileView extends GetView<ProfileController> {
                   ),
                   _buildSettingItem(
                     context: context,
+                    icon: Icons.credit_card,
+                    title: 'Card Add',
+                    onTap: () {
+                      Get.toNamed(Routes.CARD_ADD);
+                    },
+                  ),
+                  Divider(
+                    color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                    height: 1,
+                  ),
+                  _buildSettingItem(
+                    context: context,
                     icon: Icons.key_outlined,
                     title: 'Change password',
                     onTap: () {

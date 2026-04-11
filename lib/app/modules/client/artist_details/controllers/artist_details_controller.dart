@@ -425,12 +425,11 @@ class ArtistDetailsController extends GetxController {
         Get.snackbar('Success', 'Review posted successfully');
         reviewCommentController.clear();
         selectedReviewRating.value = 3.0; // Reset
-        // Refresh details and reviews to show new data
         fetchProfessionalDetails();
         fetchReviews();
       } else {
         log('❌ Review failed: ${response.errorMessage}');
-        Get.snackbar('Error', response.errorMessage);
+        Get.snackbar('This Service is not booked yet', 'You can book this service from booking section');
       }
     } catch (e) {
       log('❌ Unexpected Error during review: $e');

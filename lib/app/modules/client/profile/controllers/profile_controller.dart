@@ -21,6 +21,10 @@ class ProfileController extends GetxController {
 
   // Edit profile controllers
   late TextEditingController nameController;
+  late TextEditingController phoneController;
+  late TextEditingController dobController;
+  late TextEditingController genderController;
+  late TextEditingController addressController;
   late TextEditingController emailController;
   final Rx<File?> selectedImage = Rx<File?>(null);
 
@@ -29,6 +33,10 @@ class ProfileController extends GetxController {
     super.onInit();
     final client = homeController.clientData.value?.data;
     nameController = TextEditingController(text: client?.name ?? '');
+    phoneController = TextEditingController();
+    dobController = TextEditingController();
+    genderController = TextEditingController();
+    addressController = TextEditingController();
     emailController = TextEditingController(text: client?.email ?? '');
   }
 
@@ -104,6 +112,14 @@ class ProfileController extends GetxController {
         if (nameController.text.isNotEmpty) ApiFields.name: nameController.text,
         if (emailController.text.isNotEmpty)
           ApiFields.email: emailController.text,
+        if (phoneController.text.isNotEmpty)
+          ApiFields.phone: phoneController.text,
+        if (dobController.text.isNotEmpty)
+          ApiFields.dateOfBirth: dobController.text,
+        if (genderController.text.isNotEmpty)
+          ApiFields.gender: genderController.text,
+        if (addressController.text.isNotEmpty)
+          ApiFields.address: addressController.text,
         if (profileImageUrl != null) ApiFields.image: profileImageUrl,
       };
 
@@ -163,6 +179,10 @@ class ProfileController extends GetxController {
   @override
   void onClose() {
     nameController.dispose();
+    phoneController.dispose();
+    dobController.dispose();
+    genderController.dispose();
+    addressController.dispose();
     emailController.dispose();
     super.onClose();
   }
