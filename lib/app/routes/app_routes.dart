@@ -41,6 +41,7 @@ abstract class Routes {
   static const EXPERTISE = _Paths.EXPERTISE;
   static const WORKING_TIME = _Paths.WORKING_TIME;
   static const UPLOAD_PORTFOLIO = _Paths.UPLOAD_PORTFOLIO;
+  static const UPDATE_PROFILE = _Paths.UPDATE_PROFILE;
 }
 
 abstract class _Paths {
@@ -81,4 +82,5 @@ abstract class _Paths {
   static const EXPERTISE = '/expertise';
   static const WORKING_TIME = '/working-time';
   static const UPLOAD_PORTFOLIO = '/upload-portfolio';
+  static const UPDATE_PROFILE = '/update-profile';
 }

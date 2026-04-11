@@ -10,21 +10,20 @@ import 'firebase_options.dart'; // FlutterFire CLI generate করা file
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // ✅ Dotenv
+  await dotenv.load(fileName: ".env");
+
   // ✅ Firebase Initialization
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // ✅ Stripe Key
-  Stripe.publishableKey =
-      "pk_test_51OYi0mGgnidvUUjmfk325iULHGDch0ElKwm4xQ1oGlhWTepamMOsFVMxMUwwc8kkEYc2ECZkty05nyto3AE5uNg300KfTp6YQS";
+  Stripe.publishableKey = dotenv.env['STRIPE_PUBLISHABLE_KEY'] ?? '';
 
   // ✅ SharedPreferences
   await SharedPreferencesHelper.init();
 
   // ✅ GetStorage
   await GetStorage.init();
-
-  // ✅ Dotenv
-  await dotenv.load(fileName: ".env");
 
   // ✅ Run App
   runApp(const MyApp());

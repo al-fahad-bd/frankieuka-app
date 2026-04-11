@@ -1,3 +1,4 @@
+import 'package:frankieuka/app/modules/Professionals/update_profile/screen/update_profile.dart';
 import 'package:get/get.dart';
 
 import '../modules/profile_setup/views/professional/expertise.dart';
@@ -215,7 +216,7 @@ class AppPages {
       page: () => ProfileProView(),
       binding: ProfileProBinding(),
     ),
-    
+
     GetPage(
       name: _Paths.SETTING,
       page: () => const SettingView(),
@@ -251,5 +252,6 @@ class AppPages {
       page: () => const UploadCertificatePortfolioView(),
       binding: ProfileSetupBinding(),
     ),
+    GetPage(name: _Paths.UPDATE_PROFILE, page: () => UpdateProfile()),
   ];
 }

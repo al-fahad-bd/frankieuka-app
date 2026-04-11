@@ -6,6 +6,11 @@ import 'package:http/http.dart' as http;
 import 'package:logger/logger.dart';
 import 'package:mime/mime.dart';
 
+// Top-level function for isolating JSON decoding
+dynamic _parseAndDecode(String response) {
+  return jsonDecode(response);
+}
+
 class NetworkResponse {
   final int statusCode;
   final Map<String, dynamic>? responseData;
@@ -35,7 +40,7 @@ class NetworkCaller {
       _logRequest(url, headers);
       Response response = await get(uri, headers: headers);
       _logResponse(url, response);
-      final decodeResponse = jsonDecode(response.body);
+      final decodeResponse = await compute(_parseAndDecode, response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
           statusCode: response.statusCode,
@@ -82,7 +87,7 @@ class NetworkCaller {
         body: body == null ? null : jsonEncode(body),
       ).timeout(customTimeout ?? const Duration(seconds: 60));
       _logger.i('Reseponse decoded: ${response.body}');
-      final decodeData = jsonDecode(response.body);
+      final decodeData = await compute(_parseAndDecode, response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
           statusCode: response.statusCode,
@@ -138,7 +143,7 @@ class NetworkCaller {
 
       _logResponse(url, response);
 
-      final decodeData = jsonDecode(response.body);
+      final decodeData = await compute(_parseAndDecode, response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
@@ -187,7 +192,7 @@ class NetworkCaller {
       _logger.i("Patch response: ${response.body}");
       _logResponse(url, response);
 
-      final decodeData = jsonDecode(response.body);
+      final decodeData = await compute(_parseAndDecode, response.body);
 
       return NetworkResponse(
         statusCode: response.statusCode,
@@ -226,7 +231,7 @@ class NetworkCaller {
 
       _logResponse(url, response);
 
-      final decodeData = jsonDecode(response.body);
+      final decodeData = await compute(_parseAndDecode, response.body);
 
       return NetworkResponse(
         statusCode: response.statusCode,
@@ -292,7 +297,7 @@ class NetworkCaller {
 
       var streamedResponse = await request.send();
       var response = await http.Response.fromStream(streamedResponse);
-      final decodeData = jsonDecode(response.body);
+      final decodeData = await compute(_parseAndDecode, response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
@@ -344,7 +349,7 @@ class NetworkCaller {
       final response = await http.Response.fromStream(streamedResponse);
       // _logResponse(ApiEndpoints.voiceMessage, response);
 
-      final decodeData = jsonDecode(response.body);
+      final decodeData = await compute(_parseAndDecode, response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(

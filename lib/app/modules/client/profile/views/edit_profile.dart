@@ -59,21 +59,11 @@ class EditProfile extends GetView<ProfileController> {
               SizedBox(height: 12.h),
 
               // Date of Birth
-              _buildCustomTextField(
-                controller: controller.dobController,
-                hintText: 'Date of Birth',
-                suffixIcon: Icons.calendar_today_outlined,
-                isDark: isDark,
-              ),
+              _buildDatePicker(context, isDark),
               SizedBox(height: 12.h),
 
               // Select Gender
-              _buildCustomTextField(
-                controller: controller.genderController,
-                hintText: 'Select Gender',
-                suffixIcon: Icons.arrow_drop_down,
-                isDark: isDark,
-              ),
+              _buildGenderDropdown(context, isDark),
               SizedBox(height: 12.h),
 
               // House address
@@ -196,6 +186,162 @@ class EditProfile extends GetView<ProfileController> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildDatePicker(BuildContext context, bool isDark) {
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFEBEBEB),
+        borderRadius: BorderRadius.circular(30.r),
+      ),
+      child: TextField(
+        controller: controller.dobController,
+        readOnly: true,
+        onTap: () async {
+          DateTime? pickedDate = await showDatePicker(
+            context: context,
+            initialDate: DateTime.now(),
+            firstDate: DateTime(1900),
+            lastDate: DateTime.now(),
+          );
+          if (pickedDate != null) {
+            String formattedDate = "${pickedDate.day.toString().padLeft(2, '0')}/${pickedDate.month.toString().padLeft(2, '0')}/${pickedDate.year}";
+            controller.dobController.text = formattedDate;
+          }
+        },
+        style: TextStyle(
+          color: isDark ? Colors.white : Colors.black87,
+          fontSize: 16.sp,
+        ),
+        decoration: InputDecoration(
+          hintText: 'Date of Birth',
+          hintStyle: TextStyle(
+            color: isDark ? Colors.grey[400] : const Color(0xFF6B6B6B),
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w400,
+          ),
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 18.h,
+          ),
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 16.w),
+            child: Icon(
+              Icons.calendar_today_outlined,
+              color: isDark ? Colors.white70 : const Color(0xFF2B3A67),
+              size: 24.sp,
+            ),
+          ),
+          suffixIconConstraints: BoxConstraints(
+            minWidth: 44.w,
+            minHeight: 44.w,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGenderDropdown(BuildContext context, bool isDark) {
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFEBEBEB),
+        borderRadius: BorderRadius.circular(30.r),
+      ),
+      child: TextField(
+        controller: controller.genderController,
+        readOnly: true,
+        onTap: () => _showGenderBottomSheet(context, isDark),
+        style: TextStyle(
+          color: isDark ? Colors.white : Colors.black87,
+          fontSize: 16.sp,
+        ),
+        decoration: InputDecoration(
+          hintText: 'Select Gender',
+          hintStyle: TextStyle(
+            color: isDark ? Colors.grey[400] : const Color(0xFF6B6B6B),
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w400,
+          ),
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 18.h,
+          ),
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 16.w),
+            child: Icon(
+              Icons.arrow_drop_down,
+              color: isDark ? Colors.white70 : const Color(0xFF2B3A67),
+              size: 24.sp,
+            ),
+          ),
+          suffixIconConstraints: BoxConstraints(
+            minWidth: 44.w,
+            minHeight: 44.w,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showGenderBottomSheet(BuildContext context, bool isDark) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (BuildContext context) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 12.h),
+              Container(
+                width: 40.w,
+                height: 4.h,
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.grey[700] : Colors.grey[300],
+                  borderRadius: BorderRadius.circular(2.r),
+                ),
+              ),
+              SizedBox(height: 20.h),
+              Text(
+                'Select Gender',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? Colors.white : const Color(0xFF2B3A67),
+                ),
+              ),
+              SizedBox(height: 16.h),
+              _buildGenderOption('Male', context, isDark),
+              Divider(height: 1, color: isDark ? Colors.white10 : Colors.grey[200]),
+              _buildGenderOption('Female', context, isDark),
+              SizedBox(height: 20.h),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildGenderOption(String title, BuildContext context, bool isDark) {
+    return ListTile(
+      title: Text(
+        title,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 16.sp,
+          color: isDark ? Colors.white : Colors.black87,
+        ),
+      ),
+      onTap: () {
+        controller.genderController.text = title;
+        Navigator.pop(context);
+      },
     );
   }
 

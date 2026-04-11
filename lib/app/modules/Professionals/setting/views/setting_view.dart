@@ -42,6 +42,15 @@ class SettingView extends GetView<SettingController> {
                     const SizedBox(height: 12),
                     _buildSettingTile(
                       isDark,
+                      icon: Icons.person_outline,
+                      title: 'Update Profile',
+                      onTap: () {
+                        Get.toNamed(Routes.UPDATE_PROFILE);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    _buildSettingTile(
+                      isDark,
                       icon: Icons.key_outlined,
                       title: 'Change password',
                       onTap: () {
@@ -137,6 +146,7 @@ class SettingView extends GetView<SettingController> {
                     ),
 
                     const SizedBox(height: 12),
+
                     // Row(
                     //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     //   children: [
@@ -184,7 +194,6 @@ class SettingView extends GetView<SettingController> {
                     //     ),
                     //   ],
                     // ),
-
                     const SizedBox(height: 20),
 
                     // Logout Button
@@ -263,8 +272,9 @@ class SettingView extends GetView<SettingController> {
                                             controller.logout();
                                           },
                                           style: ElevatedButton.styleFrom(
-                                            backgroundColor:
-                                                const Color(0xFFFD6C57),
+                                            backgroundColor: const Color(
+                                              0xFFFD6C57,
+                                            ),
                                             elevation: 0,
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
