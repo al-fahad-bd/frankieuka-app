@@ -487,20 +487,24 @@ class ProfileProView extends GetView<ProfileProController> {
                 ),
               ),
               const SizedBox(width: 8),
-              GestureDetector(
-                onTap: () {
-                  if (apiKey != null) {
-                    _showEditDialog(label, value, apiKey);
-                  }
-                },
-                child: Icon(
-                  Icons.edit_note_rounded,
-                  color: isDark
-                      ? const Color(0xFFCCA76A)
-                      : const Color(0xFF001A51),
-                  size: 24,
+              if (apiKey == ApiFields.name ||
+                  apiKey == ApiFields.phone ||
+                  apiKey == ApiFields.address ||
+                  apiKey == ApiFields.bio)
+                GestureDetector(
+                  onTap: () {
+                    if (apiKey != null) {
+                      _showEditDialog(label, value, apiKey);
+                    }
+                  },
+                  child: Icon(
+                    Icons.edit_note_rounded,
+                    color: isDark
+                        ? const Color(0xFFCCA76A)
+                        : const Color(0xFF001A51),
+                    size: 24,
+                  ),
                 ),
-              ),
             ],
           ),
         );
@@ -749,16 +753,16 @@ class ProfileProView extends GetView<ProfileProController> {
                       ),
                     ],
                   ),
-                  GestureDetector(
-                    onTap: () {},
-                    child: Icon(
-                      Icons.edit_note_rounded,
-                      color: isDark
-                          ? const Color(0xFFCCA76A)
-                          : const Color(0xFF001A51),
-                      size: 24,
-                    ),
-                  ),
+                  // GestureDetector(
+                  //   onTap: () {},
+                  //   child: Icon(
+                  //     Icons.edit_note_rounded,
+                  //     color: isDark
+                  //         ? const Color(0xFFCCA76A)
+                  //         : const Color(0xFF001A51),
+                  //     size: 24,
+                  //   ),
+                  // ),
                 ],
               ),
             ],

@@ -64,15 +64,15 @@ class EditProfile extends GetView<ProfileController> {
 
               // Select Gender
               _buildGenderDropdown(context, isDark),
-              SizedBox(height: 12.h),
+              // SizedBox(height: 12.h),
 
-              // House address
-              _buildCustomTextField(
-                controller: controller.addressController,
-                hintText: 'House address',
-                suffixIcon: Icons.location_on_outlined,
-                isDark: isDark,
-              ),
+              // // House address
+              // _buildCustomTextField(
+              //   controller: controller.addressController,
+              //   hintText: 'House address',
+              //   suffixIcon: Icons.location_on_outlined,
+              //   isDark: isDark,
+              // ),
               SizedBox(height: 60.h),
 
               // Save Button
@@ -206,7 +206,8 @@ class EditProfile extends GetView<ProfileController> {
             lastDate: DateTime.now(),
           );
           if (pickedDate != null) {
-            String formattedDate = "${pickedDate.day.toString().padLeft(2, '0')}/${pickedDate.month.toString().padLeft(2, '0')}/${pickedDate.year}";
+            String formattedDate =
+                "${pickedDate.day.toString().padLeft(2, '0')}/${pickedDate.month.toString().padLeft(2, '0')}/${pickedDate.year}";
             controller.dobController.text = formattedDate;
           }
         },
@@ -318,7 +319,10 @@ class EditProfile extends GetView<ProfileController> {
               ),
               SizedBox(height: 16.h),
               _buildGenderOption('Male', context, isDark),
-              Divider(height: 1, color: isDark ? Colors.white10 : Colors.grey[200]),
+              Divider(
+                height: 1,
+                color: isDark ? Colors.white10 : Colors.grey[200],
+              ),
               _buildGenderOption('Female', context, isDark),
               SizedBox(height: 20.h),
             ],

@@ -6,6 +6,7 @@ import '../controller/update_profile_controller.dart';
 
 class UpdateProfile extends GetView<UpdateProfileController> {
   UpdateProfile({super.key});
+  @override
   final UpdateProfileController controller = Get.put(UpdateProfileController());
 
   @override
@@ -43,8 +44,6 @@ class UpdateProfile extends GetView<UpdateProfileController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              //SizedBox(height: 20.h),
-              _buildProfileAvatar(),
               SizedBox(height: 20.h),
 
               _buildCustomTextField(
@@ -144,59 +143,7 @@ class UpdateProfile extends GetView<UpdateProfileController> {
     );
   }
 
-  Widget _buildProfileAvatar() {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: 120.w,
-          height: 120.w,
-          padding: EdgeInsets.all(4.r),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: AppColors.primaryColor, width: 2.5),
-          ),
-          child: Obx(
-            () => ClipOval(
-              child: controller.selectedImage.value != null
-                  ? Image.file(
-                      controller.selectedImage.value!,
-                      fit: BoxFit.cover,
-                    )
-                  : Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xFFEBEBEB),
-                      ),
-                      child: Icon(
-                        Icons.person,
-                        size: 60.sp,
-                        color: const Color(0xFFB0B0B0),
-                      ),
-                    ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 0,
-          child: GestureDetector(
-            onTap: () {
-              controller.pickImage();
-            },
-            child: Container(
-              width: 32.w,
-              height: 32.w,
-              decoration: BoxDecoration(
-                color: AppColors.primaryColor,
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: Icon(Icons.add, color: Colors.white, size: 20.sp),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+
 
   Widget _buildCustomTextField({
     required TextEditingController controller,

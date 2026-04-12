@@ -168,8 +168,8 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Google token: $token');
 
-          // Navigate to Profile Setup (Matching standard Sign Up flow)
-          Get.offAllNamed(Routes.PROFILE_SETUP);
+          // Navigate directly to Parent Screen based on role
+          Get.offAllNamed(Routes.PARENT_SCREEN);
         } else {
           log("error login ${responseData['message'] ?? 'Unknown error'}");
           Get.snackbar(
@@ -238,8 +238,8 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Apple token: $token');
 
-          // Navigate to Profile Setup (Matching standard Sign Up flow)
-          Get.offAllNamed(Routes.PROFILE_SETUP);
+          // Navigate directly to Parent Screen based on role
+          Get.offAllNamed(Routes.PARENT_SCREEN);
         } else {
           Get.snackbar(
             'Login Error',

@@ -9,15 +9,18 @@ import 'package:frankieuka/app/modules/Professionals/update_profile/screen/new_u
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:frankieuka/core/constants/api_fields.dart';
+import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 
 class ExpertiseItem {
   final String title;
   final String icon;
+  final String apiValue;
   bool isSelected;
 
   ExpertiseItem({
     required this.title,
     required this.icon,
+    required this.apiValue,
     this.isSelected = false,
   });
 }
@@ -46,46 +49,64 @@ class UpdateProfileController extends GetxController {
   // --------- 2. Expertise State ---------
   final RxList<int> selectedIndexes = <int>[].obs;
   final List<ExpertiseItem> expertiseItems = [
-    ExpertiseItem(title: 'Barbers', icon: AppIcons.hairCut, isSelected: false),
+    ExpertiseItem(
+      title: 'Barbers',
+      icon: AppIcons.hairCut,
+      apiValue: 'BARBER',
+      isSelected: false,
+    ),
     ExpertiseItem(
       title: 'Hairstylists',
       icon: AppIcons.hairStyle,
+      apiValue: 'HAIRSTYLIST',
       isSelected: false,
     ),
     ExpertiseItem(
       title: 'Nail Technicians',
       icon: AppIcons.nail,
+      apiValue: 'NAIL_TECHNICIAN',
       isSelected: false,
     ),
     ExpertiseItem(
       title: 'Eyelash Specialists',
       icon: AppIcons.eyeLash,
+      apiValue: 'EYELASH_SPECIALIST',
       isSelected: false,
     ),
     ExpertiseItem(
       title: 'Tattoo Artist',
       icon: AppIcons.tattoo,
+      apiValue: 'TATTOO_ARTIST',
       isSelected: false,
     ),
     ExpertiseItem(
       title: 'Massage Experts',
       icon: AppIcons.massageExpert,
+      apiValue: 'MASSAGE_EXPERT',
       isSelected: false,
     ),
-    ExpertiseItem(title: 'Skincare', icon: AppIcons.skin, isSelected: false),
+    ExpertiseItem(
+      title: 'Skincare',
+      icon: AppIcons.skin,
+      apiValue: 'SKINCARE',
+      isSelected: false,
+    ),
     ExpertiseItem(
       title: 'Therapists',
       icon: AppIcons.therapist,
+      apiValue: 'THERAPIST',
       isSelected: false,
     ),
     ExpertiseItem(
       title: 'Hair transplant',
       icon: AppIcons.hairTransplant,
+      apiValue: 'HAIR_TRANSPLANT',
       isSelected: false,
     ),
     ExpertiseItem(
       title: 'Makeup artist',
       icon: AppIcons.makeup,
+      apiValue: 'MAKEUP_ARTIST',
       isSelected: false,
     ),
   ];
@@ -142,8 +163,9 @@ class UpdateProfileController extends GetxController {
     if (response.isSuccess && response.responseData != null) {
       final data = response.responseData!['data'];
       if (data is String) return data;
-      if (data is Map)
+      if (data is Map) {
         return data['url']?.toString() ?? data['profileImage']?.toString();
+      }
       return response.responseData!['data']?.toString();
     }
     return null;
@@ -247,7 +269,7 @@ class UpdateProfileController extends GetxController {
 
       // 3. Map specializations
       List<String> specializations = selectedIndexes.map((index) {
-        return expertiseItems[index].title.toUpperCase().replaceAll(' ', '_');
+        return expertiseItems[index].apiValue;
       }).toList();
 
       // 4. Construct Location
@@ -262,28 +284,41 @@ class UpdateProfileController extends GetxController {
         "country": "Bangladesh",
       };
 
+      // Format date of birth to YYYY-MM-DD for Backend
+      String formattedDob = dobController.text;
+      if (formattedDob.isNotEmpty && formattedDob.contains('/')) {
+        try {
+          List<String> parts = formattedDob.split('/');
+          if (parts.length == 3) {
+            // Converts "DD/MM/YYYY" to "YYYY-MM-DD"
+            formattedDob = "${parts[2]}-${parts[1]}-${parts[0]}";
+          }
+        } catch (e) {
+          // Fallback if parsing fails
+        }
+      }
+
       // 5. Build Aggregated Payload
       final Map<String, dynamic> body = {
         if (nameController.text.isNotEmpty) ApiFields.name: nameController.text,
         if (phoneController.text.isNotEmpty)
           ApiFields.phone: phoneController.text,
-        if (dobController.text.isNotEmpty)
-          ApiFields.dateOfBirth: dobController.text,
+        if (formattedDob.isNotEmpty) ApiFields.dateOfBirth: formattedDob,
         if (genderController.text.isNotEmpty)
           ApiFields.gender: genderController.text,
         ApiFields.location: locationData,
         if (profileImageUrl != null) ApiFields.image: profileImageUrl,
         ApiFields.specialization: specializations,
         ApiFields.workingDays: selectedDays.toList(),
-        ApiFields.startTime: startTime.value,
-        ApiFields.endTime: endTime.value,
+        ApiFields.startTime: startTime.value.toUpperCase(),
+        ApiFields.endTime: endTime.value.toUpperCase(),
         if (bioController.text.isNotEmpty) ApiFields.bio: bioController.text,
         ApiFields.experience: int.tryParse(experienceController.text) ?? 5,
         ApiFields.media: mediaPayload,
       };
 
       // 6. Submit Final Update Profile Request
-      final updateResponse = await _networkCaller.patchRequest(
+      final updateResponse = await _networkCaller.putRequest(
         url: '${Urls.baseUrl}${Urls.updateProfile}',
         body: body,
       );
@@ -293,9 +328,20 @@ class UpdateProfileController extends GetxController {
           'Success',
           'Profile Updated Successfully!',
           colorText: Colors.white,
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
         );
-        Get.close(4); // Close nested setup wizard back to settings
+
+        // Fetch the updated profile to refresh the UI
+        try {
+          final homeController = Get.find<HomeScreenController>();
+          await homeController.fetchMyProfile();
+        } catch (e) {
+          debugPrint('Error refreshing profile: $e');
+        }
+
+        Get.close(
+          2,
+        ); // Provide a standard close (might need tuning if backstack changed)
       } else {
         Get.snackbar(
           'Update Failed',

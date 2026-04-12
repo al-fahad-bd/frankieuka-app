@@ -107,27 +107,46 @@ class ProfileController extends GetxController {
         }
       }
 
-      // 2. Patch user data
+      // Format date of birth to YYYY-MM-DD for Backend
+      String formattedDob = dobController.text;
+      if (formattedDob.isNotEmpty && formattedDob.contains('/')) {
+        try {
+          List<String> parts = formattedDob.split('/');
+          if (parts.length == 3) {
+            formattedDob = "${parts[2]}-${parts[1]}-${parts[0]}";
+          }
+        } catch (e) {}
+      }
+
+      final Map<String, dynamic> locationData = {
+        "latitude": 23.8103, // Mock fallback
+        "longitude": 90.4125, // Mock fallback
+        "address": addressController.text.isNotEmpty
+            ? addressController.text
+            : "Banani, Dhaka",
+        "city": "Dhaka",
+        "state": "Dhaka",
+        "country": "Bangladesh",
+      };
+
+      // 2. Put user data
       final Map<String, dynamic> body = {
         if (nameController.text.isNotEmpty) ApiFields.name: nameController.text,
-        if (emailController.text.isNotEmpty)
-          ApiFields.email: emailController.text,
         if (phoneController.text.isNotEmpty)
           ApiFields.phone: phoneController.text,
-        if (dobController.text.isNotEmpty)
-          ApiFields.dateOfBirth: dobController.text,
+        if (formattedDob.isNotEmpty)
+          ApiFields.dateOfBirth: formattedDob,
         if (genderController.text.isNotEmpty)
           ApiFields.gender: genderController.text,
-        if (addressController.text.isNotEmpty)
-          ApiFields.address: addressController.text,
+        ApiFields.location: locationData,
         if (profileImageUrl != null) ApiFields.image: profileImageUrl,
       };
 
-      debugPrint("===== PATCHING USER: $userId =====");
+      debugPrint("===== PUTTING USER: $userId =====");
       debugPrint("Body: ${jsonEncode(body)}");
 
-      final updateResponse = await _networkCaller.patchRequest(
-        url: '${Urls.baseUrl}/users/$userId',
+      final updateResponse = await _networkCaller.putRequest(
+        url: '${Urls.baseUrl}${Urls.updateProfile}',
         body: body,
       );
 

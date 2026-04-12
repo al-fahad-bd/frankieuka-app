@@ -151,7 +151,7 @@ class NewWorkingDaysScreen extends StatelessWidget {
                         )
                       : null,
                   onTap: () {
-                    controller.submitWorkingDays();
+                    controller.submitPortfolio();
                   },
                 ),
               ),

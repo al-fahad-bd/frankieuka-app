@@ -1,7 +1,7 @@
 class Urls {
   Urls._();
 
-  /// ph623dhbo1@yzcalo.com pass: 123456789 professional
+  /// 0pgt6bpgpc@ruutukf.com pass: 123456789 professional
   /// s1db4p9urm@bltiwd.com pass: 123456789 client
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
@@ -19,6 +19,7 @@ class Urls {
   static const String resetPass = '/auth/reset-password';
   static const String resendOtp = '/auth/resend-otp';
   static const String forgotverifyOtp = '/auth/verify-otp';
+  static const String userUpdate = '/users/id';
 
   /// get my profile
   static const String getProfile = '/users/profile';
