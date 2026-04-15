@@ -28,6 +28,7 @@ class Urls {
   static const String getServices = '/services';
   static const String getfavourits = '/bookmarks';
   static const String getBooking = '/bookings';
+  static const String notification = '/notifications';
 
   /// update requests
   static const String editService = '/services/id';

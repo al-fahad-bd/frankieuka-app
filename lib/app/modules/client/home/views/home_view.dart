@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/client/home/views/widgets/artist_section.dart';
 import 'package:frankieuka/app/modules/client/home/views/widgets/find_and_book_section.dart';
 import 'package:frankieuka/app/modules/client/home/views/widgets/top_categories_section.dart';
+import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:get/get.dart';
 import '../../../../../core/constants/app_icons.dart';
@@ -77,12 +78,12 @@ class HomeView extends GetView<HomeController> {
           ],
         ),
         actions: [
-          // _buildAppBarIcon(
-          //   context: context,
-          //   iconPath: AppIcons.notification,
-          //   isDark: isDark,
-          //   onTap: () => Get.toNamed(Routes.NOTIFICATION),
-          // ),
+          _buildAppBarIcon(
+            context: context,
+            iconPath: AppIcons.notification,
+            isDark: isDark,
+            onTap: () => Get.toNamed(Routes.NOTIFICATION),
+          ),
           SizedBox(width: 12.w),
           // _buildAppBarIcon(
           //   context: context,
@@ -118,28 +119,28 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // Widget _buildAppBarIcon({
-  //   required BuildContext context,
-  //   required String iconPath,
-  //   required bool isDark,
-  //   required VoidCallback onTap,
-  // }) {
-  //   return GestureDetector(
-  //     onTap: onTap,
-  //     child: Container(
-  //       width: 40.r,
-  //       height: 40.r,
-  //       padding: EdgeInsets.all(10.r),
-  //       decoration: BoxDecoration(
-  //         shape: BoxShape.circle,
-  //         color: isDark ? Colors.white.withOpacity(0.1) : Colors.white,
-  //         border: isDark ? null : Border.all(color: Colors.grey[200]!),
-  //       ),
-  //       child: Image.asset(
-  //         iconPath,
-  //         color: isDark ? Colors.white : const Color(0xFF001A51),
-  //       ),
-  //     ),
-  //   );
-  // }
+  Widget _buildAppBarIcon({
+    required BuildContext context,
+    required String iconPath,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40.r,
+        height: 40.r,
+        padding: EdgeInsets.all(10.r),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: isDark ? Colors.white.withOpacity(0.1) : Colors.white,
+          border: isDark ? null : Border.all(color: Colors.grey[200]!),
+        ),
+        child: Image.asset(
+          iconPath,
+          color: isDark ? Colors.white : const Color(0xFF001A51),
+        ),
+      ),
+    );
+  }
 }

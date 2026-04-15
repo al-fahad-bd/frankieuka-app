@@ -255,11 +255,14 @@ class _BookingCardState extends State<BookingCard>
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                data?.id ?? widget.invoiceNumber ?? "",
-                style: TextStyle(
-                  color: isDark ? Colors.white : const Color(0xFF717182),
-                  fontSize: 14,
+              Expanded(
+                child: Text(
+                  data?.id ?? widget.invoiceNumber ?? "",
+                  style: TextStyle(
+                    color: isDark ? Colors.white : const Color(0xFF717182),
+                    fontSize: 14,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

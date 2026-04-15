@@ -119,14 +119,14 @@ class ProfileController extends GetxController {
       }
 
       final Map<String, dynamic> locationData = {
-        "latitude": 23.8103, // Mock fallback
-        "longitude": 90.4125, // Mock fallback
+        "latitude": 0.0, // Mock fallback
+        "longitude": 0.0, // Mock fallback
         "address": addressController.text.isNotEmpty
             ? addressController.text
-            : "Banani, Dhaka",
-        "city": "Dhaka",
-        "state": "Dhaka",
-        "country": "Bangladesh",
+            : " ",
+        "city": " ",
+        "state": " ",
+        "country": " ",
       };
 
       // 2. Put user data
