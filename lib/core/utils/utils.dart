@@ -100,10 +100,11 @@ class Utils {
     String? Function(String?)? validator,
     List<TextInputFormatter>? inputFormatters,
     TextInputType? keyboardType,
+    double? width,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Column(
+    final widget = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (title != null) ...[
@@ -171,6 +172,8 @@ class Utils {
         ),
       ],
     );
+
+    return width != null ? SizedBox(width: width, child: widget) : widget;
   }
 
 
@@ -188,6 +191,7 @@ class Utils {
     String? hintText,
     Color? backgroundColor,
     Color? selectedColor,
+    EdgeInsetsGeometry? contentPadding,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -216,7 +220,7 @@ class Utils {
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               hint: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
                   hintText ?? 'Select',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -243,7 +247,7 @@ class Utils {
                 return items.map((String item) {
                   return Container(
                     alignment: Alignment.centerLeft,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    padding: contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
                       item,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(

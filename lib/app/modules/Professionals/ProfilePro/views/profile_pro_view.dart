@@ -320,10 +320,10 @@ class ProfileProView extends GetView<ProfileProController> {
                                     apiKey: ApiFields.bio,
                                   ),
                                   _buildServiceLocationsField(),
-                                  _buildProfileField(
-                                    'Service start from',
-                                    '\$${profile?.earnings ?? 0}',
-                                  ),
+                                  // _buildProfileField(
+                                  //   'Service start from',
+                                  //   '\$${profile?.earnings ?? 0}',
+                                  // ),
                                   const SizedBox(height: 20),
                                   // Row(
                                   //   mainAxisAlignment:

@@ -127,6 +127,7 @@ class ServiceView extends GetView<ServiceController> {
               ),
               category: serviceData['category'],
               price: serviceData['price'],
+              currency: serviceData['currency'],
             );
           } else {
             // Create new
@@ -139,6 +140,7 @@ class ServiceView extends GetView<ServiceController> {
               ),
               category: serviceData['category'],
               price: serviceData['price'],
+              currency: serviceData['currency'],
             );
           }
 

@@ -30,6 +30,28 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
   List<String> selectedLocations = [];
   String? selectedCategory; // API value (e.g., "HAIRCUT")
   String? selectedCategoryLabel; // Display value (e.g., "Haircut")
+  String? selectedCurrency; // Null to show hintText
+
+  final List<String> currencies = [
+    'USD',
+    'EUR',
+    'GBP',
+    'INR',
+    'BDT',
+    'PKR',
+    'AED',
+    'SAR',
+    'SGD',
+    'CNY',
+    'HKD',
+    'AUD',
+    'NZD',
+    'CAD',
+    'CHF',
+    'JPY',
+    'KRW',
+    'VND',
+  ];
 
   // Available locations matching API format
   final List<String> availableLocations = ['My Studio', 'Client Location'];
@@ -213,18 +235,38 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                     SizedBox(height: 12.h),
 
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
+                          flex: 2,
                           child: Utils.customTextField(
                             controller: _priceController,
-                            title: 'Price (\$)',
+                            title: 'Price',
                             hintText: '00.00',
                             context: context,
                             keyboardType: TextInputType.number,
                           ),
                         ),
+                        SizedBox(width: 8.w),
+                        Utils.customDropdownContainer(
+                          context: context,
+                          width: 75.w,
+                          title: 'Currency',
+                          value: selectedCurrency,
+                          items: currencies,
+                          hintText: 'USD',
+                          contentPadding: EdgeInsets.symmetric(horizontal: 4.w),
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() {
+                                selectedCurrency = value;
+                              });
+                            }
+                          },
+                        ),
                         SizedBox(width: 10.w),
                         Expanded(
+                          flex: 2,
                           child: Utils.customTextField(
                             controller: _durationController,
                             title: 'Duration (min)',
@@ -325,6 +367,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                   'title': _titleController.text.trim(),
                   'description': _descriptionController.text.trim(),
                   'price': price,
+                  'currency': selectedCurrency ?? 'USD',
                   'durationInMinutes': duration,
                   'service_locations': apiLocations,
                   'category': selectedCategory,

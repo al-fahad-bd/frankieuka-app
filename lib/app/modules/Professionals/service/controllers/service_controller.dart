@@ -49,6 +49,7 @@ class ServiceController extends GetxController {
     required List<String> serviceLocations,
     required String category,
     required double price,
+    required String currency,
   }) async {
     if (isProcessing.value) return;
     isProcessing.value = true;
@@ -61,6 +62,7 @@ class ServiceController extends GetxController {
         "service_locations": serviceLocations,
         "category": category,
         "price": price,
+        "currency": currency.toLowerCase(),
       };
 
       final response = await _networkCaller.postRequest(
@@ -92,6 +94,7 @@ class ServiceController extends GetxController {
     required List<String> serviceLocations,
     required String category,
     required double price,
+    required String currency,
   }) async {
     if (isProcessing.value) return;
     isProcessing.value = true;
@@ -104,6 +107,7 @@ class ServiceController extends GetxController {
         "service_locations": serviceLocations,
         "category": category,
         "price": price,
+        "currency": currency.toLowerCase(),
       };
 
       final url = '${Urls.baseUrl}${Urls.services}/$id';

@@ -77,7 +77,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                     child: _buildStatCard(
                                       icon: Icons.attach_money,
                                       iconBgColor: const Color(0x1900C950),
-                                      value: '\$${profile?.earnings ?? 0}',
+                                      value: '${profile?.earnings ?? 0}',
                                       valueColor: const Color(0xFF00C950),
                                       label: 'Total Earning',
                                     ),

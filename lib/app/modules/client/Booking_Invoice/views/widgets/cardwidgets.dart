@@ -400,7 +400,7 @@ class _BookingCardState extends State<BookingCard>
                           (item) => _buildServiceRow(
                             item.title ?? "",
                             '${item.durationInMinutes ?? 0}m',
-                            '\$${item.price ?? 0}',
+                            '${item.price ?? 0}',
                             isDark,
                           ),
                         )
@@ -434,7 +434,8 @@ class _BookingCardState extends State<BookingCard>
                           ),
                           Text(
                             data != null
-                                ? '\$${((data.totalAmountCents ?? 0) / 100).toStringAsFixed(0)}'
+                                ? ((data.totalAmountCents ?? 0) / 100)
+                                      .toStringAsFixed(0)
                                 : (widget.totalAmount ?? ""),
                             style: TextStyle(
                               color: isDark

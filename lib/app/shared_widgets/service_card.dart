@@ -102,11 +102,11 @@ class ServiceCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        Icons.attach_money,
-                        color: Color(0xFFF0C950),
-                        size: 18.sp,
-                      ),
+                      // Icon(
+                      //   Icons.attach_money,
+                      //   color: Color(0xFFF0C950),
+                      //   size: 18.sp,
+                      // ),
                       SizedBox(width: 4.w),
                       Text(
                         price,

@@ -82,7 +82,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
-                                      '\$${summary?.availableBalance?.toStringAsFixed(2) ?? '0.00'}',
+                                      summary?.availableBalance
+                                              ?.toStringAsFixed(2) ??
+                                          '0.00',
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         color: isDark
@@ -164,7 +166,10 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
-                                      '\$${summary?.pendingBalance?.toStringAsFixed(2) ?? '0.00'}',
+                                      summary?.pendingBalance?.toStringAsFixed(
+                                            2,
+                                          ) ??
+                                          '0.00',
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         color: isDark
@@ -267,7 +272,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        '\$${summary?.thisMonthEarning?.toStringAsFixed(2) ?? '0.00'}',
+                                        summary?.thisMonthEarning
+                                                ?.toStringAsFixed(2) ??
+                                            '0.00',
                                         style: const TextStyle(
                                           color: Color(0xFF00B546),
                                           fontSize: 20,
@@ -301,7 +308,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        '\$${summary?.lastMonthEarning?.toStringAsFixed(2) ?? '0.00'}',
+                                        summary?.lastMonthEarning
+                                                ?.toStringAsFixed(2) ??
+                                            '0.00',
                                         style: TextStyle(
                                           color: isDark
                                               ? const Color(0xFFE2E2E3)
@@ -668,11 +677,16 @@ class EarningScreenView extends GetView<EarningScreenController> {
                   hintStyle: TextStyle(
                     color: isDark ? Colors.white54 : Colors.grey,
                   ),
-                  prefixIcon: const Icon(Icons.attach_money, color: Color(0xFFCCA76A)),
+                  prefixIcon: const Icon(
+                    Icons.attach_money,
+                    color: Color(0xFFCCA76A),
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+                      color: isDark
+                          ? const Color(0xFF1F3265)
+                          : const Color(0xFFE2E2E3),
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
@@ -690,7 +704,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                       child: Text(
                         'Cancel',
                         style: TextStyle(
-                          color: isDark ? Colors.white70 : const Color(0xFF717182),
+                          color: isDark
+                              ? Colors.white70
+                              : const Color(0xFF717182),
                           fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w600,
                         ),
@@ -699,48 +715,65 @@ class EarningScreenView extends GetView<EarningScreenController> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Obx(() => ElevatedButton(
-                          onPressed: controller.isLoading.value
-                              ? null
-                              : () {
-                                  final amount = double.tryParse(amountController.text);
-                                  if (amount != null && amount > 0) {
-                                    final balance = controller.earningData.value?.data?.summary?.availableBalance ?? 0;
-                                    if (amount > balance) {
-                                      Get.snackbar('Error', 'Insufficient balance');
-                                      return;
-                                    }
-                                    Get.back();
-                                    controller.payoutRequest(amount);
-                                  } else {
-                                    Get.snackbar('Error', 'Please enter a valid amount');
+                    child: Obx(
+                      () => ElevatedButton(
+                        onPressed: controller.isLoading.value
+                            ? null
+                            : () {
+                                final amount = double.tryParse(
+                                  amountController.text,
+                                );
+                                if (amount != null && amount > 0) {
+                                  final balance =
+                                      controller
+                                          .earningData
+                                          .value
+                                          ?.data
+                                          ?.summary
+                                          ?.availableBalance ??
+                                      0;
+                                  if (amount > balance) {
+                                    Get.snackbar(
+                                      'Error',
+                                      'Insufficient balance',
+                                    );
+                                    return;
                                   }
-                                },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFCCA76A),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
+                                  Get.back();
+                                  controller.payoutRequest(amount);
+                                } else {
+                                  Get.snackbar(
+                                    'Error',
+                                    'Please enter a valid amount',
+                                  );
+                                }
+                              },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFCCA76A),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
                           ),
-                          child: controller.isLoading.value
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text(
-                                  'Withdraw',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontFamily: 'Urbanist',
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                        ),
+                        child: controller.isLoading.value
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
                                 ),
-                        )),
+                              )
+                            : const Text(
+                                'Withdraw',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'Urbanist',
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                      ),
+                    ),
                   ),
                 ],
               ),
