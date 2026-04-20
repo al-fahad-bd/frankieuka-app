@@ -1,42 +1,42 @@
 class ServiceModel {
-  final bool? success;
-  final String? message;
-  final List<ServiceData>? data;
+  bool? success;
+  String? message;
+  List<ServiceData>? data;
 
   ServiceModel({this.success, this.message, this.data});
 
-  factory ServiceModel.fromJson(Map<String, dynamic> json) {
-    return ServiceModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: (json['data'] as List?)
-          ?.map((e) => ServiceData.fromJson(e))
-          .toList(),
-    );
+  ServiceModel.fromJson(Map<String, dynamic> json) {
+    success = json['success'];
+    message = json['message'];
+
+    if (json['data'] != null) {
+      data = (json['data'] as List)
+          .map((v) => ServiceData.fromJson(v))
+          .toList();
+    }
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'success': success,
-      'message': message,
-      'data': data?.map((e) => e.toJson()).toList(),
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'success': success,
+    'message': message,
+    'data': data?.map((v) => v.toJson()).toList(),
+  };
 }
 
 class ServiceData {
-  final String? id;
-  final String? professionalId;
-  final String? title;
-  final String? description;
-  final String? category;
-  final int? durationInMinutes;
-  final List<String>? serviceLocations;
-  final int? price;
-  final bool? isActive;
-  final String? createdAt;
-  final String? updatedAt;
-  final Professional? professional;
+  String? id;
+  String? professionalId;
+  String? title;
+  String? description;
+  String? category;
+  int? durationInMinutes;
+  List<String>? serviceLocations;
+  int? price;
+  String? currency;
+  bool? isActive;
+  String? createdAt;
+  String? updatedAt;
+  Professional? professional;
 
   ServiceData({
     this.id,
@@ -47,68 +47,70 @@ class ServiceData {
     this.durationInMinutes,
     this.serviceLocations,
     this.price,
+    this.currency,
     this.isActive,
     this.createdAt,
     this.updatedAt,
     this.professional,
   });
 
-  factory ServiceData.fromJson(Map<String, dynamic> json) {
-    return ServiceData(
-      id: json['id'] as String?,
-      professionalId: json['professionalId'] as String?,
-      title: json['title'] as String?,
-      description: json['description'] as String?,
-      category: json['category'] as String?,
-      durationInMinutes: json['durationInMinutes'] as int?,
-      serviceLocations: (json['service_locations'] as List?)
-          ?.map((e) => e.toString())
-          .toList(),
-      price: json['price'] as int?,
-      isActive: json['isActive'] as bool?,
-      createdAt: json['createdAt'] as String?,
-      updatedAt: json['updatedAt'] as String?,
-      professional: json['professional'] != null
-          ? Professional.fromJson(json['professional'])
-          : null,
-    );
+  ServiceData.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    professionalId = json['professionalId'];
+    title = json['title'];
+    description = json['description'];
+    category = json['category'];
+    durationInMinutes = json['durationInMinutes'];
+
+    serviceLocations = json['service_locations'] != null
+        ? List<String>.from(json['service_locations'])
+        : [];
+
+    price = json['price'];
+    currency = json['currency'];
+    isActive = json['isActive'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+
+    professional = json['professional'] != null
+        ? Professional.fromJson(json['professional'])
+        : null;
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'professionalId': professionalId,
-      'title': title,
-      'description': description,
-      'category': category,
-      'durationInMinutes': durationInMinutes,
-      'service_locations': serviceLocations,
-      'price': price,
-      'isActive': isActive,
-      'createdAt': createdAt,
-      'updatedAt': updatedAt,
-      'professional': professional?.toJson(),
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'professionalId': professionalId,
+    'title': title,
+    'description': description,
+    'category': category,
+    'durationInMinutes': durationInMinutes,
+    'service_locations': serviceLocations,
+    'price': price,
+    'currency': currency,
+    'isActive': isActive,
+    'createdAt': createdAt,
+    'updatedAt': updatedAt,
+    'professional': professional?.toJson(),
+  };
 }
 
 class Professional {
-  final String? id;
-  final String? userId;
-  final List<String>? specialization;
-  final List<String>? workingDays;
-  final String? startTime;
-  final String? endTime;
-  final String? bio;
-  final int? experience;
-  final int? rating;
-  final int? totalReviews;
-  final bool? isAvailable;
-  final String? verification;
-  final int? earnings;
-  final String? createdAt;
-  final String? updatedAt;
-  final User? user;
+  String? id;
+  String? userId;
+  List<String>? specialization;
+  List<String>? workingDays;
+  String? startTime;
+  String? endTime;
+  String? bio;
+  int? experience;
+  int? rating;
+  int? totalReviews;
+  bool? isAvailable;
+  String? verification;
+  int? earnings;
+  String? createdAt;
+  String? updatedAt;
+  User? user;
 
   Professional({
     this.id,
@@ -129,133 +131,152 @@ class Professional {
     this.user,
   });
 
-  factory Professional.fromJson(Map<String, dynamic> json) {
-    return Professional(
-      id: json['id'] as String?,
-      userId: json['userId'] as String?,
-      specialization: (json['specialization'] as List?)
-          ?.map((e) => e.toString())
-          .toList(),
-      workingDays: (json['workingDays'] as List?)
-          ?.map((e) => e.toString())
-          .toList(),
-      startTime: json['startTime'] as String?,
-      endTime: json['endTime'] as String?,
-      bio: json['bio'] as String?,
-      experience: json['experience'] as int?,
-      rating: json['rating'] as int?,
-      totalReviews: json['totalReviews'] as int?,
-      isAvailable: json['isAvailable'] as bool?,
-      verification: json['verification'] as String?,
-      earnings: json['earnings'] as int?,
-      createdAt: json['createdAt'] as String?,
-      updatedAt: json['updatedAt'] as String?,
-      user: json['user'] != null ? User.fromJson(json['user']) : null,
-    );
+  Professional.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+
+    specialization = json['specialization'] != null
+        ? List<String>.from(json['specialization'])
+        : [];
+
+    workingDays = json['workingDays'] != null
+        ? List<String>.from(json['workingDays'])
+        : [];
+
+    startTime = json['startTime'];
+    endTime = json['endTime'];
+    bio = json['bio'];
+    experience = json['experience'];
+    rating = json['rating'];
+    totalReviews = json['totalReviews'];
+    isAvailable = json['isAvailable'];
+    verification = json['verification'];
+    earnings = json['earnings'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'userId': userId,
-      'specialization': specialization,
-      'workingDays': workingDays,
-      'startTime': startTime,
-      'endTime': endTime,
-      'bio': bio,
-      'experience': experience,
-      'rating': rating,
-      'totalReviews': totalReviews,
-      'isAvailable': isAvailable,
-      'verification': verification,
-      'earnings': earnings,
-      'createdAt': createdAt,
-      'updatedAt': updatedAt,
-      'user': user?.toJson(),
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'userId': userId,
+    'specialization': specialization,
+    'workingDays': workingDays,
+    'startTime': startTime,
+    'endTime': endTime,
+    'bio': bio,
+    'experience': experience,
+    'rating': rating,
+    'totalReviews': totalReviews,
+    'isAvailable': isAvailable,
+    'verification': verification,
+    'earnings': earnings,
+    'createdAt': createdAt,
+    'updatedAt': updatedAt,
+    'user': user?.toJson(),
+  };
 }
 
 class User {
-  final Location? location;
-  final String? id;
-  final String? name;
-  final String? email;
-  final String? phone;
-  final String? role;
-  final String? status;
-  final String? profileImage;
-  final String? gender;
-  final String? dateOfBirth;
-  final bool? isVerified;
-  final bool? isSocial;
-  final String? createdAt;
-  final String? updatedAt;
+  Location? location;
+  String? id;
+  String? name;
+  String? email;
+  String? phone;
+  dynamic stripeAccountId;
+  dynamic stripeCustomerId;
+  bool? isProfileCompleted;
+  bool? isEmailVerified;
+  String? password;
+  String? role;
+  String? status;
+  String? profileImage;
+  String? gender;
+  String? dateOfBirth;
+  bool? isVerified;
+  bool? isResetPassword;
+  bool? canResetPassword;
+  bool? isResentOtp;
+  dynamic lastLoginAt;
+  bool? isSocial;
+  dynamic socialProvider;
+  dynamic socialId;
+  dynamic fcmToken;
+  String? createdAt;
+  String? updatedAt;
 
-  User({
-    this.location,
-    this.id,
-    this.name,
-    this.email,
-    this.phone,
-    this.role,
-    this.status,
-    this.profileImage,
-    this.gender,
-    this.dateOfBirth,
-    this.isVerified,
-    this.isSocial,
-    this.createdAt,
-    this.updatedAt,
-  });
+  User({this.location, this.id, this.name, this.email, this.phone});
 
-  factory User.fromJson(Map<String, dynamic> json) {
-    return User(
-      location:
-          json['location'] != null ? Location.fromJson(json['location']) : null,
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-      email: json['email'] as String?,
-      phone: json['phone'] as String?,
-      role: json['role'] as String?,
-      status: json['status'] as String?,
-      profileImage: json['profileImage'] as String?,
-      gender: json['gender'] as String?,
-      dateOfBirth: json['dateOfBirth'] as String?,
-      isVerified: json['isVerified'] as bool?,
-      isSocial: json['isSocial'] as bool?,
-      createdAt: json['createdAt'] as String?,
-      updatedAt: json['updatedAt'] as String?,
-    );
+  User.fromJson(Map<String, dynamic> json) {
+    location = json['location'] != null
+        ? Location.fromJson(json['location'])
+        : null;
+
+    id = json['id'];
+    name = json['name'];
+    email = json['email'];
+    phone = json['phone'];
+    stripeAccountId = json['stripeAccountId'];
+    stripeCustomerId = json['stripeCustomerId'];
+    isProfileCompleted = json['isProfileCompleted'];
+    isEmailVerified = json['isEmailVerified'];
+    password = json['password'];
+    role = json['role'];
+    status = json['status'];
+    profileImage = json['profileImage'];
+    gender = json['gender'];
+    dateOfBirth = json['dateOfBirth'];
+    isVerified = json['isVerified'];
+    isResetPassword = json['isResetPassword'];
+    canResetPassword = json['canResetPassword'];
+    isResentOtp = json['isResentOtp'];
+    lastLoginAt = json['lastLoginAt'];
+    isSocial = json['isSocial'];
+    socialProvider = json['socialProvider'];
+    socialId = json['socialId'];
+    fcmToken = json['fcmToken'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'location': location?.toJson(),
-      'id': id,
-      'name': name,
-      'email': email,
-      'phone': phone,
-      'role': role,
-      'status': status,
-      'profileImage': profileImage,
-      'gender': gender,
-      'dateOfBirth': dateOfBirth,
-      'isVerified': isVerified,
-      'isSocial': isSocial,
-      'createdAt': createdAt,
-      'updatedAt': updatedAt,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'location': location?.toJson(),
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'stripeAccountId': stripeAccountId,
+    'stripeCustomerId': stripeCustomerId,
+    'isProfileCompleted': isProfileCompleted,
+    'isEmailVerified': isEmailVerified,
+    'password': password,
+    'role': role,
+    'status': status,
+    'profileImage': profileImage,
+    'gender': gender,
+    'dateOfBirth': dateOfBirth,
+    'isVerified': isVerified,
+    'isResetPassword': isResetPassword,
+    'canResetPassword': canResetPassword,
+    'isResentOtp': isResentOtp,
+    'lastLoginAt': lastLoginAt,
+    'isSocial': isSocial,
+    'socialProvider': socialProvider,
+    'socialId': socialId,
+    'fcmToken': fcmToken,
+    'createdAt': createdAt,
+    'updatedAt': updatedAt,
+  };
 }
 
 class Location {
-  final double? latitude;
-  final double? longitude;
-  final String? address;
-  final String? city;
-  final String? state;
-  final String? country;
+  double? latitude;
+  double? longitude;
+  String? address;
+  String? city;
+  String? state;
+  String? country;
 
   Location({
     this.latitude,
@@ -266,25 +287,21 @@ class Location {
     this.country,
   });
 
-  factory Location.fromJson(Map<String, dynamic> json) {
-    return Location(
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
-      address: json['address'] as String?,
-      city: json['city'] as String?,
-      state: json['state'] as String?,
-      country: json['country'] as String?,
-    );
+  Location.fromJson(Map<String, dynamic> json) {
+    latitude = (json['latitude'] as num?)?.toDouble();
+    longitude = (json['longitude'] as num?)?.toDouble();
+    address = json['address'];
+    city = json['city'];
+    state = json['state'];
+    country = json['country'];
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'latitude': latitude,
-      'longitude': longitude,
-      'address': address,
-      'city': city,
-      'state': state,
-      'country': country,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'latitude': latitude,
+    'longitude': longitude,
+    'address': address,
+    'city': city,
+    'state': state,
+    'country': country,
+  };
 }

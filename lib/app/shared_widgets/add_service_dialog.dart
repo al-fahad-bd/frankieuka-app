@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class AddServiceDialog extends StatefulWidget {
   final ServiceData? service; // Added for editing
-  final Function(Map<String, dynamic>) onSave;
+  final Future<void> Function(Map<String, dynamic>) onSave;
   final VoidCallback onCancel;
 
   const AddServiceDialog({
@@ -22,6 +22,8 @@ class AddServiceDialog extends StatefulWidget {
 }
 
 class _AddServiceDialogState extends State<AddServiceDialog> {
+  bool _isLoading = false;
+
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _priceController = TextEditingController();
@@ -347,32 +349,46 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
             ),
             SizedBox(height: 16.h),
             Utils.primaryButton(
-              title: isEditing ? 'Save Changes' : 'Add Service',
-              onTap: () {
-                if (!_validateForm()) return;
+              title: _isLoading
+                  ? 'Processing...'
+                  : (isEditing ? 'Save Changes' : 'Add Service'),
+              onTap: _isLoading
+                  ? null
+                  : () async {
+                      if (!_validateForm()) return;
 
-                // Convert locations to API format
-                final apiLocations = selectedLocations
-                    .map((loc) => _convertLocationToApiFormat(loc))
-                    .toList();
+                      // Convert locations to API format
+                      final apiLocations = selectedLocations
+                          .map((loc) => _convertLocationToApiFormat(loc))
+                          .toList();
 
-                // Parse numeric values
-                final price =
-                    double.tryParse(_priceController.text.trim()) ?? 0.0;
-                final duration =
-                    int.tryParse(_durationController.text.trim()) ?? 0;
+                      // Parse numeric values
+                      final price =
+                          double.tryParse(_priceController.text.trim()) ?? 0.0;
+                      final duration =
+                          int.tryParse(_durationController.text.trim()) ?? 0;
 
-                widget.onSave({
-                  if (isEditing) 'id': widget.service!.id,
-                  'title': _titleController.text.trim(),
-                  'description': _descriptionController.text.trim(),
-                  'price': price,
-                  'currency': selectedCurrency ?? 'USD',
-                  'durationInMinutes': duration,
-                  'service_locations': apiLocations,
-                  'category': selectedCategory,
-                });
-              },
+                      setState(() {
+                        _isLoading = true;
+                      });
+
+                      await widget.onSave({
+                        if (isEditing) 'id': widget.service!.id,
+                        'title': _titleController.text.trim(),
+                        'description': _descriptionController.text.trim(),
+                        'price': price,
+                        'currency': selectedCurrency ?? 'USD',
+                        'durationInMinutes': duration,
+                        'service_locations': apiLocations,
+                        'category': selectedCategory,
+                      });
+
+                      if (mounted) {
+                        setState(() {
+                          _isLoading = false;
+                        });
+                      }
+                    },
               context: context,
             ),
           ],

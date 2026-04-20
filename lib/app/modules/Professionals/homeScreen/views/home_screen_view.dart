@@ -30,7 +30,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                       color: const Color(0xFFCCA76A),
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

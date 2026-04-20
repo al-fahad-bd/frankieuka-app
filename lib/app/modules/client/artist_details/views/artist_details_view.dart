@@ -74,6 +74,7 @@ class ArtistDetailsView extends GetView<ArtistDetailsController> {
                   profession: controller.formattedSpecialization,
                   rating: controller.artistRating,
                   price: controller.totalArtistPrice,
+                  currency: controller.artistCurrency,
                 ),
               );
             }),

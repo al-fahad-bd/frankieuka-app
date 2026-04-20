@@ -14,11 +14,7 @@ class GetMyProfile {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'success': success,
-      'message': message,
-      'data': data?.toJson(),
-    };
+    return {'success': success, 'message': message, 'data': data?.toJson()};
   }
 }
 
@@ -82,8 +78,9 @@ class Data {
   });
 
   Data.fromJson(Map<String, dynamic> json) {
-    location =
-        json['location'] != null ? Location.fromJson(json['location']) : null;
+    location = json['location'] != null
+        ? Location.fromJson(json['location'])
+        : null;
     id = json['id'];
     name = json['name'];
     email = json['email'];
@@ -229,10 +226,8 @@ class ProfessionalProfile {
   ProfessionalProfile.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
-    specialization =
-        json['specialization']?.cast<String>();
-    workingDays =
-        json['workingDays']?.cast<String>();
+    specialization = json['specialization']?.cast<String>();
+    workingDays = json['workingDays']?.cast<String>();
     startTime = json['startTime'];
     endTime = json['endTime'];
     bio = json['bio'];
@@ -245,9 +240,7 @@ class ProfessionalProfile {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     if (json['media'] != null) {
-      media = (json['media'] as List)
-          .map((e) => Media.fromJson(e))
-          .toList();
+      media = (json['media'] as List).map((e) => Media.fromJson(e)).toList();
     }
   }
 

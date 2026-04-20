@@ -18,7 +18,7 @@ class HomeView extends GetView<HomeController> {
     return Scaffold(
       backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
       appBar: AppBar(
-        toolbarHeight: 60.h,
+        toolbarHeight: 90.h,
         scrolledUnderElevation: 0,
         backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
         elevation: 0,
@@ -75,6 +75,16 @@ class HomeView extends GetView<HomeController> {
                 ),
               ),
             ),
+            SizedBox(height: 6.h),
+            Text(
+              "Client",
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 20.sp,
+                color: isDark ? Colors.white : const Color(0xFF001A51),
+              ),
+            ),
+            //SizedBox(height: 6.h),
           ],
         ),
         actions: [
@@ -103,7 +113,7 @@ class HomeView extends GetView<HomeController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               FindAndBookSection(),
-              SizedBox(height: 16.h),
+              SizedBox(height: 8.h),
               TopCategoriesSection(),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12.w),

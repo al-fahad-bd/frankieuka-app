@@ -1,8 +1,8 @@
 class Urls {
   Urls._();
 
-  /// 0pgt6bpgpc@ruutukf.com pass: 123456789 professional
-  /// s1db4p9urm@bltiwd.com pass: 123456789 client
+  /// z8tomitt91@ruutukf.com pass: 123456789 professional ,
+  /// uoh31knve1@bltiwd.com pass: 123456789 client
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point

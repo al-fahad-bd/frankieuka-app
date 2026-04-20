@@ -176,6 +176,12 @@ class ArtistDetailsController extends GetxController {
   String get totalArtistPrice =>
       (professional.value?.totalPrice ?? 0).toString();
 
+  /// Artist's currency
+  String? get artistCurrency {
+    if (services.isEmpty) return null;
+    return services.first.currency;
+  }
+
   /// Map of star ratings to percentages (0.0 to 1.0)
   Map<int, double> get ratingDistribution {
     final Map<int, double> distribution = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};

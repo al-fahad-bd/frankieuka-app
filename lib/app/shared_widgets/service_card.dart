@@ -8,6 +8,7 @@ class ServiceCard extends StatelessWidget {
   final String description;
   final String price;
   final String duration;
+  final String? currency;
   final List<String> availableAt;
   final RxBool isActive;
   final VoidCallback? onEdit;
@@ -25,6 +26,7 @@ class ServiceCard extends StatelessWidget {
     this.onEdit,
     this.onDelete,
     required this.onToggle,
+    this.currency,
   });
 
   @override
@@ -102,14 +104,17 @@ class ServiceCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      // Icon(
-                      //   Icons.attach_money,
-                      //   color: Color(0xFFF0C950),
-                      //   size: 18.sp,
+                      // Text(
+                      //   price,
+                      //   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      //     color: AppColors.black,
+                      //     fontSize: 16.sp,
+                      //   ),
                       // ),
-                      SizedBox(width: 4.w),
                       Text(
-                        price,
+                        currency != null && currency!.isNotEmpty
+                            ? '$price ${currency!.toUpperCase()}'
+                            : price,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.black,
                           fontSize: 16.sp,
