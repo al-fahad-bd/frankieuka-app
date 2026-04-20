@@ -9,24 +9,24 @@ class ClientServiceModel {
   ClientServiceModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message'];
-    meta = json['meta'] != null ? new Meta.fromJson(json['meta']) : null;
+    meta = json['meta'] != null ? Meta.fromJson(json['meta']) : null;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> dataMap = new Map<String, dynamic>();
-    dataMap['success'] = this.success;
-    dataMap['message'] = this.message;
-    if (this.meta != null) {
-      dataMap['meta'] = this.meta!.toJson();
+    final Map<String, dynamic> dataMap = <String, dynamic>{};
+    dataMap['success'] = success;
+    dataMap['message'] = message;
+    if (meta != null) {
+      dataMap['meta'] = meta!.toJson();
     }
-    if (this.data != null) {
-      dataMap['data'] = this.data!.map((v) => v.toJson()).toList();
+    if (data != null) {
+      dataMap['data'] = data!.map((v) => v.toJson()).toList();
     }
     return dataMap;
   }
@@ -40,13 +40,14 @@ class Meta {
   String? sortBy;
   String? sortOrder;
 
-  Meta(
-      {this.page,
-      this.limit,
-      this.total,
-      this.pages,
-      this.sortBy,
-      this.sortOrder});
+  Meta({
+    this.page,
+    this.limit,
+    this.total,
+    this.pages,
+    this.sortBy,
+    this.sortOrder,
+  });
 
   Meta.fromJson(Map<String, dynamic> json) {
     page = json['page'];
@@ -58,13 +59,13 @@ class Meta {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['page'] = this.page;
-    data['limit'] = this.limit;
-    data['total'] = this.total;
-    data['pages'] = this.pages;
-    data['sortBy'] = this.sortBy;
-    data['sortOrder'] = this.sortOrder;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['page'] = page;
+    data['limit'] = limit;
+    data['total'] = total;
+    data['pages'] = pages;
+    data['sortBy'] = sortBy;
+    data['sortOrder'] = sortOrder;
     return data;
   }
 }
@@ -89,31 +90,36 @@ class Data {
   List<Services>? services;
   List<Media>? media;
 
-  Data(
-      {this.id,
-      this.userId,
-      this.specialization,
-      this.workingDays,
-      this.startTime,
-      this.endTime,
-      this.bio,
-      this.experience,
-      this.rating,
-      this.totalReviews,
-      this.isAvailable,
-      this.verification,
-      this.earnings,
-      this.createdAt,
-      this.updatedAt,
-      this.user,
-      this.services,
-      this.media});
+  Data({
+    this.id,
+    this.userId,
+    this.specialization,
+    this.workingDays,
+    this.startTime,
+    this.endTime,
+    this.bio,
+    this.experience,
+    this.rating,
+    this.totalReviews,
+    this.isAvailable,
+    this.verification,
+    this.earnings,
+    this.createdAt,
+    this.updatedAt,
+    this.user,
+    this.services,
+    this.media,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
-    specialization = json['specialization'] != null ? json['specialization'].cast<String>() : [];
-    workingDays = json['workingDays'] != null ? json['workingDays'].cast<String>() : [];
+    specialization = json['specialization'] != null
+        ? json['specialization'].cast<String>()
+        : [];
+    workingDays = json['workingDays'] != null
+        ? json['workingDays'].cast<String>()
+        : [];
     startTime = json['startTime'];
     endTime = json['endTime'];
     bio = json['bio'];
@@ -125,46 +131,46 @@ class Data {
     earnings = json['earnings'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    user = json['user'] != null ? new User.fromJson(json['user']) : null;
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
     if (json['services'] != null) {
       services = <Services>[];
       json['services'].forEach((v) {
-        services!.add(new Services.fromJson(v));
+        services!.add(Services.fromJson(v));
       });
     }
     if (json['media'] != null) {
       media = <Media>[];
       json['media'].forEach((v) {
-        media!.add(new Media.fromJson(v));
+        media!.add(Media.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> dataMap = new Map<String, dynamic>();
-    dataMap['id'] = this.id;
-    dataMap['userId'] = this.userId;
-    dataMap['specialization'] = this.specialization;
-    dataMap['workingDays'] = this.workingDays;
-    dataMap['startTime'] = this.startTime;
-    dataMap['endTime'] = this.endTime;
-    dataMap['bio'] = this.bio;
-    dataMap['experience'] = this.experience;
-    dataMap['rating'] = this.rating;
-    dataMap['totalReviews'] = this.totalReviews;
-    dataMap['isAvailable'] = this.isAvailable;
-    dataMap['verification'] = this.verification;
-    dataMap['earnings'] = this.earnings;
-    dataMap['createdAt'] = this.createdAt;
-    dataMap['updatedAt'] = this.updatedAt;
-    if (this.user != null) {
-      dataMap['user'] = this.user!.toJson();
+    final Map<String, dynamic> dataMap = <String, dynamic>{};
+    dataMap['id'] = id;
+    dataMap['userId'] = userId;
+    dataMap['specialization'] = specialization;
+    dataMap['workingDays'] = workingDays;
+    dataMap['startTime'] = startTime;
+    dataMap['endTime'] = endTime;
+    dataMap['bio'] = bio;
+    dataMap['experience'] = experience;
+    dataMap['rating'] = rating;
+    dataMap['totalReviews'] = totalReviews;
+    dataMap['isAvailable'] = isAvailable;
+    dataMap['verification'] = verification;
+    dataMap['earnings'] = earnings;
+    dataMap['createdAt'] = createdAt;
+    dataMap['updatedAt'] = updatedAt;
+    if (user != null) {
+      dataMap['user'] = user!.toJson();
     }
-    if (this.services != null) {
-      dataMap['services'] = this.services!.map((v) => v.toJson()).toList();
+    if (services != null) {
+      dataMap['services'] = services!.map((v) => v.toJson()).toList();
     }
-    if (this.media != null) {
-      dataMap['media'] = this.media!.map((v) => v.toJson()).toList();
+    if (media != null) {
+      dataMap['media'] = media!.map((v) => v.toJson()).toList();
     }
     return dataMap;
   }
@@ -192,11 +198,11 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['profileImage'] = this.profileImage;
-    data['gender'] = this.gender;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['profileImage'] = profileImage;
+    data['gender'] = gender;
     return data;
   }
 }
@@ -215,19 +221,20 @@ class Services {
   String? createdAt;
   String? updatedAt;
 
-  Services(
-      {this.id,
-      this.professionalId,
-      this.title,
-      this.description,
-      this.category,
-      this.durationInMinutes,
-      this.serviceLocations,
-      this.price,
-      this.currency,
-      this.isActive,
-      this.createdAt,
-      this.updatedAt});
+  Services({
+    this.id,
+    this.professionalId,
+    this.title,
+    this.description,
+    this.category,
+    this.durationInMinutes,
+    this.serviceLocations,
+    this.price,
+    this.currency,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Services.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -236,7 +243,9 @@ class Services {
     description = json['description'];
     category = json['category'];
     durationInMinutes = json['durationInMinutes'];
-    serviceLocations = json['service_locations'] != null ? json['service_locations'].cast<String>() : [];
+    serviceLocations = json['service_locations'] != null
+        ? json['service_locations'].cast<String>()
+        : [];
     price = json['price'];
     currency = json['currency'];
     isActive = json['isActive'];
@@ -245,19 +254,19 @@ class Services {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['professionalId'] = this.professionalId;
-    data['title'] = this.title;
-    data['description'] = this.description;
-    data['category'] = this.category;
-    data['durationInMinutes'] = this.durationInMinutes;
-    data['service_locations'] = this.serviceLocations;
-    data['price'] = this.price;
-    data['currency'] = this.currency;
-    data['isActive'] = this.isActive;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['professionalId'] = professionalId;
+    data['title'] = title;
+    data['description'] = description;
+    data['category'] = category;
+    data['durationInMinutes'] = durationInMinutes;
+    data['service_locations'] = serviceLocations;
+    data['price'] = price;
+    data['currency'] = currency;
+    data['isActive'] = isActive;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 
@@ -298,11 +307,11 @@ class Media {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['mediaUrl'] = this.mediaUrl;
-    data['uploadedAt'] = this.uploadedAt;
-    data['profileId'] = this.profileId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['mediaUrl'] = mediaUrl;
+    data['uploadedAt'] = uploadedAt;
+    data['profileId'] = profileId;
     return data;
   }
 }
