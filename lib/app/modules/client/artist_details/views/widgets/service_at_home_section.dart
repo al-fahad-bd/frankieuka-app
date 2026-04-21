@@ -28,7 +28,7 @@ class ServiceAtHomeSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Service at Home',
+            'Service at Individual Address',
             style: themeText?.copyWith(
               fontFamily: 'Urbanist',
               color: AppColors.primaryColor,
@@ -76,7 +76,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                         size: 22.r,
                       ),
                       Text(
-                        'Service at Home',
+                        'Service at Individual Address',
                         style: themeText?.copyWith(
                           fontFamily: 'Urbanist',
                           color: isDark
@@ -142,7 +142,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                     size: 22.r,
                   ),
                   Text(
-                    'Visit saloon/studio',
+                    'Service at Indoor',
                     style: themeText?.copyWith(
                       fontFamily: 'Urbanist',
                       color: isDark ? AppColors.white : const Color(0xFF001A51),

@@ -21,7 +21,7 @@ class ArtistDetailsController extends GetxController {
   /// Review form data
   final RxDouble selectedReviewRating = 1.0.obs;
   final TextEditingController reviewCommentController = TextEditingController();
-  final RxList<rm.ReviewModel> reviews = <rm.ReviewModel>[].obs;
+  final RxList<rm.Data> reviews = <rm.Data>[].obs;
 
   /// Professional ID from arguments
   String? professionalId;
@@ -91,10 +91,8 @@ class ArtistDetailsController extends GetxController {
       );
 
       if (response.isSuccess && response.responseData != null) {
-        final List rawReviews = response.responseData!['data'];
-        reviews.value = rawReviews
-            .map((json) => rm.ReviewModel.fromJson(json))
-            .toList();
+        final reviewModel = rm.ReviewModel.fromJson(response.responseData!);
+        reviews.value = reviewModel.data ?? [];
         log('✅ Reviews fetched: ${reviews.length}');
       } else {
         log('❌ Reviews API Error: ${response.errorMessage}');
