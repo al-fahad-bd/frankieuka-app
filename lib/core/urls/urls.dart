@@ -29,6 +29,7 @@ class Urls {
   static const String getfavourits = '/bookmarks';
   static const String getBooking = '/bookings';
   static const String notification = '/notifications';
+  static const String myReviews = '/reviews';
 
   /// update requests
   static const String editService = '/services/id';

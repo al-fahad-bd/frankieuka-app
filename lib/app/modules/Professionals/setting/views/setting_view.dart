@@ -42,6 +42,15 @@ class SettingView extends GetView<SettingController> {
                     const SizedBox(height: 12),
                     _buildSettingTile(
                       isDark,
+                      icon: Icons.star_border,
+                      title: 'My Reviews',
+                      onTap: () {
+                        Get.toNamed(Routes.MY_REVIEWS);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    _buildSettingTile(
+                      isDark,
                       icon: Icons.person_outline,
                       title: 'Update Profile',
                       onTap: () {
