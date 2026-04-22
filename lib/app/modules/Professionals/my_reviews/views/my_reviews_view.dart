@@ -18,6 +18,7 @@ class MyReviewsView extends GetView<MyReviewsController> {
       appBar: AppBar(
         backgroundColor: isDark ? const Color(0xFF000C2B) : Colors.white,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: true,
         leading: IconButton(
           icon: Icon(
