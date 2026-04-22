@@ -6,7 +6,7 @@ import '../model/my_review_model.dart';
 
 class MyReviewsController extends GetxController {
   final NetworkCaller _networkCaller = NetworkCaller();
-  
+
   final RxList<Data> reviews = <Data>[].obs;
   final RxBool isLoading = true.obs;
   final RxString errorMessage = ''.obs;
