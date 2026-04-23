@@ -9,21 +9,21 @@ class ReviewModel {
   ReviewModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message'];
-    meta = json['meta'] != null ? new Meta.fromJson(json['meta']) : null;
+    meta = json['meta'] != null ? Meta.fromJson(json['meta']) : null;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['message'] = this.message;
-    if (this.meta != null) {
-      data['meta'] = this.meta!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['message'] = message;
+    if (meta != null) {
+      data['meta'] = meta!.toJson();
     }
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
@@ -56,19 +56,19 @@ class Meta {
     pages = json['pages'];
     averageRating = json['averageRating'];
     distribution = json['distribution'] != null
-        ? new Distribution.fromJson(json['distribution'])
+        ? Distribution.fromJson(json['distribution'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['page'] = this.page;
-    data['limit'] = this.limit;
-    data['total'] = this.total;
-    data['pages'] = this.pages;
-    data['averageRating'] = this.averageRating;
-    if (this.distribution != null) {
-      data['distribution'] = this.distribution!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['page'] = page;
+    data['limit'] = limit;
+    data['total'] = total;
+    data['pages'] = pages;
+    data['averageRating'] = averageRating;
+    if (distribution != null) {
+      data['distribution'] = distribution!.toJson();
     }
     return data;
   }
@@ -92,12 +92,12 @@ class Distribution {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['1'] = this.i1;
-    data['2'] = this.i2;
-    data['3'] = this.i3;
-    data['4'] = this.i4;
-    data['5'] = this.i5;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['1'] = i1;
+    data['2'] = i2;
+    data['3'] = i3;
+    data['4'] = i4;
+    data['5'] = i5;
     return data;
   }
 }
@@ -135,22 +135,22 @@ class Data {
     createdAt = json['createdAt'];
     professionalProfileId = json['professionalProfileId'];
     reviewer = json['reviewer'] != null
-        ? new Reviewer.fromJson(json['reviewer'])
+        ? Reviewer.fromJson(json['reviewer'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['bookingId'] = this.bookingId;
-    data['reviewerId'] = this.reviewerId;
-    data['professionalId'] = this.professionalId;
-    data['rating'] = this.rating;
-    data['comment'] = this.comment;
-    data['createdAt'] = this.createdAt;
-    data['professionalProfileId'] = this.professionalProfileId;
-    if (this.reviewer != null) {
-      data['reviewer'] = this.reviewer!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['bookingId'] = bookingId;
+    data['reviewerId'] = reviewerId;
+    data['professionalId'] = professionalId;
+    data['rating'] = rating;
+    data['comment'] = comment;
+    data['createdAt'] = createdAt;
+    data['professionalProfileId'] = professionalProfileId;
+    if (reviewer != null) {
+      data['reviewer'] = reviewer!.toJson();
     }
     return data;
   }
@@ -170,10 +170,10 @@ class Reviewer {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['profileImage'] = this.profileImage;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['profileImage'] = profileImage;
     return data;
   }
 }
