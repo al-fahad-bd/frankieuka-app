@@ -169,7 +169,7 @@ class SignInController extends GetxController {
           debugPrint('\n✅ Saved Google token: $token');
 
           // Navigate directly to Parent Screen based on role
-          Get.offAllNamed(Routes.PARENT_SCREEN);
+          Get.offAllNamed(Routes.PROFILE_SETUP);
         } else {
           log("error login ${responseData['message'] ?? 'Unknown error'}");
           Get.snackbar(
@@ -239,7 +239,7 @@ class SignInController extends GetxController {
           debugPrint('\n✅ Saved Apple token: $token');
 
           // Navigate directly to Parent Screen based on role
-          Get.offAllNamed(Routes.PARENT_SCREEN);
+          Get.offAllNamed(Routes.PROFILE_SETUP);
         } else {
           Get.snackbar(
             'Login Error',

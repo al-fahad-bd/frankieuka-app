@@ -76,7 +76,7 @@ class HomeHeaderWidget extends StatelessWidget {
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  '(Professional)',
+                  '(Stylist)',
                   style: TextStyle(
                     color: isDark
                         ? const Color(0xFFE2E2E3)

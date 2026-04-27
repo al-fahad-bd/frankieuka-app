@@ -25,7 +25,8 @@ class MapSection extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      height: 350.h,
+      //height: 350.h,
+      height: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceColor : Colors.white,
