@@ -176,7 +176,8 @@ class SignInController extends GetxController {
             Get.offAllNamed(Routes.PARENT_SCREEN);
           } else {
             debugPrint('📝 Profile incomplete, navigating to Profile Setup...');
-            Get.offAllNamed(Routes.PROFILE_SETUP);
+            // Get.offAllNamed(Routes.PROFILE_SETUP);
+            Get.offAllNamed(Routes.PARENT_SCREEN);
           }
         } else {
           log("error login ${responseData['message'] ?? 'Unknown error'}");
@@ -254,7 +255,8 @@ class SignInController extends GetxController {
             Get.offAllNamed(Routes.PARENT_SCREEN);
           } else {
             debugPrint('📝 Profile incomplete, navigating to Profile Setup...');
-            Get.offAllNamed(Routes.PROFILE_SETUP);
+            // Get.offAllNamed(Routes.PROFILE_SETUP);
+            Get.offAllNamed(Routes.PARENT_SCREEN);
           }
         } else {
           Get.snackbar(
