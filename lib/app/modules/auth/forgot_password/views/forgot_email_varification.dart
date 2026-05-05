@@ -27,9 +27,8 @@ class _ForgotEmailVarificationState extends State<ForgotEmailVarification> {
 
   @override
   void dispose() {
-    controller.otpController.dispose();
-    Get.delete<ForgotEmailVariController>();
     super.dispose();
+    Get.delete<ForgotEmailVariController>();
   }
 
   @override

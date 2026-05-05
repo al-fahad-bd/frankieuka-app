@@ -71,108 +71,110 @@ class _ReusableAlertDialogState extends State<ReusableAlertDialog> {
         width: widget.width ?? 0.85.sw,
         child: Padding(
           padding: EdgeInsets.all(24.r),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Title
-              Text(
-                widget.title,
-                style: TextStyle(
-                  color: isDark ? Colors.white : const Color(0xFF001A51),
-                  fontSize: 22.sp,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: 'Urbanist',
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Title
+                Text(
+                  widget.title,
+                  style: TextStyle(
+                    color: isDark ? Colors.white : const Color(0xFF001A51),
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Urbanist',
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 24.h),
+                SizedBox(height: 24.h),
 
-              // Text Fields
-              Column(
-                children: [
-                  for (int i = 0; i < widget.textFields.length; i++)
-                    Padding(
-                      padding: EdgeInsets.only(bottom: 16.h),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          TextField(
-                            controller: _controllers[i],
-                            obscureText: widget.textFields[i].obscureText,
-                            keyboardType: widget.textFields[i].keyboardType,
-                            style: TextStyle(
-                              color: isDark ? Colors.white : const Color(0xFF001A51),
-                              fontSize: 14.sp,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w500,
-                            ),
-                            decoration: InputDecoration(
-                              hintText: widget.textFields[i].hintText,
-                              hintStyle: TextStyle(
-                                color: isDark ? Colors.white38 : const Color(0xFF717182),
-                                fontSize: 13.sp,
+                // Text Fields
+                Column(
+                  children: [
+                    for (int i = 0; i < widget.textFields.length; i++)
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 16.h),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextField(
+                              controller: _controllers[i],
+                              obscureText: widget.textFields[i].obscureText,
+                              keyboardType: widget.textFields[i].keyboardType,
+                              style: TextStyle(
+                                color: isDark ? Colors.white : const Color(0xFF001A51),
+                                fontSize: 14.sp,
                                 fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w500,
                               ),
-                              filled: true,
-                              fillColor: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
-                              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                                borderSide: BorderSide.none,
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                                borderSide: BorderSide(
-                                  color: isDark ? Colors.white12 : const Color(0xFFDCE2E9),
+                              decoration: InputDecoration(
+                                hintText: widget.textFields[i].hintText,
+                                hintStyle: TextStyle(
+                                  color: isDark ? Colors.white38 : const Color(0xFF717182),
+                                  fontSize: 13.sp,
+                                  fontFamily: 'Urbanist',
+                                ),
+                                filled: true,
+                                fillColor: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  borderSide: BorderSide.none,
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  borderSide: BorderSide(
+                                    color: isDark ? Colors.white12 : const Color(0xFFDCE2E9),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.5),
                                 ),
                               ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                                borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.5),
-                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+                SizedBox(height: 24.h),
+
+                // Buttons
+                Row(
+                  children: [
+                    Expanded(
+                      child: Utils.primaryButton(
+                        context: context,
+                        backgroundColor: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                        title: widget.cancelButtonLabel,
+                        textColor: isDark ? Colors.white70 : const Color(0xFF717182),
+                        radius: 12.r,
+                        onTap: () {
+                          widget.onCancel();
+                          Navigator.pop(context);
+                        },
                       ),
                     ),
-                ],
-              ),
-              SizedBox(height: 24.h),
-
-              // Buttons
-              Row(
-                children: [
-                  Expanded(
-                    child: Utils.primaryButton(
-                      context: context,
-                      backgroundColor: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
-                      title: widget.cancelButtonLabel,
-                      textColor: isDark ? Colors.white70 : const Color(0xFF717182),
-                      radius: 12.r,
-                      onTap: () {
-                        widget.onCancel();
-                        Navigator.pop(context);
-                      },
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Utils.primaryButton(
+                        context: context,
+                        backgroundColor: AppColors.primaryColor,
+                        title: widget.saveButtonLabel,
+                        textColor: Colors.white,
+                        radius: 12.r,
+                        onTap: () {
+                          final values = _controllers.map((c) => c.text).toList();
+                          widget.onSave(values);
+                          Navigator.pop(context);
+                        },
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Utils.primaryButton(
-                      context: context,
-                      backgroundColor: AppColors.primaryColor,
-                      title: widget.saveButtonLabel,
-                      textColor: Colors.white,
-                      radius: 12.r,
-                      onTap: () {
-                        final values = _controllers.map((c) => c.text).toList();
-                        widget.onSave(values);
-                        Navigator.pop(context);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

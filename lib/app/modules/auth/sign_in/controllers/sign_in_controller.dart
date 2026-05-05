@@ -297,9 +297,9 @@ class SignInController extends GetxController {
                 ),
               ),
               SizedBox(height: 20.h),
-              _buildRoleOption('PROFESSIONAL', Icons.work_outline),
+               _buildRoleOption('STYLIST', 'PROFESSIONAL', Icons.work_outline),
               SizedBox(height: 12.h),
-              _buildRoleOption('CLIENT', Icons.person_outline),
+              _buildRoleOption('CLIENT', 'CLIENT', Icons.person_outline),
             ],
           ),
         ),
@@ -307,9 +307,9 @@ class SignInController extends GetxController {
     );
   }
 
-  Widget _buildRoleOption(String role, IconData icon) {
+  Widget _buildRoleOption(String label, String value, IconData icon) {
     return InkWell(
-      onTap: () => Get.back(result: role),
+      onTap: () => Get.back(result: value),
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
         decoration: BoxDecoration(
@@ -321,7 +321,7 @@ class SignInController extends GetxController {
             Icon(icon, color: Colors.blue),
             SizedBox(width: 12.w),
             Text(
-              role,
+              label,
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w600,

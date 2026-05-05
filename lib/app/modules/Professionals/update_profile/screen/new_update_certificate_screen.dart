@@ -62,20 +62,20 @@ class NewUpdateCertificateScreen extends StatelessWidget {
 
                 60.h.verticalSpace,
                 // Continue button
-                Obx(
-                  () => Utils.primaryButton(
-                    context: context,
-                    title: controller.isUploading.value ? null : 'Continue',
-                    child: controller.isUploading.value
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : null,
-                    onTap: controller.isUploading.value
-                        ? null
-                        : () {
-                            controller.submitPortfolio();
-                          },
-                  ),
-                ),
+                // Obx(
+                //   () => Utils.primaryButton(
+                //     context: context,
+                //     title: controller.isUploading.value ? null : 'Continue',
+                //     child: controller.isUploading.value
+                //         ? const CircularProgressIndicator(color: Colors.white)
+                //         : null,
+                //     onTap: controller.isUploading.value
+                //         ? null
+                //         : () {
+                //             controller.submitPortfolio();
+                //           },
+                //   ),
+                // ),
                 const SizedBox(height: 16),
 
                 // Skip button

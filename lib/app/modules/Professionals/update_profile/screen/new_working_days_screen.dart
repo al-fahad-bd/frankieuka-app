@@ -144,14 +144,14 @@ class NewWorkingDaysScreen extends StatelessWidget {
               Obx(
                 () => Utils.primaryButton(
                   context: context,
-                  title: controller.isLoading.value ? null : 'Continue',
-                  child: controller.isLoading.value
+                  title: controller.isUploading.value ? null : 'Continue',
+                  child: controller.isUploading.value
                       ? CircularProgressIndicator(
                           color: AppColors.backgroundColor,
                         )
                       : null,
                   onTap: () {
-                    controller.submitPortfolio();
+                    controller.submitWorkingDays();
                   },
                 ),
               ),

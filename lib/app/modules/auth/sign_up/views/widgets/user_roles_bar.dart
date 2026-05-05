@@ -18,6 +18,7 @@ class UserRolesBar extends StatelessWidget {
           child: userRole(
             context: context,
             title: 'Client',
+            roleValue: 'Client',
             iconPath: AppIcons.client,
             onTap: () {
               controller.toggleUserRole('Client');
@@ -29,6 +30,7 @@ class UserRolesBar extends StatelessWidget {
           child: userRole(
             context: context,
             title: 'Stylist',
+            roleValue: 'Professional',
             iconPath: AppIcons.professional,
             onTap: () {
               controller.toggleUserRole('Professional');
@@ -43,6 +45,7 @@ class UserRolesBar extends StatelessWidget {
     required BuildContext context,
     required String iconPath,
     required String title,
+    required String roleValue,
     VoidCallback? onTap,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -50,7 +53,7 @@ class UserRolesBar extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Obx(() {
-        final isSelected = controller.selectedUserRole.value == title;
+        final isSelected = controller.selectedUserRole.value == roleValue;
         return Container(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           decoration: BoxDecoration(

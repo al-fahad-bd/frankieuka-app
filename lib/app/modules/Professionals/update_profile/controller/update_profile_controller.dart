@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:frankieuka/app/modules/Professionals/update_profile/screen/new_expertise_screen.dart';
 import 'package:frankieuka/app/modules/Professionals/update_profile/screen/new_working_days_screen.dart';
-import 'package:frankieuka/app/modules/Professionals/update_profile/screen/new_update_certificate_screen.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:frankieuka/core/constants/api_fields.dart';
@@ -229,10 +228,10 @@ class UpdateProfileController extends GetxController {
     ];
   }
 
-  Future<void> submitWorkingDays() async {
-    // Route to Certificates
-    Get.to(() => NewUpdateCertificateScreen());
-  }
+  // Future<void> submitWorkingDays() async {
+  //   // Route to Certificates
+  //   Get.to(() => NewUpdateCertificateScreen());
+  // }
 
   // --------- 4. Portfolio/Certificates Logic ---------
   void removeFile(int index) {
@@ -247,7 +246,7 @@ class UpdateProfileController extends GetxController {
     }
   }
 
-  Future<void> submitPortfolio() async {
+  Future<void> submitWorkingDays() async {
     if (isUploading.value) return;
     isUploading.value = true;
 
@@ -340,7 +339,7 @@ class UpdateProfileController extends GetxController {
         }
 
         Get.close(
-          2,
+          3,
         ); // Provide a standard close (might need tuning if backstack changed)
       } else {
         Get.snackbar(

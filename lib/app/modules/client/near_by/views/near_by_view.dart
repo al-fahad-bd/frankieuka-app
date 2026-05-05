@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/client/artist_details/views/widgets/map_section.dart';
@@ -92,8 +93,8 @@ class NearByView extends GetView<NearByController> {
                         polylines.add(
                           Polyline(
                             points: [controller.userPosition.value, pt],
-                            color: Colors.yellow,
-                            strokeWidth: 4.0,
+                            color: AppColors.primaryColor,
+                            strokeWidth: 3.0,
                           ),
                         );
                       }
@@ -101,8 +102,9 @@ class NearByView extends GetView<NearByController> {
                       markers.add(
                         Marker(
                           point: pt,
-                          width: 80,
-                          height: 60,
+                          width: 100.w,
+                          height: 80.h,
+                          alignment: Alignment.topCenter,
                           child: GestureDetector(
                             onTap: () {
                               controller.selectedProfessional.value = prof;
@@ -110,41 +112,44 @@ class NearByView extends GetView<NearByController> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (isSelected)
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 4.w,
-                                      vertical: 2.h,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isDark
-                                          ? const Color(0xFF333333)
-                                          : Colors.white,
-                                      borderRadius: BorderRadius.circular(4.r),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
-                                          blurRadius: 4,
-                                        ),
-                                      ],
-                                    ),
-                                    child: Text(
-                                      '$dist km',
-                                      style: TextStyle(
-                                        fontSize: 10.sp,
-                                        fontWeight: FontWeight.bold,
-                                        color: isDark
-                                            ? Colors.white
-                                            : Colors.black87,
+                                // Distance Badge
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 6.w,
+                                    vertical: 2.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.red,
+                                    borderRadius: BorderRadius.circular(10.r),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.2),
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 2),
                                       ),
+                                    ],
+                                  ),
+                                  child: Text(
+                                    '$dist km',
+                                    style: TextStyle(
+                                      fontSize: 10.sp,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white,
                                     ),
                                   ),
+                                ),
+                                // Pin Icon
                                 Icon(
                                   Icons.location_on,
-                                  color: isSelected
-                                      ? Colors.yellow
-                                      : Colors.red,
-                                  size: 30,
+                                  color: Colors.red,
+                                  size: 36.r,
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withOpacity(0.3),
+                                      offset: const Offset(0, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -154,10 +159,13 @@ class NearByView extends GetView<NearByController> {
                     }
                   }
 
+                  log('🎨 NearbyView: Rendering ${markers.length} markers');
+
                   return MapSection(
                     initialCenter: controller.userPosition.value,
                     markers: markers,
                     polylines: polylines,
+                    mapController: controller.mapController,
                   );
                 }),
                 Positioned(

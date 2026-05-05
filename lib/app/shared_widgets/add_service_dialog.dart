@@ -271,7 +271,7 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                           flex: 2,
                           child: Utils.customTextField(
                             controller: _durationController,
-                            title: 'Duration (min)',
+                            title: 'Duration',
                             hintText: '00',
                             context: context,
                             keyboardType: TextInputType.number,

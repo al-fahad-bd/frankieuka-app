@@ -28,13 +28,15 @@ class EditProfile extends GetView<ProfileController> {
               Text(
                 'Profile Update',
                 style: TextStyle(
-                  fontSize: 28.sp,
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? Colors.white : const Color(0xFF2B3A67),
+                  fontSize: 26.sp,
+                  fontWeight: FontWeight.w800,
+                  fontFamily: 'Urbanist',
+                  letterSpacing: -0.5,
+                  color: isDark ? Colors.white : const Color(0xFF001A51),
                 ),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 24.h),
 
               // Profile Avatar with Plus Icon
               _buildProfileAvatar(),
@@ -96,46 +98,71 @@ class EditProfile extends GetView<ProfileController> {
   Widget _buildProfileAvatar() {
     return Stack(
       alignment: Alignment.center,
-      fit: StackFit.loose,
+      clipBehavior: Clip.none,
       children: [
         Obx(() {
           final client = controller.homeController.clientData.value?.data;
           final pickedImage = controller.selectedImage.value;
 
           return Container(
-            width: 110.w,
-            height: 110.w,
-            padding: EdgeInsets.all(4.r),
+            width: 120.w,
+            height: 120.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.primaryColor, width: 2),
+              border: Border.all(
+                color: AppColors.primaryColor.withOpacity(0.4),
+                width: 3,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primaryColor.withOpacity(0.15),
+                  blurRadius: 15,
+                  spreadRadius: 2,
+                ),
+              ],
             ),
-            child: ClipOval(
-              child: pickedImage != null
-                  ? Image.file(pickedImage, fit: BoxFit.cover)
-                  : (client?.profileImage == null ||
-                        client!.profileImage!.isEmpty)
-                  ? Image.asset('assets/images/profile.png', fit: BoxFit.cover)
-                  : Image.network(
-                      client.profileImage!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const Icon(Icons.person),
-                    ),
+            child: Padding(
+              padding: EdgeInsets.all(4.r),
+              child: ClipOval(
+                child: pickedImage != null
+                    ? Image.file(pickedImage, fit: BoxFit.cover)
+                    : (client?.profileImage == null ||
+                            client!.profileImage!.isEmpty)
+                        ? Image.asset('assets/images/profile.png',
+                            fit: BoxFit.cover)
+                        : Image.network(
+                            client.profileImage!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const Icon(
+                                Icons.person,
+                                size: 50,
+                                color: AppColors.primaryColor),
+                          ),
+              ),
             ),
           );
         }),
         Positioned(
-          bottom: -5.h,
+          bottom: 5.h,
+          right: (1.sw - 120.w) / 2 + 5.w, // Center adjustment
           child: GestureDetector(
             onTap: () => controller.pickImage(),
             child: Container(
-              width: 34,
-              height: 34,
+              width: 36.w,
+              height: 36.w,
               decoration: BoxDecoration(
                 color: AppColors.primaryColor,
-                borderRadius: BorderRadius.circular(8.r),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 2),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 5,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-              child: Icon(Icons.add, color: Colors.white, size: 24.sp),
+              child: Icon(Icons.camera_alt_outlined, color: Colors.white, size: 18.r),
             ),
           ),
         ),
@@ -151,38 +178,38 @@ class EditProfile extends GetView<ProfileController> {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFEBEBEB),
-        borderRadius: BorderRadius.circular(30.r),
+        color: isDark ? const Color(0xFF1F3265).withOpacity(0.3) : const Color(0xFFF0F2F5),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFDCE2E9),
+          width: 1,
+        ),
       ),
       child: TextField(
         controller: controller,
         style: TextStyle(
-          color: isDark ? Colors.white : Colors.black87,
-          fontSize: 16.sp,
+          color: isDark ? Colors.white : const Color(0xFF001A51),
+          fontSize: 15.sp,
+          fontFamily: 'Urbanist',
+          fontWeight: FontWeight.w500,
         ),
         decoration: InputDecoration(
           hintText: hintText,
           hintStyle: TextStyle(
-            color: isDark ? Colors.grey[400] : const Color(0xFF6B6B6B),
-            fontSize: 16.sp,
+            color: isDark ? Colors.white38 : const Color(0xFF717182),
+            fontSize: 15.sp,
+            fontFamily: 'Urbanist',
             fontWeight: FontWeight.w400,
           ),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 18.h,
+            horizontal: 20.w,
+            vertical: 16.h,
           ),
-          suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: Icon(
-              suffixIcon,
-              color: isDark ? Colors.white70 : const Color(0xFF2B3A67),
-              size: 24.sp,
-            ),
-          ),
-          suffixIconConstraints: BoxConstraints(
-            minWidth: 44.w,
-            minHeight: 44.w,
+          suffixIcon: Icon(
+            suffixIcon,
+            color: isDark ? Colors.white38 : const Color(0xFF717182),
+            size: 20.r,
           ),
         ),
       ),
@@ -192,8 +219,12 @@ class EditProfile extends GetView<ProfileController> {
   Widget _buildDatePicker(BuildContext context, bool isDark) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFEBEBEB),
-        borderRadius: BorderRadius.circular(30.r),
+        color: isDark ? const Color(0xFF1F3265).withOpacity(0.3) : const Color(0xFFF0F2F5),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFDCE2E9),
+          width: 1,
+        ),
       ),
       child: TextField(
         controller: controller.dobController,
@@ -204,6 +235,19 @@ class EditProfile extends GetView<ProfileController> {
             initialDate: DateTime.now(),
             firstDate: DateTime(1900),
             lastDate: DateTime.now(),
+            builder: (context, child) {
+              return Theme(
+                data: Theme.of(context).copyWith(
+                  colorScheme: ColorScheme.fromSeed(
+                    seedColor: AppColors.primaryColor,
+                    primary: AppColors.primaryColor,
+                    onPrimary: Colors.white,
+                    surface: isDark ? const Color(0xFF1E3A5F) : Colors.white,
+                  ),
+                ),
+                child: child!,
+              );
+            },
           );
           if (pickedDate != null) {
             String formattedDate =
@@ -212,32 +256,28 @@ class EditProfile extends GetView<ProfileController> {
           }
         },
         style: TextStyle(
-          color: isDark ? Colors.white : Colors.black87,
-          fontSize: 16.sp,
+          color: isDark ? Colors.white : const Color(0xFF001A51),
+          fontSize: 15.sp,
+          fontFamily: 'Urbanist',
+          fontWeight: FontWeight.w500,
         ),
         decoration: InputDecoration(
           hintText: 'Date of Birth',
           hintStyle: TextStyle(
-            color: isDark ? Colors.grey[400] : const Color(0xFF6B6B6B),
-            fontSize: 16.sp,
+            color: isDark ? Colors.white38 : const Color(0xFF717182),
+            fontSize: 15.sp,
+            fontFamily: 'Urbanist',
             fontWeight: FontWeight.w400,
           ),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 18.h,
+            horizontal: 20.w,
+            vertical: 16.h,
           ),
-          suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: Icon(
-              Icons.calendar_today_outlined,
-              color: isDark ? Colors.white70 : const Color(0xFF2B3A67),
-              size: 24.sp,
-            ),
-          ),
-          suffixIconConstraints: BoxConstraints(
-            minWidth: 44.w,
-            minHeight: 44.w,
+          suffixIcon: Icon(
+            Icons.calendar_today_outlined,
+            color: isDark ? Colors.white38 : const Color(0xFF717182),
+            size: 20.r,
           ),
         ),
       ),
@@ -247,40 +287,40 @@ class EditProfile extends GetView<ProfileController> {
   Widget _buildGenderDropdown(BuildContext context, bool isDark) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFEBEBEB),
-        borderRadius: BorderRadius.circular(30.r),
+        color: isDark ? const Color(0xFF1F3265).withOpacity(0.3) : const Color(0xFFF0F2F5),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFDCE2E9),
+          width: 1,
+        ),
       ),
       child: TextField(
         controller: controller.genderController,
         readOnly: true,
         onTap: () => _showGenderBottomSheet(context, isDark),
         style: TextStyle(
-          color: isDark ? Colors.white : Colors.black87,
-          fontSize: 16.sp,
+          color: isDark ? Colors.white : const Color(0xFF001A51),
+          fontSize: 15.sp,
+          fontFamily: 'Urbanist',
+          fontWeight: FontWeight.w500,
         ),
         decoration: InputDecoration(
           hintText: 'Select Gender',
           hintStyle: TextStyle(
-            color: isDark ? Colors.grey[400] : const Color(0xFF6B6B6B),
-            fontSize: 16.sp,
+            color: isDark ? Colors.white38 : const Color(0xFF717182),
+            fontSize: 15.sp,
+            fontFamily: 'Urbanist',
             fontWeight: FontWeight.w400,
           ),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 18.h,
+            horizontal: 20.w,
+            vertical: 16.h,
           ),
-          suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: Icon(
-              Icons.arrow_drop_down,
-              color: isDark ? Colors.white70 : const Color(0xFF2B3A67),
-              size: 24.sp,
-            ),
-          ),
-          suffixIconConstraints: BoxConstraints(
-            minWidth: 44.w,
-            minHeight: 44.w,
+          suffixIcon: Icon(
+            Icons.keyboard_arrow_down_rounded,
+            color: isDark ? Colors.white38 : const Color(0xFF717182),
+            size: 24.r,
           ),
         ),
       ),
@@ -304,27 +344,28 @@ class EditProfile extends GetView<ProfileController> {
                 width: 40.w,
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: isDark ? Colors.grey[700] : Colors.grey[300],
+                  color: isDark ? Colors.white10 : Colors.grey[300],
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 24.h),
               Text(
                 'Select Gender',
                 style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? Colors.white : const Color(0xFF2B3A67),
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: 'Urbanist',
+                  color: isDark ? Colors.white : const Color(0xFF001A51),
                 ),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 24.h),
               _buildGenderOption('Male', context, isDark),
               Divider(
                 height: 1,
-                color: isDark ? Colors.white10 : Colors.grey[200],
+                color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
               ),
               _buildGenderOption('Female', context, isDark),
-              SizedBox(height: 20.h),
+              SizedBox(height: 32.h),
             ],
           ),
         );
@@ -352,19 +393,14 @@ class EditProfile extends GetView<ProfileController> {
   Widget _buildSaveButton(BuildContext context) {
     return Utils.primaryButton(
       context: context,
-      child: Text(
-        'Update',
-        style: Theme.of(context).textTheme.displayLarge?.copyWith(
-          fontSize: 18.sp,
-          fontWeight: FontWeight.w600,
-          color: AppColors.backgroundColor,
-        ),
-      ),
+      title: 'Update Profile',
       onTap: () => controller.updateProfile(),
       width: double.infinity,
-      height: 50.h,
-      radius: 40.r,
+      height: 52.h,
+      radius: 14.r,
       backgroundColor: AppColors.primaryColor,
+      textColor: Colors.white,
+      fontSize: 16.sp,
     );
   }
 }
