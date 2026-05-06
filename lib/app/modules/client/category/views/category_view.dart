@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/shared_widgets/custom_search_bar.dart';
-import 'package:frankieuka/core/constants/app_icons.dart';
 import 'package:get/get.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/utils/utils.dart';
 import '../../../../shared_widgets/artist_card_image_view.dart';
 import '../../../../shared_widgets/artist_card_info.dart';
 import '../controllers/category_controller.dart';
-import '../../../../../app/routes/app_pages.dart'; // Added for Routes.FILTER
+import '../../../../../app/routes/app_pages.dart'; 
 
 class CategoryView extends GetView<CategoryController> {
   const CategoryView({super.key});
@@ -48,30 +47,34 @@ class CategoryView extends GetView<CategoryController> {
             child: Row(
               spacing: 12.w,
               children: [
-                const Expanded(child: CustomSearchBar()),
-                GestureDetector(
-                  onTap: () => Get.toNamed(Routes.FILTER),
-                  child: Container(
-                    padding: EdgeInsets.all(12.r),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? const Color(0xFF323446).withAlpha(52)
-                          : const Color(0xFFF0F2F5),
-                      borderRadius: BorderRadius.circular(10.r),
-                      border: Border.all(
-                        color: isDark
-                            ? const Color(0xFF7B80AC)
-                            : const Color(0xFFDCE2E9),
-                      ),
-                    ),
-                    child: Image.asset(
-                      AppIcons.filter,
-                      width: 24.w,
-                      height: 24.h,
-                      color: isDark ? Colors.white : const Color(0xFF001A51),
-                    ),
+                Expanded(
+                  child: CustomSearchBar(
+                    onChanged: (value) => controller.updateSearchQuery(value),
                   ),
                 ),
+                // GestureDetector(
+                //   onTap: () => Get.toNamed(Routes.FILTER),
+                //   child: Container(
+                //     padding: EdgeInsets.all(12.r),
+                //     decoration: BoxDecoration(
+                //       color: isDark
+                //           ? const Color(0xFF323446).withAlpha(52)
+                //           : const Color(0xFFF0F2F5),
+                //       borderRadius: BorderRadius.circular(10.r),
+                //       border: Border.all(
+                //         color: isDark
+                //             ? const Color(0xFF7B80AC)
+                //             : const Color(0xFFDCE2E9),
+                //       ),
+                //     ),
+                //     child: Image.asset(
+                //       AppIcons.filter,
+                //       width: 24.w,
+                //       height: 24.h,
+                //       color: isDark ? Colors.white : const Color(0xFF001A51),
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -101,6 +104,9 @@ class CategoryView extends GetView<CategoryController> {
                     final specialization =
                         item.specialization?.join(', ') ?? 'No specialization';
                     final rating = (item.rating ?? 0).toDouble();
+                    final currency = item.services?.isNotEmpty == true
+                        ? item.services!.first.currency
+                        : null;
 
                     return GestureDetector(
                       onTap: () {
@@ -147,6 +153,7 @@ class CategoryView extends GetView<CategoryController> {
                               profession: specialization,
                               rating: rating,
                               price: item.totalPrice.toString(),
+                              currency: currency,
                             ),
                           ],
                         ),

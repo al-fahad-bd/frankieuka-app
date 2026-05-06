@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class AddServiceDialog extends StatefulWidget {
   final ServiceData? service; // Added for editing
-  final Function(Map<String, dynamic>) onSave;
+  final Future<void> Function(Map<String, dynamic>) onSave;
   final VoidCallback onCancel;
 
   const AddServiceDialog({
@@ -22,6 +22,8 @@ class AddServiceDialog extends StatefulWidget {
 }
 
 class _AddServiceDialogState extends State<AddServiceDialog> {
+  bool _isLoading = false;
+
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _priceController = TextEditingController();
@@ -30,6 +32,28 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
   List<String> selectedLocations = [];
   String? selectedCategory; // API value (e.g., "HAIRCUT")
   String? selectedCategoryLabel; // Display value (e.g., "Haircut")
+  String? selectedCurrency; // Null to show hintText
+
+  final List<String> currencies = [
+    'USD',
+    'EUR',
+    'GBP',
+    'INR',
+    'BDT',
+    'PKR',
+    'AED',
+    'SAR',
+    'SGD',
+    'CNY',
+    'HKD',
+    'AUD',
+    'NZD',
+    'CAD',
+    'CHF',
+    'JPY',
+    'KRW',
+    'VND',
+  ];
 
   // Available locations matching API format
   final List<String> availableLocations = ['My Studio', 'Client Location'];
@@ -213,21 +237,41 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                     SizedBox(height: 12.h),
 
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
+                          flex: 2,
                           child: Utils.customTextField(
                             controller: _priceController,
-                            title: 'Price (\$)',
+                            title: 'Price',
                             hintText: '00.00',
                             context: context,
                             keyboardType: TextInputType.number,
                           ),
                         ),
+                        SizedBox(width: 8.w),
+                        Utils.customDropdownContainer(
+                          context: context,
+                          width: 75.w,
+                          title: 'Currency',
+                          value: selectedCurrency,
+                          items: currencies,
+                          hintText: 'USD',
+                          contentPadding: EdgeInsets.symmetric(horizontal: 4.w),
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() {
+                                selectedCurrency = value;
+                              });
+                            }
+                          },
+                        ),
                         SizedBox(width: 10.w),
                         Expanded(
+                          flex: 2,
                           child: Utils.customTextField(
                             controller: _durationController,
-                            title: 'Duration (min)',
+                            title: 'Time (min)',
                             hintText: '00',
                             context: context,
                             keyboardType: TextInputType.number,
@@ -305,31 +349,46 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
             ),
             SizedBox(height: 16.h),
             Utils.primaryButton(
-              title: isEditing ? 'Save Changes' : 'Add Service',
-              onTap: () {
-                if (!_validateForm()) return;
+              title: _isLoading
+                  ? 'Processing...'
+                  : (isEditing ? 'Save Changes' : 'Add Service'),
+              onTap: _isLoading
+                  ? null
+                  : () async {
+                      if (!_validateForm()) return;
 
-                // Convert locations to API format
-                final apiLocations = selectedLocations
-                    .map((loc) => _convertLocationToApiFormat(loc))
-                    .toList();
+                      // Convert locations to API format
+                      final apiLocations = selectedLocations
+                          .map((loc) => _convertLocationToApiFormat(loc))
+                          .toList();
 
-                // Parse numeric values
-                final price =
-                    double.tryParse(_priceController.text.trim()) ?? 0.0;
-                final duration =
-                    int.tryParse(_durationController.text.trim()) ?? 0;
+                      // Parse numeric values
+                      final price =
+                          double.tryParse(_priceController.text.trim()) ?? 0.0;
+                      final duration =
+                          int.tryParse(_durationController.text.trim()) ?? 0;
 
-                widget.onSave({
-                  if (isEditing) 'id': widget.service!.id,
-                  'title': _titleController.text.trim(),
-                  'description': _descriptionController.text.trim(),
-                  'price': price,
-                  'durationInMinutes': duration,
-                  'service_locations': apiLocations,
-                  'category': selectedCategory,
-                });
-              },
+                      setState(() {
+                        _isLoading = true;
+                      });
+
+                      await widget.onSave({
+                        if (isEditing) 'id': widget.service!.id,
+                        'title': _titleController.text.trim(),
+                        'description': _descriptionController.text.trim(),
+                        'price': price,
+                        'currency': selectedCurrency ?? 'USD',
+                        'durationInMinutes': duration,
+                        'service_locations': apiLocations,
+                        'category': selectedCategory,
+                      });
+
+                      if (mounted) {
+                        setState(() {
+                          _isLoading = false;
+                        });
+                      }
+                    },
               context: context,
             ),
           ],

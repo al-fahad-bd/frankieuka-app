@@ -15,7 +15,7 @@ class ChatbotController extends GetxController {
   // Keep track of the session ID
   String sessionId = "";
 
-  static const String chatBotUrl = 'http://206.162.244.131:8011/chat';
+  static const String chatBotUrl = 'http://206.162.244.134:8011/chat';
 
   @override
   void onInit() {
@@ -28,13 +28,8 @@ class ChatbotController extends GetxController {
     try {
       final response = await http.post(
         Uri.parse(chatBotUrl),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          "session_id": "",
-          "message": "",
-        }),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({"session_id": "", "message": ""}),
       );
 
       if (response.statusCode == 200) {
@@ -52,10 +47,12 @@ class ChatbotController extends GetxController {
   }
 
   void _addDefaultGreeting() {
-    messages.add(ChatMessage(
-      text: "Hi! I'm your AI booking assistant. How can I help you today?",
-      isUser: false,
-    ));
+    messages.add(
+      ChatMessage(
+        text: "Hi! I'm your AI booking assistant. How can I help you today?",
+        isUser: false,
+      ),
+    );
   }
 
   void _handleAIResponse(Map<String, dynamic> data) {
@@ -63,7 +60,8 @@ class ChatbotController extends GetxController {
       sessionId = data['session_id'].toString();
     }
 
-    String aiText = data['message'] ?? data['response'] ?? "I couldn't process that.";
+    String aiText =
+        data['message'] ?? data['response'] ?? "I couldn't process that.";
 
     // Handle professionalId matching
     final List<dynamic>? responseProfessionalIds = data['professionalId'];
@@ -108,29 +106,28 @@ class ChatbotController extends GetxController {
     try {
       final response = await http.post(
         Uri.parse(chatBotUrl),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          "session_id": sessionId,
-          "message": userMessage,
-        }),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({"session_id": sessionId, "message": userMessage}),
       );
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         _handleAIResponse(data);
       } else {
-        messages.add(ChatMessage(
-          text: "Sorry, I am having trouble connecting to the server.",
-          isUser: false,
-        ));
+        messages.add(
+          ChatMessage(
+            text: "Sorry, I am having trouble connecting to the server.",
+            isUser: false,
+          ),
+        );
       }
     } catch (e) {
-      messages.add(ChatMessage(
-        text: "An error occurred while sending the message.",
-        isUser: false,
-      ));
+      messages.add(
+        ChatMessage(
+          text: "An error occurred while sending the message.",
+          isUser: false,
+        ),
+      );
     } finally {
       isLoading.value = false;
       _scrollToBottom();

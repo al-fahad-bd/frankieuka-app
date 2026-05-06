@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:geocoding/geocoding.dart' as geocoding;
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
@@ -13,6 +14,7 @@ import '../model/nearby_professional_model.dart';
 class NearByController extends GetxController {
   final HomeController homeController = Get.find<HomeController>();
   final TextEditingController searchController = TextEditingController();
+  final MapController mapController = MapController();
   final NetworkCaller _networkCaller = NetworkCaller();
 
   final artists = <Artist>[].obs;
@@ -27,7 +29,15 @@ class NearByController extends GetxController {
   void onInit() {
     super.onInit();
     _initializeLocation();
+    _setupPositionListener();
     loadArtists();
+  }
+
+  void _setupPositionListener() {
+    // Automatically move map when userPosition changes
+    ever(userPosition, (LatLng position) {
+      mapController.move(position, 15.5);
+    });
   }
 
   void _initializeLocation() {
@@ -59,8 +69,21 @@ class NearByController extends GetxController {
           homeController.latitude.value,
           homeController.longitude.value,
         );
+        // Also fetch nearby when live location updates
+        fetchNearbyProfessionals(
+          homeController.latitude.value,
+          homeController.longitude.value,
+        );
       }
     });
+
+    // Initial fetch if we have location
+    if (homeController.latitude.value != 0.0 && homeController.longitude.value != 0.0) {
+      fetchNearbyProfessionals(
+        homeController.latitude.value,
+        homeController.longitude.value,
+      );
+    }
   }
 
   void loadArtists() {

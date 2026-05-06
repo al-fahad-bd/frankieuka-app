@@ -144,7 +144,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
   }
 
   /// Get bookings based on selected tab
-  List<Booking> _getBookingsByTab() {
+  List<BookingItem> _getBookingsByTab() {
     switch (controller.selectedTab.value) {
       case 0:
         return controller.pendingBookings;
@@ -204,7 +204,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
   /// Booking Card (Real Data)
   /// ===============================
   Widget _buildBookingCard({
-    required Booking booking,
+    required BookingItem booking,
     required BuildContext context,
   }) {
     final cardId = booking.invoiceNumber ?? booking.id ?? '';
@@ -281,7 +281,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
         : 'N/A';
 
     // Total amount
-    final totalAmount = booking.totalAmount ?? 0;
+    final totalAmount = (booking.totalamountCents ?? 0);
 
     // Client info
     final clientName = booking.client?.name ?? 'Unknown';
@@ -398,25 +398,6 @@ class BookingInfoView extends GetView<BookingInfoController> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        // Container(
-                        //   padding: const EdgeInsets.all(8),
-                        //   decoration: BoxDecoration(
-                        //     color: isDark
-                        //         ? const Color(0xFF1F3265)
-                        //         : const Color(0xFFF5F7FF),
-                        //     border: isDark
-                        //         ? null
-                        //         : Border.all(color: const Color(0xFFE2E2E3)),
-                        //     borderRadius: BorderRadius.circular(8),
-                        //   ),
-                        //   child: Icon(
-                        //     Icons.message_outlined,
-                        //     color: isDark
-                        //         ? Colors.white
-                        //         : const Color(0xFF001A51),
-                        //     size: 20,
-                        //   ),
-                        // ),
                       ],
                     ),
                   ],
@@ -541,7 +522,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 ? '${svc.duration}m'
                                 : 'N/A';
                             final priceStr = svc.price != null
-                                ? '\$${svc.price}'
+                                ? '${svc.currency ?? ''} ${(svc.price ?? 0)}'
                                 : 'N/A';
                             return Column(
                               children: [
@@ -581,7 +562,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 const Expanded(child: SizedBox()),
                                 Expanded(
                                   child: Text(
-                                    '\$$totalAmount',
+                                    '${booking.services?.isNotEmpty == true ? booking.services!.first.currency ?? '' : ''} $totalAmount',
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
                                       color: isDark
@@ -626,6 +607,34 @@ class BookingInfoView extends GetView<BookingInfoController> {
                           // color: Color(0xFFCCA76A),
                           color: Colors.white,
                           fontSize: 0,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  )
+                else if (controller.selectedTab.value == 1) // Upcoming tab
+                  GestureDetector(
+                    onTap: () {
+                      if (booking.id != null) {
+                        Get.find<HomeScreenController>().completeBooking(
+                          booking.id!,
+                        );
+                      }
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFCCA76A),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: const Text(
+                        'Completed',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
                           fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w700,
                         ),
@@ -679,82 +688,6 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: Colors.transparent,
-                                  border: Border.all(
-                                    color: dark
-                                        ? Colors.white
-                                        : const Color(0xFFE2E2E3),
-                                    width: 1,
-                                  ),
-                                  borderRadius: BorderRadius.circular(30),
-                                ),
-                                child: Text(
-                                  'Decline',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: dark
-                                        ? Colors.white
-                                        : const Color(0xFF717182),
-                                    fontSize: 16,
-                                    fontFamily: 'Urbanist',
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                else
-                  Row(
-                    children: [
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            if (booking.id != null) {
-                              Get.find<HomeScreenController>().completeBooking(
-                                booking.id!,
-                              );
-                            }
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFCCA76A),
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            child: const Text(
-                              'Completed',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontFamily: 'Urbanist',
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            Get.snackbar('Decline', 'Booking declined');
-                          },
-                          child: Builder(
-                            builder: (ctx) {
-                              final dark =
-                                  Theme.of(ctx).brightness == Brightness.dark;
-                              return Container(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: dark
-                                      ? Colors.transparent
-                                      : Colors.white,
                                   border: Border.all(
                                     color: dark
                                         ? Colors.white

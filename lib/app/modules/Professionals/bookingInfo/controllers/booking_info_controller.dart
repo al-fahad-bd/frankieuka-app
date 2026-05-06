@@ -13,15 +13,15 @@ class BookingInfoController extends GetxController {
   bool get isLoading => _homeController.isLoading.value;
 
   /// Pending bookings list
-  List<Booking> get pendingBookings =>
+  List<BookingItem> get pendingBookings =>
       dashboardData?.data?.bookings?.pending?.data ?? [];
 
   /// Upcoming bookings list
-  List<Booking> get upcomingBookings =>
+  List<BookingItem> get upcomingBookings =>
       dashboardData?.data?.bookings?.upcoming?.data ?? [];
 
   /// Past bookings list
-  List<Booking> get pastBookings =>
+  List<BookingItem> get pastBookings =>
       dashboardData?.data?.bookings?.past?.data ?? [];
 
   void changeTab(int index) {

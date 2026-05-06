@@ -21,8 +21,8 @@ class EarningScreenController extends GetxController {
     fetchEarnings();
   }
 
-  Future<void> fetchEarnings() async {
-    isLoading.value = true;
+  Future<void> fetchEarnings({bool showLoader = true}) async {
+    if (showLoader) isLoading.value = true;
     try {
       final response = await NetworkCaller().getRequest(url: '${Urls.baseUrl}${Urls.getEarnings}');
       if (response.isSuccess) {
@@ -35,7 +35,7 @@ class EarningScreenController extends GetxController {
     } catch (e) {
       log('Error fetching earning data: $e');
     } finally {
-      isLoading.value = false;
+      if (showLoader) isLoading.value = false;
     }
   }
 

@@ -4,16 +4,18 @@ import 'package:frankieuka/core/constants/app_colors.dart';
 
 class PriceTile extends StatelessWidget {
   final String? price;
-  
-  const PriceTile({super.key, this.price});
+  final String? currency;
+
+  const PriceTile({super.key, this.price, this.currency});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return CustomPaint(
       painter: CornerBorderPainter(
-          color: isDark ? Colors.white : const Color(0xFF001A51),
-          strokeWidth: 1.5),
+        color: isDark ? Colors.white : const Color(0xFF001A51),
+        strokeWidth: 1.5,
+      ),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
         decoration: BoxDecoration(
@@ -31,14 +33,14 @@ class PriceTile extends StatelessWidget {
               ),
             ),
             Text(
-              "\$${price ?? "400"}",
+              "${"Total"} ${price ?? "0"}".trim(),
               style: TextStyle(
                 color: isDark ? Colors.white : const Color(0xFF001A51),
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 fontFamily: 'Urbanist',
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -66,19 +68,33 @@ class CornerBorderPainter extends CustomPainter {
     canvas.drawLine(const Offset(0, 0), Offset(0, corner), paint);
 
     // Top-right
-    canvas.drawLine(Offset(size.width, 0), Offset(size.width - corner, 0), paint);
+    canvas.drawLine(
+      Offset(size.width, 0),
+      Offset(size.width - corner, 0),
+      paint,
+    );
     canvas.drawLine(const Offset(0, 0), Offset(0, 0), paint);
     canvas.drawLine(Offset(size.width, 0), Offset(size.width, corner), paint);
 
     // Bottom-left
-    canvas.drawLine(Offset(0, size.height), Offset(0, size.height - corner), paint);
+    canvas.drawLine(
+      Offset(0, size.height),
+      Offset(0, size.height - corner),
+      paint,
+    );
     canvas.drawLine(Offset(0, size.height), Offset(corner, size.height), paint);
 
     // Bottom-right
-    canvas.drawLine(Offset(size.width, size.height),
-        Offset(size.width - corner, size.height), paint);
-    canvas.drawLine(Offset(size.width, size.height),
-        Offset(size.width, size.height - corner), paint);
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width - corner, size.height),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width, size.height - corner),
+      paint,
+    );
   }
 
   @override

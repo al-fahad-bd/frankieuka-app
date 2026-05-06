@@ -1,8 +1,7 @@
 class Urls {
   Urls._();
 
-  /// ph623dhbo1@yzcalo.com pass: 123456789 professional
-  /// p6zaq5xx9h@bwmyga.com pass: 123456789 client
+  /// egipr75xic@yzcalo.com pass: 963258741 professional ,
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -18,6 +17,8 @@ class Urls {
   static const String forgotPass = '/auth/forgot-password';
   static const String resetPass = '/auth/reset-password';
   static const String resendOtp = '/auth/resend-otp';
+  static const String forgotverifyOtp = '/auth/verify-otp';
+  static const String userUpdate = '/users/id';
 
   /// get my profile
   static const String getProfile = '/users/profile';
@@ -26,6 +27,8 @@ class Urls {
   static const String getServices = '/services';
   static const String getfavourits = '/bookmarks';
   static const String getBooking = '/bookings';
+  static const String notification = '/notifications';
+  static const String myReviews = '/reviews';
 
   /// update requests
   static const String editService = '/services/id';
@@ -47,7 +50,7 @@ class Urls {
   static const String withdraw = '/payouts/request';
 
   /// post api chat boot
-  static const String chatBoot = 'http://206.162.244.131:8011/chat';
+  static const String chatBoot = 'http://206.162.244.134:8011/chat';
   static const String google = '/auth/google';
   static const String apple = '/auth/apple';
   static const String nearBy = '/professionals/nearby';

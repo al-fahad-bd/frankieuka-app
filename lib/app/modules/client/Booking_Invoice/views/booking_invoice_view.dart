@@ -114,16 +114,29 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
   Widget _buildUpcomingList() {
     return Obx(() {
       if (controller.upcomingBookings.isEmpty) {
-        return const Center(child: Text("No upcoming bookings"));
+        return RefreshIndicator(
+          onRefresh: () => controller.getBookings(showLoader: false),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            children: [
+              SizedBox(height: 200.h),
+              const Center(child: Text("No upcoming bookings")),
+            ],
+          ),
+        );
       }
-      return ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        itemCount: controller.upcomingBookings.length,
-        separatorBuilder: (context, index) => const SizedBox(height: 16),
-        itemBuilder: (context, index) {
-          final booking = controller.upcomingBookings[index];
-          return BookingCard(bookingData: booking);
-        },
+      return RefreshIndicator(
+        onRefresh: () => controller.getBookings(showLoader: false),
+        child: ListView.separated(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          itemCount: controller.upcomingBookings.length,
+          separatorBuilder: (context, index) => const SizedBox(height: 16),
+          itemBuilder: (context, index) {
+            final booking = controller.upcomingBookings[index];
+            return BookingCard(bookingData: booking);
+          },
+        ),
       );
     });
   }
@@ -131,16 +144,29 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
   Widget _buildHistoryList() {
     return Obx(() {
       if (controller.historyBookings.isEmpty) {
-        return const Center(child: Text("No booking history"));
+        return RefreshIndicator(
+          onRefresh: () => controller.getBookings(showLoader: false),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            children: [
+              SizedBox(height: 200.h),
+              const Center(child: Text("No booking history")),
+            ],
+          ),
+        );
       }
-      return ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        itemCount: controller.historyBookings.length,
-        separatorBuilder: (context, index) => const SizedBox(height: 16),
-        itemBuilder: (context, index) {
-          final booking = controller.historyBookings[index];
-          return BookingCard(bookingData: booking);
-        },
+      return RefreshIndicator(
+        onRefresh: () => controller.getBookings(showLoader: false),
+        child: ListView.separated(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          itemCount: controller.historyBookings.length,
+          separatorBuilder: (context, index) => const SizedBox(height: 16),
+          itemBuilder: (context, index) {
+            final booking = controller.historyBookings[index];
+            return BookingCard(bookingData: booking);
+          },
+        ),
       );
     });
   }

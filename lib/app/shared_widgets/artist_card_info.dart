@@ -10,6 +10,7 @@ class ArtistCardInfo extends StatelessWidget {
   final double? rating;
   final String? distance;
   final String? price;
+  final String? currency;
 
   const ArtistCardInfo({
     super.key,
@@ -18,6 +19,7 @@ class ArtistCardInfo extends StatelessWidget {
     this.rating,
     this.distance,
     this.price,
+    this.currency,
   });
 
   @override
@@ -136,7 +138,7 @@ class ArtistCardInfo extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 5.w),
-              PriceTile(price: price ?? "400"),
+              PriceTile(price: price ?? "0"),
             ],
           ),
         ],

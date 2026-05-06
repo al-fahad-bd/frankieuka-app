@@ -46,31 +46,41 @@ class ForgotEmailVariController extends GetxController {
 
   Future<void> verifyOtp() async {
     if (otpController.text.length < 6) {
-      Get.snackbar('Error', 'Please enter a valid OTP',
-          backgroundColor: Colors.red, colorText: Colors.white);
+      Get.snackbar(
+        'Error',
+        'Please enter a valid OTP',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
       return;
     }
 
     isLoading.value = true;
     try {
       final response = await NetworkCaller().postRequest(
-        url: '${Urls.baseUrl}${Urls.verifyOtp}',
-        body: {
-          'email': email,
-          'otp': otpController.text.trim(),
-        },
+        // url: '${Urls.baseUrl}${Urls.verifyOtp}',
+        url: '${Urls.baseUrl}${Urls.forgotverifyOtp}',
+        body: {'email': email, 'otp': otpController.text.trim()},
         useToken: false,
       );
 
       if (response.isSuccess) {
         Get.to(() => const CreateNewPassword(), arguments: email);
       } else {
-        Get.snackbar('Error', response.errorMessage,
-            backgroundColor: Colors.red, colorText: Colors.white);
+        Get.snackbar(
+          'Error',
+          response.errorMessage,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
     } catch (e) {
-      Get.snackbar('Error', 'Something went wrong',
-          backgroundColor: Colors.red, colorText: Colors.white);
+      Get.snackbar(
+        'Error',
+        'Something went wrong',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -88,16 +98,28 @@ class ForgotEmailVariController extends GetxController {
       );
 
       if (response.isSuccess) {
-        Get.snackbar('Success', 'OTP resent successfully',
-            backgroundColor: const Color(0xFFCCA76A), colorText: Colors.white);
+        Get.snackbar(
+          'Success',
+          'OTP resent successfully',
+          backgroundColor: const Color(0xFFCCA76A),
+          colorText: Colors.white,
+        );
         startTimer();
       } else {
-        Get.snackbar('Error', response.errorMessage,
-            backgroundColor: Colors.red, colorText: Colors.white);
+        Get.snackbar(
+          'Error',
+          response.errorMessage,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
     } catch (e) {
-      Get.snackbar('Error', 'Something went wrong',
-          backgroundColor: Colors.red, colorText: Colors.white);
+      Get.snackbar(
+        'Error',
+        'Something went wrong',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -106,7 +128,6 @@ class ForgotEmailVariController extends GetxController {
   @override
   void onClose() {
     _timer?.cancel();
-    otpController.dispose();
     super.onClose();
   }
 }

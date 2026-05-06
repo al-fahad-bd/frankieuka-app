@@ -21,6 +21,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
             Get.offAllNamed(Routes.PARENT_SCREEN);
           },
         ),
+        scrolledUnderElevation: 0,
         title: Text(
           'Profile Setup',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -38,9 +39,11 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Obx(() => controller.userRole.value == 'CLIENT'
-                  ? ProfileImageSetupSection(controller: controller)
-                  : ProfileImageSetupSection(controller: controller)),
+              Obx(
+                () => controller.userRole.value == 'CLIENT'
+                    ? ProfileImageSetupSection(controller: controller)
+                    : ProfileImageSetupSection(controller: controller),
+              ),
               16.h.verticalSpace,
               ProfileSetupInputFields(controller: controller),
               SizedBox(height: 16.h),

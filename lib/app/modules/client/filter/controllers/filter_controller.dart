@@ -5,17 +5,15 @@ class FilterController extends GetxController {
 
   /// service rating controller
   final serviceRating = 4.0.obs;
-  void updateServiceRating(double rating)=> serviceRating.value = rating;
+  void updateServiceRating(double rating) => serviceRating.value = rating;
 
   /// gender controller
   final RxString selectedGender = 'Women'.obs;
-  final List<String> genders = ['Man', 'Women', 'Other'];
+  final List<String> genders = ['Man', 'Women'];
 
-  void changeGender(String gender){
+  void changeGender(String gender) {
     selectedGender.value = gender;
   }
-
-
 
   /// area range controller
   final distance = 5.0.obs;
@@ -23,7 +21,7 @@ class FilterController extends GetxController {
   void updateDistance(double value) => distance.value = value;
 
   /// price controller
-  final  price = 500.0.obs;
+  final price = 500.0.obs;
 
   void updatePrice(double value) => price.value = value;
 
