@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/client/artist_details/views/widgets/map_section.dart';
-import 'package:frankieuka/app/shared_widgets/custom_search_bar.dart';
 import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -99,15 +98,15 @@ class NearByView extends GetView<NearByController> {
                   for (var prof in controller.nearbyProfessionals) {
                     if (prof.user?.location?.latitude != null &&
                         prof.user?.location?.longitude != null) {
-                        
                       final pt = LatLng(
                         prof.user!.location!.latitude!,
                         prof.user!.location!.longitude!,
                       );
-                      
-                      final isSelected = controller.selectedProfessional.value?.id == prof.id;
+
+                      final isSelected =
+                          controller.selectedProfessional.value?.id == prof.id;
                       final dist = (prof.distance ?? 0.0).toStringAsFixed(2);
-                      
+
                       if (isSelected) {
                         polylines.add(
                           Polyline(
@@ -132,9 +131,14 @@ class NearByView extends GetView<NearByController> {
                               children: [
                                 if (isSelected)
                                   Container(
-                                    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 4.w,
+                                      vertical: 2.h,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color: isDark ? const Color(0xFF333333) : Colors.white,
+                                      color: isDark
+                                          ? const Color(0xFF333333)
+                                          : Colors.white,
                                       borderRadius: BorderRadius.circular(4.r),
                                       boxShadow: [
                                         BoxShadow(
@@ -148,13 +152,17 @@ class NearByView extends GetView<NearByController> {
                                       style: TextStyle(
                                         fontSize: 10.sp,
                                         fontWeight: FontWeight.bold,
-                                        color: isDark ? Colors.white : Colors.black87,
+                                        color: isDark
+                                            ? Colors.white
+                                            : Colors.black87,
                                       ),
                                     ),
                                   ),
                                 Icon(
                                   Icons.location_on,
-                                  color: isSelected ? Colors.yellow : Colors.red,
+                                  color: isSelected
+                                      ? Colors.yellow
+                                      : Colors.red,
                                   size: 30,
                                 ),
                               ],

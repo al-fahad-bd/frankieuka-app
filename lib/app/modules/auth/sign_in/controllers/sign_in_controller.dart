@@ -134,10 +134,6 @@ class SignInController extends GetxController {
       await GoogleSignIn.instance.initialize();
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
-      if (googleUser == null) {
-        isSignInLoading.value = false;
-        return;
-      }
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
       final String? idToken = googleAuth.idToken;
@@ -221,10 +217,7 @@ class SignInController extends GetxController {
       }
 
       // 3. Call backend API
-      final requestBody = {
-        "role": selectedRole,
-        "idToken": idToken,
-      };
+      final requestBody = {"role": selectedRole, "idToken": idToken};
 
       final response = await _networkCaller.postRequest(
         url: '${Urls.baseUrl}${Urls.apple}',
