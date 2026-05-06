@@ -7,7 +7,7 @@ import '../../../../../../core/constants/app_images.dart';
 import '../../model/review_model.dart';
 
 class UserReviewTile extends StatelessWidget {
-  final ReviewModel review;
+  final Data review;
   const UserReviewTile({
     super.key,
     required this.review,
@@ -46,8 +46,8 @@ class UserReviewTile extends StatelessWidget {
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.r),
                     image: DecorationImage(
-                        image: review.user?.profileImage != null
-                            ? NetworkImage(review.user!.profileImage!)
+                        image: review.reviewer?.profileImage != null
+                            ? NetworkImage(review.reviewer!.profileImage!)
                                 as ImageProvider
                             : AssetImage(AppImages.makeupArtist),
                         fit: BoxFit.cover)),
@@ -58,7 +58,7 @@ class UserReviewTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      review.user?.name ?? 'Anonymous User',
+                      review.reviewer?.name ?? 'Anonymous User',
                       style: textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                           fontFamily: 'Urbanist',

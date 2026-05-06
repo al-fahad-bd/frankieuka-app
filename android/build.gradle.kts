@@ -5,18 +5,20 @@ allprojects {
     }
 }
 
-val newBuildDir: Directory =
-    rootProject.layout.buildDirectory
-        .dir("../../build")
-        .get()
-rootProject.layout.buildDirectory.value(newBuildDir)
+// Use a directory named "build" in the project root to ensure the Flutter tool can 'see' the generated APK
+val customBuildDir = rootProject.layout.projectDirectory.dir("../build")
+
+rootProject.layout.buildDirectory.set(customBuildDir)
 
 subprojects {
-    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
-    project.layout.buildDirectory.value(newSubprojectBuildDir)
+    val subprojectName = project.name
+    layout.buildDirectory.set(customBuildDir.dir(subprojectName))
 }
+
 subprojects {
-    project.evaluationDependsOn(":app")
+    if (path != ":app") {
+        evaluationDependsOn(":app")
+    }
 }
 
 tasks.register<Delete>("clean") {

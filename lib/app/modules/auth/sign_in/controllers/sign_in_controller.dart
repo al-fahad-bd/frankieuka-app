@@ -1,4 +1,5 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:developer';
+
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -130,7 +131,7 @@ class SignInController extends GetxController {
 
       isSignInLoading.value = true;
 
-      // 2. Trigger Google Sign-In (v7.x.x uses authenticate())
+      // 2. Trigger Google Sign-In
       await GoogleSignIn.instance.initialize();
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
@@ -167,18 +168,26 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Google token: $token');
 
-          if (selectedRole == 'CLIENT') {
-            Get.offAllNamed(Routes.CARD_ADD);
+          // Navigate based on profile completion status
+          final bool isProfileComplete =
+              responseData['data']['isProfileComplete'] ?? false;
+          if (isProfileComplete) {
+            debugPrint('🏠 Profile complete, navigating to Parent Screen...');
+            Get.offAllNamed(Routes.PARENT_SCREEN);
           } else {
-            Get.toNamed(Routes.EXPERTISE);
+            debugPrint('📝 Profile incomplete, navigating to Profile Setup...');
+            // Get.offAllNamed(Routes.PROFILE_SETUP);
+            Get.offAllNamed(Routes.PARENT_SCREEN);
           }
         } else {
+          log("error login ${responseData['message'] ?? 'Unknown error'}");
           Get.snackbar(
             'Login Error',
             responseData['message'] ?? 'Unknown error',
           );
         }
       } else {
+        log("error login faild ${response.errorMessage}");
         Get.snackbar('Login Failed', response.errorMessage);
       }
     } catch (e, s) {
@@ -208,7 +217,6 @@ class SignInController extends GetxController {
       );
 
       final String? idToken = credential.identityToken;
-      final String authCode = credential.authorizationCode;
 
       if (idToken == null) {
         Get.snackbar('Error', 'Failed to get Identity Token from Apple');
@@ -239,10 +247,16 @@ class SignInController extends GetxController {
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Apple token: $token');
 
-          if (selectedRole == 'CLIENT') {
-            Get.offAllNamed(Routes.CARD_ADD);
+          // Navigate based on profile completion status
+          final bool isProfileComplete =
+              responseData['data']['isProfileComplete'] ?? false;
+          if (isProfileComplete) {
+            debugPrint('🏠 Profile complete, navigating to Parent Screen...');
+            Get.offAllNamed(Routes.PARENT_SCREEN);
           } else {
-            Get.toNamed(Routes.EXPERTISE);
+            debugPrint('📝 Profile incomplete, navigating to Profile Setup...');
+            // Get.offAllNamed(Routes.PROFILE_SETUP);
+            Get.offAllNamed(Routes.PARENT_SCREEN);
           }
         } else {
           Get.snackbar(
@@ -283,9 +297,9 @@ class SignInController extends GetxController {
                 ),
               ),
               SizedBox(height: 20.h),
-              _buildRoleOption('PROFESSIONAL', Icons.work_outline),
+               _buildRoleOption('STYLIST', 'PROFESSIONAL', Icons.work_outline),
               SizedBox(height: 12.h),
-              _buildRoleOption('CLIENT', Icons.person_outline),
+              _buildRoleOption('CLIENT', 'CLIENT', Icons.person_outline),
             ],
           ),
         ),
@@ -293,9 +307,9 @@ class SignInController extends GetxController {
     );
   }
 
-  Widget _buildRoleOption(String role, IconData icon) {
+  Widget _buildRoleOption(String label, String value, IconData icon) {
     return InkWell(
-      onTap: () => Get.back(result: role),
+      onTap: () => Get.back(result: value),
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
         decoration: BoxDecoration(
@@ -307,7 +321,7 @@ class SignInController extends GetxController {
             Icon(icon, color: Colors.blue),
             SizedBox(width: 12.w),
             Text(
-              role,
+              label,
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w600,

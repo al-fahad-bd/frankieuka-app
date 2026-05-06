@@ -144,7 +144,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
   }
 
   /// Get bookings based on selected tab
-  List<Booking> _getBookingsByTab() {
+  List<BookingItem> _getBookingsByTab() {
     switch (controller.selectedTab.value) {
       case 0:
         return controller.pendingBookings;
@@ -204,7 +204,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
   /// Booking Card (Real Data)
   /// ===============================
   Widget _buildBookingCard({
-    required Booking booking,
+    required BookingItem booking,
     required BuildContext context,
   }) {
     final cardId = booking.invoiceNumber ?? booking.id ?? '';
@@ -281,7 +281,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
         : 'N/A';
 
     // Total amount
-    final totalAmount = booking.totalAmount ?? 0;
+    final totalAmount = (booking.totalamountCents ?? 0);
 
     // Client info
     final clientName = booking.client?.name ?? 'Unknown';
@@ -541,7 +541,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 ? '${svc.duration}m'
                                 : 'N/A';
                             final priceStr = svc.price != null
-                                ? '\$${svc.price}'
+                                ? '${svc.currency ?? ''} ${(svc.price ?? 0)}'
                                 : 'N/A';
                             return Column(
                               children: [
@@ -581,7 +581,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 const Expanded(child: SizedBox()),
                                 Expanded(
                                   child: Text(
-                                    '\$$totalAmount',
+                                    '${booking.services?.isNotEmpty == true ? booking.services!.first.currency ?? '' : ''} $totalAmount',
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
                                       color: isDark

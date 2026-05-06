@@ -14,6 +14,12 @@ class EmailVerificationController extends GetxController {
   var countdown = 300.obs;
   Timer? _timer;
 
+  @override
+  void onInit() {
+    super.onInit();
+    startTimer();
+  }
+
   void startTimer() {
     countdown.value = 300;
     _timer?.cancel();
@@ -59,7 +65,9 @@ class EmailVerificationController extends GetxController {
         body: requestBody,
         useToken: false,
       );
-      log('\n\n ========>> Sign up verification response: ${response.responseData}');
+      log(
+        '\n\n ========>> Sign up verification response: ${response.responseData}',
+      );
 
       // handle successful response
       if (response.isSuccess && response.responseData != null) {
@@ -102,7 +110,6 @@ class EmailVerificationController extends GetxController {
         colorText: AppColors.white,
       );
     } finally {
-      otpController.clear();
       isLoading.value = false;
     }
   }
@@ -119,16 +126,28 @@ class EmailVerificationController extends GetxController {
       );
 
       if (response.isSuccess) {
-        Get.snackbar('Success', 'OTP resent successfully',
-            backgroundColor: const Color(0xFFCCA76A), colorText: Colors.white);
+        Get.snackbar(
+          'Success',
+          'OTP resent successfully',
+          backgroundColor: const Color(0xFFCCA76A),
+          colorText: Colors.white,
+        );
         startTimer();
       } else {
-        Get.snackbar('Error', response.errorMessage,
-            backgroundColor: Colors.red, colorText: Colors.white);
+        Get.snackbar(
+          'Error',
+          response.errorMessage,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
     } catch (e) {
-      Get.snackbar('Error', 'Something went wrong',
-          backgroundColor: Colors.red, colorText: Colors.white);
+      Get.snackbar(
+        'Error',
+        'Something went wrong',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     } finally {
       isLoading.value = false;
     }

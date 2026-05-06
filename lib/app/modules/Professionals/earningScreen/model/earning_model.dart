@@ -3,11 +3,7 @@ class EarningModel {
   final String? message;
   final Data? data;
 
-  EarningModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+  EarningModel({this.success, this.message, this.data});
 
   factory EarningModel.fromJson(Map<String, dynamic> json) {
     return EarningModel(
@@ -18,11 +14,7 @@ class EarningModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'success': success,
-      'message': message,
-      'data': data?.toJson(),
-    };
+    return {'success': success, 'message': message, 'data': data?.toJson()};
   }
 }
 
@@ -30,15 +22,13 @@ class Data {
   final Summary? summary;
   final List<RecentEarnings>? recentEarnings;
 
-  Data({
-    this.summary,
-    this.recentEarnings,
-  });
+  Data({this.summary, this.recentEarnings});
 
   factory Data.fromJson(Map<String, dynamic> json) {
     return Data(
-      summary:
-          json['summary'] != null ? Summary.fromJson(json['summary']) : null,
+      summary: json['summary'] != null
+          ? Summary.fromJson(json['summary'])
+          : null,
       recentEarnings: (json['recentEarnings'] as List?)
           ?.map((e) => RecentEarnings.fromJson(e))
           .toList(),
@@ -118,9 +108,7 @@ class RecentEarnings {
     return RecentEarnings(
       bookingId: json['bookingId'] as String?,
       client: json['client'] != null ? Client.fromJson(json['client']) : null,
-      services: (json['services'] as List?)
-          ?.map((e) => e.toString())
-          .toList(),
+      services: (json['services'] as List?)?.map((e) => e.toString()).toList(),
       completedAt: json['completedAt'] as String?,
       totalAmount: json['totalamount'] as int?,
       paidAmount: json['paidAmount'] as int?,
@@ -144,11 +132,7 @@ class Client {
   final String? name;
   final String? profileImage;
 
-  Client({
-    this.id,
-    this.name,
-    this.profileImage,
-  });
+  Client({this.id, this.name, this.profileImage});
 
   factory Client.fromJson(Map<String, dynamic> json) {
     return Client(
@@ -159,10 +143,6 @@ class Client {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'profileImage': profileImage,
-    };
+    return {'id': id, 'name': name, 'profileImage': profileImage};
   }
 }

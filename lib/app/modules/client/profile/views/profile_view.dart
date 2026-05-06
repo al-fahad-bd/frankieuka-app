@@ -24,62 +24,72 @@ class ProfileView extends GetView<ProfileController> {
             // Profile Header Section
             Container(
               decoration: BoxDecoration(
-                color: isDark ? AppColors.surfaceColor : Colors.white,
-                boxShadow: isDark
-                    ? null
-                    : [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                color: isDark ? const Color(0xFF001235) : Colors.white,
+                gradient: isDark 
+                    ? const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF001A51), Color(0xFF000C2B)],
+                      )
+                    : null,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                    blurRadius: 15,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
               ),
               child: SafeArea(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 20.h,
+                    horizontal: 24.w,
+                    vertical: 24.h,
                   ),
                   child: Obx(() {
                     final client =
                         controller.homeController.clientData.value?.data;
                     return Row(
                       children: [
-                        SizedBox(
-                          width: 90.w,
-                          height: 90.w,
-                          child: Center(
-                            child: Container(
-                              padding: EdgeInsets.all(4.r),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: AppColors.primaryColor,
-                                  width: 2,
-                                ),
+                        // Profile Image with premium border
+                        Container(
+                          width: 86.w,
+                          height: 86.w,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.primaryColor.withOpacity(0.4),
+                              width: 2.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primaryColor.withOpacity(0.2),
+                                blurRadius: 10,
+                                spreadRadius: 2,
                               ),
-                              child: ClipOval(
-                                child:
-                                    (client?.profileImage == null ||
-                                        client!.profileImage!.isEmpty)
-                                    ? Image.asset(
-                                        'assets/images/profile.png',
-                                        fit: BoxFit.cover,
-                                      )
-                                    : Image.network(
-                                        client.profileImage!,
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                        errorBuilder: (_, __, ___) =>
-                                            const Icon(Icons.person),
-                                      ),
-                              ),
+                            ],
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.all(3.r),
+                            child: ClipOval(
+                              child: (client?.profileImage == null ||
+                                      client!.profileImage!.isEmpty)
+                                  ? Image.asset(
+                                      'assets/images/profile.png',
+                                      fit: BoxFit.cover,
+                                    )
+                                  : Image.network(
+                                      client.profileImage!,
+                                      fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      errorBuilder: (_, __, ___) =>
+                                          const Icon(Icons.person, color: AppColors.primaryColor),
+                                    ),
                             ),
                           ),
                         ),
-                        SizedBox(width: 16.w),
+                        SizedBox(width: 20.w),
                         // Name & Email Info
                         Expanded(
                           child: Column(
@@ -88,51 +98,51 @@ class ProfileView extends GetView<ProfileController> {
                               Text(
                                 client?.name ?? 'Cameron Williamson',
                                 style: textTheme.headlineSmall?.copyWith(
-                                  fontSize: 20.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: 22.sp,
+                                  fontWeight: FontWeight.w800,
                                   fontFamily: 'Urbanist',
+                                  letterSpacing: -0.5,
                                   color: isDark
                                       ? Colors.white
                                       : const Color(0xFF001A51),
                                 ),
                               ),
                               SizedBox(height: 4.h),
-                              // Email
                               Text(
                                 client?.email ?? 'michael.mitc@example.com',
                                 style: textTheme.bodyMedium?.copyWith(
-                                  fontSize: 13.sp,
+                                  fontSize: 14.sp,
                                   fontFamily: 'Urbanist',
                                   fontWeight: FontWeight.w500,
                                   color: isDark
-                                      ? Colors.white70
+                                      ? Colors.white.withOpacity(0.6)
                                       : const Color(0xFF717182),
                                 ),
                               ),
-                              SizedBox(height: 16.h),
+                              SizedBox(height: 14.h),
                               // Edit Profile Button
                               Utils.primaryButton(
                                 context: context,
                                 onTap: () {
                                   Get.toNamed(Routes.EDIT_PROFILE);
                                 },
-                                width: 150.w,
-                                height: 38.h,
-                                radius: 20.r,
+                                width: 140.w,
+                                height: 36.h,
+                                radius: 10.r,
                                 backgroundColor: AppColors.primaryColor,
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(
                                       Icons.edit_outlined,
-                                      size: 16.r,
+                                      size: 14.r,
                                       color: Colors.white,
                                     ),
-                                    SizedBox(width: 8.w),
+                                    SizedBox(width: 6.w),
                                     Text(
                                       'Edit Profile',
                                       style: TextStyle(
-                                        fontSize: 14.sp,
+                                        fontSize: 13.sp,
                                         fontWeight: FontWeight.w700,
                                         fontFamily: 'Urbanist',
                                         color: Colors.white,
@@ -152,38 +162,9 @@ class ProfileView extends GetView<ProfileController> {
             ),
             // Settings List
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
               child: Column(
                 children: [
-                  // _buildSettingItem(
-                  //   context: context,
-                  //   icon: Icons.location_on_outlined,
-                  //   title: 'Location & Address',
-                  //   onTap: () {
-                  //     // Add location & address action
-                  //     showDialog(
-                  //       context: context,
-                  //       builder: (context) => ReusableAlertDialog(
-                  //         title: 'Change Location',
-                  //         textFields: [
-                  //           TextFieldConfig(
-                  //             hintText: 'Enter your location',
-                  //             initialValue:
-                  //                 '6391 Elgin St.  Celina, Delaware 10299',
-                  //           ),
-                  //         ],
-                  //         onSave: (values) {
-                  //           print('New location: ${values[0]}');
-                  //         },
-                  //         onCancel: () {},
-                  //       ),
-                  //     );
-                  //   },
-                  // ),
-                  // Divider(
-                  //   color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
-                  //   height: 1,
-                  // ),
                   _buildSettingItem(
                     context: context,
                     icon: Icons.favorite_outline,
@@ -194,6 +175,18 @@ class ProfileView extends GetView<ProfileController> {
                   ),
                   Divider(
                     color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                    height: 1,
+                  ),
+                  _buildSettingItem(
+                    context: context,
+                    icon: Icons.credit_card,
+                    title: 'Card Add',
+                    onTap: () {
+                      Get.toNamed(Routes.CARD_ADD);
+                    },
+                  ),
+                  Divider(
+                    color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
                     height: 1,
                   ),
                   _buildSettingItem(
@@ -344,7 +337,7 @@ class ProfileView extends GetView<ProfileController> {
                   //   ),
                   // ),
                   Divider(
-                    color: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                    color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
                     height: 1,
                   ),
                   _buildSettingItem(
@@ -407,44 +400,40 @@ class ProfileView extends GetView<ProfileController> {
     required VoidCallback onTap,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return GestureDetector(
-      onTap: onTap,
-      //borderRadius: BorderRadius.circular(12.r),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Utils.gradientCircularIcon(
-                    icon: icon,
-                    iconColor: AppColors.primaryColor,
-                    themeContext: context,
-                  ),
-                  SizedBox(width: 15.w),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 15.sp,
-                        fontFamily: 'Urbanist',
-                        color: isDark ? Colors.white : const Color(0xFF001A51),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12.r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 4.w),
+          child: Row(
+            children: [
+              Utils.gradientCircularIcon(
+                icon: icon,
+                iconColor: AppColors.primaryColor,
+                themeContext: context,
               ),
-            ),
-            SizedBox(width: 10.w),
-            Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: isDark ? Colors.white38 : const Color(0xFF717182),
-              size: 16.r,
-            ),
-          ],
+              SizedBox(width: 20.w),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontFamily: 'Urbanist',
+                    color: isDark ? Colors.white : const Color(0xFF001A51),
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.2,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: isDark ? Colors.white24 : const Color(0xFFD1D1D6),
+                size: 14.r,
+              ),
+            ],
+          ),
         ),
       ),
     );

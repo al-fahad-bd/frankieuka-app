@@ -9,12 +9,14 @@ class MapSection extends StatelessWidget {
   final LatLng? initialCenter;
   final List<Marker>? markers;
   final List<Polyline>? polylines;
+  final MapController? mapController;
 
   const MapSection({
     super.key,
     this.initialCenter,
     this.markers,
     this.polylines,
+    this.mapController,
   });
 
   static const LatLng defaultLocation = LatLng(37.755, -122.447);
@@ -25,7 +27,7 @@ class MapSection extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      // height: 350.h,
+      //height: 350.h,
       height: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
@@ -44,6 +46,7 @@ class MapSection extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16.r),
         child: FlutterMap(
+          mapController: mapController,
           options: MapOptions(
             initialCenter: initialCenter ?? defaultLocation,
             initialZoom: initialZoom,

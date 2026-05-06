@@ -13,7 +13,6 @@ class ValueSlider extends StatelessWidget {
   final ValueChanged? onChanged;
   final double currentValue;
 
-
   const ValueSlider({
     super.key,
     this.min = 1,
@@ -62,7 +61,9 @@ class ValueSlider extends StatelessWidget {
             thumbShape: RoundSliderThumbShape(enabledThumbRadius: 10.r),
             overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
             activeTrackColor: activeColor,
-            inactiveTrackColor: isDark ? AppColors.surfaceColor : Colors.grey[300],
+            inactiveTrackColor: isDark
+                ? AppColors.surfaceColor
+                : Colors.grey[300],
             thumbColor: activeColor,
             overlayColor: activeColor.withAlpha(52),
             padding: EdgeInsets.zero,
@@ -79,51 +80,51 @@ class ValueSlider extends StatelessWidget {
   }
 }
 
-class _BorderedThumbShape extends SliderComponentShape {
-  final double thumbRadius;
-  final Color borderColor;
-  final double borderWidth;
-  final Color fillColor;
+// class _BorderedThumbShape extends SliderComponentShape {
+//   final double thumbRadius;
+//   final Color borderColor;
+//   final double borderWidth;
+//   final Color fillColor;
 
-  const _BorderedThumbShape({
-    required this.thumbRadius,
-    required this.borderColor,
-    required this.borderWidth,
-    required this.fillColor,
-  });
+//   const _BorderedThumbShape({
+//     required this.thumbRadius,
+//     required this.borderColor,
+//     required this.borderWidth,
+//     required this.fillColor,
+//   });
 
-  @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) {
-    return Size.fromRadius(thumbRadius + borderWidth);
-  }
+//   @override
+//   Size getPreferredSize(bool isEnabled, bool isDiscrete) {
+//     return Size.fromRadius(thumbRadius + borderWidth);
+//   }
 
-  @override
-  void paint(
-    PaintingContext context,
-    Offset center, {
-    required Animation<double> activationAnimation,
-    required Animation<double> enableAnimation,
-    required bool isDiscrete,
-    required TextPainter labelPainter,
-    required RenderBox parentBox,
-    required SliderThemeData sliderTheme,
-    required TextDirection textDirection,
-    required double value,
-    required double textScaleFactor,
-    required Size sizeWithOverflow,
-  }) {
-    final canvas = context.canvas;
+//   @override
+//   void paint(
+//     PaintingContext context,
+//     Offset center, {
+//     required Animation<double> activationAnimation,
+//     required Animation<double> enableAnimation,
+//     required bool isDiscrete,
+//     required TextPainter labelPainter,
+//     required RenderBox parentBox,
+//     required SliderThemeData sliderTheme,
+//     required TextDirection textDirection,
+//     required double value,
+//     required double textScaleFactor,
+//     required Size sizeWithOverflow,
+//   }) {
+//     final canvas = context.canvas;
 
-    // Draw border
-    final borderPaint = Paint()
-      ..color = borderColor
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(center, thumbRadius + borderWidth, borderPaint);
+//     // Draw border
+//     final borderPaint = Paint()
+//       ..color = borderColor
+//       ..style = PaintingStyle.fill;
+//     canvas.drawCircle(center, thumbRadius + borderWidth, borderPaint);
 
-    // Draw fill
-    final fillPaint = Paint()
-      ..color = fillColor
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(center, thumbRadius, fillPaint);
-  }
-}
+//     // Draw fill
+//     final fillPaint = Paint()
+//       ..color = fillColor
+//       ..style = PaintingStyle.fill;
+//     canvas.drawCircle(center, thumbRadius, fillPaint);
+//   }
+// }

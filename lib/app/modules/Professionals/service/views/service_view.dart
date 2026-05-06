@@ -90,6 +90,7 @@ class ServiceView extends GetView<ServiceController> {
                       title: service.title ?? '',
                       description: service.description ?? '',
                       price: service.price?.toString() ?? '0',
+                      currency: service.currency,
                       duration: '${service.durationInMinutes ?? 0} mins',
                       availableAt: displayLocations,
                       isActive: (service.isActive ?? false).obs,
@@ -127,6 +128,7 @@ class ServiceView extends GetView<ServiceController> {
               ),
               category: serviceData['category'],
               price: serviceData['price'],
+              currency: serviceData['currency'],
             );
           } else {
             // Create new
@@ -139,6 +141,7 @@ class ServiceView extends GetView<ServiceController> {
               ),
               category: serviceData['category'],
               price: serviceData['price'],
+              currency: serviceData['currency'],
             );
           }
 
@@ -157,7 +160,7 @@ class ServiceView extends GetView<ServiceController> {
   void _showDeleteConfirmation(BuildContext context, ServiceData service) {
     Get.dialog(
       AlertDialog(
-       // backgroundColor: const Color(0xFF101B37),
+        // backgroundColor: const Color(0xFF101B37),
         title: const Text(
           'Delete Service',
           style: TextStyle(color: Colors.white),

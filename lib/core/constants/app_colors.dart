@@ -13,7 +13,7 @@ class AppColors {
 
   /// stroke color
   static const Color strokeColor = Color(0xFFE5E5E5);
-
+  static const Color borderGrey = Color(0xFFE5E8EB);
   /// app special color
   static const Color appGrey = Color(0xFF9E9E9E);
   static const Color appRed = Color(0xFFFF0004);

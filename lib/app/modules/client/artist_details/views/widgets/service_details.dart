@@ -82,9 +82,8 @@ class ServiceDetails extends StatelessWidget {
               children: List.generate(services.length, (index) {
                 final service = services[index];
                 final title = service.title ?? 'Unnamed Service';
-                final price = service.price != null
-                    ? '\$${service.price}'
-                    : 'N/A';
+                final currency = (service.currency?.isNotEmpty == true) ? service.currency! : 'USD';
+                final price = service.price != null ? '${service.price}' : '0';
                 final duration = service.durationInMinutes != null
                     ? '${service.durationInMinutes} min'
                     : 'N/A';
@@ -147,7 +146,7 @@ class ServiceDetails extends StatelessWidget {
                           ),
                           SizedBox(width: 8.w),
                           Text(
-                            price,
+                            "$price $currency".trim(),
                             style: textTheme.titleMedium?.copyWith(
                               color: AppColors.primaryColor,
                               fontFamily: 'Urbanist',

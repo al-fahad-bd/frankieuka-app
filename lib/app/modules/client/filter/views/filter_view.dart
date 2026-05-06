@@ -37,9 +37,7 @@ class FilterView extends GetView<FilterController> {
         ),
         title: Text(
           '', // Title hidden as per image
-          style: textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
         ),
         centerTitle: true,
         actions: [
@@ -77,54 +75,60 @@ class FilterView extends GetView<FilterController> {
                     color: isDark ? AppColors.white : Colors.black,
                   ),
                 ),
-                Obx(() => Text(
-                      '${controller.serviceRating.value.toStringAsFixed(1)} Star',
-                      style: textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: isDark ? AppColors.white : Colors.grey[600],
-                      ),
-                    )),
+                Obx(
+                  () => Text(
+                    '${controller.serviceRating.value.toStringAsFixed(1)} Star',
+                    style: textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? AppColors.white : Colors.grey[600],
+                    ),
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 12.h),
-            Obx(() => RatingBar.builder(
-                  initialRating: controller.serviceRating.value,
-                  minRating: 1,
-                  direction: Axis.horizontal,
-                  itemCount: 5,
-                  itemPadding: EdgeInsets.only(right: 8.w),
-                  itemSize: 28.r,
-                  unratedColor: Colors.grey[300],
-                  itemBuilder: (context, _) => Icon(
-                    Icons.star_rounded,
-                    color: Colors.amber[600],
-                  ),
-                  onRatingUpdate: (rating) {
-                    controller.updateServiceRating(rating);
-                  },
-                )),
+            Obx(
+              () => RatingBar.builder(
+                initialRating: controller.serviceRating.value,
+                minRating: 1,
+                direction: Axis.horizontal,
+                itemCount: 5,
+                itemPadding: EdgeInsets.only(right: 8.w),
+                itemSize: 28.r,
+                unratedColor: Colors.grey[300],
+                itemBuilder: (context, _) =>
+                    Icon(Icons.star_rounded, color: Colors.amber[600]),
+                onRatingUpdate: (rating) {
+                  controller.updateServiceRating(rating);
+                },
+              ),
+            ),
             SizedBox(height: 32.h),
             GenderSection(controller: controller),
             SizedBox(height: 32.h),
-            Obx(() => ValueSlider(
-                  currentValue: controller.distance.value,
-                  title: 'Services', // Image says Services for Distance too
-                  titleValue:
-                      '${controller.distance.value.toStringAsFixed(1)} km',
-                  onChanged: (value) {
-                    controller.updateDistance(value);
-                  },
-                )),
+            Obx(
+              () => ValueSlider(
+                currentValue: controller.distance.value,
+                title: 'Services', // Image says Services for Distance too
+                titleValue:
+                    '${controller.distance.value.toStringAsFixed(1)} km',
+                onChanged: (value) {
+                  controller.updateDistance(value);
+                },
+              ),
+            ),
             SizedBox(height: 32.h),
-            Obx(() => ValueSlider(
-                  currentValue: controller.price.value,
-                  title: 'Max Price',
-                  max: 500,
-                  titleValue: '${controller.price.value.toStringAsFixed(0)} \$',
-                  onChanged: (value) {
-                    controller.updatePrice(value);
-                  },
-                )),
+            Obx(
+              () => ValueSlider(
+                currentValue: controller.price.value,
+                title: 'Max Price',
+                max: 500,
+                titleValue: '${controller.price.value.toStringAsFixed(0)} \$',
+                onChanged: (value) {
+                  controller.updatePrice(value);
+                },
+              ),
+            ),
           ],
         ),
       ),

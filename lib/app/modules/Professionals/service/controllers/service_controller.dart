@@ -11,7 +11,7 @@ class ServiceController extends GetxController {
   // State
   final RxList<ServiceData> servicesList = <ServiceData>[].obs;
   final RxBool isLoading = false.obs;
-  final RxBool isProcessing = false.obs; 
+  final RxBool isProcessing = false.obs;
 
   @override
   void onInit() {
@@ -35,7 +35,7 @@ class ServiceController extends GetxController {
         log("Error fetching services: ${response.errorMessage}");
       }
     } catch (e) {
-      log("Error fetching services: $e"); 
+      log("Error fetching services: $e");
     } finally {
       isLoading.value = false;
     }
@@ -49,6 +49,7 @@ class ServiceController extends GetxController {
     required List<String> serviceLocations,
     required String category,
     required double price,
+    required String currency,
   }) async {
     if (isProcessing.value) return;
     isProcessing.value = true;
@@ -61,6 +62,7 @@ class ServiceController extends GetxController {
         "service_locations": serviceLocations,
         "category": category,
         "price": price,
+        "currency": currency.toLowerCase(),
       };
 
       final response = await _networkCaller.postRequest(
@@ -70,7 +72,7 @@ class ServiceController extends GetxController {
 
       if (response.isSuccess) {
         Get.snackbar('Success', 'Service created successfully!');
-        log("Service created successfully!"); 
+        log("Service created successfully!");
         fetchServices(); // Refresh list
       } else {
         Get.snackbar('Error', response.errorMessage);
@@ -92,6 +94,7 @@ class ServiceController extends GetxController {
     required List<String> serviceLocations,
     required String category,
     required double price,
+    required String currency,
   }) async {
     if (isProcessing.value) return;
     isProcessing.value = true;
@@ -104,6 +107,7 @@ class ServiceController extends GetxController {
         "service_locations": serviceLocations,
         "category": category,
         "price": price,
+        "currency": currency.toLowerCase(),
       };
 
       final url = '${Urls.baseUrl}${Urls.services}/$id';
@@ -171,7 +175,7 @@ class ServiceController extends GetxController {
       } else {
         Get.snackbar('Error', response.errorMessage);
         log("Error toggling service status: ${response.errorMessage}");
-        fetchServices(); 
+        fetchServices();
       }
     } catch (e) {
       log("Error toggling service status: $e");

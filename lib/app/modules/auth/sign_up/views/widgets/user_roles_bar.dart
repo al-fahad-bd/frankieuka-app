@@ -18,6 +18,7 @@ class UserRolesBar extends StatelessWidget {
           child: userRole(
             context: context,
             title: 'Client',
+            roleValue: 'Client',
             iconPath: AppIcons.client,
             onTap: () {
               controller.toggleUserRole('Client');
@@ -28,7 +29,8 @@ class UserRolesBar extends StatelessWidget {
         Expanded(
           child: userRole(
             context: context,
-            title: 'Professional',
+            title: 'Stylist',
+            roleValue: 'Professional',
             iconPath: AppIcons.professional,
             onTap: () {
               controller.toggleUserRole('Professional');
@@ -43,6 +45,7 @@ class UserRolesBar extends StatelessWidget {
     required BuildContext context,
     required String iconPath,
     required String title,
+    required String roleValue,
     VoidCallback? onTap,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -50,15 +53,15 @@ class UserRolesBar extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Obx(() {
-        final isSelected = controller.selectedUserRole.value == title;
+        final isSelected = controller.selectedUserRole.value == roleValue;
         return Container(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF0E1836) : const Color(0xFFE2E2E3),
             borderRadius: BorderRadius.circular(25.r),
             border: Border.all(
-              color: isSelected 
-                  ? const Color(0xFFCCA76A) 
+              color: isSelected
+                  ? const Color(0xFFCCA76A)
                   : (isDark ? const Color(0xFF1F3265) : Colors.transparent),
               width: 1.5.w,
             ),
@@ -69,7 +72,9 @@ class UserRolesBar extends StatelessWidget {
                 iconPath,
                 width: 20.w,
                 height: 20.h,
-                color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                color: isDark
+                    ? const Color(0xFF8E98FF)
+                    : const Color(0xFF001A51),
               ),
               SizedBox(width: 8.w),
               Expanded(
@@ -91,9 +96,11 @@ class UserRolesBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: isSelected 
-                        ? const Color(0xFFCCA76A) 
-                        : (isDark ? const Color(0xFF1F3265) : const Color(0xFFC4C4C7)),
+                    color: isSelected
+                        ? const Color(0xFFCCA76A)
+                        : (isDark
+                              ? const Color(0xFF1F3265)
+                              : const Color(0xFFC4C4C7)),
                     width: 1.5,
                   ),
                 ),

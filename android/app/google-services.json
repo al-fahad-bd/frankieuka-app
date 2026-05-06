@@ -7,14 +7,14 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:161882925143:android:962ec7d6d5d15f5dc61b12",
+        "mobilesdk_app_id": "1:161882925143:android:44eb3b0344ab2310c61b12",
         "android_client_info": {
           "package_name": "com.frankieuka.frankieukaapp"
         }
       },
       "oauth_client": [
         {
-          "client_id": "161882925143-fg0v82l8f6p1ktcpaauhhi7sk3g2s3oi.apps.googleusercontent.com",
+          "client_id": "161882925143-lpiejhfqrorie5sg0t7bat80v2t6uo02.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.frankieuka.frankieukaapp",
@@ -42,7 +42,7 @@
               "client_id": "161882925143-54s05koq73gjp44hrg9kp75mkc6kvjbn.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.frankieuka.frankieukaapp"
+                "bundle_id": "com.example.frankieuka"
               }
             }
           ]

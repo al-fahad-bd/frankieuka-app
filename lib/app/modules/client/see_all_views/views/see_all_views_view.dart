@@ -181,6 +181,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                   final specialization =
                       item.specialization?.join(', ') ?? 'No specialization';
                   final rating = (item.rating ?? 0).toDouble();
+                  final currency = item.services?.isNotEmpty == true ? item.services!.first.currency : null;
 
                   return GestureDetector(
                     onTap: () {
@@ -227,6 +228,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                             profession: specialization,
                             rating: rating,
                             price: item.totalPrice.toString(),
+                            currency: currency,
                           ),
                         ],
                       ),

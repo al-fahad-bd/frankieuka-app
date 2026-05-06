@@ -21,7 +21,7 @@ class ArtistDetailsController extends GetxController {
   /// Review form data
   final RxDouble selectedReviewRating = 1.0.obs;
   final TextEditingController reviewCommentController = TextEditingController();
-  final RxList<rm.ReviewModel> reviews = <rm.ReviewModel>[].obs;
+  final RxList<rm.Data> reviews = <rm.Data>[].obs;
 
   /// Professional ID from arguments
   String? professionalId;
@@ -80,21 +80,19 @@ class ArtistDetailsController extends GetxController {
   Future<void> fetchReviews() async {
     try {
       log(
-        '📡 Fetching reviews for professional profile ID: ${professional.value?.id}',
+        '📡 Fetching reviews for professional user ID: ${professional.value?.userId}',
       );
 
-      final profileId = professional.value?.id;
-      if (profileId == null) return;
+      final userId = professional.value?.userId;
+      if (userId == null) return;
 
       final response = await _networkCaller.getRequest(
-        url: '${Urls.baseUrl}${Urls.reviewById.replaceAll('id', profileId)}',
+        url: '${Urls.baseUrl}${Urls.reviewById.replaceAll('id', userId)}',
       );
 
       if (response.isSuccess && response.responseData != null) {
-        final List rawReviews = response.responseData!['data'];
-        reviews.value = rawReviews
-            .map((json) => rm.ReviewModel.fromJson(json))
-            .toList();
+        final reviewModel = rm.ReviewModel.fromJson(response.responseData!);
+        reviews.value = reviewModel.data ?? [];
         log('✅ Reviews fetched: ${reviews.length}');
       } else {
         log('❌ Reviews API Error: ${response.errorMessage}');
@@ -175,6 +173,12 @@ class ArtistDetailsController extends GetxController {
   /// Total price of all services
   String get totalArtistPrice =>
       (professional.value?.totalPrice ?? 0).toString();
+
+  /// Artist's currency
+  String? get artistCurrency {
+    if (services.isEmpty) return null;
+    return services.first.currency;
+  }
 
   /// Map of star ratings to percentages (0.0 to 1.0)
   Map<int, double> get ratingDistribution {
@@ -425,12 +429,11 @@ class ArtistDetailsController extends GetxController {
         Get.snackbar('Success', 'Review posted successfully');
         reviewCommentController.clear();
         selectedReviewRating.value = 3.0; // Reset
-        // Refresh details and reviews to show new data
         fetchProfessionalDetails();
         fetchReviews();
       } else {
         log('❌ Review failed: ${response.errorMessage}');
-        Get.snackbar('Error', response.errorMessage);
+        Get.snackbar('This Service is not booked yet', 'You can book this service from booking section');
       }
     } catch (e) {
       log('❌ Unexpected Error during review: $e');

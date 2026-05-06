@@ -44,9 +44,7 @@ class SplashController extends GetxController {
             roleUpper == 'PROFESSIONAL' ||
             roleUpper == 'SUPER_ADMIN') {
           // Navigate to common shell screen for all supported roles
-          log(
-            '🏠 Splash - Navigating to Parent Screen (Role: $userRole)...',
-          );
+          log('🏠 Splash - Navigating to Parent Screen (Role: $userRole)...');
           Get.offAllNamed(Routes.PARENT_SCREEN);
         } else {
           // Unknown role, navigate to sign in

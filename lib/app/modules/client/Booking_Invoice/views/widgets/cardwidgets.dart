@@ -2,8 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
 import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:intl/intl.dart';
 
 class BookingCard extends StatefulWidget {
@@ -207,27 +205,27 @@ class _BookingCardState extends State<BookingCard>
 
                   const SizedBox(width: 8),
 
-                  InkWell(
-                    onTap: () {
-                      Get.toNamed('/chat-with-prof');
-                    },
-                    borderRadius: BorderRadius.circular(30),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.white.withOpacity(0.12)
-                            : const Color(0xFF1F3265),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Image.asset(
-                        "assets/icons/chatIcon.png",
-                        width: 20,
-                        height: 20,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     Get.toNamed('/chat-with-prof');
+                  //   },
+                  //   borderRadius: BorderRadius.circular(30),
+                  //   child: Container(
+                  //     padding: const EdgeInsets.all(8),
+                  //     decoration: BoxDecoration(
+                  //       color: isDark
+                  //           ? Colors.white.withOpacity(0.12)
+                  //           : const Color(0xFF1F3265),
+                  //       borderRadius: BorderRadius.circular(30),
+                  //     ),
+                  //     child: Image.asset(
+                  //       "assets/icons/chatIcon.png",
+                  //       width: 20,
+                  //       height: 20,
+                  //       color: Colors.white,
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ],
@@ -257,11 +255,14 @@ class _BookingCardState extends State<BookingCard>
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                data?.id ?? widget.invoiceNumber ?? "",
-                style: TextStyle(
-                  color: isDark ? Colors.white : const Color(0xFF717182),
-                  fontSize: 14,
+              Expanded(
+                child: Text(
+                  data?.id ?? widget.invoiceNumber ?? "",
+                  style: TextStyle(
+                    color: isDark ? Colors.white : const Color(0xFF717182),
+                    fontSize: 14,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -399,7 +400,7 @@ class _BookingCardState extends State<BookingCard>
                           (item) => _buildServiceRow(
                             item.title ?? "",
                             '${item.durationInMinutes ?? 0}m',
-                            '\$${item.price ?? 0}',
+                            '${item.price ?? 0} ${item.currency?.isNotEmpty == true ? item.currency : "USD"}',
                             isDark,
                           ),
                         )
@@ -433,7 +434,7 @@ class _BookingCardState extends State<BookingCard>
                           ),
                           Text(
                             data != null
-                                ? '\$${((data.totalAmountCents ?? 0) / 100).toStringAsFixed(0)}'
+                                ? '${((data.totalAmountCents ?? 0) / 100).toStringAsFixed(0)} ${data.items?.isNotEmpty == true && data.items!.first.currency?.isNotEmpty == true ? data.items!.first.currency : ""}'
                                 : (widget.totalAmount ?? ""),
                             style: TextStyle(
                               color: isDark
