@@ -15,6 +15,7 @@ import 'package:get/get.dart';
 import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/utils/utils.dart';
+import 'package:latlong2/latlong.dart';
 import '../controllers/artist_details_controller.dart';
 
 class ArtistDetailsView extends GetView<ArtistDetailsController> {
@@ -25,7 +26,14 @@ class ArtistDetailsView extends GetView<ArtistDetailsController> {
       case 0:
         return ServiceDetails(controller: controller);
       case 1:
-        return const MapSection();
+        final location = controller.professional.value?.user?.location;
+        return MapSection(
+          initialCenter:
+              location?.latitude != null && location?.longitude != null
+                  ? LatLng(location!.latitude!, location.longitude!)
+                  : null,
+          label: location?.address,
+        );
       case 2:
         return Portfolios(controller: controller);
       case 3:

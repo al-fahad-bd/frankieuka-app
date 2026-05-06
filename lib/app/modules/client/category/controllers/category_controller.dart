@@ -15,16 +15,36 @@ class CategoryController extends GetxController {
     }
   }
 
+  final RxString searchQuery = ''.obs;
+
   final HomeController homeController = Get.find<HomeController>();
+
+  void updateSearchQuery(String query) {
+    searchQuery.value = query;
+    _filterProfessionals();
+  }
 
   void _filterProfessionals() {
     final allProfessionals = homeController.clientServices;
 
     filteredProfessionals.value = allProfessionals.where((professional) {
       if (professional.services == null) return false;
-      return professional.services!.any(
+
+      // Category match
+      bool categoryMatch = professional.services!.any(
         (service) => service.displayCategory == categoryTitle.value,
       );
+
+      if (!categoryMatch) return false;
+
+      // Search match (name or specialization)
+      if (searchQuery.value.isEmpty) return true;
+
+      final query = searchQuery.value.toLowerCase();
+      final name = professional.user?.name?.toLowerCase() ?? '';
+      final specs = professional.specialization?.join(' ').toLowerCase() ?? '';
+
+      return name.contains(query) || specs.contains(query);
     }).toList();
   }
 }

@@ -95,13 +95,7 @@ class HomeView extends GetView<HomeController> {
             onTap: () => Get.toNamed(Routes.NOTIFICATION),
           ),
           SizedBox(width: 12.w),
-          // _buildAppBarIcon(
-          //   context: context,
-          //   iconPath: AppIcons.filter,
-          //   isDark: isDark,
-          //   onTap: () => Get.toNamed(Routes.FILTER),
-          // ),
-          // SizedBox(width: 20.w),
+          
         ],
       ),
       body: RefreshIndicator(

@@ -305,10 +305,6 @@ class ProfileProView extends GetView<ProfileProController> {
                                     data?.location?.address ?? 'No Address',
                                     apiKey: ApiFields.address,
                                   ),
-                                  // _buildProfileField(
-                                  //   'Studio address',
-                                  //   profile?.bio ?? 'No Bio',
-                                  // ),
                                   _buildProfileField(
                                     'Gender',
                                     data?.gender ?? 'No Gender',
@@ -320,94 +316,6 @@ class ProfileProView extends GetView<ProfileProController> {
                                     apiKey: ApiFields.bio,
                                   ),
                                   _buildServiceLocationsField(),
-                                  // _buildProfileField(
-                                  //   'Service start from',
-                                  //   '\$${profile?.earnings ?? 0}',
-                                  // ),
-                                  const SizedBox(height: 20),
-                                  // Row(
-                                  //   mainAxisAlignment:
-                                  //       MainAxisAlignment.spaceBetween,
-                                  //   children: [
-                                  //     Text(
-                                  //       'App Theme',
-                                  //       style: TextStyle(
-                                  //         color: isDark
-                                  //             ? Colors.white
-                                  //             : const Color(0xFF001A51),
-                                  //         fontSize: 16,
-                                  //         fontFamily: 'Urbanist',
-                                  //         fontWeight: FontWeight.w600,
-                                  //         letterSpacing: -0.50,
-                                  //       ),
-                                  //     ),
-                                  //     Obx(
-                                  //       () => Container(
-                                  //         padding: const EdgeInsets.all(4),
-                                  //         decoration: BoxDecoration(
-                                  //           color: isDark
-                                  //               ? const Color(0xFF1F3265)
-                                  //               : const Color(0xFFF0F2F5),
-                                  //           borderRadius: BorderRadius.circular(
-                                  //             30,
-                                  //           ),
-                                  //           border: isDark
-                                  //               ? null
-                                  //               : Border.all(
-                                  //                   color: const Color(
-                                  //                     0xFFE2E2E3,
-                                  //                   ),
-                                  //                 ),
-                                  //         ),
-                                  //         child: Row(
-                                  //           children: [
-                                  //             _buildThemeOption(
-                                  //               'Light',
-                                  //               !controller.isDarkMode.value,
-                                  //               () => controller.toggleTheme(
-                                  //                 false,
-                                  //               ),
-                                  //               context,
-                                  //             ),
-                                  //             _buildThemeOption(
-                                  //               'Dark',
-                                  //               controller.isDarkMode.value,
-                                  //               () => controller.toggleTheme(
-                                  //                 true,
-                                  //               ),
-                                  //               context,
-                                  //             ),
-                                  //           ],
-                                  //         ),
-                                  //       ),
-                                  //     ),
-                                  //   ],
-                                  // ),
-                                  const SizedBox(height: 30),
-                                  // Logout Button
-                                  // GestureDetector(
-                                  //   onTap: () => controller.logout(),
-                                  //   child: Container(
-                                  //     width: double.infinity,
-                                  //     padding: const EdgeInsets.symmetric(
-                                  //       vertical: 16,
-                                  //     ),
-                                  //     decoration: BoxDecoration(
-                                  //       color: const Color(0xFFFD6C57),
-                                  //       borderRadius: BorderRadius.circular(12),
-                                  //     ),
-                                  //     child: const Text(
-                                  //       'Logout',
-                                  //       textAlign: TextAlign.center,
-                                  //       style: TextStyle(
-                                  //         color: Colors.white,
-                                  //         fontSize: 16,
-                                  //         fontWeight: FontWeight.w700,
-                                  //         letterSpacing: -0.50,
-                                  //       ),
-                                  //     ),
-                                  //   ),
-                                  // ),
                                 ],
                               );
                             } else {
@@ -442,19 +350,26 @@ class ProfileProView extends GetView<ProfileProController> {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                width: 1,
-                color: isDark
-                    ? const Color(0xFF1F3265)
-                    : const Color(0xFFE2E2E3),
-              ),
-            ),
+            color: isDark ? const Color(0xFF1F3265) : Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: isDark
+                ? []
+                : [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+            border: isDark
+                ? null
+                : Border.all(color: const Color(0xFFE2E2E3)),
           ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
                 child: Column(
@@ -463,23 +378,21 @@ class ProfileProView extends GetView<ProfileProController> {
                     Text(
                       label,
                       style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xFF001A51),
-                        fontSize: 14,
+                        color: isDark ? Colors.white.withOpacity(0.6) : const Color(0xFF717182),
+                        fontSize: 13,
                         fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         letterSpacing: -0.50,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Text(
                       value,
                       style: TextStyle(
-                        color: isDark
-                            ? const Color(0xFFC4C4C7)
-                            : const Color(0xFF717182),
-                        fontSize: 15,
+                        color: isDark ? Colors.white : const Color(0xFF001A51),
+                        fontSize: 16,
                         fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w400,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.50,
                       ),
                     ),
@@ -497,12 +410,21 @@ class ProfileProView extends GetView<ProfileProController> {
                       _showEditDialog(label, value, apiKey);
                     }
                   },
-                  child: Icon(
-                    Icons.edit_note_rounded,
-                    color: isDark
-                        ? const Color(0xFFCCA76A)
-                        : const Color(0xFF001A51),
-                    size: 24,
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.white.withOpacity(0.1)
+                          : const Color(0xFFF0F2F5),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.edit_rounded,
+                      color: isDark
+                          ? const Color(0xFFCCA76A)
+                          : const Color(0xFF001A51),
+                      size: 20,
+                    ),
                   ),
                 ),
             ],
@@ -516,103 +438,88 @@ class ProfileProView extends GetView<ProfileProController> {
     final TextEditingController textController = TextEditingController(
       text: currentValue,
     );
+    final isDark = Theme.of(Get.context!).brightness == Brightness.dark;
 
     Get.dialog(
       Dialog(
         backgroundColor: Colors.transparent,
         child: Container(
           width: 337,
-          padding: const EdgeInsets.all(10),
-          decoration: ShapeDecoration(
-            color: const Color(0xFF1F3265),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF1F3265) : Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFFE6ECFF),
-                    fontSize: 16,
-                    fontFamily: 'Black Sans',
-                    fontWeight: FontWeight.w600,
-                    height: 1.20,
-                    letterSpacing: 0.03,
-                  ),
+              Text(
+                'Edit $label',
+                style: TextStyle(
+                  color: isDark ? Colors.white : const Color(0xFF001A51),
+                  fontSize: 18,
+                  fontFamily: 'Urbanist',
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 10,
-                ),
-                decoration: ShapeDecoration(
-                  shape: RoundedRectangleBorder(
-                    side: const BorderSide(width: 1, color: Color(0xFFE6ECFF)),
-                    borderRadius: BorderRadius.circular(5),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.black.withOpacity(0.2) : const Color(0xFFF0F2F5),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isDark ? const Color(0xFFCCA76A).withOpacity(0.3) : const Color(0xFFE2E2E3),
                   ),
                 ),
                 child: TextField(
                   controller: textController,
-                  style: const TextStyle(
-                    color: Color(0xFFC4C4C7),
-                    fontSize: 16,
-                    fontFamily: 'Inter',
+                  maxLines: apiKey == ApiFields.bio || apiKey == ApiFields.address ? 3 : 1,
+                  style: TextStyle(
+                    color: isDark ? Colors.white : const Color(0xFF001A51),
+                    fontSize: 15,
+                    fontFamily: 'Urbanist',
                     fontWeight: FontWeight.w500,
-                    height: 1.40,
-                    letterSpacing: 0.03,
                   ),
                   decoration: const InputDecoration(
                     border: InputBorder.none,
                     isDense: true,
-                    contentPadding: EdgeInsets.zero,
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 24),
               Row(
                 children: [
                   Expanded(
-                    child: GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: ShapeDecoration(
-                          color: const Color(0xFFCCCCCC),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                        child: const Text(
-                          'Cancel',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Color(0xFF0B1C3D),
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w500,
-                            height: 1.40,
-                            letterSpacing: 0.03,
-                          ),
+                    child: TextButton(
+                      onPressed: () => Get.back(),
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          color: isDark ? Colors.white70 : const Color(0xFF717182),
+                          fontSize: 16,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Expanded(
-                    child: GestureDetector(
-                      onTap: () async {
+                    child: ElevatedButton(
+                      onPressed: () async {
                         Get.back();
                         Map<String, dynamic> body = {};
                         if (apiKey == ApiFields.address) {
@@ -622,7 +529,6 @@ class ProfileProView extends GetView<ProfileProController> {
                             },
                           };
                         } else if (apiKey == ApiFields.specialization) {
-                          // Expertise might be tricky if it expects a list
                           body = {
                             apiKey: textController.text
                                 .split(',')
@@ -635,25 +541,21 @@ class ProfileProView extends GetView<ProfileProController> {
                         }
                         await controller.updateProfile(body);
                       },
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: ShapeDecoration(
-                          color: const Color(0xFFCCA76A),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5),
-                          ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFCCA76A),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(25),
                         ),
-                        child: const Text(
-                          'Save',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontFamily: 'Urbanist',
-                            fontWeight: FontWeight.w500,
-                            height: 1.40,
-                            letterSpacing: 0.03,
-                          ),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      child: const Text(
+                        'Save Changes',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
