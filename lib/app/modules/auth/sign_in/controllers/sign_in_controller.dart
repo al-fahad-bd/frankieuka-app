@@ -297,7 +297,7 @@ class SignInController extends GetxController {
                 ),
               ),
               SizedBox(height: 20.h),
-               _buildRoleOption('STYLIST', 'PROFESSIONAL', Icons.work_outline),
+              _buildRoleOption('STYLIST', 'PROFESSIONAL', Icons.work_outline),
               SizedBox(height: 12.h),
               _buildRoleOption('CLIENT', 'CLIENT', Icons.person_outline),
             ],
