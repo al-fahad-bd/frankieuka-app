@@ -140,19 +140,11 @@ class NearByView extends GetView<NearByController> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                ),
                                 // Pin Icon
                                 Icon(
                                   Icons.location_on,
-                                  color: Colors.red,
-                                  size: 36.r,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.black.withOpacity(0.3),
-                                      offset: const Offset(0, 2),
-                                      blurRadius: 4,
-                                    ),
-                                  ],
+                                  color: isSelected ? Colors.yellow : Colors.red,
+                                  size: 30,
                                 ),
                               ],
                             ),
