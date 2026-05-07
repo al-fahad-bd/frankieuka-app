@@ -22,7 +22,7 @@ class ServiceModel {
       id: json['id'] ?? json['_id'] ?? '',
       title: json['title'] ?? 'Unnamed Service',
       description: json['description'],
-      durationInMinutes: json['durationInMinutes'] ?? 0,
+      durationInMinutes: (json['durationInMinutes'] ?? 0).toInt(),
       price: (json['price'] ?? 0).toDouble(),
       profileImage: json['profileImage'],
       category: json['category'],

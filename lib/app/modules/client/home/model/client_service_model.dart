@@ -78,12 +78,12 @@ class Data {
   String? startTime;
   String? endTime;
   String? bio;
-  int? experience;
-  int? rating;
-  int? totalReviews;
+  num? experience;
+  num? rating;
+  num? totalReviews;
   bool? isAvailable;
   String? verification;
-  int? earnings;
+  num? earnings;
   String? createdAt;
   String? updatedAt;
   User? user;
@@ -176,9 +176,9 @@ class Data {
   }
 
   /// Sum of prices from all services
-  int get totalPrice {
+  num get totalPrice {
     if (services == null || services!.isEmpty) return 0;
-    return services!.fold(0, (sum, service) => sum + (service.price ?? 0));
+    return services!.fold(0.0, (sum, service) => sum + (service.price ?? 0));
   }
 }
 
@@ -256,9 +256,9 @@ class Services {
   String? title;
   String? description;
   String? category;
-  int? durationInMinutes;
+  num? durationInMinutes;
   List<String>? serviceLocations;
-  int? price;
+  num? price;
   String? currency;
   bool? isActive;
   String? createdAt;

@@ -170,6 +170,7 @@ class CardAddView extends GetView<CardAddController> {
         keyboardType: TextInputType.number,
         obscureText: true,
         style: theme.textTheme.bodyLarge?.copyWith(color: Colors.black),
+        inputFormatters: [CardInputFormatters.cardCvc],
         decoration: InputDecoration(
           hintText: 'CVC',
           hintStyle: theme.textTheme.bodyLarge?.copyWith(

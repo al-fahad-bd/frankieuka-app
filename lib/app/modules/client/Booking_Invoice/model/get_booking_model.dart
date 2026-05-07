@@ -31,7 +31,7 @@ class BookingData {
   dynamic completedAt;
   String? locationType;
   String? notes;
-  int? totalAmountCents;
+  num? totalAmountCents;
   String? paymentStatus;
   String? createdAt;
   String? updatedAt;
@@ -120,9 +120,9 @@ class Items {
   String? bookingId;
   String? serviceId;
   String? title;
-  int? price;
+  num? price;
   String? currency;
-  int? durationInMinutes;
+  num? durationInMinutes;
   String? createdAt;
 
   Items.fromJson(Map<String, dynamic> json) {
@@ -247,12 +247,12 @@ class ProfessionalProfile {
   String? startTime;
   String? endTime;
   String? bio;
-  int? experience;
-  int? rating;
-  int? totalReviews;
+  num? experience;
+  num? rating;
+  num? totalReviews;
   bool? isAvailable;
   String? verification;
-  int? earnings;
+  num? earnings;
   String? createdAt;
   String? updatedAt;
   User? user;
