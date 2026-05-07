@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart';
+import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart'
+    hide Location;
 import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
@@ -392,7 +393,7 @@ class ArtistDetailsController extends GetxController {
     return DateFormat('dd/MM/yy').format(selectedDate.value!);
   }
 
-  String getFormattedTime() => selectedTime.value ?? '11:00 pm';
+  String getFormattedTime() => selectedTime.value ?? '00.00';
 
   // ── Review submission ───────────────────────────────────────────────────
   Future<void> postReview() async {
@@ -433,7 +434,10 @@ class ArtistDetailsController extends GetxController {
         fetchReviews();
       } else {
         log('❌ Review failed: ${response.errorMessage}');
-        Get.snackbar('This Service is not booked yet', 'You can book this service from booking section');
+        Get.snackbar(
+          'This Service is not booked yet',
+          'You can book this service from booking section',
+        );
       }
     } catch (e) {
       log('❌ Unexpected Error during review: $e');

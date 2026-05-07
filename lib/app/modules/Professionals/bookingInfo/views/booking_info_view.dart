@@ -398,25 +398,6 @@ class BookingInfoView extends GetView<BookingInfoController> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        // Container(
-                        //   padding: const EdgeInsets.all(8),
-                        //   decoration: BoxDecoration(
-                        //     color: isDark
-                        //         ? const Color(0xFF1F3265)
-                        //         : const Color(0xFFF5F7FF),
-                        //     border: isDark
-                        //         ? null
-                        //         : Border.all(color: const Color(0xFFE2E2E3)),
-                        //     borderRadius: BorderRadius.circular(8),
-                        //   ),
-                        //   child: Icon(
-                        //     Icons.message_outlined,
-                        //     color: isDark
-                        //         ? Colors.white
-                        //         : const Color(0xFF001A51),
-                        //     size: 20,
-                        //   ),
-                        // ),
                       ],
                     ),
                   ],
@@ -632,6 +613,34 @@ class BookingInfoView extends GetView<BookingInfoController> {
                       ),
                     ),
                   )
+                else if (controller.selectedTab.value == 1) // Upcoming tab
+                  GestureDetector(
+                    onTap: () {
+                      if (booking.id != null) {
+                        Get.find<HomeScreenController>().completeBooking(
+                          booking.id!,
+                        );
+                      }
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFCCA76A),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: const Text(
+                        'Completed',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  )
                 else if (showAcceptDecline)
                   Row(
                     children: [
@@ -679,82 +688,6 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: Colors.transparent,
-                                  border: Border.all(
-                                    color: dark
-                                        ? Colors.white
-                                        : const Color(0xFFE2E2E3),
-                                    width: 1,
-                                  ),
-                                  borderRadius: BorderRadius.circular(30),
-                                ),
-                                child: Text(
-                                  'Decline',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: dark
-                                        ? Colors.white
-                                        : const Color(0xFF717182),
-                                    fontSize: 16,
-                                    fontFamily: 'Urbanist',
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                else
-                  Row(
-                    children: [
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            if (booking.id != null) {
-                              Get.find<HomeScreenController>().completeBooking(
-                                booking.id!,
-                              );
-                            }
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFCCA76A),
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            child: const Text(
-                              'Completed',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontFamily: 'Urbanist',
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            Get.snackbar('Decline', 'Booking declined');
-                          },
-                          child: Builder(
-                            builder: (ctx) {
-                              final dark =
-                                  Theme.of(ctx).brightness == Brightness.dark;
-                              return Container(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: dark
-                                      ? Colors.transparent
-                                      : Colors.white,
                                   border: Border.all(
                                     color: dark
                                         ? Colors.white

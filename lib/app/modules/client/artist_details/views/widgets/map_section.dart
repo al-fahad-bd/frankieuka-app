@@ -10,6 +10,9 @@ class MapSection extends StatelessWidget {
   final List<Marker>? markers;
   final List<Polyline>? polylines;
   final MapController? mapController;
+  final double? height;
+
+  final String? label;
 
   const MapSection({
     super.key,
@@ -17,6 +20,8 @@ class MapSection extends StatelessWidget {
     this.markers,
     this.polylines,
     this.mapController,
+    this.height,
+    this.label,
   });
 
   static const LatLng defaultLocation = LatLng(37.755, -122.447);
@@ -27,9 +32,8 @@ class MapSection extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      //height: 350.h,
-      height: double.infinity,
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
+      height: height ?? 350.h,
+      margin: height == null ? EdgeInsets.symmetric(horizontal: 16.w) : EdgeInsets.zero,
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceColor : Colors.white,
         borderRadius: BorderRadius.circular(16.r),
@@ -68,9 +72,43 @@ class MapSection extends StatelessWidget {
                   [
                     Marker(
                       point: initialCenter ?? defaultLocation,
-                      width: 36,
-                      height: 36,
-                      child: const _GymPin(),
+                      width: 150.w,
+                      height: 80.h,
+                      alignment: Alignment.topCenter,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (label != null)
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8.w,
+                                vertical: 4.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFCCA76A),
+                                borderRadius: BorderRadius.circular(8.r),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.1),
+                                    blurRadius: 4,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Text(
+                                label!,
+                                style: TextStyle(
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          const _GymPin(),
+                        ],
+                      ),
                     ),
                   ],
             ),

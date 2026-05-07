@@ -23,9 +23,9 @@ class BookingInvoiceController extends GetxController {
     selectedTab.value = index;
   }
 
-  Future<void> getBookings() async {
+  Future<void> getBookings({bool showLoader = true}) async {
     try {
-      isLoading.value = true;
+      if (showLoader) isLoading.value = true;
       final response = await _networkCaller.getRequest(
         url: '${Urls.baseUrl}${Urls.getBooking}',
       );

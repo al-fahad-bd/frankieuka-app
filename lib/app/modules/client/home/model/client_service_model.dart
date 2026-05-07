@@ -187,14 +187,16 @@ class User {
   String? name;
   String? profileImage;
   String? gender;
+  Location? location;
 
-  User({this.id, this.name, this.profileImage, this.gender});
+  User({this.id, this.name, this.profileImage, this.gender, this.location});
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     profileImage = json['profileImage'];
     gender = json['gender'];
+    location = json['location'] != null ? Location.fromJson(json['location']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -203,6 +205,47 @@ class User {
     data['name'] = name;
     data['profileImage'] = profileImage;
     data['gender'] = gender;
+    if (location != null) {
+      data['location'] = location!.toJson();
+    }
+    return data;
+  }
+}
+
+class Location {
+  double? latitude;
+  double? longitude;
+  String? address;
+  String? city;
+  String? state;
+  String? country;
+
+  Location({
+    this.latitude,
+    this.longitude,
+    this.address,
+    this.city,
+    this.state,
+    this.country,
+  });
+
+  Location.fromJson(Map<String, dynamic> json) {
+    latitude = json['latitude']?.toDouble();
+    longitude = json['longitude']?.toDouble();
+    address = json['address'];
+    city = json['city'];
+    state = json['state'];
+    country = json['country'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['latitude'] = latitude;
+    data['longitude'] = longitude;
+    data['address'] = address;
+    data['city'] = city;
+    data['state'] = state;
+    data['country'] = country;
     return data;
   }
 }

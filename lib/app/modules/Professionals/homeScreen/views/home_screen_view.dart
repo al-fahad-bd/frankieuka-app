@@ -66,18 +66,17 @@ class HomeScreenView extends GetView<HomeScreenController> {
 
                             // Stats Cards Row 2
                             Obx(() {
-                              final profile = controller
-                                  .myProfile
-                                  .value
-                                  ?.data
-                                  ?.professionalProfile;
+                              final stats =
+                                  controller.dashboardData.value?.data?.stats;
                               return Row(
                                 children: [
                                   Expanded(
                                     child: _buildStatCard(
                                       icon: Icons.attach_money,
                                       iconBgColor: const Color(0x1900C950),
-                                      value: '${profile?.earnings ?? 0}',
+                                      value:
+                                          ((stats?.thisWeekEarning ?? 0) / 100)
+                                              .toStringAsFixed(2),
                                       valueColor: const Color(0xFF00C950),
                                       label: 'Total Earning',
                                     ),
@@ -87,7 +86,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                     child: _buildStatCard(
                                       icon: Icons.star,
                                       iconBgColor: const Color(0x19CCA76A),
-                                      value: '${profile?.rating ?? 0.0}',
+                                      value: '${stats?.rating ?? 0}',
                                       valueColor: const Color(0xFFCCA76A),
                                       label: 'Rating',
                                     ),
@@ -96,216 +95,6 @@ class HomeScreenView extends GetView<HomeScreenController> {
                               );
                             }),
                             const SizedBox(height: 20),
-
-                            // Quick Action Section
-                            // Text(
-                            //   'Quick Action',
-                            //   style: TextStyle(
-                            //     color: isDark
-                            //         ? Colors.white
-                            //         : const Color(0xFF001A51),
-                            //     fontSize: 16,
-                            //     fontFamily: 'Urbanist',
-                            //     fontWeight: FontWeight.w600,
-                            //     letterSpacing: -0.50,
-                            //   ),
-                            // ),
-                            // const SizedBox(height: 14),
-
-                            // Quick Action Cards
-                            // Row(
-                            //   crossAxisAlignment: CrossAxisAlignment.end,
-                            //   children: [
-                            //     Expanded(
-                            //       child: Container(
-                            //         padding: const EdgeInsets.all(10),
-                            //         decoration: BoxDecoration(
-                            //           color: isDark
-                            //               ? const Color(0xFF1F3265)
-                            //               : Colors.white,
-                            //           borderRadius: BorderRadius.circular(16),
-                            //           boxShadow: isDark
-                            //               ? []
-                            //               : [
-                            //                   BoxShadow(
-                            //                     color: Colors.black.withOpacity(
-                            //                       0.05,
-                            //                     ),
-                            //                     blurRadius: 10,
-                            //                     offset: const Offset(0, 4),
-                            //                   ),
-                            //                 ],
-                            //         ),
-                            //         child: Column(
-                            //           children: [
-                            //             Container(
-                            //               padding: const EdgeInsets.all(10),
-                            //               decoration: BoxDecoration(
-                            //                 color: isDark
-                            //                     ? const Color(0xFF000C2B)
-                            //                     : const Color(0xFFF5F7FF),
-                            //                 borderRadius: BorderRadius.circular(
-                            //                   35,
-                            //                 ),
-                            //               ),
-                            //               child: Image.asset(
-                            //                 'assets/icons/mans.png',
-                            //                 width: 32,
-                            //                 height: 32,
-                            //                 color: isDark
-                            //                     ? Colors.white
-                            //                     : const Color(0xFF001A51),
-                            //               ),
-                            //             ),
-                            //             const SizedBox(height: 8),
-                            //             Text(
-                            //               '5 New',
-                            //               style: TextStyle(
-                            //                 color: isDark
-                            //                     ? const Color(0xFF8E98FF)
-                            //                     : const Color(0xFF717182),
-                            //                 fontSize: 16,
-                            //                 fontFamily: 'Urbanist',
-                            //                 fontWeight: FontWeight.w400,
-                            //                 letterSpacing: -0.50,
-                            //               ),
-                            //             ),
-                            //             const SizedBox(height: 12),
-                            //             GestureDetector(
-                            //               onTap: () {
-                            //                 Get.find<ParentScreenController>()
-                            //                     .changeIndex(1);
-                            //               },
-                            //               child: Container(
-                            //                 width: double.infinity,
-                            //                 padding: const EdgeInsets.all(10),
-                            //                 decoration: BoxDecoration(
-                            //                   border: Border.all(
-                            //                     color: isDark
-                            //                         ? Colors.white
-                            //                         : const Color(0xFFCCA76A),
-                            //                     width: 1,
-                            //                   ),
-                            //                   borderRadius:
-                            //                       BorderRadius.circular(25),
-                            //                 ),
-                            //                 child: Text(
-                            //                   'View request',
-                            //                   textAlign: TextAlign.center,
-                            //                   style: TextStyle(
-                            //                     color: isDark
-                            //                         ? Colors.white
-                            //                         : const Color(0xFFCCA76A),
-                            //                     fontSize: 14,
-                            //                     fontFamily: 'Urbanist',
-                            //                     fontWeight: FontWeight.w600,
-                            //                     letterSpacing: -0.50,
-                            //                   ),
-                            //                 ),
-                            //               ),
-                            //             ),
-                            //           ],
-                            //         ),
-                            //       ),
-                            //     ),
-                            //     const SizedBox(width: 16),
-                            //     Expanded(
-                            //       child: Container(
-                            //         padding: const EdgeInsets.all(10),
-                            //         decoration: BoxDecoration(
-                            //           color: isDark
-                            //               ? const Color(0xFF1F3265)
-                            //               : Colors.white,
-                            //           borderRadius: BorderRadius.circular(16),
-                            //           boxShadow: isDark
-                            //               ? []
-                            //               : [
-                            //                   BoxShadow(
-                            //                     color: Colors.black.withOpacity(
-                            //                       0.05,
-                            //                     ),
-                            //                     blurRadius: 10,
-                            //                     offset: const Offset(0, 4),
-                            //                   ),
-                            //                 ],
-                            //         ),
-                            //         child: Column(
-                            //           mainAxisAlignment:
-                            //               MainAxisAlignment.spaceBetween,
-                            //           children: [
-                            //             Container(
-                            //               padding: const EdgeInsets.all(10),
-                            //               decoration: BoxDecoration(
-                            //                 color: isDark
-                            //                     ? const Color(0xFF000C2B)
-                            //                     : const Color(0xFFF5F7FF),
-                            //                 borderRadius: BorderRadius.circular(
-                            //                   35,
-                            //                 ),
-                            //               ),
-                            //               child: Image.asset(
-                            //                 'assets/icons/servicepro.png',
-                            //                 width: 32,
-                            //                 height: 32,
-                            //                 color: isDark
-                            //                     ? Colors.white
-                            //                     : const Color(0xFF001A51),
-                            //               ),
-                            //             ),
-                            //             const SizedBox(height: 8),
-                            //             Text(
-                            //               '5 New',
-                            //               style: TextStyle(
-                            //                 color: isDark
-                            //                     ? const Color(0xFF8E98FF)
-                            //                     : const Color(0xFF717182),
-                            //                 fontSize: 16,
-                            //                 fontFamily: 'Urbanist',
-                            //                 fontWeight: FontWeight.w400,
-                            //                 letterSpacing: -0.50,
-                            //               ),
-                            //             ),
-                            //             const SizedBox(height: 12),
-                            //             GestureDetector(
-                            //               onTap: () {
-                            //                 Get.find<ParentScreenController>()
-                            //                     .changeIndex(1);
-                            //               },
-                            //               child: Container(
-                            //                 width: double.infinity,
-                            //                 padding: const EdgeInsets.all(10),
-                            //                 decoration: BoxDecoration(
-                            //                   border: Border.all(
-                            //                     color: isDark
-                            //                         ? Colors.white
-                            //                         : const Color(0xFFCCA76A),
-                            //                     width: 1,
-                            //                   ),
-                            //                   borderRadius:
-                            //                       BorderRadius.circular(25),
-                            //                 ),
-                            //                 child: Text(
-                            //                   'Manage Services',
-                            //                   textAlign: TextAlign.center,
-                            //                   style: TextStyle(
-                            //                     color: isDark
-                            //                         ? Colors.white
-                            //                         : const Color(0xFFCCA76A),
-                            //                     fontSize: 14,
-                            //                     fontFamily: 'Urbanist',
-                            //                     fontWeight: FontWeight.w600,
-                            //                     letterSpacing: -0.50,
-                            //                   ),
-                            //                 ),
-                            //               ),
-                            //             ),
-                            //           ],
-                            //         ),
-                            //       ),
-                            //     ),
-                            //   ],
-                            // ),
-                            const SizedBox(height: 12),
 
                             // Pending Requests Section
                             Row(
@@ -583,25 +372,6 @@ class HomeScreenView extends GetView<HomeScreenController> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      // Container(
-                      //   padding: const EdgeInsets.all(8),
-                      //   decoration: BoxDecoration(
-                      //     color: isDark
-                      //         ? const Color(0xFF1F3265)
-                      //         : const Color(0xFFF5F7FF),
-                      //     border: isDark
-                      //         ? null
-                      //         : Border.all(color: const Color(0xFFE2E2E3)),
-                      //     borderRadius: BorderRadius.circular(8),
-                      //   ),
-                      //   child: Icon(
-                      //     Icons.message_outlined,
-                      //     color: isDark
-                      //         ? Colors.white
-                      //         : const Color(0xFF001A51),
-                      //     size: 20,
-                      //   ),
-                      // ),
                     ],
                   ),
                 ],

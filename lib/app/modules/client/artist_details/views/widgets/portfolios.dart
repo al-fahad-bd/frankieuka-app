@@ -53,19 +53,69 @@ class Portfolios extends StatelessWidget {
         ),
         itemBuilder: (context, index) {
           final url = media[index].mediaUrl ?? '';
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(10.r),
-            child: url.isNotEmpty
-                ? Image.network(
-                    url,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
-                        Image.asset(AppImages.makeupArtist, fit: BoxFit.cover),
-                  )
-                : Image.asset(AppImages.makeupArtist, fit: BoxFit.cover),
+          return GestureDetector(
+            onTap: () {
+              if (url.isNotEmpty) {
+                _showImagePreview(context, url);
+              }
+            },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10.r),
+              child: url.isNotEmpty
+                  ? Image.network(
+                      url,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Image.asset(
+                          AppImages.makeupArtist,
+                          fit: BoxFit.cover),
+                    )
+                  : Image.asset(AppImages.makeupArtist, fit: BoxFit.cover),
+            ),
           );
         },
       );
     });
+  }
+
+  void _showImagePreview(BuildContext context, String imageUrl) {
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            GestureDetector(
+              onTap: () => Get.back(),
+              child: Container(
+                color: Colors.black.withOpacity(0.9),
+                width: double.infinity,
+                height: double.infinity,
+              ),
+            ),
+            InteractiveViewer(
+              panEnabled: true,
+              boundaryMargin: const EdgeInsets.all(20),
+              minScale: 0.5,
+              maxScale: 4,
+              child: Image.network(
+                imageUrl,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) =>
+                    Image.asset(AppImages.makeupArtist, fit: BoxFit.contain),
+              ),
+            ),
+            Positioned(
+              top: 40.h,
+              right: 20.w,
+              child: IconButton(
+                icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                onPressed: () => Get.back(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
