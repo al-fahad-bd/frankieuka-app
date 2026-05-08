@@ -364,9 +364,7 @@ class ProfileProView extends GetView<ProfileProController> {
                       offset: const Offset(0, 4),
                     ),
                   ],
-            border: isDark
-                ? null
-                : Border.all(color: const Color(0xFFE2E2E3)),
+            border: isDark ? null : Border.all(color: const Color(0xFFE2E2E3)),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -378,7 +376,9 @@ class ProfileProView extends GetView<ProfileProController> {
                     Text(
                       label,
                       style: TextStyle(
-                        color: isDark ? Colors.white.withOpacity(0.6) : const Color(0xFF717182),
+                        color: isDark
+                            ? Colors.white.withOpacity(0.6)
+                            : const Color(0xFF717182),
                         fontSize: 13,
                         fontFamily: 'Urbanist',
                         fontWeight: FontWeight.w500,
@@ -402,8 +402,7 @@ class ProfileProView extends GetView<ProfileProController> {
               const SizedBox(width: 8),
               if (apiKey == ApiFields.name ||
                   apiKey == ApiFields.phone ||
-                  apiKey == ApiFields.address ||
-                  apiKey == ApiFields.bio)
+                  apiKey == ApiFields.address)
                 GestureDetector(
                   onTap: () {
                     if (apiKey != null) {
@@ -473,17 +472,27 @@ class ProfileProView extends GetView<ProfileProController> {
               const SizedBox(height: 20),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
-                  color: isDark ? Colors.black.withOpacity(0.2) : const Color(0xFFF0F2F5),
+                  color: isDark
+                      ? Colors.black.withOpacity(0.2)
+                      : const Color(0xFFF0F2F5),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: isDark ? const Color(0xFFCCA76A).withOpacity(0.3) : const Color(0xFFE2E2E3),
+                    color: isDark
+                        ? const Color(0xFFCCA76A).withOpacity(0.3)
+                        : const Color(0xFFE2E2E3),
                   ),
                 ),
                 child: TextField(
                   controller: textController,
-                  maxLines: apiKey == ApiFields.bio || apiKey == ApiFields.address ? 3 : 1,
+                  maxLines:
+                      apiKey == ApiFields.bio || apiKey == ApiFields.address
+                      ? 3
+                      : 1,
                   style: TextStyle(
                     color: isDark ? Colors.white : const Color(0xFF001A51),
                     fontSize: 15,
@@ -508,7 +517,9 @@ class ProfileProView extends GetView<ProfileProController> {
                       child: Text(
                         'Cancel',
                         style: TextStyle(
-                          color: isDark ? Colors.white70 : const Color(0xFF717182),
+                          color: isDark
+                              ? Colors.white70
+                              : const Color(0xFF717182),
                           fontSize: 16,
                           fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w600,
@@ -655,16 +666,6 @@ class ProfileProView extends GetView<ProfileProController> {
                       ),
                     ],
                   ),
-                  // GestureDetector(
-                  //   onTap: () {},
-                  //   child: Icon(
-                  //     Icons.edit_note_rounded,
-                  //     color: isDark
-                  //         ? const Color(0xFFCCA76A)
-                  //         : const Color(0xFF001A51),
-                  //     size: 24,
-                  //   ),
-                  // ),
                 ],
               ),
             ],
@@ -824,36 +825,6 @@ class ProfileProView extends GetView<ProfileProController> {
       },
     );
   }
-
-  // Widget _buildThemeOption(
-  //   String label,
-  //   bool isSelected,
-  //   VoidCallback onTap,
-  //   BuildContext context,
-  // ) {
-  //   final isDark = Theme.of(context).brightness == Brightness.dark;
-  //   return GestureDetector(
-  //     onTap: onTap,
-  //     child: Container(
-  //       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-  //       decoration: BoxDecoration(
-  //         color: isSelected ? const Color(0xFFCCA76A) : Colors.transparent,
-  //         borderRadius: BorderRadius.circular(20),
-  //       ),
-  //       child: Text(
-  //         label,
-  //         style: TextStyle(
-  //           color: isSelected
-  //               ? Colors.white
-  //               : (isDark ? const Color(0xFF8E98FF) : const Color(0xFF717182)),
-  //           fontSize: 14,
-  //           fontFamily: 'Urbanist',
-  //           fontWeight: FontWeight.w700,
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 }
 
 // Custom Painter for Dashed Border

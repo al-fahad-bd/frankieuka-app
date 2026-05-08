@@ -62,20 +62,6 @@ class BookingInfoView extends GetView<BookingInfoController> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          // GestureDetector(
-                          //   onTap: () {
-                          //     Get.to(() => ViewAllScreen());
-                          //   },
-                          //   child: const Text(
-                          //     'View all',
-                          //     style: TextStyle(
-                          //       color: Color(0xFFCCA76A),
-                          //       fontSize: 14,
-                          //       fontFamily: 'Urbanist',
-                          //       fontWeight: FontWeight.w500,
-                          //     ),
-                          //   ),
-                          // ),
                         ],
                       ),
                     )
@@ -281,7 +267,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
         : 'N/A';
 
     // Total amount
-    final totalAmount = (booking.totalamountCents ?? 0);
+    final totalAmount = (booking.totalamountCents ?? 0) / 100;
 
     // Client info
     final clientName = booking.client?.name ?? 'Unknown';
@@ -562,7 +548,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 const Expanded(child: SizedBox()),
                                 Expanded(
                                   child: Text(
-                                    '${booking.services?.isNotEmpty == true ? booking.services!.first.currency ?? '' : ''} $totalAmount',
+                                    '${booking.services?.isNotEmpty == true ? booking.services!.first.currency ?? '' : ''} ${totalAmount.toStringAsFixed(2)}',
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
                                       color: isDark
@@ -800,9 +786,8 @@ class BookingInfoView extends GetView<BookingInfoController> {
           width: 150,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Flexible(
+              Expanded(
                 child: Text(
                   label,
                   style: TextStyle(
