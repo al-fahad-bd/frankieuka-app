@@ -51,17 +51,17 @@ class BookingInfoView extends GetView<BookingInfoController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Pending Requests',
-                            style: TextStyle(
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF001A51),
-                              fontSize: 16,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          // Text(
+                          //   'Pending Requests',
+                          //   style: TextStyle(
+                          //     color: isDark
+                          //         ? Colors.white
+                          //         : const Color(0xFF001A51),
+                          //     fontSize: 16,
+                          //     fontFamily: 'Urbanist',
+                          //     fontWeight: FontWeight.w600,
+                          //   ),
+                          // ),
                         ],
                       ),
                     )

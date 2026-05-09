@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
-import 'package:frankieuka/app/modules/parent_screen/controllers/parent_screen_controller.dart';
 import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import '../controllers/setting_controller.dart';
@@ -42,6 +41,24 @@ class SettingView extends GetView<SettingController> {
                     const SizedBox(height: 12),
                     _buildSettingTile(
                       isDark,
+                      icon: Icons.credit_card,
+                      title: 'Stripe Account',
+                      onTap: () {
+                        Get.toNamed(Routes.STRIPE_ACCOUNT);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    _buildSettingTile(
+                      isDark,
+                      icon: Icons.credit_card_outlined,
+                      title: 'Payment Methods',
+                      onTap: () {
+                        Get.toNamed(Routes.CARD_ADD);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    _buildSettingTile(
+                      isDark,
                       icon: Icons.star_border,
                       title: 'My Reviews',
                       onTap: () {
@@ -67,14 +84,6 @@ class SettingView extends GetView<SettingController> {
                       },
                     ),
                     const SizedBox(height: 12),
-                    _buildSettingTile(
-                      isDark,
-                      icon: Icons.credit_card_outlined,
-                      title: 'Payment Methods',
-                      onTap: () {
-                        Get.find<ParentScreenController>().changeIndex(2);
-                      },
-                    ),
 
                     const SizedBox(height: 24),
 

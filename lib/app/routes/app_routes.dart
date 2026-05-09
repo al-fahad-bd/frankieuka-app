@@ -43,6 +43,8 @@ abstract class Routes {
   static const UPLOAD_PORTFOLIO = _Paths.UPLOAD_PORTFOLIO;
   static const UPDATE_PROFILE = _Paths.UPDATE_PROFILE;
   static const MY_REVIEWS = _Paths.MY_REVIEWS;
+  static const STRIPE_ACCOUNT = _Paths.STRIPE_ACCOUNT;
+  static const STRIPE_WEBVIEW = _Paths.STRIPE_WEBVIEW;
 }
 
 abstract class _Paths {
@@ -85,4 +87,6 @@ abstract class _Paths {
   static const UPLOAD_PORTFOLIO = '/upload-portfolio';
   static const UPDATE_PROFILE = '/update-profile';
   static const MY_REVIEWS = '/my-reviews';
+  static const STRIPE_ACCOUNT = '/stripe-account';
+  static const STRIPE_WEBVIEW = '/stripe-webview';
 }

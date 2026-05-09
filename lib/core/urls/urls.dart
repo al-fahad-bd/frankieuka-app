@@ -54,4 +54,9 @@ class Urls {
   static const String google = '/auth/google';
   static const String apple = '/auth/apple';
   static const String nearBy = '/professionals/nearby';
+
+  /// Stripe Account
+  static const String stripeConnect = '/connects/create';
+  static const String stripeOnboarding = '/connects/onboard';
+  static const String stripeLoginLink = '/connects/login-link';
 }

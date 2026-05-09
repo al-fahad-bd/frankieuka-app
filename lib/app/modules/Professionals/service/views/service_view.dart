@@ -93,7 +93,7 @@ class ServiceView extends GetView<ServiceController> {
                       currency: service.currency,
                       duration: '${service.durationInMinutes ?? 0} mins',
                       availableAt: displayLocations,
-                      isActive: (service.isActive ?? false).obs,
+                      isActive: service.isActive ?? false,
                       onEdit: () =>
                           _showAddEditDialog(context, service: service),
                       onDelete: () => _showDeleteConfirmation(context, service),
@@ -163,11 +163,11 @@ class ServiceView extends GetView<ServiceController> {
         // backgroundColor: const Color(0xFF101B37),
         title: const Text(
           'Delete Service',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: Colors.black),
         ),
         content: Text(
           'Are you sure you want to delete "${service.title}"?',
-          style: const TextStyle(color: Colors.white70),
+          style: const TextStyle(color: Colors.black),
         ),
         actions: [
           TextButton(
