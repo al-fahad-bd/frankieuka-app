@@ -82,13 +82,13 @@ class _StripeWebViewState extends State<StripeWebView> {
             onLoadStart: (controller, url) {
               log("WebView started loading: $url");
               setState(() {
-                this.progress = 0.1;
+                progress = 0.1;
               });
             },
             onLoadStop: (controller, url) async {
               log("WebView stopped loading: $url");
               setState(() {
-                this.progress = 1.0;
+                progress = 1.0;
               });
               
               // Handle completion URL
@@ -109,7 +109,7 @@ class _StripeWebViewState extends State<StripeWebView> {
             onReceivedError: (controller, request, error) {
               log("WebView Error: ${error.description}");
               setState(() {
-                this.progress = 1.0;
+                progress = 1.0;
               });
               Get.snackbar('WebView Error', error.description, snackPosition: SnackPosition.BOTTOM);
             },

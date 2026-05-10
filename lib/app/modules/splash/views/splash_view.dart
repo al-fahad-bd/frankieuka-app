@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
 
 import 'package:get/get.dart';
 
@@ -12,20 +11,28 @@ class SplashView extends GetView<SplashController> {
   Widget build(BuildContext context) {
     // controller.onInit();
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Lavishly',style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-              fontSize: 48.sp,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primaryColor,
-              fontFamily: 'Black Sans'
-            ),),
-            Text('Beauty. Delivered. Anytime, Anywhere.'),
-          ],
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                "assets/images/splashScreen.jpg",
+                height: 150.h,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+              10.verticalSpace,
+              Text(
+                'Beauty. Delivered. Anytime, Anywhere.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
         ),
-      )
+      ),
     );
   }
 }
