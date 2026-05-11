@@ -1,7 +1,7 @@
 class Urls {
   Urls._();
 
-  /// egipr75xic@yzcalo.com pass: 963258741 professional ,
+  /// 4jbw7amrx7@bwmyga.com pass: 123456789 client ,
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -54,4 +54,9 @@ class Urls {
   static const String google = '/auth/google';
   static const String apple = '/auth/apple';
   static const String nearBy = '/professionals/nearby';
+
+  /// Stripe Account
+  static const String stripeConnect = '/connects/create';
+  static const String stripeOnboarding = '/connects/onboard';
+  static const String stripeLoginLink = '/connects/login-link';
 }

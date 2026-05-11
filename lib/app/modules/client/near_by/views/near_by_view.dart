@@ -78,13 +78,19 @@ class NearByView extends GetView<NearByController> {
 
                   List<Polyline> polylines = [];
 
+                  int profIndex = 0;
                   for (var prof in controller.nearbyProfessionals) {
                     if (prof.user?.location?.latitude != null &&
                         prof.user?.location?.longitude != null) {
+                      // Add a tiny offset to separate overlapping markers
+                      final double offset = profIndex * 0.0002;
                       final pt = LatLng(
-                        prof.user!.location!.latitude!,
-                        prof.user!.location!.longitude!,
+                        prof.user!.location!.latitude! + offset,
+                        prof.user!.location!.longitude! + offset,
                       );
+                      profIndex++;
+
+                      log('📍 Marker $profIndex: ${prof.user?.name} at ${pt.latitude}, ${pt.longitude}');
 
                       final isSelected =
                           controller.selectedProfessional.value?.id == prof.id;

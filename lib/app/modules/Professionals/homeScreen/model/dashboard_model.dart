@@ -1,197 +1,165 @@
 class DashboardModel {
   bool? success;
   String? message;
-  DashboardData? data;
+  Data? data;
+
+  DashboardModel({this.success, this.message, this.data});
 
   DashboardModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message'];
-    data = json['data'] != null
-        ? DashboardData.fromJson(json['data'])
-        : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
-  Map<String, dynamic> toJson() => {
-        'success': success,
-        'message': message,
-        'data': data?.toJson(),
-      };
+  Map<String, dynamic> toJson() {
+    return {'success': success, 'message': message, 'data': data?.toJson()};
+  }
 }
 
-class DashboardData {
+class Data {
   Stats? stats;
-  Bookings? bookings;
+  List<BookingItem>? bookings;
 
-  DashboardData.fromJson(Map<String, dynamic> json) {
+  Data({this.stats, this.bookings});
+
+  Data.fromJson(Map<String, dynamic> json) {
     stats = json['stats'] != null ? Stats.fromJson(json['stats']) : null;
-    bookings = json['bookings'] != null
-        ? Bookings.fromJson(json['bookings'])
-        : null;
+    if (json['bookings'] != null) {
+      bookings = <BookingItem>[];
+      json['bookings'].forEach((v) {
+        bookings!.add(BookingItem.fromJson(v));
+      });
+    }
   }
 
-  Map<String, dynamic> toJson() => {
-        'stats': stats?.toJson(),
-        'bookings': bookings?.toJson(),
-      };
+  Map<String, dynamic> toJson() {
+    return {
+      'stats': stats?.toJson(),
+      'bookings': bookings?.map((v) => v.toJson()).toList(),
+    };
+  }
 }
 
 class Stats {
   int? pendingCount;
   int? todaysBookingCount;
   int? thisWeekEarning;
-  int? rating;
+  double? rating;
   int? totalReviews;
   String? illustrationImage;
+
+  Stats({
+    this.pendingCount,
+    this.todaysBookingCount,
+    this.thisWeekEarning,
+    this.rating,
+    this.totalReviews,
+    this.illustrationImage,
+  });
 
   Stats.fromJson(Map<String, dynamic> json) {
     pendingCount = json['pendingCount'];
     todaysBookingCount = json['todaysBookingCount'];
     thisWeekEarning = json['thisWeekEarning'];
-    rating = json['rating'];
+    rating = json['rating'] != null ? double.tryParse(json['rating'].toString()) : null;
     totalReviews = json['totalReviews'];
     illustrationImage = json['illustrationImage'];
   }
 
-  Map<String, dynamic> toJson() => {
-        'pendingCount': pendingCount,
-        'todaysBookingCount': todaysBookingCount,
-        'thisWeekEarning': thisWeekEarning,
-        'rating': rating,
-        'totalReviews': totalReviews,
-        'illustrationImage': illustrationImage,
-      };
-}
-
-class Bookings {
-  BookingList? pending;
-  BookingList? upcoming;
-  BookingList? past;
-
-  Bookings.fromJson(Map<String, dynamic> json) {
-    pending =
-        json['pending'] != null ? BookingList.fromJson(json['pending']) : null;
-
-    upcoming =
-        json['upcoming'] != null ? BookingList.fromJson(json['upcoming']) : null;
-
-    past = json['past'] != null ? BookingList.fromJson(json['past']) : null;
+  Map<String, dynamic> toJson() {
+    return {
+      'pendingCount': pendingCount,
+      'todaysBookingCount': todaysBookingCount,
+      'thisWeekEarning': thisWeekEarning,
+      'rating': rating,
+      'totalReviews': totalReviews,
+      'illustrationImage': illustrationImage,
+    };
   }
-
-  Map<String, dynamic> toJson() => {
-        'pending': pending?.toJson(),
-        'upcoming': upcoming?.toJson(),
-        'past': past?.toJson(),
-      };
-}
-
-class BookingList {
-  List<BookingItem>? data;
-  Meta? meta;
-
-  BookingList.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null
-        ? List<BookingItem>.from(
-            json['data'].map((v) => BookingItem.fromJson(v)))
-        : [];
-
-    meta = json['meta'] != null ? Meta.fromJson(json['meta']) : null;
-  }
-
-  Map<String, dynamic> toJson() => {
-        'data': data?.map((v) => v.toJson()).toList(),
-        'meta': meta?.toJson(),
-      };
 }
 
 class BookingItem {
+  Location? location;
   String? id;
-  String? invoiceNumber;
+  String? clientId;
+  String? professionalProfileId;
   String? status;
   String? scheduledAt;
-  String? createdAt;
-  Client? client;
-  List<ServiceItem>? services;
-  int? totalamountCents;
-  String? paymentStatus;
-  Location? location;
+  String? completedAt;
+  String? locationType;
   String? notes;
+  int? totalAmountCents;
+  String? paymentStatus;
+  String? createdAt;
+  String? updatedAt;
+  Client? client;
+  List<ServiceItem>? items;
+
+  // Helpers for UI compatibility
+  String? get invoiceNumber => id; 
+  List<ServiceItem>? get services => items;
+  int? get totalamountCents => totalAmountCents;
+
+  BookingItem({
+    this.location,
+    this.id,
+    this.clientId,
+    this.professionalProfileId,
+    this.status,
+    this.scheduledAt,
+    this.completedAt,
+    this.locationType,
+    this.notes,
+    this.totalAmountCents,
+    this.paymentStatus,
+    this.createdAt,
+    this.updatedAt,
+    this.client,
+    this.items,
+  });
 
   BookingItem.fromJson(Map<String, dynamic> json) {
+    location = json['location'] != null ? Location.fromJson(json['location']) : null;
     id = json['id'];
-    invoiceNumber = json['invoiceNumber'];
+    clientId = json['clientId'];
+    professionalProfileId = json['professionalProfileId'];
     status = json['status'];
     scheduledAt = json['scheduledAt'];
-    createdAt = json['createdAt'];
-
-    client =
-        json['client'] != null ? Client.fromJson(json['client']) : null;
-
-    services = json['services'] != null
-        ? List<ServiceItem>.from(
-            json['services'].map((v) => ServiceItem.fromJson(v)))
-        : [];
-
-    totalamountCents = json['totalamountCents'];
-    paymentStatus = json['paymentStatus'];
-
-    location =
-        json['location'] != null ? Location.fromJson(json['location']) : null;
-
+    completedAt = json['completedAt'];
+    locationType = json['locationType'];
     notes = json['notes'];
+    totalAmountCents = json['totalAmountCents'];
+    paymentStatus = json['paymentStatus'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    client = json['client'] != null ? Client.fromJson(json['client']) : null;
+    if (json['items'] != null) {
+      items = <ServiceItem>[];
+      json['items'].forEach((v) {
+        items!.add(ServiceItem.fromJson(v));
+      });
+    }
   }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'invoiceNumber': invoiceNumber,
-        'status': status,
-        'scheduledAt': scheduledAt,
-        'createdAt': createdAt,
-        'client': client?.toJson(),
-        'services': services?.map((v) => v.toJson()).toList(),
-        'totalamountCents': totalamountCents,
-        'paymentStatus': paymentStatus,
-        'location': location?.toJson(),
-        'notes': notes,
-      };
-}
-
-class Client {
-  String? id;
-  String? name;
-  String? profileImage;
-
-  Client.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    profileImage = json['profileImage'];
+  Map<String, dynamic> toJson() {
+    return {
+      'location': location?.toJson(),
+      'id': id,
+      'clientId': clientId,
+      'professionalProfileId': professionalProfileId,
+      'status': status,
+      'scheduledAt': scheduledAt,
+      'completedAt': completedAt,
+      'locationType': locationType,
+      'notes': notes,
+      'totalAmountCents': totalAmountCents,
+      'paymentStatus': paymentStatus,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+      'client': client?.toJson(),
+      'items': items?.map((v) => v.toJson()).toList(),
+    };
   }
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'profileImage': profileImage,
-      };
-}
-
-class ServiceItem {
-  String? title;
-  int? price;
-  String? currency;
-  int? duration;
-
-  ServiceItem.fromJson(Map<String, dynamic> json) {
-    title = json['title'];
-    price = json['price'];
-    currency = json['currency'];
-    duration = json['duration'];
-  }
-
-  Map<String, dynamic> toJson() => {
-        'title': title,
-        'price': price,
-        'currency': currency,
-        'duration': duration,
-      };
 }
 
 class Location {
@@ -202,48 +170,92 @@ class Location {
   String? state;
   String? country;
 
+  Location({this.latitude, this.longitude, this.address, this.city, this.state, this.country});
+
   Location.fromJson(Map<String, dynamic> json) {
-    latitude = (json['latitude'] as num?)?.toDouble();
-    longitude = (json['longitude'] as num?)?.toDouble();
+    latitude = json['latitude'] != null ? double.tryParse(json['latitude'].toString()) : null;
+    longitude = json['longitude'] != null ? double.tryParse(json['longitude'].toString()) : null;
     address = json['address'];
     city = json['city'];
     state = json['state'];
     country = json['country'];
   }
 
-  Map<String, dynamic> toJson() => {
-        'latitude': latitude,
-        'longitude': longitude,
-        'address': address,
-        'city': city,
-        'state': state,
-        'country': country,
-      };
+  Map<String, dynamic> toJson() {
+    return {
+      'latitude': latitude,
+      'longitude': longitude,
+      'address': address,
+      'city': city,
+      'state': state,
+      'country': country,
+    };
+  }
 }
 
-class Meta {
-  int? page;
-  int? limit;
-  int? total;
-  int? pages;
-  String? sortBy;
-  String? sortOrder;
+class Client {
+  String? id;
+  String? name;
+  String? profileImage;
 
-  Meta.fromJson(Map<String, dynamic> json) {
-    page = json['page'];
-    limit = json['limit'];
-    total = json['total'];
-    pages = json['pages'];
-    sortBy = json['sortBy'];
-    sortOrder = json['sortOrder'];
+  Client({this.id, this.name, this.profileImage});
+
+  Client.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    profileImage = json['profileImage'];
   }
 
-  Map<String, dynamic> toJson() => {
-        'page': page,
-        'limit': limit,
-        'total': total,
-        'pages': pages,
-        'sortBy': sortBy,
-        'sortOrder': sortOrder,
-      };
+  Map<String, dynamic> toJson() {
+    return {'id': id, 'name': name, 'profileImage': profileImage};
+  }
+}
+
+class ServiceItem {
+  String? id;
+  String? bookingId;
+  String? serviceId;
+  String? title;
+  int? price;
+  String? currency;
+  int? durationInMinutes;
+  String? createdAt;
+
+  // Helpers for UI compatibility
+  int? get duration => durationInMinutes;
+
+  ServiceItem({
+    this.id,
+    this.bookingId,
+    this.serviceId,
+    this.title,
+    this.price,
+    this.currency,
+    this.durationInMinutes,
+    this.createdAt,
+  });
+
+  ServiceItem.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    bookingId = json['bookingId'];
+    serviceId = json['serviceId'];
+    title = json['title'];
+    price = json['price'];
+    currency = json['currency'];
+    durationInMinutes = json['durationInMinutes'];
+    createdAt = json['createdAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'bookingId': bookingId,
+      'serviceId': serviceId,
+      'title': title,
+      'price': price,
+      'currency': currency,
+      'durationInMinutes': durationInMinutes,
+      'createdAt': createdAt,
+    };
+  }
 }

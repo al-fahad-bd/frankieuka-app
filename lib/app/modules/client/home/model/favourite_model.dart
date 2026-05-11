@@ -66,12 +66,12 @@ class Data {
   String? startTime;
   String? endTime;
   String? bio;
-  int? experience;
-  int? rating;
-  int? totalReviews;
+  num? experience;
+  num? rating;
+  num? totalReviews;
   bool? isAvailable;
   String? verification;
-  int? earnings;
+  num? earnings;
   String? createdAt;
   String? updatedAt;
   User? user;
@@ -198,9 +198,9 @@ class Services {
   String? title;
   String? description;
   String? category;
-  int? durationInMinutes;
+  num? durationInMinutes;
   List<String>? serviceLocations;
-  int? price;
+  num? price;
   bool? isActive;
   String? createdAt;
   String? updatedAt;

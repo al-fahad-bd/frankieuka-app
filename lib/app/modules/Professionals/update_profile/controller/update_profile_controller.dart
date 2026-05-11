@@ -9,6 +9,8 @@ import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:frankieuka/core/constants/api_fields.dart';
 import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
 
 class ExpertiseItem {
   final String title;
@@ -42,6 +44,9 @@ class UpdateProfileController extends GetxController {
   final RxBool isPasswordHidden = true.obs;
   final RxBool isConfirmPasswordHidden = true.obs;
   final RxBool isLoading = false.obs;
+  final RxBool isLocationLoading = false.obs;
+  final RxDouble latitude = 23.8103.obs; // Default fallback
+  final RxDouble longitude = 90.4125.obs; // Default fallback
 
   final Rx<File?> selectedImage = Rx<File?>(null);
 
@@ -149,6 +154,64 @@ class UpdateProfileController extends GetxController {
   Future<void> updateProfile() async {
     // Navigate to next screen, save actual upload processing for Final Step
     Get.to(() => NewExpertiseScreen());
+  }
+
+  Future<void> fetchCurrentLocation() async {
+    try {
+      isLocationLoading.value = true;
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        Get.snackbar('Error', 'Location services are disabled.',
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          Get.snackbar('Error', 'Location permissions are denied',
+              backgroundColor: Colors.red, colorText: Colors.white);
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        Get.snackbar('Error', 'Location permissions are permanently denied',
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
+      latitude.value = position.latitude;
+      longitude.value = position.longitude;
+
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        Placemark place = placemarks[0];
+        String address = [
+          place.street,
+          place.subLocality,
+          place.locality,
+          place.subAdministrativeArea,
+          place.administrativeArea,
+          place.country
+        ].where((e) => e != null && e.isNotEmpty).join(', ');
+        addressController.text = address;
+        Get.snackbar('Success', 'Location detected: ${place.locality}',
+            backgroundColor: Colors.green, colorText: Colors.white);
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to get location: $e',
+          backgroundColor: Colors.red, colorText: Colors.white);
+    } finally {
+      isLocationLoading.value = false;
+    }
   }
 
   // --------- Helper: Upload Image ---------
@@ -273,8 +336,8 @@ class UpdateProfileController extends GetxController {
 
       // 4. Construct Location
       Map<String, dynamic> locationData = {
-        "latitude": 23.8103, // Mock fallback
-        "longitude": 90.4125, // Mock fallback
+        "latitude": latitude.value,
+        "longitude": longitude.value,
         "address": addressController.text.isNotEmpty
             ? addressController.text
             : "Banani, Dhaka",

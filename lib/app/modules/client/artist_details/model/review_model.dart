@@ -37,7 +37,7 @@ class Meta {
   int? limit;
   int? total;
   int? pages;
-  int? averageRating;
+  num? averageRating;
   Distribution? distribution;
 
   Meta({
@@ -75,11 +75,11 @@ class Meta {
 }
 
 class Distribution {
-  int? i1;
-  int? i2;
-  int? i3;
-  int? i4;
-  int? i5;
+  num? i1;
+  num? i2;
+  num? i3;
+  num? i4;
+  num? i5;
 
   Distribution({this.i1, this.i2, this.i3, this.i4, this.i5});
 
@@ -107,7 +107,7 @@ class Data {
   Null bookingId;
   String? reviewerId;
   String? professionalId;
-  int? rating;
+  num? rating;
   String? comment;
   String? createdAt;
   String? professionalProfileId;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/custom_time_picker.dart';
+
 import 'package:frankieuka/core/constants/app_colors.dart';
 import 'package:frankieuka/core/constants/app_icons.dart';
 import 'package:get/get.dart';
@@ -160,13 +160,40 @@ class BookingDateTimePicker extends StatelessWidget {
     );
   }
 
-  void _showTimePicker(BuildContext context) {
-    showModalBottomSheet(
+  Future<void> _showTimePicker(BuildContext context) async {
+    final TimeOfDay? picked = await showTimePicker(
       context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => CustomTimePicker(controller: controller),
+      initialTime: TimeOfDay.now(),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: AppColors.primaryColor,
+              onPrimary: Colors.white,
+              onSurface: AppColors.primaryColor,
+              surface: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.surfaceColor
+                  : Colors.white,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primaryColor,
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontFamily: 'Urbanist',
+                ),
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
+
+    if (picked != null) {
+      final formattedTime = picked.format(context);
+      controller.selectTime(formattedTime);
+    }
   }
 }
 

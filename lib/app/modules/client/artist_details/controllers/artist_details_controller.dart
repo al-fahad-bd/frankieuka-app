@@ -138,7 +138,7 @@ class ArtistDetailsController extends GetxController {
   double get artistRating => (professional.value?.rating ?? 0).toDouble();
 
   /// Total reviews count
-  int get totalReviews => professional.value?.totalReviews ?? 0;
+  int get totalReviews => (professional.value?.totalReviews ?? 0).toInt();
 
   /// Bio text
   String get bio => professional.value?.bio ?? 'No bio available.';
@@ -188,7 +188,7 @@ class ArtistDetailsController extends GetxController {
 
     final Map<int, int> counts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
     for (var r in reviews) {
-      final int rating = (r.rating ?? 0).clamp(1, 5);
+      final int rating = (r.rating ?? 0).toInt().clamp(1, 5);
       counts[rating] = (counts[rating] ?? 0) + 1;
     }
 
@@ -233,8 +233,8 @@ class ArtistDetailsController extends GetxController {
   }
 
   /// Total price of selected services
-  int get totalPriceOfSelectedServices {
-    return selectedServices.fold(0, (sum, s) => sum + (s.price ?? 0));
+  num get totalPriceOfSelectedServices {
+    return selectedServices.fold(0.0, (sum, s) => sum + (s.price ?? 0));
   }
 
   // ── Service-at-home type ─────────────────────────────────────────────────
@@ -393,7 +393,7 @@ class ArtistDetailsController extends GetxController {
     return DateFormat('dd/MM/yy').format(selectedDate.value!);
   }
 
-  String getFormattedTime() => selectedTime.value ?? '00.00';
+  String getFormattedTime() => selectedTime.value ?? 'time';
 
   // ── Review submission ───────────────────────────────────────────────────
   Future<void> postReview() async {
@@ -436,7 +436,7 @@ class ArtistDetailsController extends GetxController {
         log('❌ Review failed: ${response.errorMessage}');
         Get.snackbar(
           'This Service is not booked yet',
-          'You can book this service from booking section',
+          'You can leave a review after your booking service is completed',
         );
       }
     } catch (e) {

@@ -67,6 +67,10 @@ import '../modules/profile_setup/views/profile_setup_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
 
+import '../modules/Professionals/stripe_screen/bindings/stripe_binding.dart';
+import '../modules/Professionals/stripe_screen/views/stripe_view.dart';
+import '../modules/Professionals/stripe_screen/views/stripe_webview_view.dart';
+
 // ignore_for_file: constant_identifier_names
 
 part 'app_routes.dart';
@@ -258,6 +262,16 @@ class AppPages {
       name: _Paths.MY_REVIEWS,
       page: () => const MyReviewsView(),
       binding: MyReviewsBinding(),
+    ),
+    GetPage(
+      name: _Paths.STRIPE_ACCOUNT,
+      page: () => const StripeView(),
+      binding: StripeBinding(),
+    ),
+    GetPage(
+      name: _Paths.STRIPE_WEBVIEW,
+      page: () => const StripeWebView(),
+      binding: StripeBinding(),
     ),
   ];
 }

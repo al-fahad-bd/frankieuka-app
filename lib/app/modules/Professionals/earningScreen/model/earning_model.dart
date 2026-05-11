@@ -44,13 +44,13 @@ class Data {
 }
 
 class Summary {
-  final int? availableBalance;
-  final int? pendingBalance;
-  final int? thisMonthEarning;
-  final int? lastMonthEarning;
-  final int? platformFees;
-  final int? netAmount;
-  final int? avgTransaction;
+  final num? availableBalance;
+  final num? pendingBalance;
+  final num? thisMonthEarning;
+  final num? lastMonthEarning;
+  final num? platformFees;
+  final num? netAmount;
+  final num? avgTransaction;
 
   Summary({
     this.availableBalance,
@@ -64,13 +64,13 @@ class Summary {
 
   factory Summary.fromJson(Map<String, dynamic> json) {
     return Summary(
-      availableBalance: json['availableBalance'] as int?,
-      pendingBalance: json['pendingBalance'] as int?,
-      thisMonthEarning: json['thisMonthEarning'] as int?,
-      lastMonthEarning: json['lastMonthEarning'] as int?,
-      platformFees: json['platformFees'] as int?,
-      netAmount: json['netAmount'] as int?,
-      avgTransaction: json['avgTransaction'] as int?,
+      availableBalance: json['availableBalance'],
+      pendingBalance: json['pendingBalance'],
+      thisMonthEarning: json['thisMonthEarning'],
+      lastMonthEarning: json['lastMonthEarning'],
+      platformFees: json['platformFees'],
+      netAmount: json['netAmount'],
+      avgTransaction: json['avgTransaction'],
     );
   }
 
@@ -92,8 +92,8 @@ class RecentEarnings {
   final Client? client;
   final List<String>? services;
   final String? completedAt;
-  final int? totalAmount;
-  final int? paidAmount;
+  final num? totalAmount;
+  final num? paidAmount;
 
   RecentEarnings({
     this.bookingId,
@@ -110,8 +110,8 @@ class RecentEarnings {
       client: json['client'] != null ? Client.fromJson(json['client']) : null,
       services: (json['services'] as List?)?.map((e) => e.toString()).toList(),
       completedAt: json['completedAt'] as String?,
-      totalAmount: json['totalamount'] as int?,
-      paidAmount: json['paidAmount'] as int?,
+      totalAmount: json['totalamount'],
+      paidAmount: json['paidAmount'],
     );
   }
 

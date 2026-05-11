@@ -159,28 +159,32 @@ class _BookingCardState extends State<BookingCard>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    displayTitle,
-                    style: TextStyle(
-                      color: isDark
-                          ? AppColors.primaryColor
-                          : const Color(0xFF1F3265),
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      displayTitle,
+                      style: TextStyle(
+                        color: isDark
+                            ? AppColors.primaryColor
+                            : const Color(0xFF1F3265),
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    displayDate,
-                    style: TextStyle(
-                      color: isDark ? Colors.white70 : const Color(0xFF717182),
-                      fontSize: 14,
+                    const SizedBox(height: 4),
+                    Text(
+                      displayDate,
+                      style: TextStyle(
+                        color: isDark ? Colors.white70 : const Color(0xFF717182),
+                        fontSize: 14,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               Row(
                 children: [

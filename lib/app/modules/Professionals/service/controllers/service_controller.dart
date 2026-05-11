@@ -158,7 +158,17 @@ class ServiceController extends GetxController {
 
   /// Toggle service status (Active/Inactive)
   Future<void> toggleServiceStatus(String id, bool isActive) async {
+    final index = servicesList.indexWhere((s) => s.id == id);
+    if (index == -1) return;
+
+    // Store original state for rollback
+    final originalStatus = servicesList[index].isActive;
+
     try {
+      // Optimistic update for better UX
+      servicesList[index].isActive = isActive;
+      servicesList.refresh();
+
       final url = '${Urls.baseUrl}${Urls.services}/$id';
       final requestBody = {"isActive": isActive};
 
@@ -167,19 +177,22 @@ class ServiceController extends GetxController {
         body: requestBody,
       );
 
-      if (response.isSuccess) {
-        final index = servicesList.indexWhere((s) => s.id == id);
-        if (index != -1) {
-          fetchServices();
-        }
-      } else {
-        Get.snackbar('Error', response.errorMessage);
+      if (!response.isSuccess) {
+        // Rollback on failure
+        servicesList[index].isActive = originalStatus;
+        servicesList.refresh();
+        Get.snackbar(
+          'Error',
+          response.errorMessage,
+          snackPosition: SnackPosition.BOTTOM,
+        );
         log("Error toggling service status: ${response.errorMessage}");
-        fetchServices();
       }
     } catch (e) {
+      // Rollback on error
+      servicesList[index].isActive = originalStatus;
+      servicesList.refresh();
       log("Error toggling service status: $e");
-      fetchServices();
     }
   }
 }

@@ -89,10 +89,14 @@ class UpdateProfile extends GetView<UpdateProfileController> {
               ),
               SizedBox(height: 12.h),
 
-              _buildCustomTextField(
-                controller: controller.addressController,
-                hintText: 'Address',
-                suffixIcon: Icons.location_on_outlined,
+              Obx(
+                () => _buildCustomTextField(
+                  controller: controller.addressController,
+                  hintText: 'Address',
+                  suffixIcon: Icons.location_on_outlined,
+                  onSuffixTap: () => controller.fetchCurrentLocation(),
+                  isSuffixLoading: controller.isLocationLoading.value,
+                ),
               ),
               SizedBox(height: 12.h),
 
@@ -152,7 +156,8 @@ class UpdateProfile extends GetView<UpdateProfileController> {
     bool readOnly = false,
     VoidCallback? onTap,
     bool isHidden = false,
-    VoidCallback? onTogglePassword,
+    VoidCallback? onSuffixTap,
+    bool isSuffixLoading = false,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -180,14 +185,23 @@ class UpdateProfile extends GetView<UpdateProfileController> {
           ),
           suffixIcon: suffixIcon != null
               ? GestureDetector(
-                  onTap: onTogglePassword,
+                  onTap: isSuffixLoading ? null : onSuffixTap,
                   child: Padding(
                     padding: EdgeInsets.only(right: 16.w),
-                    child: Icon(
-                      suffixIcon,
-                      color: AppColors.inputTextColor,
-                      size: 24.sp,
-                    ),
+                    child: isSuffixLoading
+                        ? SizedBox(
+                            width: 24.sp,
+                            height: 24.sp,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primaryColor,
+                            ),
+                          )
+                        : Icon(
+                            suffixIcon,
+                            color: AppColors.inputTextColor,
+                            size: 24.sp,
+                          ),
                   ),
                 )
               : null,
