@@ -27,11 +27,11 @@ class ArtistDetailsView extends GetView<ArtistDetailsController> {
         return ServiceDetails(controller: controller);
       case 1:
         final location = controller.professional.value?.user?.location;
+        final lat = location?.latitude;
+        final lng = location?.longitude;
         return MapSection(
-          initialCenter:
-              location?.latitude != null && location?.longitude != null
-                  ? LatLng(location!.latitude!, location.longitude!)
-                  : null,
+          key: ValueKey('${lat}_${lng}'),
+          initialCenter: lat != null && lng != null ? LatLng(lat, lng) : null,
           label: location?.address,
         );
       case 2:

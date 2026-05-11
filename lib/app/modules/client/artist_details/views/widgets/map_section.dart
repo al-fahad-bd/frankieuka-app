@@ -24,7 +24,7 @@ class MapSection extends StatelessWidget {
     this.label,
   });
 
-  static const LatLng defaultLocation = LatLng(37.755, -122.447);
+  static const LatLng defaultLocation = LatLng(23.8103, 90.4125);
   static const double initialZoom = 15.5;
 
   @override
@@ -72,9 +72,9 @@ class MapSection extends StatelessWidget {
                   [
                     Marker(
                       point: initialCenter ?? defaultLocation,
-                      width: 150.w,
+                      width: 120.w,
                       height: 80.h,
-                      alignment: Alignment.topCenter,
+                      alignment: Alignment.bottomCenter,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [

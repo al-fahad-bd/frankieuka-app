@@ -83,14 +83,16 @@ class NearByView extends GetView<NearByController> {
                     if (prof.user?.location?.latitude != null &&
                         prof.user?.location?.longitude != null) {
                       // Add a tiny offset to separate overlapping markers
-                      final double offset = profIndex * 0.0002;
+                      final double offset = profIndex * 0.0005;
                       final pt = LatLng(
                         prof.user!.location!.latitude! + offset,
                         prof.user!.location!.longitude! + offset,
                       );
                       profIndex++;
 
-                      log('📍 Marker $profIndex: ${prof.user?.name} at ${pt.latitude}, ${pt.longitude}');
+                      log(
+                        '📍 Professional Marker $profIndex: ${prof.user?.name} at ${pt.latitude}, ${pt.longitude}',
+                      );
 
                       final isSelected =
                           controller.selectedProfessional.value?.id == prof.id;
@@ -109,9 +111,9 @@ class NearByView extends GetView<NearByController> {
                       markers.add(
                         Marker(
                           point: pt,
-                          width: 100.w,
+                          width: 120.w,
                           height: 80.h,
-                          alignment: Alignment.topCenter,
+                          alignment: Alignment.bottomCenter,
                           child: GestureDetector(
                             onTap: () {
                               controller.selectedProfessional.value = prof;
@@ -168,7 +170,9 @@ class NearByView extends GetView<NearByController> {
                     }
                   }
 
-                  log('🎨 NearbyView: Rendering ${markers.length} markers');
+                  log(
+                    '🎨 NearbyView: Rendering ${markers.length - 1} professionals and 1 user pin',
+                  );
 
                   return MapSection(
                     initialCenter: controller.userPosition.value,
@@ -196,11 +200,25 @@ class NearByView extends GetView<NearByController> {
                           ),
                         ],
                       ),
-                      child: Icon(
-                        Icons.my_location,
-                        color: const Color(0xFFCCA76A),
-                        size: 24.r,
-                      ),
+                      child: Obx(() {
+                        if (controller.isFetchingNearby.value) {
+                          return SizedBox(
+                            width: 24.r,
+                            height: 24.r,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.r,
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                Color(0xFFCCA76A),
+                              ),
+                            ),
+                          );
+                        }
+                        return Icon(
+                          Icons.my_location,
+                          color: const Color(0xFFCCA76A),
+                          size: 24.r,
+                        );
+                      }),
                     ),
                   ),
                 ),
@@ -255,8 +273,11 @@ class NearByView extends GetView<NearByController> {
                                       width: 80.w,
                                       height: 80.h,
                                       color: Colors.grey[300],
-                                      child: Icon(Icons.person,
-                                          size: 40.r, color: Colors.grey[500]),
+                                      child: Icon(
+                                        Icons.person,
+                                        size: 40.r,
+                                        color: Colors.grey[500],
+                                      ),
                                     ),
                             ),
                             SizedBox(width: 12.w),
@@ -287,8 +308,11 @@ class NearByView extends GetView<NearByController> {
                                         ),
                                       ),
                                       GestureDetector(
-                                        onTap: () => controller
-                                            .selectedProfessional.value = null,
+                                        onTap: () =>
+                                            controller
+                                                    .selectedProfessional
+                                                    .value =
+                                                null,
                                         child: Icon(
                                           Icons.close,
                                           size: 20.r,
@@ -314,8 +338,11 @@ class NearByView extends GetView<NearByController> {
                                   SizedBox(height: 8.h),
                                   Row(
                                     children: [
-                                      Icon(Icons.star_rounded,
-                                          color: Colors.amber, size: 18.r),
+                                      Icon(
+                                        Icons.star_rounded,
+                                        color: Colors.amber,
+                                        size: 18.r,
+                                      ),
                                       SizedBox(width: 4.w),
                                       Text(
                                         prof.rating?.toStringAsFixed(1) ??
@@ -331,11 +358,14 @@ class NearByView extends GetView<NearByController> {
                                       const Spacer(),
                                       Container(
                                         padding: EdgeInsets.symmetric(
-                                            horizontal: 8.w, vertical: 2.h),
+                                          horizontal: 8.w,
+                                          vertical: 2.h,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: const Color(0x1A00B2AE),
-                                          borderRadius:
-                                              BorderRadius.circular(6.r),
+                                          borderRadius: BorderRadius.circular(
+                                            6.r,
+                                          ),
                                         ),
                                         child: Text(
                                           '${prof.distance?.toStringAsFixed(1)} km',
