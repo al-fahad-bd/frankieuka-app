@@ -130,3 +130,4 @@ class _GymPin extends StatelessWidget {
     );
   }
 }
+

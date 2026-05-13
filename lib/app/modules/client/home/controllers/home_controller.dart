@@ -92,12 +92,12 @@ class HomeController extends GetxController {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
         currentLocation.value = 'Location services disabled';
-        Get.snackbar(
-          'Location Service',
-          'Location services are disabled. Please enable them.',
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
+        // Get.snackbar(
+        //   'Location Service',
+        //   'Location services are disabled. Please enable them.',
+        //   backgroundColor: Colors.red,
+        //   colorText: Colors.white,
+        // );
         log('❌ Location services are disabled');
         return;
       }
@@ -115,12 +115,12 @@ class HomeController extends GetxController {
 
       if (permission == LocationPermission.deniedForever) {
         currentLocation.value = 'Location (Permanent Deny)';
-        Get.snackbar(
-          'Location Permission',
-          'Location permissions are permanently denied. Please enable them from settings.',
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
+        // Get.snackbar(
+        //   'Location Permission',
+        //   'Location permissions are permanently denied. Please enable them from settings.',
+        //   backgroundColor: Colors.red,
+        //   colorText: Colors.white,
+        // );
         log('❌ Location permissions are permanently denied');
         return;
       }

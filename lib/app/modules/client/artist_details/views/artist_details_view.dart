@@ -30,7 +30,7 @@ class ArtistDetailsView extends GetView<ArtistDetailsController> {
         final lat = location?.latitude;
         final lng = location?.longitude;
         return MapSection(
-          key: ValueKey('${lat}_${lng}'),
+          key: ValueKey('${lat}_$lng'),
           initialCenter: lat != null && lng != null ? LatLng(lat, lng) : null,
           label: location?.address,
         );
