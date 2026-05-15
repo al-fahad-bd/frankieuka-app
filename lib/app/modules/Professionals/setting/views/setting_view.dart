@@ -39,24 +39,24 @@ class SettingView extends GetView<SettingController> {
                       },
                     ),
                     const SizedBox(height: 12),
-                    _buildSettingTile(
-                      isDark,
-                      icon: Icons.credit_card,
-                      title: 'Stripe Account',
-                      onTap: () {
-                        Get.toNamed(Routes.STRIPE_ACCOUNT);
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    _buildSettingTile(
-                      isDark,
-                      icon: Icons.credit_card_outlined,
-                      title: 'Payment Methods',
-                      onTap: () {
-                        Get.toNamed(Routes.CARD_ADD);
-                      },
-                    ),
-                    const SizedBox(height: 12),
+                    // _buildSettingTile(
+                    //   isDark,
+                    //   icon: Icons.credit_card,
+                    //   title: 'Stripe Account',
+                    //   onTap: () {
+                    //     Get.toNamed(Routes.STRIPE_ACCOUNT);
+                    //   },
+                    // ),
+                    // const SizedBox(height: 12),
+                    // _buildSettingTile(
+                    //   isDark,
+                    //   icon: Icons.credit_card_outlined,
+                    //   title: 'Payment Methods',
+                    //   onTap: () {
+                    //     Get.toNamed(Routes.CARD_ADD);
+                    //   },
+                    // ),
+                    // const SizedBox(height: 12),
                     _buildSettingTile(
                       isDark,
                       icon: Icons.star_border,

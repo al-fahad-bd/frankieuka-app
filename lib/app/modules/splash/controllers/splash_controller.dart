@@ -18,7 +18,7 @@ class SplashController extends GetxController {
     final StorageService storageService = StorageService();
 
     // splash delay
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 5));
     final bool hasSeenOnboarding = storageService.isOnboardingSeen;
     debugPrint('Onboarding seen: $hasSeenOnboarding');
 
