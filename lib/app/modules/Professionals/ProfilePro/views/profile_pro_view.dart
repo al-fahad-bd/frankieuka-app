@@ -16,9 +16,12 @@ class ProfileProView extends GetView<ProfileProController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark
-          ? const Color(0xFF000C2B)
-          : const Color(0xFFFBFBFB),
+      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: Obx(
           () => Stack(
@@ -796,28 +799,28 @@ class ProfileProView extends GetView<ProfileProController> {
                     : Image.asset(imagePath, fit: BoxFit.cover),
 
                 // Delete Icon
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: GestureDetector(
-                    onTap: () {
-                      // Delete logic
-                      Get.snackbar('Delete', 'Delete photo functionality');
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Icon(
-                        Icons.delete_outline_rounded,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ),
+                // Positioned(
+                //   top: 8,
+                //   right: 8,
+                //   child: GestureDetector(
+                //     onTap: () {
+                //       // Delete logic
+                //       Get.snackbar('Delete', 'Delete photo functionality');
+                //     },
+                //     child: Container(
+                //       padding: const EdgeInsets.all(4),
+                //       decoration: BoxDecoration(
+                //         color: Colors.black.withOpacity(0.5),
+                //         borderRadius: BorderRadius.circular(20),
+                //       ),
+                //       child: const Icon(
+                //         Icons.delete_outline_rounded,
+                //         color: Colors.white,
+                //         size: 20,
+                //       ),
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),

@@ -11,6 +11,10 @@ class SplashView extends GetView<SplashController> {
   Widget build(BuildContext context) {
     // controller.onInit();
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Center(

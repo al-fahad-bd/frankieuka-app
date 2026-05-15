@@ -12,32 +12,37 @@ class SignUpPageFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? AppColors.white : const Color(0xFF001A51);
+
     return SafeArea(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Center(
-            child: RichText(text: TextSpan(
+            child: RichText(
+              text: TextSpan(
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: AppColors.textColorWhite,
-                  fontWeight: FontWeight.w500
-                ),
+                      color: textColor,
+                      fontWeight: FontWeight.w500,
+                    ),
                 children: <TextSpan>[
+                  const TextSpan(text: 'Already have an account?'),
                   TextSpan(
-                      text: 'Already have an account?'
-                  ),
-                  TextSpan(
-                      text: ' Sign in',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    text: ' Sign in',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: AppColors.primaryColor,
-                        fontWeight: FontWeight.w500
-                      ),
-                      recognizer: TapGestureRecognizer()..onTap=(){
-                        Get.offAllNamed(Routes.SIGN_IN);
-                      }
-                  )
-                ]
-            )),
+                          fontWeight: FontWeight.w500,
+                        ),
+                    recognizer:
+                        TapGestureRecognizer()
+                          ..onTap = () {
+                            Get.offAllNamed(Routes.SIGN_IN);
+                          },
+                  ),
+                ],
+              ),
+            ),
           ),
           SizedBox(height: 24.h),
           Row(
@@ -49,8 +54,8 @@ class SignUpPageFooter extends StatelessWidget {
               Text(
                 'Or',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.white,
-                ),
+                      color: textColor,
+                    ),
               ),
               Expanded(
                 child: Container(height: 1, color: AppColors.inputTextColor),
@@ -58,7 +63,7 @@ class SignUpPageFooter extends StatelessWidget {
             ],
           ),
           SizedBox(height: 24.h),
-          SignInWithSocialMediaSection()
+          SignInWithSocialMediaSection(),
         ],
       ),
     );

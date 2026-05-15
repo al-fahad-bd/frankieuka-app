@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/auth/sign_in/views/widgets/sign_in_input_section.dart';
 import 'package:frankieuka/app/modules/auth/sign_in/views/widgets/sign_in_page_footer.dart';
@@ -13,36 +14,37 @@ class SignInView extends GetView<SignInController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark
-          ? const Color(0xFF000C2B)
-          : const Color(0xFFFBFBFB),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(padding: EdgeInsets.only(top: 20.h)),
+      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                'Sign in',
+                style: TextStyle(
+                  fontSize: 32.sp,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: 'Urbanist',
+                  color: isDark ? Colors.white : const Color(0xFF001A51),
                 ),
-                Text(
-                  'Sign in',
-                  style: TextStyle(
-                    fontSize: 32.sp,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Urbanist',
-                    color: isDark ? Colors.white : const Color(0xFF001A51),
-                  ),
-                ),
-                SizedBox(height: 20.h),
-                SignInInputSection(controller: controller),
-                SizedBox(height: 16.h),
-                SignInPageFooter(),
-                SizedBox(height: 40.h),
-              ],
-            ),
+              ),
+              SizedBox(height: 20.h),
+              SignInInputSection(controller: controller),
+              SizedBox(height: 16.h),
+              const SignInPageFooter(),
+              SizedBox(height: 40.h),
+            ],
           ),
         ),
       ),

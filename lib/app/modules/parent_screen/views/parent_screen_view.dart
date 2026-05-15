@@ -27,6 +27,11 @@ class ParentScreenView extends GetView<ParentScreenController> {
       final isDark = Theme.of(context).brightness == Brightness.dark;
 
       return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          toolbarHeight: 0, // Keep it zero to avoid taking up space
+        ),
         body: controller.screens[controller.selectedIndex.value],
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: Container(

@@ -18,6 +18,11 @@ class ProfileView extends GetView<ProfileController> {
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.surfaceColor : Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        toolbarHeight: 0,
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [

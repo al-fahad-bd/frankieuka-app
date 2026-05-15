@@ -14,6 +14,11 @@ class SettingView extends GetView<SettingController> {
       backgroundColor: isDark
           ? const Color(0xFF000C2B)
           : const Color(0xFFFBFBFB),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: Column(
           children: [

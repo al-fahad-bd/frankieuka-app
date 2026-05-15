@@ -28,9 +28,11 @@ class SignInInputSection extends StatelessWidget {
               padding: EdgeInsets.only(right: 16.w),
               child: Image.asset(
                 AppIcons.email,
-                width: 24.w,
-                height: 24.h,
-                color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                width: 5.w,
+                height: 5.h,
+                color: isDark
+                    ? const Color(0xFF8E98FF)
+                    : const Color(0xFF001A51),
               ),
             ),
             hintText: 'Email',
@@ -52,9 +54,11 @@ class SignInInputSection extends StatelessWidget {
                     controller.isPasswordVisible.value
                         ? AppIcons.password
                         : AppIcons.viewOff,
-                    width: 24.w,
-                    height: 24.h,
-                    color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                    width: 5.w,
+                    height: 5.h,
+                    color: isDark
+                        ? const Color(0xFF8E98FF)
+                        : const Color(0xFF001A51),
                   ),
                 ),
               ),
@@ -79,7 +83,7 @@ class SignInInputSection extends StatelessWidget {
                           minHeight: 20.h,
                           minWidth: 20.w,
                         ),
-                      )
+                      ),
                     )
                   : null,
               backgroundColor: const Color(0xFFCCA76A),

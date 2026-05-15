@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:frankieuka/app/modules/auth/sign_up/views/widgets/sign_up_page_footer.dart';
 import 'package:frankieuka/core/utils/utils.dart';
@@ -16,13 +17,20 @@ class SignUpView extends GetView<SignUpController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
       appBar: AppBar(
         leading: Utils.backButton(
           iconColor: isDark ? Colors.white : const Color(0xFF001A51),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        ),
       ),
       body: SafeArea(
         child: Padding(
@@ -56,9 +64,11 @@ class SignUpView extends GetView<SignUpController> {
                       padding: EdgeInsets.only(right: 16.w),
                       child: Image.asset(
                         AppIcons.email,
-                        width: 24.w,
-                        height: 24.h,
-                        color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                        width: 5.w,
+                        height: 5.h,
+                        color: isDark
+                            ? const Color(0xFF8E98FF)
+                            : const Color(0xFF001A51),
                       ),
                     ),
                     hintText: 'Email address',

@@ -33,8 +33,8 @@ class ProfileSetupInputFields extends StatelessWidget {
             child: Image.asset(
               AppIcons.client,
               color: AppColors.inputTextColor,
-              width: 24.w,
-              height: 24.h,
+              width: 5.w,
+              height: 5.h,
             ),
           ),
           hintText: 'Full name',
@@ -46,7 +46,7 @@ class ProfileSetupInputFields extends StatelessWidget {
           keyboardType: TextInputType.phone,
           suffixIcon: Padding(
             padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(AppIcons.mobile, width: 24.w, height: 24.h),
+            child: Image.asset(AppIcons.mobile, width: 5.w, height: 5.h),
           ),
           hintText: 'Contact number',
         ),
@@ -58,7 +58,7 @@ class ProfileSetupInputFields extends StatelessWidget {
           inputFormatters: [dateMask],
           suffixIcon: Padding(
             padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(AppIcons.calender, width: 24.w, height: 24.h),
+            child: Image.asset(AppIcons.calender, width: 5.w, height: 5.h),
           ),
           hintText: 'DD/MM/YYYY',
         ),
@@ -98,8 +98,8 @@ class ProfileSetupInputFields extends StatelessWidget {
                       padding: EdgeInsets.only(right: 10.w),
                       child: Image.asset(
                         AppIcons.locationOutlined,
-                        width: 24.w,
-                        height: 24.h,
+                        width: 5.w,
+                        height: 5.h,
                       ),
                     ),
                   ),
@@ -121,8 +121,8 @@ class ProfileSetupInputFields extends StatelessWidget {
                   controller.isPasswordVisible.value
                       ? AppIcons.password
                       : AppIcons.viewOff,
-                  width: 24.w,
-                  height: 24.h,
+                  width: 5.w,
+                  height: 5.h,
                 ),
               ),
             ),
@@ -145,8 +145,8 @@ class ProfileSetupInputFields extends StatelessWidget {
                   controller.isConfirmPasswordVisible.value
                       ? AppIcons.password
                       : AppIcons.viewOff,
-                  width: 24.w,
-                  height: 24.h,
+                  width: 5.w,
+                  height: 5.h,
                 ),
               ),
             ),

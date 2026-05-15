@@ -16,6 +16,11 @@ class BookingInvoiceView extends GetView<BookingInvoiceController> {
       backgroundColor: isDark
           ? AppColors.backgroundColor
           : AppColors.lightBackgroundColor,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: Column(
           children: [

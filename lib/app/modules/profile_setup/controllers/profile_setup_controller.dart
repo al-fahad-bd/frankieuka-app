@@ -90,6 +90,8 @@ class ProfileSetupController extends GetxController {
 
   /// Get Current Live Location
   Future<void> getCurrentLocation() async {
+    if (isLocationLoading.value) return;
+
     bool serviceEnabled;
     LocationPermission permission;
 
@@ -207,15 +209,25 @@ class ProfileSetupController extends GetxController {
   // ============================
   final ImagePicker _picker = ImagePicker();
   Rx<File?> selectedImage = Rx<File?>(null);
+  bool _isPickingImage = false;
 
   Future<void> pickImage() async {
-    final XFile? image = await _picker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 80,
-    );
+    if (_isPickingImage) return;
 
-    if (image != null) {
-      selectedImage.value = File(image.path);
+    _isPickingImage = true;
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 80,
+      );
+
+      if (image != null) {
+        selectedImage.value = File(image.path);
+      }
+    } catch (e) {
+      log('Error picking image: $e');
+    } finally {
+      _isPickingImage = false;
     }
   }
 

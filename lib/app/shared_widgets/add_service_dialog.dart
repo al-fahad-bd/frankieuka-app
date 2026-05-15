@@ -186,12 +186,30 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Text(
-                isEditing ? 'Edit Service' : 'Add New Service',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(color: AppColors.primaryColor),
+            SizedBox(
+              width: double.infinity,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Text(
+                    isEditing ? 'Edit Service' : 'Add New Service',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                  Positioned(
+                    right: 0,
+                    child: GestureDetector(
+                      onTap: widget.onCancel,
+                      child: Icon(
+                        Icons.close,
+                        color: AppColors.primaryColor,
+                        size: 24.sp,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             SizedBox(height: 16.h),

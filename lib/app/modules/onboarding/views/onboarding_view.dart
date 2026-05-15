@@ -40,6 +40,10 @@ class OnboardingView extends GetView<OnboardingController> {
     final storage = StorageService();
     storage.markOnboardingSeen();
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
