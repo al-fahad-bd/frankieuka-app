@@ -130,14 +130,11 @@ class HomeScreenView extends GetView<HomeScreenController> {
                             ),
                             const SizedBox(height: 14),
 
-                            // Pending Booking Cards
-                            Obx(() {
-                              final pendingBookings = controller
-                                      .dashboardData.value?.data?.bookings
-                                      ?.where((b) =>
-                                          b.status?.toUpperCase() == 'PENDING')
-                                      .toList() ??
-                                  [];
+                             // Pending Booking Cards
+                             Obx(() {
+                               final pendingBookings = controller
+                                       .dashboardData.value?.data?.bookings?.pending?.data ??
+                                   [];
                               if (pendingBookings.isEmpty) {
                                 return const Center(
                                   child: Padding(

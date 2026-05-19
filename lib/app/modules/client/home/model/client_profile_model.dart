@@ -84,7 +84,7 @@ class UserData {
   UserData.fromJson(Map<String, dynamic> json) {
     location =
         json['location'] != null ? Location.fromJson(json['location']) : null;
-    id = json['id'];
+    id = json['id'] ?? json['_id'];
     name = json['name'];
     email = json['email'];
     phone = json['phone'];
@@ -197,8 +197,8 @@ class ClientProfile {
       {this.id, this.userId, this.preferences, this.favoriteProfessionals});
 
   ClientProfile.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
+    id = json['id'] ?? json['_id'];
+    userId = json['userId'] ?? json['user_id'];
     preferences = json['preferences'];
     favoriteProfessionals = json['favoriteProfessionals'];
   }

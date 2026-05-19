@@ -67,7 +67,6 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
     {'value': 'SKINCARE', 'label': 'Skincare'},
     {'value': 'EYELASH', 'label': 'Eyelash'},
     {'value': 'HAIRTRANSPLANT', 'label': 'Hair Transplant'},
-    {'value': 'OTHER', 'label': 'Other'},
   ];
 
   @override
@@ -194,9 +193,9 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                   Text(
                     isEditing ? 'Edit Service' : 'Add New Service',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: AppColors.primaryColor,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      color: AppColors.primaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Positioned(
                     right: 0,

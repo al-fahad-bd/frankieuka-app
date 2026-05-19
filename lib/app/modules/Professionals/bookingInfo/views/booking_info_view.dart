@@ -662,7 +662,11 @@ class BookingInfoView extends GetView<BookingInfoController> {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            Get.snackbar('Decline', 'Booking declined');
+                            if (booking.id != null) {
+                              Get.find<HomeScreenController>().declineBooking(
+                                booking.id!,
+                              );
+                            }
                           },
                           child: Builder(
                             builder: (ctx) {

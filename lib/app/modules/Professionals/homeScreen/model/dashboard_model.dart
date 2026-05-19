@@ -18,24 +18,19 @@ class DashboardModel {
 
 class Data {
   Stats? stats;
-  List<BookingItem>? bookings;
+  BookingsGroup? bookings;
 
   Data({this.stats, this.bookings});
 
   Data.fromJson(Map<String, dynamic> json) {
     stats = json['stats'] != null ? Stats.fromJson(json['stats']) : null;
-    if (json['bookings'] != null) {
-      bookings = <BookingItem>[];
-      json['bookings'].forEach((v) {
-        bookings!.add(BookingItem.fromJson(v));
-      });
-    }
+    bookings = json['bookings'] != null ? BookingsGroup.fromJson(json['bookings']) : null;
   }
 
   Map<String, dynamic> toJson() {
     return {
       'stats': stats?.toJson(),
-      'bookings': bookings?.map((v) => v.toJson()).toList(),
+      'bookings': bookings?.toJson(),
     };
   }
 }
@@ -78,9 +73,94 @@ class Stats {
   }
 }
 
+class BookingsGroup {
+  PaginatedBookings? pending;
+  PaginatedBookings? upcoming;
+  PaginatedBookings? past;
+
+  BookingsGroup({this.pending, this.upcoming, this.past});
+
+  BookingsGroup.fromJson(Map<String, dynamic> json) {
+    pending = json['pending'] != null ? PaginatedBookings.fromJson(json['pending']) : null;
+    upcoming = json['upcoming'] != null ? PaginatedBookings.fromJson(json['upcoming']) : null;
+    past = json['past'] != null ? PaginatedBookings.fromJson(json['past']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'pending': pending?.toJson(),
+      'upcoming': upcoming?.toJson(),
+      'past': past?.toJson(),
+    };
+  }
+}
+
+class PaginatedBookings {
+  List<BookingItem>? data;
+  Meta? meta;
+
+  PaginatedBookings({this.data, this.meta});
+
+  PaginatedBookings.fromJson(Map<String, dynamic> json) {
+    if (json['data'] != null) {
+      data = <BookingItem>[];
+      json['data'].forEach((v) {
+        data!.add(BookingItem.fromJson(v));
+      });
+    }
+    meta = json['meta'] != null ? Meta.fromJson(json['meta']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'data': data?.map((v) => v.toJson()).toList(),
+      'meta': meta?.toJson(),
+    };
+  }
+}
+
+class Meta {
+  int? page;
+  int? limit;
+  int? total;
+  int? pages;
+  String? sortBy;
+  String? sortOrder;
+
+  Meta({
+    this.page,
+    this.limit,
+    this.total,
+    this.pages,
+    this.sortBy,
+    this.sortOrder,
+  });
+
+  Meta.fromJson(Map<String, dynamic> json) {
+    page = json['page'];
+    limit = json['limit'];
+    total = json['total'];
+    pages = json['pages'];
+    sortBy = json['sortBy'];
+    sortOrder = json['sortOrder'];
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'page': page,
+      'limit': limit,
+      'total': total,
+      'pages': pages,
+      'sortBy': sortBy,
+      'sortOrder': sortOrder,
+    };
+  }
+}
+
 class BookingItem {
   Location? location;
   String? id;
+  String? invoiceNumberField;
   String? clientId;
   String? professionalProfileId;
   String? status;
@@ -96,13 +176,14 @@ class BookingItem {
   List<ServiceItem>? items;
 
   // Helpers for UI compatibility
-  String? get invoiceNumber => id; 
+  String? get invoiceNumber => invoiceNumberField ?? id; 
   List<ServiceItem>? get services => items;
   int? get totalamountCents => totalAmountCents;
 
   BookingItem({
     this.location,
     this.id,
+    this.invoiceNumberField,
     this.clientId,
     this.professionalProfileId,
     this.status,
@@ -121,6 +202,7 @@ class BookingItem {
   BookingItem.fromJson(Map<String, dynamic> json) {
     location = json['location'] != null ? Location.fromJson(json['location']) : null;
     id = json['id'];
+    invoiceNumberField = json['invoiceNumber'];
     clientId = json['clientId'];
     professionalProfileId = json['professionalProfileId'];
     status = json['status'];
@@ -128,14 +210,16 @@ class BookingItem {
     completedAt = json['completedAt'];
     locationType = json['locationType'];
     notes = json['notes'];
-    totalAmountCents = json['totalAmountCents'];
+    totalAmountCents = json['totalamountCents'] ?? json['totalAmountCents'];
     paymentStatus = json['paymentStatus'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     client = json['client'] != null ? Client.fromJson(json['client']) : null;
-    if (json['items'] != null) {
+    
+    final servicesJson = json['services'] ?? json['items'];
+    if (servicesJson != null) {
       items = <ServiceItem>[];
-      json['items'].forEach((v) {
+      servicesJson.forEach((v) {
         items!.add(ServiceItem.fromJson(v));
       });
     }
@@ -145,6 +229,7 @@ class BookingItem {
     return {
       'location': location?.toJson(),
       'id': id,
+      'invoiceNumber': invoiceNumberField ?? id,
       'clientId': clientId,
       'professionalProfileId': professionalProfileId,
       'status': status,
@@ -152,11 +237,13 @@ class BookingItem {
       'completedAt': completedAt,
       'locationType': locationType,
       'notes': notes,
+      'totalamountCents': totalAmountCents,
       'totalAmountCents': totalAmountCents,
       'paymentStatus': paymentStatus,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
       'client': client?.toJson(),
+      'services': items?.map((v) => v.toJson()).toList(),
       'items': items?.map((v) => v.toJson()).toList(),
     };
   }
@@ -242,7 +329,7 @@ class ServiceItem {
     title = json['title'];
     price = json['price'];
     currency = json['currency'];
-    durationInMinutes = json['durationInMinutes'];
+    durationInMinutes = json['durationInMinutes'] ?? json['duration'];
     createdAt = json['createdAt'];
   }
 

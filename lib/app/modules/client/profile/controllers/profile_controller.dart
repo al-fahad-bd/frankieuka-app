@@ -52,10 +52,7 @@ class ProfileController extends GetxController {
     if (isLoading.value) return;
 
     final userId = homeController.clientData.value?.data?.id;
-    if (userId == null) {
-      Get.snackbar('Error', 'User ID not found');
-      return;
-    }
+    debugPrint("Updating profile for User ID: $userId");
 
     isLoading.value = true;
     try {
