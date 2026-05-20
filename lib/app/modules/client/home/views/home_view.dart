@@ -25,16 +25,16 @@ class HomeView extends GetView<HomeController> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Your location',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontWeight: FontWeight.w400,
-                color: isDark
-                    ? AppColors.inputTextColor
-                    : const Color(0xFF717182),
-              ),
-            ),
-            SizedBox(height: 6.h),
+            // Text(
+            //   'Your location',
+            //   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            //     fontWeight: FontWeight.w400,
+            //     color: isDark
+            //         ? AppColors.inputTextColor
+            //         : const Color(0xFF717182),
+            //   ),
+            // ),
+            // SizedBox(height: 6.h),
             GestureDetector(
               onTap: () {
                 // Tap to refresh location

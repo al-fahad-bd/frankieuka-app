@@ -29,12 +29,14 @@ class ProfileSetupInputFields extends StatelessWidget {
           controller: controller.fullNameController,
           radius: 25.r,
           suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(
-              AppIcons.client,
-              color: AppColors.inputTextColor,
-              width: 5.w,
-              height: 5.h,
+            padding: EdgeInsets.only(right: 16.w),
+            child: UnconstrainedBox(
+              child: Image.asset(
+                AppIcons.client,
+                color: Colors.grey,
+                width: 20.w,
+                height: 20.h,
+              ),
             ),
           ),
           hintText: 'Full name',
@@ -45,8 +47,15 @@ class ProfileSetupInputFields extends StatelessWidget {
           radius: 25.r,
           keyboardType: TextInputType.phone,
           suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(AppIcons.mobile, width: 5.w, height: 5.h),
+            padding: EdgeInsets.only(right: 16.w),
+            child: UnconstrainedBox(
+              child: Image.asset(
+                AppIcons.mobile,
+                color: Colors.grey,
+                width: 20.w,
+                height: 20.h,
+              ),
+            ),
           ),
           hintText: 'Contact number',
         ),
@@ -56,9 +65,47 @@ class ProfileSetupInputFields extends StatelessWidget {
           radius: 25.r,
           keyboardType: TextInputType.number,
           inputFormatters: [dateMask],
-          suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(AppIcons.calender, width: 5.w, height: 5.h),
+          suffixIcon: GestureDetector(
+            onTap: () async {
+              DateTime initialDate = DateTime.now().subtract(const Duration(days: 365 * 18));
+              final text = controller.dateOfBirthController.text.trim();
+              if (text.isNotEmpty) {
+                final parts = text.split('/');
+                if (parts.length == 3) {
+                  final day = int.tryParse(parts[0]);
+                  final month = int.tryParse(parts[1]);
+                  final year = int.tryParse(parts[2]);
+                  if (day != null && month != null && year != null) {
+                    try {
+                      initialDate = DateTime(year, month, day);
+                    } catch (_) {}
+                  }
+                }
+              }
+              final DateTime? pickedDate = await showDatePicker(
+                context: context,
+                initialDate: initialDate,
+                firstDate: DateTime(1900),
+                lastDate: DateTime.now(),
+              );
+              if (pickedDate != null) {
+                final day = pickedDate.day.toString().padLeft(2, '0');
+                final month = pickedDate.month.toString().padLeft(2, '0');
+                final year = pickedDate.year;
+                controller.dateOfBirthController.text = '$day/$month/$year';
+              }
+            },
+            child: Padding(
+              padding: EdgeInsets.only(right: 16.w),
+              child: UnconstrainedBox(
+                child: Image.asset(
+                  AppIcons.calender,
+                  color: Colors.grey,
+                  width: 20.w,
+                  height: 20.h,
+                ),
+              ),
+            ),
           ),
           hintText: 'DD/MM/YYYY',
         ),
@@ -95,11 +142,14 @@ class ProfileSetupInputFields extends StatelessWidget {
                       controller.getCurrentLocation();
                     },
                     child: Padding(
-                      padding: EdgeInsets.only(right: 10.w),
-                      child: Image.asset(
-                        AppIcons.locationOutlined,
-                        width: 5.w,
-                        height: 5.h,
+                      padding: EdgeInsets.only(right: 16.w),
+                      child: UnconstrainedBox(
+                        child: Image.asset(
+                          AppIcons.locationOutlined,
+                          color: Colors.grey,
+                          width: 20.w,
+                          height: 20.h,
+                        ),
                       ),
                     ),
                   ),
@@ -116,13 +166,16 @@ class ProfileSetupInputFields extends StatelessWidget {
                 controller.togglePasswordVisibility();
               },
               child: Padding(
-                padding: EdgeInsets.only(right: 10.w),
-                child: Image.asset(
-                  controller.isPasswordVisible.value
-                      ? AppIcons.password
-                      : AppIcons.viewOff,
-                  width: 5.w,
-                  height: 5.h,
+                padding: EdgeInsets.only(right: 16.w),
+                child: UnconstrainedBox(
+                  child: Image.asset(
+                    controller.isPasswordVisible.value
+                        ? AppIcons.password
+                        : AppIcons.viewOff,
+                    color: Colors.grey,
+                    width: 20.w,
+                    height: 20.h,
+                  ),
                 ),
               ),
             ),
@@ -140,13 +193,16 @@ class ProfileSetupInputFields extends StatelessWidget {
                 controller.toggleConfirmPasswordVisibility();
               },
               child: Padding(
-                padding: EdgeInsets.only(right: 10.w),
-                child: Image.asset(
-                  controller.isConfirmPasswordVisible.value
-                      ? AppIcons.password
-                      : AppIcons.viewOff,
-                  width: 5.w,
-                  height: 5.h,
+                padding: EdgeInsets.only(right: 16.w),
+                child: UnconstrainedBox(
+                  child: Image.asset(
+                    controller.isConfirmPasswordVisible.value
+                        ? AppIcons.password
+                        : AppIcons.viewOff,
+                    color: Colors.grey,
+                    width: 20.w,
+                    height: 20.h,
+                  ),
                 ),
               ),
             ),
