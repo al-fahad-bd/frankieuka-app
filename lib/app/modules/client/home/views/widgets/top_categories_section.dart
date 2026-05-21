@@ -52,7 +52,7 @@ class TopCategoriesSection extends StatelessWidget {
                             ? 20.w
                             : 6.w,
                       ),
-                      padding: EdgeInsets.all(16.r),
+                      padding: EdgeInsets.all(10.r),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: controller.categories[index].color,
