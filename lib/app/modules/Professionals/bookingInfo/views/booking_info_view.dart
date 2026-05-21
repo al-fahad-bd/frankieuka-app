@@ -600,32 +600,114 @@ class BookingInfoView extends GetView<BookingInfoController> {
                     ),
                   )
                 else if (controller.selectedTab.value == 1) // Upcoming tab
-                  GestureDetector(
-                    onTap: () {
-                      if (booking.id != null) {
-                        Get.find<HomeScreenController>().completeBooking(
-                          booking.id!,
+                  Builder(
+                    builder: (context) {
+                      final bookingStatus = (booking.status ?? '').toUpperCase();
+                      if (bookingStatus == 'ACCEPTED') {
+                        return GestureDetector(
+                          onTap: () {
+                            if (booking.id != null) {
+                              Get.find<HomeScreenController>().startBooking(booking.id!);
+                            }
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFCCA76A),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: const Text(
+                              'Start Booking',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        );
+                      } else {
+                        // status == 'STARTED'
+                        return GestureDetector(
+                          onTap: () {
+                            if (booking.id != null) {
+                              // Perform division of durationInMinutes by 2 and add to startedAt
+                              int duration = 0;
+                              if (booking.services != null && booking.services!.isNotEmpty) {
+                                duration = booking.services!.first.durationInMinutes ?? 0;
+                              }
+                              int halfDuration = duration ~/ 2;
+                              DateTime? resultTime;
+                              if (booking.startedAt != null) {
+                                try {
+                                  resultTime = DateTime.parse(booking.startedAt!).toLocal().add(Duration(minutes: halfDuration));
+                                } catch (_) {}
+                              }
+                              
+                              String formattedResultTime = 'N/A';
+                              String remainingText = '';
+                              if (resultTime != null) {
+                                final hour = resultTime.hour > 12
+                                    ? resultTime.hour - 12
+                                    : (resultTime.hour == 0 ? 12 : resultTime.hour);
+                                final minute = resultTime.minute.toString().padLeft(2, '0');
+                                final period = resultTime.hour >= 12 ? 'PM' : 'AM';
+                                formattedResultTime = '$hour:$minute $period';
+
+                                final now = DateTime.now();
+                                if (resultTime.isAfter(now)) {
+                                  final diff = resultTime.difference(now);
+                                  final remainingHours = diff.inHours;
+                                  final remainingMinutes = diff.inMinutes % 60;
+                                  if (remainingHours > 0) {
+                                    remainingText = 'after $remainingHours hour${remainingHours > 1 ? 's' : ''} and $remainingMinutes minute${remainingMinutes > 1 ? 's' : ''}';
+                                  } else {
+                                    remainingText = 'after $remainingMinutes minute${remainingMinutes > 1 ? 's' : ''}';
+                                  }
+                                } else {
+                                  remainingText = 'now';
+                                }
+                              }
+                              
+                              debugPrint("Calculation: Duration is $duration min, half duration is $halfDuration min. Started at: ${booking.startedAt}. Result: $resultTime ($formattedResultTime)");
+                              Get.snackbar(
+                                'Expected Completion Time',
+                                remainingText.isNotEmpty && remainingText != 'now'
+                                    ? 'You can click the button $remainingText (at $formattedResultTime)'
+                                    : 'You can click the button now (expected at $formattedResultTime)',
+                                backgroundColor: const Color(0xFFCCA76A),
+                                colorText: Colors.white,
+                                duration: const Duration(seconds: 4),
+                              );
+                              
+                              // Trigger complete booking PATCH API call
+                              Get.find<HomeScreenController>().completeBooking(booking.id!);
+                            }
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFCCA76A),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: const Text(
+                              'STARTED',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
                         );
                       }
                     },
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFCCA76A),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: const Text(
-                        'Completed',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontFamily: 'Urbanist',
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
                   )
                 else if (showAcceptDecline)
                   Row(

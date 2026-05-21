@@ -74,7 +74,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                     child: _buildStatCard(
                                       icon: Icons.attach_money,
                                       iconBgColor: const Color(0x1900C950),
-                                      value: (stats?.thisWeekEarning ?? 0)
+                                      value: ((stats?.thisWeekEarning ?? 0) / 100)
                                           .toStringAsFixed(2),
                                       valueColor: const Color(0xFF00C950),
                                       label: 'Total Earning',
@@ -132,9 +132,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
 
                              // Pending Booking Cards
                              Obx(() {
-                               final pendingBookings = controller
-                                       .dashboardData.value?.data?.bookings?.pending?.data ??
-                                   [];
+                                final pendingBookings = controller
+                                        .dashboardData.value?.data?.bookings?.filteredPendingBookings ??
+                                    [];
                               if (pendingBookings.isEmpty) {
                                 return const Center(
                                   child: Padding(

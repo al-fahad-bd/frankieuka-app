@@ -14,15 +14,15 @@ class BookingInfoController extends GetxController {
 
   /// Pending bookings list
   List<BookingItem> get pendingBookings =>
-      dashboardData?.data?.bookings?.pending?.data ?? [];
+      dashboardData?.data?.bookings?.filteredPendingBookings ?? [];
 
   /// Upcoming bookings list
   List<BookingItem> get upcomingBookings =>
-      dashboardData?.data?.bookings?.upcoming?.data ?? [];
+      dashboardData?.data?.bookings?.filteredUpcomingBookings ?? [];
 
   /// Past bookings list
   List<BookingItem> get pastBookings =>
-      dashboardData?.data?.bookings?.past?.data ?? [];
+      dashboardData?.data?.bookings?.filteredPastBookings ?? [];
 
   void changeTab(int index) {
     selectedTab.value = index;

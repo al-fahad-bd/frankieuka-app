@@ -2,7 +2,7 @@ class Urls {
   Urls._();
 
   /// 1gn1mvy9x2@bltiwd.com pass: 123456789 client ,
-  /// 
+  ///
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -43,6 +43,7 @@ class Urls {
   static const String aecceptBooking = '/professionals/bookings/id/accept';
   static const String cancelBooking = '/professionals/bookings/id/decline';
   static const String completeBooking = '/professionals/bookings/id/complete';
+  static const String startBooking = '/professionals/bookings/id/start';
 
   /// payment requests
   static const String createPaymentCard =

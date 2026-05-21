@@ -53,11 +53,11 @@ class Stats {
   });
 
   Stats.fromJson(Map<String, dynamic> json) {
-    pendingCount = json['pendingCount'];
-    todaysBookingCount = json['todaysBookingCount'];
-    thisWeekEarning = json['thisWeekEarning'];
+    pendingCount = json['pendingCount'] != null ? (json['pendingCount'] is num ? (json['pendingCount'] as num).toInt() : int.tryParse(json['pendingCount'].toString())) : null;
+    todaysBookingCount = json['todaysBookingCount'] != null ? (json['todaysBookingCount'] is num ? (json['todaysBookingCount'] as num).toInt() : int.tryParse(json['todaysBookingCount'].toString())) : null;
+    thisWeekEarning = json['thisWeekEarning'] != null ? (json['thisWeekEarning'] is num ? (json['thisWeekEarning'] as num).toInt() : int.tryParse(json['thisWeekEarning'].toString())) : null;
     rating = json['rating'] != null ? double.tryParse(json['rating'].toString()) : null;
-    totalReviews = json['totalReviews'];
+    totalReviews = json['totalReviews'] != null ? (json['totalReviews'] is num ? (json['totalReviews'] as num).toInt() : int.tryParse(json['totalReviews'].toString())) : null;
     illustrationImage = json['illustrationImage'];
   }
 
@@ -93,6 +93,32 @@ class BookingsGroup {
       'past': past?.toJson(),
     };
   }
+
+  List<BookingItem> get allBookingsList {
+    final list = <BookingItem>[];
+    if (pending?.data != null) list.addAll(pending!.data!);
+    if (upcoming?.data != null) list.addAll(upcoming!.data!);
+    if (past?.data != null) list.addAll(past!.data!);
+    
+    // De-duplicate bookings by ID to be perfectly safe
+    final ids = <String>{};
+    final uniqueList = <BookingItem>[];
+    for (final item in list) {
+      if (item.id != null && ids.add(item.id!)) {
+        uniqueList.add(item);
+      }
+    }
+    return uniqueList;
+  }
+
+  List<BookingItem> get filteredPendingBookings =>
+      allBookingsList.where((b) => b.status?.toUpperCase() == 'PENDING').toList();
+
+  List<BookingItem> get filteredUpcomingBookings =>
+      allBookingsList.where((b) => b.status?.toUpperCase() == 'ACCEPTED' || b.status?.toUpperCase() == 'STARTED').toList();
+
+  List<BookingItem> get filteredPastBookings =>
+      allBookingsList.where((b) => b.status?.toUpperCase() == 'COMPLETED' || b.status?.toUpperCase() == 'DECLINED' || b.status?.toUpperCase() == 'CANCELED' || b.status?.toUpperCase() == 'CANCELLED').toList();
 }
 
 class PaginatedBookings {
@@ -166,6 +192,7 @@ class BookingItem {
   String? status;
   String? scheduledAt;
   String? completedAt;
+  String? startedAt;
   String? locationType;
   String? notes;
   int? totalAmountCents;
@@ -189,6 +216,7 @@ class BookingItem {
     this.status,
     this.scheduledAt,
     this.completedAt,
+    this.startedAt,
     this.locationType,
     this.notes,
     this.totalAmountCents,
@@ -208,9 +236,14 @@ class BookingItem {
     status = json['status'];
     scheduledAt = json['scheduledAt'];
     completedAt = json['completedAt'];
+    startedAt = json['startedAt'];
     locationType = json['locationType'];
     notes = json['notes'];
-    totalAmountCents = json['totalamountCents'] ?? json['totalAmountCents'];
+    totalAmountCents = json['totalamountCents'] != null 
+        ? (json['totalamountCents'] is num ? (json['totalamountCents'] as num).toInt() : int.tryParse(json['totalamountCents'].toString()))
+        : (json['totalAmountCents'] != null 
+            ? (json['totalAmountCents'] is num ? (json['totalAmountCents'] as num).toInt() : int.tryParse(json['totalAmountCents'].toString()))
+            : null);
     paymentStatus = json['paymentStatus'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -235,6 +268,7 @@ class BookingItem {
       'status': status,
       'scheduledAt': scheduledAt,
       'completedAt': completedAt,
+      'startedAt': startedAt,
       'locationType': locationType,
       'notes': notes,
       'totalamountCents': totalAmountCents,
@@ -327,9 +361,15 @@ class ServiceItem {
     bookingId = json['bookingId'];
     serviceId = json['serviceId'];
     title = json['title'];
-    price = json['price'];
+    price = json['price'] != null 
+        ? (json['price'] is num ? (json['price'] as num).toInt() : int.tryParse(json['price'].toString())) 
+        : null;
     currency = json['currency'];
-    durationInMinutes = json['durationInMinutes'] ?? json['duration'];
+    durationInMinutes = json['durationInMinutes'] != null 
+        ? (json['durationInMinutes'] is num ? (json['durationInMinutes'] as num).toInt() : int.tryParse(json['durationInMinutes'].toString()))
+        : (json['duration'] != null 
+            ? (json['duration'] is num ? (json['duration'] as num).toInt() : int.tryParse(json['duration'].toString()))
+            : null);
     createdAt = json['createdAt'];
   }
 
