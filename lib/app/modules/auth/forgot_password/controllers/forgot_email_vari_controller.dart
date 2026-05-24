@@ -63,7 +63,7 @@ class ForgotEmailVariController extends GetxController {
         url: '${Urls.baseUrl}${Urls.forgotverifyOtp}',
         body: {
           'email': email,
-          'otp': int.tryParse(otpText) ?? otpText,
+          'otp': otpText,
         },
         useToken: false,
       );

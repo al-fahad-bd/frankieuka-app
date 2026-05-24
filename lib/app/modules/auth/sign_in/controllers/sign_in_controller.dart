@@ -71,7 +71,7 @@ class SignInController extends GetxController {
 
           // save token
           await SharedPreferencesHelper.saveAccessToken(token);
-          debugPrint('\n✅ Saved token: $token');
+          debugPrint('\n✅ Saved token successfully');
 
           // Decode token to get user role
           final userRole = SharedPreferencesHelper.decodeTokenRole(token);
@@ -166,7 +166,7 @@ class SignInController extends GetxController {
           if (token == null) throw 'Token missing in Response';
 
           await SharedPreferencesHelper.saveAccessToken(token);
-          debugPrint('\n✅ Saved Google token: $token');
+          debugPrint('\n✅ Saved Google token successfully');
 
           // Navigate based on profile completion status
           final bool isProfileComplete =
@@ -245,7 +245,7 @@ class SignInController extends GetxController {
           if (token == null) throw 'Token missing in Response';
 
           await SharedPreferencesHelper.saveAccessToken(token);
-          debugPrint('\n✅ Saved Apple token: $token');
+          debugPrint('\n✅ Saved Apple token successfully');
 
           // Navigate based on profile completion status
           final bool isProfileComplete =

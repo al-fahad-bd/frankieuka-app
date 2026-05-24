@@ -79,7 +79,7 @@ class WorkingTimeDaysController extends GetxController {
     isLoading.value = true;
     try {
       final Map<String, dynamic> requestBody = {
-        ApiFields.workingDays: selectedDays,
+        ApiFields.workingDays: selectedDays.toList(),
         ApiFields.startTime: startTime.value.toUpperCase(),
         ApiFields.endTime: endTime.value.toUpperCase(),
       };

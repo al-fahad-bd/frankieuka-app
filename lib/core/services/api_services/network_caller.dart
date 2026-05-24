@@ -25,6 +25,7 @@ class NetworkCaller {
   final Logger _logger = Logger();
 
   Future<NetworkResponse> getRequest({required String url}) async {
+    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
@@ -32,10 +33,13 @@ class NetworkCaller {
 
       Map<String, String> headers = {
         'Accept': 'application/json',
+        'Connection': 'close',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
-      _logger.i('AccessToken: Bearer $token');
-      Response response = await get(uri, headers: headers);
+      _logger.i(
+        'AccessToken attached from SharedPreferences: ${token != null ? "Yes" : "No"}',
+      );
+      Response response = await client.get(uri, headers: headers);
       _logResponse(url, response);
       final decodeResponse = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -57,6 +61,8 @@ class NetworkCaller {
       }
     } catch (e) {
       return NetworkResponse(statusCode: -1, isSuccess: false);
+    } finally {
+      client.close();
     }
   }
 
@@ -66,26 +72,33 @@ class NetworkCaller {
     bool useToken = true,
     Duration? customTimeout,
   }) async {
+    final client = http.Client();
     try {
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
       final token = rawToken?.replaceAll('"', '').trim();
 
       if (kDebugMode) {
-        debugPrint('Token at home_deviation_initiation_controller => $token');
+        debugPrint(
+          'Token attached from SharedPreferences: ${token != null ? "Yes" : "No"}',
+        );
         debugPrint('Body is network, $body');
       }
       Uri uri = Uri.parse(url);
       Map<String, String> headers = {
-        'Content-Type': 'application/json',
+        if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        if (useToken && token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+        'Connection': 'close',
+        if (useToken && token != null && token.isNotEmpty)
+          'Authorization': 'Bearer $token',
       };
       _logRequest(url, headers, requestBody: body);
-      Response response = await post(
-        uri,
-        headers: headers,
-        body: body == null ? null : jsonEncode(body),
-      ).timeout(customTimeout ?? const Duration(seconds: 60));
+      Response response = await client
+          .post(
+            uri,
+            headers: headers,
+            body: body == null ? null : jsonEncode(body),
+          )
+          .timeout(customTimeout ?? const Duration(seconds: 60));
       _logger.i('Reseponse decoded: ${response.body}');
       final decodeData = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -108,6 +121,8 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
+    } finally {
+      client.close();
     }
   }
 
@@ -115,6 +130,7 @@ class NetworkCaller {
     required String url,
     Map<String, dynamic>? body,
   }) async {
+    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
@@ -123,8 +139,9 @@ class NetworkCaller {
       final token = rawToken?.replaceAll('"', '').trim();
 
       Map<String, String> headers = {
-        'Content-Type': 'application/json',
+        if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'Connection': 'close',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -136,11 +153,9 @@ class NetworkCaller {
 
       _logRequest(url, headers, requestBody: body);
 
-      Response response = await put(
-        uri,
-        headers: headers,
-        body: jsonEncode(body),
-      ).timeout(const Duration(seconds: 60));
+      Response response = await client
+          .put(uri, headers: headers, body: jsonEncode(body))
+          .timeout(const Duration(seconds: 60));
 
       _logResponse(url, response);
 
@@ -156,6 +171,7 @@ class NetworkCaller {
         return NetworkResponse(
           statusCode: response.statusCode,
           isSuccess: false,
+          responseData: decodeData,
           errorMessage: decodeData['message'] ?? 'Something went wrong',
         );
       }
@@ -165,6 +181,8 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
+    } finally {
+      client.close();
     }
   }
 
@@ -172,13 +190,15 @@ class NetworkCaller {
     required String url,
     Map<String, dynamic>? body,
   }) async {
+    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
       final token = rawToken?.replaceAll('"', '').trim();
       Map<String, String> headers = {
-        'Content-Type': 'application/json',
+        if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'Connection': 'close',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -187,9 +207,13 @@ class NetworkCaller {
 
       Response response;
       if (body != null) {
-        response = await patch(uri, headers: headers, body: jsonEncode(body));
+        response = await client.patch(
+          uri,
+          headers: headers,
+          body: jsonEncode(body),
+        );
       } else {
-        response = await patch(uri, headers: headers);
+        response = await client.patch(uri, headers: headers);
       }
 
       _logger.i("Patch response: ${response.body}");
@@ -208,6 +232,8 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
+    } finally {
+      client.close();
     }
   }
 
@@ -215,14 +241,16 @@ class NetworkCaller {
     required String url,
     Map<String, dynamic>? body,
   }) async {
+    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
       final token = rawToken?.replaceAll('"', '').trim();
 
       Map<String, String> headers = {
-        'Content-Type': 'application/json',
+        if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'Connection': 'close',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -230,16 +258,13 @@ class NetworkCaller {
 
       Response response;
       if (body != null) {
-        response = await delete(
-          uri,
-          headers: headers,
-          body: jsonEncode(body),
-        ).timeout(const Duration(seconds: 60));
+        response = await client
+            .delete(uri, headers: headers, body: jsonEncode(body))
+            .timeout(const Duration(seconds: 60));
       } else {
-        response = await delete(
-          uri,
-          headers: headers,
-        ).timeout(const Duration(seconds: 60));
+        response = await client
+            .delete(uri, headers: headers)
+            .timeout(const Duration(seconds: 60));
       }
 
       _logResponse(url, response);
@@ -258,6 +283,8 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
+    } finally {
+      client.close();
     }
   }
 

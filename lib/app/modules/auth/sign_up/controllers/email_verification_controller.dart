@@ -57,7 +57,7 @@ class EmailVerificationController extends GetxController {
       // prepare request body
       final Map<String, dynamic> requestBody = {
         "email": signUpController.userEmail,
-        "otp": int.tryParse(otpText) ?? otpText,
+        "otp": otpText,
       };
 
       // call api
@@ -83,10 +83,19 @@ class EmailVerificationController extends GetxController {
 
           // save token
           await SharedPreferencesHelper.saveAccessToken(token.toString());
-          log('\nsaved token: $token');
+          log('\nsaved token successfully');
 
-          //navigate to profile setup screen
-          Get.offAndToNamed(Routes.PROFILE_SETUP);
+          // Decode token to get user role and route correctly
+          final userRole = SharedPreferencesHelper.decodeTokenRole(token.toString());
+          log('Decoded verified user role: $userRole');
+
+          if (userRole != null && userRole.toUpperCase() == 'CLIENT') {
+            log('User is CLIENT. Navigating to Parent Screen...');
+            Get.offAllNamed(Routes.PARENT_SCREEN);
+          } else {
+            log('User is PROFESSIONAL. Navigating to Profile Setup...');
+            Get.offAndToNamed(Routes.PROFILE_SETUP);
+          }
         } else {
           log('\n\nEmail verification failed!!!');
           Get.snackbar(
