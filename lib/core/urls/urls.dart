@@ -61,4 +61,6 @@ class Urls {
   static const String stripeConnect = '/connects/create';
   static const String stripeOnboarding = '/connects/onboard';
   static const String stripeLoginLink = '/connects/login-link';
+  static const String createStripeAccount = '/connects/create/userID';
+  static const String successStripeOnboarding = '/connects/onboard/userID';
 }

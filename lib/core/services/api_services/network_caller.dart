@@ -7,9 +7,6 @@ import 'package:logger/logger.dart';
 import 'package:mime/mime.dart';
 
 // Top-level function for isolating JSON decoding
-dynamic _parseAndDecode(String response) {
-  return jsonDecode(response);
-}
 
 class NetworkResponse {
   final int statusCode;
@@ -28,19 +25,16 @@ class NetworkCaller {
   final Logger _logger = Logger();
 
   Future<NetworkResponse> getRequest({required String url}) async {
-    _logger.i(
-      'AccessToken: Bearer ${await SharedPreferencesHelper.getAccessToken()}',
-    );
     try {
       Uri uri = Uri.parse(url);
-      Map<String, String> headers = {
-        'Authorization':
-            'Bearer ${await SharedPreferencesHelper.getAccessToken()}',
-      };
-      _logRequest(url, headers);
+      String? rawToken = await SharedPreferencesHelper.getAccessToken();
+      final token = rawToken?.replaceAll('"', '').trim();
+
+      Map<String, String> headers = {'Authorization': 'Bearer $token'};
+      _logger.i('AccessToken: Bearer $token');
       Response response = await get(uri, headers: headers);
       _logResponse(url, response);
-      final decodeResponse = await compute(_parseAndDecode, response.body);
+      final decodeResponse = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
           statusCode: response.statusCode,
@@ -52,7 +46,10 @@ class NetworkCaller {
           statusCode: response.statusCode,
           isSuccess: false,
           responseData: decodeResponse,
-          errorMessage: decodeResponse['message'] ?? decodeResponse['detail'] ?? 'Something went wrong',
+          errorMessage:
+              decodeResponse['message'] ??
+              decodeResponse['detail'] ??
+              'Something went wrong',
         );
       }
     } catch (e) {
@@ -67,18 +64,17 @@ class NetworkCaller {
     Duration? customTimeout,
   }) async {
     try {
+      String? rawToken = await SharedPreferencesHelper.getAccessToken();
+      final token = rawToken?.replaceAll('"', '').trim();
+
       if (kDebugMode) {
-        debugPrint(
-          'Token at home_deviation_initiation_controller => ${await SharedPreferencesHelper.getAccessToken()}',
-        );
+        debugPrint('Token at home_deviation_initiation_controller => $token');
         debugPrint('Body is network, $body');
       }
       Uri uri = Uri.parse(url);
       Map<String, String> headers = {
         'content-type': 'application/json',
-        if (useToken)
-          'Authorization':
-              'Bearer ${await SharedPreferencesHelper.getAccessToken()}',
+        if (useToken) 'Authorization': 'Bearer $token',
       };
       _logRequest(url, headers, requestBody: body);
       Response response = await post(
@@ -87,7 +83,7 @@ class NetworkCaller {
         body: body == null ? null : jsonEncode(body),
       ).timeout(customTimeout ?? const Duration(seconds: 60));
       _logger.i('Reseponse decoded: ${response.body}');
-      final decodeData = await compute(_parseAndDecode, response.body);
+      final decodeData = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
           statusCode: response.statusCode,
@@ -124,7 +120,7 @@ class NetworkCaller {
 
       Map<String, String> headers = {
         'content-type': 'application/json',
-        'Authorization': '$token',
+        'Authorization': 'Bearer $token',
       };
 
       if (kDebugMode) {
@@ -139,11 +135,11 @@ class NetworkCaller {
         uri,
         headers: headers,
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 60));
 
       _logResponse(url, response);
 
-      final decodeData = await compute(_parseAndDecode, response.body);
+      final decodeData = jsonDecode(response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
@@ -173,7 +169,8 @@ class NetworkCaller {
   }) async {
     try {
       Uri uri = Uri.parse(url);
-      final token = (await SharedPreferencesHelper.getAccessToken())?.trim();
+      String? rawToken = await SharedPreferencesHelper.getAccessToken();
+      final token = rawToken?.replaceAll('"', '').trim();
       Map<String, String> headers = {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -192,7 +189,7 @@ class NetworkCaller {
       _logger.i("Patch response: ${response.body}");
       _logResponse(url, response);
 
-      final decodeData = await compute(_parseAndDecode, response.body);
+      final decodeData = jsonDecode(response.body);
 
       return NetworkResponse(
         statusCode: response.statusCode,
@@ -214,24 +211,34 @@ class NetworkCaller {
   }) async {
     try {
       Uri uri = Uri.parse(url);
+      String? rawToken = await SharedPreferencesHelper.getAccessToken();
+      final token = rawToken?.replaceAll('"', '').trim();
+
       Map<String, String> headers = {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Authorization': await SharedPreferencesHelper.getAccessToken() ?? '',
+        'Authorization': 'Bearer $token',
       };
 
       _logRequest(url, headers, requestBody: body);
 
       Response response;
       if (body != null) {
-        response = await delete(uri, headers: headers, body: jsonEncode(body));
+        response = await delete(
+          uri,
+          headers: headers,
+          body: jsonEncode(body),
+        ).timeout(const Duration(seconds: 60));
       } else {
-        response = await delete(uri, headers: headers);
+        response = await delete(
+          uri,
+          headers: headers,
+        ).timeout(const Duration(seconds: 60));
       }
 
       _logResponse(url, response);
 
-      final decodeData = await compute(_parseAndDecode, response.body);
+      final decodeData = jsonDecode(response.body);
 
       return NetworkResponse(
         statusCode: response.statusCode,
@@ -297,7 +304,7 @@ class NetworkCaller {
 
       var streamedResponse = await request.send();
       var response = await http.Response.fromStream(streamedResponse);
-      final decodeData = await compute(_parseAndDecode, response.body);
+      final decodeData = jsonDecode(response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(
@@ -349,7 +356,7 @@ class NetworkCaller {
       final response = await http.Response.fromStream(streamedResponse);
       // _logResponse(ApiEndpoints.voiceMessage, response);
 
-      final decodeData = await compute(_parseAndDecode, response.body);
+      final decodeData = jsonDecode(response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(

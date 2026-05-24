@@ -29,20 +29,17 @@ class SignUpController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   Future<void> signUp() async {
-    if (isSignUpLoading.value) return; // prevent double tap
-    if (formKey.currentState?.validate() != true) return; // validate form
+    if (isSignUpLoading.value) return;
+    if (formKey.currentState?.validate() != true) return;
 
     isSignUpLoading.value = true;
     try {
       final email = emailController.text.trim();
       final role = selectedUserRole.value.toUpperCase();
 
-      // prepare request body
       final Map<String, dynamic> requestBody = {"email": email, "role": role};
 
-      log(
-        '\n\n ========>> Sign up request: $requestBody to ${Urls.signUp}',
-      );
+      log('\n\n ========>> Sign up request: $requestBody to ${Urls.signUp}');
 
       // call api
       final response = await _networkCaller.postRequest(
@@ -103,5 +100,4 @@ class SignUpController extends GetxController {
     super.onInit();
     emailController = TextEditingController();
   }
-
 }

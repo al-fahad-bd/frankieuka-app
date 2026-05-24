@@ -28,15 +28,35 @@ class ProfileController extends GetxController {
   late TextEditingController emailController;
   final Rx<File?> selectedImage = Rx<File?>(null);
 
+  String _formatDobFromBackend(String? backendDob) {
+    if (backendDob == null || backendDob.isEmpty) return '';
+    try {
+      DateTime parsedDate = DateTime.parse(backendDob);
+      String day = parsedDate.day.toString().padLeft(2, '0');
+      String month = parsedDate.month.toString().padLeft(2, '0');
+      String year = parsedDate.year.toString();
+      return "$day/$month/$year";
+    } catch (e) {
+      return backendDob;
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
     final client = homeController.clientData.value?.data;
     nameController = TextEditingController(text: client?.name ?? '');
-    phoneController = TextEditingController();
-    dobController = TextEditingController();
-    genderController = TextEditingController();
-    addressController = TextEditingController();
+    phoneController = TextEditingController(text: client?.phone ?? '');
+
+    String initialDob = '';
+    if (client?.dateOfBirth != null) {
+      initialDob = _formatDobFromBackend(client!.dateOfBirth!);
+    }
+    dobController = TextEditingController(text: initialDob);
+    genderController = TextEditingController(text: client?.gender ?? '');
+    addressController = TextEditingController(
+      text: client?.location?.address ?? '',
+    );
     emailController = TextEditingController(text: client?.email ?? '');
   }
 
@@ -131,8 +151,7 @@ class ProfileController extends GetxController {
         if (nameController.text.isNotEmpty) ApiFields.name: nameController.text,
         if (phoneController.text.isNotEmpty)
           ApiFields.phone: phoneController.text,
-        if (formattedDob.isNotEmpty)
-          ApiFields.dateOfBirth: formattedDob,
+        if (formattedDob.isNotEmpty) ApiFields.dateOfBirth: formattedDob,
         if (genderController.text.isNotEmpty)
           ApiFields.gender: genderController.text,
         ApiFields.location: locationData,

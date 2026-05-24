@@ -66,15 +66,7 @@ class EditProfile extends GetView<ProfileController> {
 
               // Select Gender
               _buildGenderDropdown(context, isDark),
-              // SizedBox(height: 12.h),
 
-              // // House address
-              // _buildCustomTextField(
-              //   controller: controller.addressController,
-              //   hintText: 'House address',
-              //   suffixIcon: Icons.location_on_outlined,
-              //   isDark: isDark,
-              // ),
               SizedBox(height: 60.h),
 
               // Save Button
@@ -127,17 +119,20 @@ class EditProfile extends GetView<ProfileController> {
                 child: pickedImage != null
                     ? Image.file(pickedImage, fit: BoxFit.cover)
                     : (client?.profileImage == null ||
-                            client!.profileImage!.isEmpty)
-                        ? Image.asset('assets/images/profile.png',
-                            fit: BoxFit.cover)
-                        : Image.network(
-                            client.profileImage!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Icon(
-                                Icons.person,
-                                size: 50,
-                                color: AppColors.primaryColor),
-                          ),
+                          client!.profileImage!.isEmpty)
+                    ? Image.asset(
+                        'assets/images/profile.png',
+                        fit: BoxFit.cover,
+                      )
+                    : Image.network(
+                        client.profileImage!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                          Icons.person,
+                          size: 50,
+                          color: AppColors.primaryColor,
+                        ),
+                      ),
               ),
             ),
           );
@@ -162,7 +157,11 @@ class EditProfile extends GetView<ProfileController> {
                   ),
                 ],
               ),
-              child: Icon(Icons.camera_alt_outlined, color: Colors.white, size: 18.r),
+              child: Icon(
+                Icons.camera_alt_outlined,
+                color: Colors.white,
+                size: 18.r,
+              ),
             ),
           ),
         ),
@@ -178,10 +177,14 @@ class EditProfile extends GetView<ProfileController> {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1F3265).withOpacity(0.3) : const Color(0xFFF0F2F5),
+        color: isDark
+            ? const Color(0xFF1F3265).withOpacity(0.3)
+            : const Color(0xFFF0F2F5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFDCE2E9),
+          color: isDark
+              ? Colors.white.withOpacity(0.05)
+              : const Color(0xFFDCE2E9),
           width: 1,
         ),
       ),
@@ -219,10 +222,14 @@ class EditProfile extends GetView<ProfileController> {
   Widget _buildDatePicker(BuildContext context, bool isDark) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1F3265).withOpacity(0.3) : const Color(0xFFF0F2F5),
+        color: isDark
+            ? const Color(0xFF1F3265).withOpacity(0.3)
+            : const Color(0xFFF0F2F5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFDCE2E9),
+          color: isDark
+              ? Colors.white.withOpacity(0.05)
+              : const Color(0xFFDCE2E9),
           width: 1,
         ),
       ),
@@ -287,10 +294,14 @@ class EditProfile extends GetView<ProfileController> {
   Widget _buildGenderDropdown(BuildContext context, bool isDark) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1F3265).withOpacity(0.3) : const Color(0xFFF0F2F5),
+        color: isDark
+            ? const Color(0xFF1F3265).withOpacity(0.3)
+            : const Color(0xFFF0F2F5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFDCE2E9),
+          color: isDark
+              ? Colors.white.withOpacity(0.05)
+              : const Color(0xFFDCE2E9),
           width: 1,
         ),
       ),
@@ -362,7 +373,9 @@ class EditProfile extends GetView<ProfileController> {
               _buildGenderOption('Male', context, isDark),
               Divider(
                 height: 1,
-                color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
+                color: isDark
+                    ? Colors.white.withOpacity(0.05)
+                    : const Color(0xFFF0F2F5),
               ),
               _buildGenderOption('Female', context, isDark),
               SizedBox(height: 32.h),

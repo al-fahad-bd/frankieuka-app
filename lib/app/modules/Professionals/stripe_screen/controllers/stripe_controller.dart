@@ -1,15 +1,14 @@
 import 'dart:developer';
 
-import 'package:frankieuka/app/routes/app_pages.dart';
 import 'package:frankieuka/core/services/api_services/network_caller.dart';
 import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class StripeController extends GetxController {
   final NetworkCaller _networkCaller = NetworkCaller();
   final RxBool isLoading = false.obs;
   final RxBool isHistoryLoading = false.obs;
-
 
   Future<void> createStripeAccount() async {
     if (isLoading.value) return;
@@ -27,16 +26,24 @@ class StripeController extends GetxController {
         final onboardingResponse = await _networkCaller.postRequest(
           url: '${Urls.baseUrl}${Urls.stripeOnboarding}',
           body: {
-            "refreshUrl": "https://frankieuka.com/onboarding/refresh", // Professional fallback
-            "returnUrl": "https://frankieuka.com/onboarding/done"    // Professional fallback
+            "refreshUrl":
+                "https://frankieuka.com/onboarding/refresh", // Professional fallback
+            "returnUrl":
+                "https://frankieuka.com/onboarding/done", // Professional fallback
           },
         );
 
-        if (onboardingResponse.isSuccess && onboardingResponse.responseData != null) {
+        if (onboardingResponse.isSuccess &&
+            onboardingResponse.responseData != null) {
           final String? url = onboardingResponse.responseData!['data']?['url'];
-          
+
           if (url != null && url.isNotEmpty) {
-            Get.toNamed(Routes.STRIPE_WEBVIEW, arguments: url);
+            final Uri uri = Uri.parse(url);
+            if (await canLaunchUrl(uri)) {
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            } else {
+              Get.snackbar('Error', 'Could not open onboarding URL in browser');
+            }
           } else {
             Get.snackbar('Error', 'Onboarding URL not found in response');
           }
@@ -66,7 +73,12 @@ class StripeController extends GetxController {
       if (response.isSuccess && response.responseData != null) {
         final String? url = response.responseData!['data']?['url'];
         if (url != null && url.isNotEmpty) {
-          Get.toNamed(Routes.STRIPE_WEBVIEW, arguments: url);
+          final Uri uri = Uri.parse(url);
+          if (await canLaunchUrl(uri)) {
+            await launchUrl(uri, mode: LaunchMode.externalApplication);
+          } else {
+            Get.snackbar('Error', 'Could not open login URL in browser');
+          }
         } else {
           Get.snackbar('Error', 'Login link not found in response');
         }

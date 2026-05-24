@@ -184,8 +184,9 @@ class User {
   String? name;
   String? email;
   String? phone;
-  dynamic stripeAccountId;
-  dynamic stripeCustomerId;
+  String? stripeAccountId;
+  String? stripeCustomerId;
+  String? primaryCurrency;
   bool? isProfileCompleted;
   bool? isEmailVerified;
   String? password;
@@ -206,7 +207,35 @@ class User {
   String? createdAt;
   String? updatedAt;
 
-  User({this.location, this.id, this.name, this.email, this.phone});
+  User({
+    this.location,
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+    this.stripeAccountId,
+    this.stripeCustomerId,
+    this.primaryCurrency,
+    this.isProfileCompleted,
+    this.isEmailVerified,
+    this.password,
+    this.role,
+    this.status,
+    this.profileImage,
+    this.gender,
+    this.dateOfBirth,
+    this.isVerified,
+    this.isResetPassword,
+    this.canResetPassword,
+    this.isResentOtp,
+    this.lastLoginAt,
+    this.isSocial,
+    this.socialProvider,
+    this.socialId,
+    this.fcmToken,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   User.fromJson(Map<String, dynamic> json) {
     location = json['location'] != null
@@ -219,6 +248,7 @@ class User {
     phone = json['phone'];
     stripeAccountId = json['stripeAccountId'];
     stripeCustomerId = json['stripeCustomerId'];
+    primaryCurrency = json['primaryCurrency'];
     isProfileCompleted = json['isProfileCompleted'];
     isEmailVerified = json['isEmailVerified'];
     password = json['password'];
@@ -248,6 +278,7 @@ class User {
     'phone': phone,
     'stripeAccountId': stripeAccountId,
     'stripeCustomerId': stripeCustomerId,
+    'primaryCurrency': primaryCurrency,
     'isProfileCompleted': isProfileCompleted,
     'isEmailVerified': isEmailVerified,
     'password': password,

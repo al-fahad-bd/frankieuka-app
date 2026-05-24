@@ -69,7 +69,6 @@ import '../modules/splash/views/splash_view.dart';
 
 import '../modules/Professionals/stripe_screen/bindings/stripe_binding.dart';
 import '../modules/Professionals/stripe_screen/views/stripe_view.dart';
-import '../modules/Professionals/stripe_screen/views/stripe_webview_view.dart';
 
 // ignore_for_file: constant_identifier_names
 
@@ -266,11 +265,6 @@ class AppPages {
     GetPage(
       name: _Paths.STRIPE_ACCOUNT,
       page: () => const StripeView(),
-      binding: StripeBinding(),
-    ),
-    GetPage(
-      name: _Paths.STRIPE_WEBVIEW,
-      page: () => const StripeWebView(),
       binding: StripeBinding(),
     ),
   ];

@@ -386,13 +386,6 @@ class UpdateProfileController extends GetxController {
       );
 
       if (updateResponse.isSuccess) {
-        Get.snackbar(
-          'Success',
-          'Profile Updated Successfully!',
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-        );
-
         // Fetch the updated profile to refresh the UI
         try {
           final homeController = Get.find<HomeScreenController>();
@@ -401,9 +394,18 @@ class UpdateProfileController extends GetxController {
           debugPrint('Error refreshing profile: $e');
         }
 
-        Get.close(
-          3,
-        ); // Provide a standard close (might need tuning if backstack changed)
+        // Pop the 3 edit profile screens to go back to the original screen
+        int count = 0;
+        Get.until((route) => count++ >= 3);
+
+        // Show the success snackbar on the destination screen
+        Get.snackbar(
+          'Success',
+          'Profile Updated Successfully!',
+          colorText: Colors.white,
+          backgroundColor: Colors.green,
+          snackPosition: SnackPosition.TOP,
+        );
       } else {
         Get.snackbar(
           'Update Failed',
