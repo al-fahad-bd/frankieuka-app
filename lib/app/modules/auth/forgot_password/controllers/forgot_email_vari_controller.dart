@@ -57,10 +57,14 @@ class ForgotEmailVariController extends GetxController {
 
     isLoading.value = true;
     try {
+      final otpText = otpController.text.trim();
       final response = await NetworkCaller().postRequest(
         // url: '${Urls.baseUrl}${Urls.verifyOtp}',
         url: '${Urls.baseUrl}${Urls.forgotverifyOtp}',
-        body: {'email': email, 'otp': otpController.text.trim()},
+        body: {
+          'email': email,
+          'otp': int.tryParse(otpText) ?? otpText,
+        },
         useToken: false,
       );
 

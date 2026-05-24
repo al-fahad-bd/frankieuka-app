@@ -30,7 +30,10 @@ class NetworkCaller {
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
       final token = rawToken?.replaceAll('"', '').trim();
 
-      Map<String, String> headers = {'Authorization': 'Bearer $token'};
+      Map<String, String> headers = {
+        'Accept': 'application/json',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+      };
       _logger.i('AccessToken: Bearer $token');
       Response response = await get(uri, headers: headers);
       _logResponse(url, response);
@@ -73,8 +76,9 @@ class NetworkCaller {
       }
       Uri uri = Uri.parse(url);
       Map<String, String> headers = {
-        'content-type': 'application/json',
-        if (useToken) 'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        if (useToken && token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
       _logRequest(url, headers, requestBody: body);
       Response response = await post(
@@ -119,8 +123,9 @@ class NetworkCaller {
       final token = rawToken?.replaceAll('"', '').trim();
 
       Map<String, String> headers = {
-        'content-type': 'application/json',
-        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
       if (kDebugMode) {
@@ -173,7 +178,8 @@ class NetworkCaller {
       final token = rawToken?.replaceAll('"', '').trim();
       Map<String, String> headers = {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
+        'Accept': 'application/json',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
       _logger.i(headers);
@@ -217,7 +223,7 @@ class NetworkCaller {
       Map<String, String> headers = {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
       _logRequest(url, headers, requestBody: body);
@@ -270,8 +276,11 @@ class NetworkCaller {
 
       // Add authorization header
       if (useToken) {
-        request.headers['Authorization'] =
-            'Bearer ${await SharedPreferencesHelper.getAccessToken()}';
+        final rawToken = await SharedPreferencesHelper.getAccessToken();
+        final token = rawToken?.replaceAll('"', '').trim();
+        if (token != null && token.isNotEmpty) {
+          request.headers['Authorization'] = 'Bearer $token';
+        }
       }
 
       // Validate mime type (Allow images and PDFs)
@@ -341,8 +350,11 @@ class NetworkCaller {
     final mimeTypeData = mimeType.split('/');
 
     final request = http.MultipartRequest('POST', uri);
-    request.headers['Authorization'] =
-        'Bearer ${await SharedPreferencesHelper.getAccessToken()}';
+    final rawToken = await SharedPreferencesHelper.getAccessToken();
+    final token = rawToken?.replaceAll('"', '').trim();
+    if (token != null && token.isNotEmpty) {
+      request.headers['Authorization'] = 'Bearer $token';
+    }
     final audioMultipartFile = await http.MultipartFile.fromPath(
       'audio_file',
       audioPath,

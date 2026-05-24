@@ -53,10 +53,11 @@ class EmailVerificationController extends GetxController {
     isLoading.value = true;
 
     try {
+      final otpText = otpController.text.trim();
       // prepare request body
       final Map<String, dynamic> requestBody = {
         "email": signUpController.userEmail,
-        "otp": otpController.text.trim(),
+        "otp": int.tryParse(otpText) ?? otpText,
       };
 
       // call api
