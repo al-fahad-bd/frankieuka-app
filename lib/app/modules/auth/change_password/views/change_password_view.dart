@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/change_password/widgets/custom_button.dart';
-import 'package:frankieuka/app/modules/auth/change_password/widgets/custom_text_field.dart';
-import 'package:frankieuka/core/utils/utils.dart';
 
 import 'package:get/get.dart';
+import 'package:lavishly/app/modules/auth/change_password/widgets/custom_button.dart';
+import 'package:lavishly/app/modules/auth/change_password/widgets/custom_text_field.dart';
+import 'package:lavishly/core/utils/utils.dart';
 
 import '../controllers/change_password_controller.dart';
 

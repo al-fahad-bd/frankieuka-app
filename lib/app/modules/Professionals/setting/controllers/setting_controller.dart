@@ -1,5 +1,5 @@
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class SettingController extends GetxController {

@@ -1,5 +1,5 @@
 // import 'package:flutter/material.dart';
-// import 'package:frankieuka/app/modules/Professionals/settingpro/controllers/settingpro_controller.dart';
+// import 'package:lavishly/app/modules/Professionals/settingpro/controllers/settingpro_controller.dart';
 // import 'package:get/get.dart';
 
 // import '../../homeScreen/views/widgets/appbare.dart';

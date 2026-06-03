@@ -1,7 +1,7 @@
 import 'dart:developer';
 
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 

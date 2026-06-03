@@ -1,10 +1,10 @@
 import 'dart:developer';
 
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
-import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -297,7 +297,7 @@ class SignInController extends GetxController {
                 ),
               ),
               SizedBox(height: 20.h),
-               _buildRoleOption('STYLIST', 'PROFESSIONAL', Icons.work_outline),
+              _buildRoleOption('STYLIST', 'PROFESSIONAL', Icons.work_outline),
               SizedBox(height: 12.h),
               _buildRoleOption('CLIENT', 'CLIENT', Icons.person_outline),
             ],

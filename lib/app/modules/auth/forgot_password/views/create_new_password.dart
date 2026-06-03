@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/forgot_password/controllers/reset_password_controller.dart';
 import 'package:get/get.dart';
-
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/utils/utils.dart';
+import 'package:lavishly/app/modules/auth/forgot_password/controllers/reset_password_controller.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/constants/app_icons.dart';
+import 'package:lavishly/core/utils/utils.dart';
 
 class CreateNewPassword extends StatefulWidget {
   const CreateNewPassword({super.key});
@@ -28,7 +27,9 @@ class _CreateNewPasswordState extends State<CreateNewPassword> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
       appBar: AppBar(
         leading: Utils.backButton(
           iconColor: isDark ? Colors.white : const Color(0xFF001A51),
@@ -43,7 +44,7 @@ class _CreateNewPasswordState extends State<CreateNewPassword> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 16.h,),
+                SizedBox(height: 16.h),
                 Text(
                   'Create New Password',
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
@@ -54,58 +55,74 @@ class _CreateNewPasswordState extends State<CreateNewPassword> {
                   ),
                 ),
                 SizedBox(height: 56.h),
-                Obx(() => Utils.customTextField(
-                  context: context,
-                  controller: controller.passwordController,
-                  radius: 25.r,
-                  obscureText: !controller.isPasswordVisible.value,
-                  suffixIcon: GestureDetector(
-                    onTap: controller.togglePasswordVisibility,
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 10.w),
-                      child: Image.asset(
-                        controller.isPasswordVisible.value ? AppIcons.password : AppIcons.viewOff,
-                        width: 24.w,
-                        height: 24.h,
-                        color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                Obx(
+                  () => Utils.customTextField(
+                    context: context,
+                    controller: controller.passwordController,
+                    radius: 25.r,
+                    obscureText: !controller.isPasswordVisible.value,
+                    suffixIcon: GestureDetector(
+                      onTap: controller.togglePasswordVisibility,
+                      child: Padding(
+                        padding: EdgeInsets.only(right: 10.w),
+                        child: Image.asset(
+                          controller.isPasswordVisible.value
+                              ? AppIcons.password
+                              : AppIcons.viewOff,
+                          width: 24.w,
+                          height: 24.h,
+                          color: isDark
+                              ? const Color(0xFF8E98FF)
+                              : const Color(0xFF001A51),
+                        ),
                       ),
                     ),
+                    hintText: 'New Password',
                   ),
-                  hintText: 'New Password',
-                )),
+                ),
                 SizedBox(height: 24.h),
-                Obx(() => Utils.customTextField(
-                  context: context,
-                  controller: controller.confirmPasswordController,
-                  radius: 25.r,
-                  obscureText: !controller.isConfirmPasswordVisible.value,
-                  suffixIcon: GestureDetector(
-                    onTap: controller.toggleConfirmPasswordVisibility,
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 10.w),
-                      child: Image.asset(
-                        controller.isConfirmPasswordVisible.value ? AppIcons.password : AppIcons.viewOff,
-                        width: 24.w,
-                        height: 24.h,
-                        color: isDark ? const Color(0xFF8E98FF) : const Color(0xFF001A51),
+                Obx(
+                  () => Utils.customTextField(
+                    context: context,
+                    controller: controller.confirmPasswordController,
+                    radius: 25.r,
+                    obscureText: !controller.isConfirmPasswordVisible.value,
+                    suffixIcon: GestureDetector(
+                      onTap: controller.toggleConfirmPasswordVisibility,
+                      child: Padding(
+                        padding: EdgeInsets.only(right: 10.w),
+                        child: Image.asset(
+                          controller.isConfirmPasswordVisible.value
+                              ? AppIcons.password
+                              : AppIcons.viewOff,
+                          width: 24.w,
+                          height: 24.h,
+                          color: isDark
+                              ? const Color(0xFF8E98FF)
+                              : const Color(0xFF001A51),
+                        ),
                       ),
                     ),
+                    hintText: 'Confirm Password',
                   ),
-                  hintText: 'Confirm Password',
-                )),
-                SizedBox(height: 40.h,),
-                Obx(() => Utils.primaryButton(
-                  context: context,
-                  title: controller.isLoading.value ? null : 'Reset Password',
-                  child: controller.isLoading.value 
-                      ? const CircularProgressIndicator(color: Colors.white) 
-                      : null,
-                  backgroundColor: AppColors.primaryColor,
-                  height: 45.h,
-                  onTap: controller.isLoading.value ? null : () {
-                    controller.resetPassword();
-                  },
-                )),
+                ),
+                SizedBox(height: 40.h),
+                Obx(
+                  () => Utils.primaryButton(
+                    context: context,
+                    title: controller.isLoading.value ? null : 'Reset Password',
+                    child: controller.isLoading.value
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : null,
+                    backgroundColor: AppColors.primaryColor,
+                    height: 45.h,
+                    onTap: controller.isLoading.value
+                        ? null
+                        : () {
+                            controller.resetPassword();
+                          },
+                  ),
+                ),
               ],
             ),
           ),

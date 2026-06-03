@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 
 class HomeScreenBinding extends Bindings {
   @override

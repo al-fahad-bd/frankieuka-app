@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import '../../../../core/constants/api_fields.dart';
 

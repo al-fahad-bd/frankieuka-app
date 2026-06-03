@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/Professionals/setting/views/setting_view.dart';
-import 'package:frankieuka/core/constants/app_icons.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/app/modules/Professionals/setting/views/setting_view.dart';
+import 'package:lavishly/core/constants/app_icons.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get/get.dart';
 
 // CLIENT SCREENS

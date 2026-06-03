@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/add_payment_method/views/widgets/dotted_payment_method_card.dart';
 import 'package:get/get.dart';
+import 'package:lavishly/app/modules/add_payment_method/views/widgets/dotted_payment_method_card.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../routes/app_pages.dart';
@@ -45,7 +45,6 @@ class AddPaymentMethodView extends GetView<PaymentMethodController> {
                   onTap: () {
                     Get.offAllNamed(Routes.PARENT_SCREEN);
                   },
-
                 ),
                 SizedBox(height: 10.h),
                 Utils.primaryButton(

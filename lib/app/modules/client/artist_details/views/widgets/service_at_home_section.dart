@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
+import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
@@ -169,7 +169,7 @@ class ServiceAtHomeSection extends StatelessWidget {
 //
 // import '../../../../../../core/constants/app_colors.dart';
 // import '../../../../../../core/utils/utils.dart';
-// import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
+// import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
 //
 // class ServiceAtHomeSection extends StatelessWidget {
 //   ServiceAtHomeSection({super.key, required this.textTheme});

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/filter/views/widgets/gender_section.dart';
-import 'package:frankieuka/app/modules/client/filter/views/widgets/value_slider.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/modules/client/filter/views/widgets/gender_section.dart';
+import 'package:lavishly/app/modules/client/filter/views/widgets/value_slider.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 
 import 'package:get/get.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import '../controllers/setting_controller.dart';
 

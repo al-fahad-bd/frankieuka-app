@@ -3,12 +3,12 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as lat_lng;
 import 'package:image_picker/image_picker.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/api_services/network_caller.dart';
 import '../../../../core/urls/urls.dart';
@@ -416,7 +416,6 @@ class ProfileSetupController extends GetxController {
           );
           log('Profile setup successful: ${response.responseData}');
 
-          log('Profile setup successful: ${response.responseData}');
           if (userRole.value == 'CLIENT') {
             Get.offAllNamed(Routes.CARD_ADD);
           } else {

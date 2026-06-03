@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
-import 'package:frankieuka/core/constants/api_fields.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:lavishly/core/constants/api_fields.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';

@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/services/api_services/shared_preferences_helper.dart';

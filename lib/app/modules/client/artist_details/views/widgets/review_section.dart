@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/user_review_tile.dart';
+import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/user_review_tile.dart';
 import 'package:get/get.dart';
 
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/constants/app_images.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/constants/app_images.dart';
+import 'package:lavishly/core/utils/utils.dart';
 
 import 'rating_summery_card.dart';
 

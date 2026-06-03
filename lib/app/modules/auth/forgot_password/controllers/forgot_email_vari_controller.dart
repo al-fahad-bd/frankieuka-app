@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/auth/forgot_password/views/create_new_password.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
 import 'package:get/get.dart';
+import 'package:lavishly/app/modules/auth/forgot_password/views/create_new_password.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 
 class ForgotEmailVariController extends GetxController {
   final String email = Get.arguments ?? '';
@@ -61,10 +61,7 @@ class ForgotEmailVariController extends GetxController {
       final response = await NetworkCaller().postRequest(
         // url: '${Urls.baseUrl}${Urls.verifyOtp}',
         url: '${Urls.baseUrl}${Urls.forgotverifyOtp}',
-        body: {
-          'email': email,
-          'otp': otpText,
-        },
+        body: {'email': email, 'otp': otpText},
         useToken: false,
       );
 

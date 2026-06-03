@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_in/views/widgets/sign_in_input_section.dart';
-import 'package:frankieuka/app/modules/auth/sign_in/views/widgets/sign_in_page_footer.dart';
+import 'package:lavishly/app/modules/auth/sign_in/views/widgets/sign_in_input_section.dart';
+import 'package:lavishly/app/modules/auth/sign_in/views/widgets/sign_in_page_footer.dart';
 import 'package:get/get.dart';
 import '../controllers/sign_in_controller.dart';
 

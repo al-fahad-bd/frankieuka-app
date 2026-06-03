@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/Professionals/update_profile/controller/update_profile_controller.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/widgets/day_button.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/widgets/time_picer_field.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/app/modules/Professionals/update_profile/controller/update_profile_controller.dart';
+import 'package:lavishly/app/modules/profile_setup/views/widgets/day_button.dart';
+import 'package:lavishly/app/modules/profile_setup/views/widgets/time_picer_field.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';

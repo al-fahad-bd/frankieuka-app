@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/artist_about.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/artist_details_tap_bar.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/booking_form.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/map_section.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/portfolios.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/review_section.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/service_details.dart';
-import 'package:frankieuka/app/shared_widgets/artist_card_image_view.dart';
-import 'package:frankieuka/app/shared_widgets/artist_card_info.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/artist_about.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/artist_details_tap_bar.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/booking_form.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/map_section.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/portfolios.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/review_section.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/service_details.dart';
+import 'package:lavishly/app/shared_widgets/artist_card_image_view.dart';
+import 'package:lavishly/app/shared_widgets/artist_card_info.dart';
 
 import 'package:get/get.dart';
 
-import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
+import 'package:lavishly/app/modules/client/home/controllers/home_controller.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/utils/utils.dart';
 import 'package:latlong2/latlong.dart';

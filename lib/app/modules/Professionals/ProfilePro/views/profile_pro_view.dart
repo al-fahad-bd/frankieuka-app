@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../shared_widgets/circle_avator.dart';
-import 'package:frankieuka/core/constants/api_fields.dart';
-import 'package:frankieuka/app/modules/Professionals/ProfilePro/controllers/profile_pro_controller.dart';
+import 'package:lavishly/core/constants/api_fields.dart';
+import 'package:lavishly/app/modules/Professionals/ProfilePro/controllers/profile_pro_controller.dart';
 
 class ProfileProView extends GetView<ProfileProController> {
   const ProfileProView({super.key});

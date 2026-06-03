@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_in/controllers/sign_in_controller.dart';
-import 'package:frankieuka/app/modules/auth/sign_in/views/widgets/remember_and_forgot_pass_row.dart';
-import 'package:frankieuka/core/utils/validators.dart';
+import 'package:lavishly/app/modules/auth/sign_in/controllers/sign_in_controller.dart';
+import 'package:lavishly/app/modules/auth/sign_in/views/widgets/remember_and_forgot_pass_row.dart';
+import 'package:lavishly/core/utils/validators.dart';
 import 'package:get/get.dart';
 import '../../../../../../core/constants/app_icons.dart';
 import '../../../../../../core/utils/utils.dart';

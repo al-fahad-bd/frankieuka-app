@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/app/shared_widgets/custom_alert_dialog.dart';
-import 'package:frankieuka/app/shared_widgets/logout_alert_dialog.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/app/shared_widgets/custom_alert_dialog.dart';
+import 'package:lavishly/app/shared_widgets/logout_alert_dialog.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import '../controllers/profile_controller.dart';
 import 'package:get/get.dart';
 

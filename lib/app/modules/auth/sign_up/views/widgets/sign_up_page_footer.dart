@@ -2,7 +2,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_in/views/widgets/sign_in_with_social_media_section.dart';
+import 'package:lavishly/app/modules/auth/sign_in/views/widgets/sign_in_with_social_media_section.dart';
 import 'package:get/get.dart';
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../routes/app_pages.dart';

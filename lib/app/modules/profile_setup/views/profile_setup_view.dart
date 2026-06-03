@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/widgets/profile_image_setup_section.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/widgets/profile_setup_input_fields.dart';
-import 'package:frankieuka/app/modules/profile_setup/views/widgets/terms_checkbox_widget.dart';
+import 'package:lavishly/app/modules/profile_setup/views/widgets/profile_image_setup_section.dart';
+import 'package:lavishly/app/modules/profile_setup/views/widgets/profile_setup_input_fields.dart';
+import 'package:lavishly/app/modules/profile_setup/views/widgets/terms_checkbox_widget.dart';
 import 'package:get/get.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/utils.dart';

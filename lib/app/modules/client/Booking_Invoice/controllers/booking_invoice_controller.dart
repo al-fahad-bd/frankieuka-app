@@ -1,6 +1,6 @@
-import 'package:frankieuka/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'dart:developer';
 

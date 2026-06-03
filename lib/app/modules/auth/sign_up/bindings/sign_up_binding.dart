@@ -1,4 +1,4 @@
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/email_verification_controller.dart';
+import 'package:lavishly/app/modules/auth/sign_up/controllers/email_verification_controller.dart';
 import 'package:get/get.dart';
 
 import '../controllers/sign_up_controller.dart';

@@ -1,4 +1,4 @@
-import 'package:frankieuka/core/constants/app_images.dart';
+import 'package:lavishly/core/constants/app_images.dart';
 import 'package:get/get.dart';
 
 class PaymentController extends GetxController {

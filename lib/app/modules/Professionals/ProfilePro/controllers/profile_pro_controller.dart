@@ -1,12 +1,12 @@
 import 'dart:developer';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
-import 'package:frankieuka/core/constants/api_fields.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
+import 'package:lavishly/core/constants/api_fields.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get/get.dart';
 import '../../../../routes/app_pages.dart';
 

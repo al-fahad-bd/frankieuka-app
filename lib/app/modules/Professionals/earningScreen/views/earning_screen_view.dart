@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import 'package:frankieuka/app/modules/Professionals/earningScreen/controllers/earning_screen_controller.dart';
+import 'package:lavishly/app/modules/Professionals/earningScreen/controllers/earning_screen_controller.dart';
 import '../../homeScreen/views/widgets/appbare.dart';
 
 class EarningScreenView extends GetView<EarningScreenController> {

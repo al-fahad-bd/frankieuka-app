@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:intl/intl.dart';
 
 class BookingCard extends StatefulWidget {

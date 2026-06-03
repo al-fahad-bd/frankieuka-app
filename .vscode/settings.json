@@ -1,4 +1,5 @@
 {
     "cmake.sourceDirectory": "/Users/shamsulhaque/Documents/Shamsul_Project/frankieuka-app/linux",
-    "java.configuration.updateBuildConfiguration": "automatic"
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "python.terminal.useEnvFile": true
 }

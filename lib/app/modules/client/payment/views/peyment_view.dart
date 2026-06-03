@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/payment/views/widgets/payment_input_fields.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/constants/app_images.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/app/modules/client/payment/views/widgets/payment_input_fields.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/constants/app_images.dart';
+import 'package:lavishly/core/utils/utils.dart';
 
 import 'package:get/get.dart';
 

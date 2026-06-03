@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/booking_date_time_picker.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/service_at_home_section.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/special_note.dart';
-import 'package:frankieuka/app/modules/client/artist_details/views/widgets/total_service_price_card.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/booking_date_time_picker.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/service_at_home_section.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/special_note.dart';
+import 'package:lavishly/app/modules/client/artist_details/views/widgets/total_service_price_card.dart';
 
 import 'package:get/get.dart';
-import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
+import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
 import '../../../../../../core/utils/utils.dart';
 
 class BookingForm extends StatelessWidget {

@@ -1,10 +1,11 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+
 import 'package:get/get.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/urls/urls.dart';
 
 class ChangePasswordController extends GetxController {
   final oldPasswordController = TextEditingController();

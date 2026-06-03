@@ -1,6 +1,6 @@
-import 'package:frankieuka/app/modules/notification/model/get_notification.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/modules/notification/model/get_notification.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 
 class NotificationController extends GetxController {

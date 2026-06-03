@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:frankieuka/core/constants/app_icons.dart';
+import 'package:lavishly/core/constants/app_icons.dart';
 import 'package:get/get.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
-import 'package:frankieuka/app/modules/Professionals/update_profile/screen/new_expertise_screen.dart';
-import 'package:frankieuka/app/modules/Professionals/update_profile/screen/new_working_days_screen.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
-import 'package:frankieuka/core/constants/api_fields.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:lavishly/app/modules/Professionals/update_profile/screen/new_expertise_screen.dart';
+import 'package:lavishly/app/modules/Professionals/update_profile/screen/new_working_days_screen.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
+import 'package:lavishly/core/constants/api_fields.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 
