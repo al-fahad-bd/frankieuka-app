@@ -47,7 +47,9 @@
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>This app needs access to location to help you find local artists and services.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location when open to help you find local artists and services.</string>
+	<string>This app uses your location while you are using the app.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app uses your location to provide location-based features and improve user experience.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs photo library access to pick profile pictures.</string>
 	<key>UIApplicationSceneManifest</key>
