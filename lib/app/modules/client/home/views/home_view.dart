@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/home/views/widgets/artist_section.dart';
-import 'package:frankieuka/app/modules/client/home/views/widgets/find_and_book_section.dart';
-import 'package:frankieuka/app/modules/client/home/views/widgets/top_categories_section.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/modules/client/home/views/widgets/artist_section.dart';
+import 'package:lavishly/app/modules/client/home/views/widgets/find_and_book_section.dart';
+import 'package:lavishly/app/modules/client/home/views/widgets/top_categories_section.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:get/get.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../controllers/home_controller.dart';

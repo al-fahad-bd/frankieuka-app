@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 import 'package:logger/logger.dart';

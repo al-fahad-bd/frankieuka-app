@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/Booking_Invoice/views/widgets/cardwidgets.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/modules/client/Booking_Invoice/views/widgets/cardwidgets.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:get/get.dart';
 import '../controllers/booking_invoice_controller.dart';
 

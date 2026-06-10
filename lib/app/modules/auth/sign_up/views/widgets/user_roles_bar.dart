@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
+import 'package:lavishly/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../core/constants/app_icons.dart';

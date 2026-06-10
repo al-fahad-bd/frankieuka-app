@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/app/modules/auth/sign_up/controllers/sign_up_controller.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get/get.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/urls/urls.dart';
@@ -86,12 +86,15 @@ class EmailVerificationController extends GetxController {
           log('\nsaved token successfully');
 
           // Decode token to get user role and route correctly
-          final userRole = SharedPreferencesHelper.decodeTokenRole(token.toString());
+          final userRole = SharedPreferencesHelper.decodeTokenRole(
+            token.toString(),
+          );
           log('Decoded verified user role: $userRole');
 
           if (userRole != null && userRole.toUpperCase() == 'CLIENT') {
             log('User is CLIENT. Navigating to Parent Screen...');
-            Get.offAllNamed(Routes.PARENT_SCREEN);
+            // Get.offAllNamed(Routes.PARENT_SCREEN);
+            Get.offAllNamed(Routes.PROFILE_SETUP);
           } else {
             log('User is PROFESSIONAL. Navigating to Profile Setup...');
             Get.offAndToNamed(Routes.PROFILE_SETUP);

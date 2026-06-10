@@ -1,5 +1,5 @@
-import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
-import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart';
+import 'package:lavishly/app/modules/client/home/controllers/home_controller.dart';
+import 'package:lavishly/app/modules/client/home/model/client_service_model.dart';
 import 'package:get/get.dart';
 
 class CategoryController extends GetxController {

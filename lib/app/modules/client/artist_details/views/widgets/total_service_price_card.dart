@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_icons.dart';
-import 'package:frankieuka/app/modules/client/artist_details/controllers/artist_details_controller.dart';
+import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
 import 'package:get/get.dart';
 
 class TotalServicePriceCard extends StatelessWidget {

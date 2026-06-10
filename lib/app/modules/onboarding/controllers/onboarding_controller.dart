@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class OnboardingController extends GetxController {

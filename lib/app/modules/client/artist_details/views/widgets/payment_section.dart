@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:frankieuka/app/routes/app_pages.dart';
+// import 'package:lavishly/app/routes/app_pages.dart';
 // import 'package:get/get.dart';
 
 // import '../../../../../../core/constants/app_colors.dart';

@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/constants/app_icons.dart';
 import '../../../../../../core/utils/utils.dart';
 
-import 'package:frankieuka/app/modules/auth/sign_in/controllers/sign_in_controller.dart';
+import 'package:lavishly/app/modules/auth/sign_in/controllers/sign_in_controller.dart';
 import 'package:get/get.dart';
 
 class SignInWithSocialMediaSection extends GetView<SignInController> {

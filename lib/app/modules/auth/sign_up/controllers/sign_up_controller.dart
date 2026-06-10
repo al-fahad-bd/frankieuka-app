@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 
 import '../../../../routes/app_pages.dart';

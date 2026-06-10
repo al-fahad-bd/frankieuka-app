@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:get/get.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import '../model/my_review_model.dart';
 
 class MyReviewsController extends GetxController {

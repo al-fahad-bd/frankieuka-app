@@ -1,10 +1,10 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 
-import 'package:frankieuka/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 
 class HomeScreenController extends GetxController {

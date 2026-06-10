@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/client/home/controllers/home_controller.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/constants/api_fields.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/modules/client/home/controllers/home_controller.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/core/constants/api_fields.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 

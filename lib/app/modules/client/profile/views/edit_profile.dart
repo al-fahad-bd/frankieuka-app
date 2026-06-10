@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/profile/controllers/profile_controller.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/app/modules/client/profile/controllers/profile_controller.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:get/get.dart';
 
 class EditProfile extends GetView<ProfileController> {

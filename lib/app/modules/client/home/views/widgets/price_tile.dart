@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 
 class PriceTile extends StatelessWidget {
   final String? price;

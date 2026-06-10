@@ -1,6 +1,6 @@
-import 'package:frankieuka/app/modules/profile_setup/controllers/expertise_controller.dart';
-import 'package:frankieuka/app/modules/profile_setup/controllers/upload_certificate_porfolio_controller.dart';
-import 'package:frankieuka/app/modules/profile_setup/controllers/working_time_days_controller.dart';
+import 'package:lavishly/app/modules/profile_setup/controllers/expertise_controller.dart';
+import 'package:lavishly/app/modules/profile_setup/controllers/upload_certificate_porfolio_controller.dart';
+import 'package:lavishly/app/modules/profile_setup/controllers/working_time_days_controller.dart';
 import 'package:get/get.dart';
 
 import '../controllers/profile_setup_controller.dart';

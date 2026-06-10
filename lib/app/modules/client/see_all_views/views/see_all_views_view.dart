@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/app/shared_widgets/artist_card_image_view.dart';
-import 'package:frankieuka/app/shared_widgets/artist_card_info.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/app/shared_widgets/artist_card_image_view.dart';
+import 'package:lavishly/app/shared_widgets/artist_card_info.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:get/get.dart';
 
 import '../controllers/see_all_views_controller.dart';

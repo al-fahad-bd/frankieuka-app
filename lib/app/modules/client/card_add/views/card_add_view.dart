@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
-import 'package:frankieuka/core/constants/app_images.dart';
-import 'package:frankieuka/core/utils/card_input_formatter.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/constants/app_images.dart';
+import 'package:lavishly/core/utils/card_input_formatter.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../controllers/card_add_controller.dart';
@@ -56,7 +57,8 @@ class CardAddView extends GetView<CardAddController> {
 
               Obx(() {
                 final isStep1Done = controller.isStep1Completed.value;
-                final isProfessional = controller.userRole.value == 'PROFESSIONAL';
+                final isProfessional =
+                    controller.userRole.value == 'PROFESSIONAL';
 
                 if (isStep1Done) {
                   if (!isProfessional) {
@@ -71,7 +73,9 @@ class CardAddView extends GetView<CardAddController> {
                           decoration: BoxDecoration(
                             color: Colors.green.withOpacity(0.05),
                             borderRadius: BorderRadius.circular(20.r),
-                            border: Border.all(color: Colors.green.withOpacity(0.2)),
+                            border: Border.all(
+                              color: Colors.green.withOpacity(0.2),
+                            ),
                           ),
                           child: Column(
                             children: [
@@ -99,6 +103,17 @@ class CardAddView extends GetView<CardAddController> {
                                   fontFamily: 'Urbanist',
                                 ),
                               ),
+                              24.h.verticalSpace,
+                              Utils.primaryButton(
+                                context: context,
+                                title: 'Continue',
+                                backgroundColor: AppColors.primaryColor,
+                                textColor: Colors.white,
+                                onTap: () {
+                                  // Navigate to parent screen
+                                  Get.offAllNamed(Routes.PARENT_SCREEN);
+                                },
+                              ),
                             ],
                           ),
                         ),
@@ -114,7 +129,9 @@ class CardAddView extends GetView<CardAddController> {
                       Obx(
                         () => Utils.primaryButton(
                           context: context,
-                          title: controller.isLoading.value ? null : 'Stripe Create Account',
+                          title: controller.isLoading.value
+                              ? null
+                              : 'Stripe Create Account',
                           backgroundColor: AppColors.primaryColor,
                           textColor: Colors.white,
                           child: controller.isLoading.value
@@ -210,7 +227,7 @@ class CardAddView extends GetView<CardAddController> {
                               : controller.handleAddCard,
                         ),
                       ),
-                      
+
                       if (isProfessional) ...[
                         16.h.verticalSpace,
                         // Locked step 2 button (Only for professionals)
@@ -296,7 +313,9 @@ class CardAddView extends GetView<CardAddController> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
-                            color: step1Done ? Colors.green : AppColors.primaryColor,
+                            color: step1Done
+                                ? Colors.green
+                                : AppColors.primaryColor,
                           ),
                         ),
                       ],
@@ -354,7 +373,9 @@ class CardAddView extends GetView<CardAddController> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
-                            color: step1Done ? AppColors.primaryColor : Colors.grey[500],
+                            color: step1Done
+                                ? AppColors.primaryColor
+                                : Colors.grey[500],
                           ),
                         ),
                       ],

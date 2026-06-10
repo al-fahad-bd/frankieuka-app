@@ -1,4 +1,4 @@
-import 'package:frankieuka/app/modules/Professionals/update_profile/screen/update_profile.dart';
+import 'package:lavishly/app/modules/Professionals/update_profile/screen/update_profile.dart';
 import 'package:get/get.dart';
 
 import '../modules/profile_setup/views/professional/expertise.dart';

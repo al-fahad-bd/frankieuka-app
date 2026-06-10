@@ -1,5 +1,5 @@
-import 'package:frankieuka/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
-import 'package:frankieuka/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:lavishly/app/modules/Professionals/homeScreen/model/dashboard_model.dart';
 import 'package:get/get.dart';
 
 class BookingInfoController extends GetxController {

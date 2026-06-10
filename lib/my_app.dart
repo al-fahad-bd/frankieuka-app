@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/splash/bindings/splash_binding.dart';
+import 'package:lavishly/app/modules/splash/bindings/splash_binding.dart';
 import 'package:get/get.dart';
 import 'app/routes/app_pages.dart';
 import 'core/theme/app_theme.dart';

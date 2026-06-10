@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/enable_location/views/widgets/allow_location_card.dart';
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/modules/enable_location/views/widgets/allow_location_card.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 
 import 'package:get/get.dart';
 

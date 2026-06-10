@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/client/payment/views/widgets/show_country_picker_bottom_sheet.dart';
+import 'package:lavishly/app/modules/client/payment/views/widgets/show_country_picker_bottom_sheet.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../core/constants/app_colors.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/favourite_list/controller/favourite_controller.dart';
-import 'package:frankieuka/app/shared_widgets/user_card.dart';
-import 'package:frankieuka/core/constants/app_colors.dart';
+import 'package:lavishly/app/modules/favourite_list/controller/favourite_controller.dart';
+import 'package:lavishly/app/shared_widgets/user_card.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/state_manager.dart';
 

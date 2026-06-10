@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/controllers/email_verification_controller.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/views/widgets/otp_fields.dart';
-import 'package:frankieuka/app/modules/auth/sign_up/views/widgets/otp_timer.dart';
-import 'package:frankieuka/core/utils/utils.dart';
+import 'package:lavishly/app/modules/auth/sign_up/controllers/email_verification_controller.dart';
+import 'package:lavishly/app/modules/auth/sign_up/views/widgets/otp_fields.dart';
+import 'package:lavishly/app/modules/auth/sign_up/views/widgets/otp_timer.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:get/get.dart';
 import '../../../../../../core/constants/app_icons.dart';
 

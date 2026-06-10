@@ -2,9 +2,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
-import 'package:frankieuka/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:frankieuka/my_app.dart';
+import 'package:lavishly/my_app.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart'; // FlutterFire CLI generate করা file
 

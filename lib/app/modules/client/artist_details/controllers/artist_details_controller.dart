@@ -1,14 +1,14 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:frankieuka/app/modules/client/home/model/client_service_model.dart'
+import 'package:lavishly/app/modules/client/home/model/client_service_model.dart'
     hide Location;
-import 'package:frankieuka/app/routes/app_pages.dart';
-import 'package:frankieuka/core/services/api_services/network_caller.dart';
-import 'package:frankieuka/core/urls/urls.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
+import 'package:lavishly/core/services/api_services/network_caller.dart';
+import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:frankieuka/app/modules/client/artist_details/model/review_model.dart'
+import 'package:lavishly/app/modules/client/artist_details/model/review_model.dart'
     as rm;
 
 class ArtistDetailsController extends GetxController {
