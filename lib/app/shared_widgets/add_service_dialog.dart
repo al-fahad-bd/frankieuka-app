@@ -22,6 +22,48 @@ class AddServiceDialog extends StatefulWidget {
 }
 
 class _AddServiceDialogState extends State<AddServiceDialog> {
+  static const Map<String, double> _minAmounts = {
+    'USD': 1.00,
+    'EUR': 1.00,
+    'GBP': 1.00,
+    'INR': 100.0,
+    'BDT': 150.0,
+    'PKR': 300.0,
+    'AED': 4.00,
+    'SAR': 4.00,
+    'SGD': 1.50,
+    'CNY': 8.00,
+    'HKD': 10.00,
+    'AUD': 1.80,
+    'NZD': 2.00,
+    'CAD': 1.50,
+    'CHF': 1.00,
+    'JPY': 180.0,
+    'KRW': 1500.0,
+    'VND': 30000.0,
+  };
+
+  static const Map<String, String> _currencySymbols = {
+    'USD': '\$',
+    'EUR': '€',
+    'GBP': '£',
+    'INR': '₹',
+    'BDT': '৳',
+    'PKR': '₨',
+    'AED': 'AED ',
+    'SAR': 'SR ',
+    'SGD': 'S\$',
+    'CNY': '¥',
+    'HKD': 'HK\$',
+    'AUD': 'A\$',
+    'NZD': 'NZ\$',
+    'CAD': 'C\$',
+    'CHF': 'CHF ',
+    'JPY': '¥',
+    'KRW': '₩',
+    'VND': '₫',
+  };
+
   bool _isLoading = false;
 
   final _titleController = TextEditingController();
@@ -88,6 +130,9 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
         selectedCategoryLabel = cat?['label'];
       }
 
+      // Pre-select currency if available
+      selectedCurrency = widget.service!.currency?.toUpperCase();
+
       final locations = widget.service!.serviceLocations ?? [];
       for (var loc in locations) {
         if (loc == 'MY_STUDIO') {
@@ -141,6 +186,23 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
         snackPosition: SnackPosition.TOP,
       );
       return false;
+    }
+    final currency = selectedCurrency ?? 'USD';
+    final minVal = _minAmounts[currency] ?? 0.0;
+    if (minVal > 0.0) {
+      final price = double.tryParse(_priceController.text.trim()) ?? 0.0;
+      if (price < minVal) {
+        final symbol = _currencySymbols[currency] ?? '';
+        final displayMin = minVal.toStringAsFixed(
+          minVal == minVal.toInt() ? 0 : 2,
+        );
+        Get.snackbar(
+          'Validation Error',
+          'Minimum price for $currency must be $symbol$displayMin',
+          snackPosition: SnackPosition.TOP,
+        );
+        return false;
+      }
     }
     if (_durationController.text.trim().isEmpty) {
       Get.snackbar(
@@ -264,6 +326,9 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                             hintText: '00.00',
                             context: context,
                             keyboardType: TextInputType.number,
+                            onChanged: (value) {
+                              setState(() {});
+                            },
                           ),
                         ),
                         SizedBox(width: 8.w),
@@ -296,6 +361,89 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                         ),
                       ],
                     ),
+                    if (_minAmounts.containsKey(selectedCurrency ?? 'USD')) ...[
+                      Builder(
+                        builder: (context) {
+                          final curr = selectedCurrency ?? 'USD';
+                          final minVal = _minAmounts[curr]!;
+                          final symbol = _currencySymbols[curr] ?? '';
+                          final priceVal =
+                              double.tryParse(_priceController.text.trim()) ??
+                              0.0;
+                          final isPriceInvalid =
+                              _priceController.text.trim().isNotEmpty &&
+                              priceVal < minVal;
+                          final displayMin = minVal.toStringAsFixed(
+                            minVal == minVal.toInt() ? 0 : 2,
+                          );
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(height: 8.h),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 12.w,
+                                  vertical: 8.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isPriceInvalid
+                                      ? Colors.red.withOpacity(0.08)
+                                      : AppColors.primaryColor.withOpacity(
+                                          0.08,
+                                        ),
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  border: Border.all(
+                                    color: isPriceInvalid
+                                        ? Colors.red.withOpacity(0.3)
+                                        : AppColors.primaryColor.withOpacity(
+                                            0.3,
+                                          ),
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      isPriceInvalid
+                                          ? Icons.error_outline
+                                          : Icons.info_outline,
+                                      color: isPriceInvalid
+                                          ? Colors.red
+                                          : AppColors.primaryColor,
+                                      size: 16.sp,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Expanded(
+                                      child: Text(
+                                        isPriceInvalid
+                                            ? 'Minimum price must be $symbol$displayMin (equivalent to \$0.50 USD).'
+                                            : 'Note: $curr services have a minimum price limit of $symbol$displayMin.',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: isPriceInvalid
+                                                  ? Colors.red[800]
+                                                  : Theme.of(
+                                                          context,
+                                                        ).brightness ==
+                                                        Brightness.dark
+                                                  ? AppColors.white90
+                                                  : Colors.black87,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 12.sp,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
                     SizedBox(height: 12.h),
                     Align(
                       alignment: Alignment.centerLeft,
