@@ -102,12 +102,12 @@ class EditProfile extends GetView<ProfileController> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: AppColors.primaryColor.withOpacity(0.4),
+                color: AppColors.primaryColor.withValues(alpha: 0.4),
                 width: 3,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryColor.withOpacity(0.15),
+                  color: AppColors.primaryColor.withValues(alpha: 0.15),
                   blurRadius: 15,
                   spreadRadius: 2,
                 ),
@@ -151,7 +151,7 @@ class EditProfile extends GetView<ProfileController> {
                 border: Border.all(color: Colors.white, width: 2),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 5,
                     offset: const Offset(0, 2),
                   ),
@@ -178,12 +178,12 @@ class EditProfile extends GetView<ProfileController> {
     return Container(
       decoration: BoxDecoration(
         color: isDark
-            ? const Color(0xFF1F3265).withOpacity(0.3)
+            ? const Color(0xFF1F3265).withValues(alpha: 0.3)
             : const Color(0xFFF0F2F5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isDark
-              ? Colors.white.withOpacity(0.05)
+              ? Colors.white.withValues(alpha: 0.05)
               : const Color(0xFFDCE2E9),
           width: 1,
         ),
@@ -223,12 +223,12 @@ class EditProfile extends GetView<ProfileController> {
     return Container(
       decoration: BoxDecoration(
         color: isDark
-            ? const Color(0xFF1F3265).withOpacity(0.3)
+            ? const Color(0xFF1F3265).withValues(alpha: 0.3)
             : const Color(0xFFF0F2F5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isDark
-              ? Colors.white.withOpacity(0.05)
+              ? Colors.white.withValues(alpha: 0.05)
               : const Color(0xFFDCE2E9),
           width: 1,
         ),
@@ -295,12 +295,12 @@ class EditProfile extends GetView<ProfileController> {
     return Container(
       decoration: BoxDecoration(
         color: isDark
-            ? const Color(0xFF1F3265).withOpacity(0.3)
+            ? const Color(0xFF1F3265).withValues(alpha: 0.3)
             : const Color(0xFFF0F2F5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isDark
-              ? Colors.white.withOpacity(0.05)
+              ? Colors.white.withValues(alpha: 0.05)
               : const Color(0xFFDCE2E9),
           width: 1,
         ),
@@ -374,7 +374,7 @@ class EditProfile extends GetView<ProfileController> {
               Divider(
                 height: 1,
                 color: isDark
-                    ? Colors.white.withOpacity(0.05)
+                    ? Colors.white.withValues(alpha: 0.05)
                     : const Color(0xFFF0F2F5),
               ),
               _buildGenderOption('Female', context, isDark),

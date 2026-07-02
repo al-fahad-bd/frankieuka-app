@@ -30,7 +30,7 @@ class ProfileView extends GetView<ProfileController> {
             Container(
               decoration: BoxDecoration(
                 color: isDark ? const Color(0xFF001235) : Colors.white,
-                gradient: isDark 
+                gradient: isDark
                     ? const LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
@@ -39,7 +39,7 @@ class ProfileView extends GetView<ProfileController> {
                     : null,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                     blurRadius: 15,
                     offset: const Offset(0, 5),
                   ),
@@ -63,12 +63,16 @@ class ProfileView extends GetView<ProfileController> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.primaryColor.withOpacity(0.4),
+                              color: AppColors.primaryColor.withValues(
+                                alpha: 0.4,
+                              ),
                               width: 2.5,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primaryColor.withOpacity(0.2),
+                                color: AppColors.primaryColor.withValues(
+                                  alpha: 0.2,
+                                ),
                                 blurRadius: 10,
                                 spreadRadius: 2,
                               ),
@@ -77,7 +81,8 @@ class ProfileView extends GetView<ProfileController> {
                           child: Padding(
                             padding: EdgeInsets.all(3.r),
                             child: ClipOval(
-                              child: (client?.profileImage == null ||
+                              child:
+                                  (client?.profileImage == null ||
                                       client!.profileImage!.isEmpty)
                                   ? Image.asset(
                                       'assets/images/profile.png',
@@ -88,8 +93,10 @@ class ProfileView extends GetView<ProfileController> {
                                       fit: BoxFit.cover,
                                       width: double.infinity,
                                       height: double.infinity,
-                                      errorBuilder: (_, __, ___) =>
-                                          const Icon(Icons.person, color: AppColors.primaryColor),
+                                      errorBuilder: (_, __, ___) => const Icon(
+                                        Icons.person,
+                                        color: AppColors.primaryColor,
+                                      ),
                                     ),
                             ),
                           ),
@@ -120,7 +127,7 @@ class ProfileView extends GetView<ProfileController> {
                                   fontFamily: 'Urbanist',
                                   fontWeight: FontWeight.w500,
                                   color: isDark
-                                      ? Colors.white.withOpacity(0.6)
+                                      ? Colors.white.withValues(alpha: 0.6)
                                       : const Color(0xFF717182),
                                 ),
                               ),
@@ -191,7 +198,9 @@ class ProfileView extends GetView<ProfileController> {
                     },
                   ),
                   Divider(
-                    color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.05)
+                        : const Color(0xFFF0F2F5),
                     height: 1,
                   ),
                   _buildSettingItem(
@@ -342,7 +351,9 @@ class ProfileView extends GetView<ProfileController> {
                   //   ),
                   // ),
                   Divider(
-                    color: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.05)
+                        : const Color(0xFFF0F2F5),
                     height: 1,
                   ),
                   _buildSettingItem(

@@ -11,21 +11,24 @@ class SplashView extends GetView<SplashController> {
   Widget build(BuildContext context) {
     // controller.onInit();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Image.asset(
+              //   "assets/images/splashScreen.jpg",
+              //   height: 150.h,
+              //   width: double.infinity,
+              //   fit: BoxFit.cover,
+              // ),
               Image.asset(
-                "assets/images/splashScreen.jpg",
-                height: 150.h,
+                'assets/images/spals_logo.png',
+                height: 200.h,
                 width: double.infinity,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
               ),
               10.verticalSpace,
               Text(

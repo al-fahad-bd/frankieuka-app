@@ -61,42 +61,49 @@ class ParentScreenView extends GetView<ParentScreenController> {
             ),
           ),
         ),
-        bottomNavigationBar: BottomAppBar(
-          surfaceTintColor: isDark ? const Color(0xFF001240) : Colors.white,
-          clipBehavior: Clip.antiAliasWithSaveLayer,
-          shape: const CircularNotchedRectangle(),
-          notchMargin: 5.h,
-          color: isDark ? const Color(0xFF101B37) : Colors.white,
-          elevation: 10,
-          child: Row(
-            children: [
-              // Items 0 to 1 (left side)
-              ...List.generate(
-                2,
-                (index) => Expanded(
-                  child: buildNavItem(
-                    context: context,
-                    controller: controller,
-                    index: index,
-                  ),
-                ),
-              ),
-
-              // Magic: this pushes left and right items to edges
-              const Spacer(),
-
-              // Items 2 to 3 (right side)
-              ...List.generate(
-                controller.navIcons.length - 2,
-                (i) => Expanded(
-                  child: buildNavItem(
-                    context: context,
-                    controller: controller,
-                    index: i + 2,
-                  ),
-                ),
+        bottomNavigationBar: Container(
+          height: 65.h,
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF101B37) : Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.1),
+                blurRadius: 10,
+                offset: const Offset(0, -2),
               ),
             ],
+          ),
+          child: SafeArea(
+            child: Row(
+              children: [
+                // Items 0 to 1 (left side)
+                ...List.generate(
+                  2,
+                  (index) => Expanded(
+                    child: buildNavItem(
+                      context: context,
+                      controller: controller,
+                      index: index,
+                    ),
+                  ),
+                ),
+
+                // Magic: this pushes left and right items to edges
+                const Spacer(),
+
+                // Items 2 to 3 (right side)
+                ...List.generate(
+                  controller.navIcons.length - 2,
+                  (i) => Expanded(
+                    child: buildNavItem(
+                      context: context,
+                      controller: controller,
+                      index: i + 2,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

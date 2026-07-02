@@ -47,7 +47,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                   ? null
                   : [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -103,6 +103,29 @@ class ServiceAtHomeSection extends StatelessWidget {
                     filledColor: isDark
                         ? const Color(0xFF354674)
                         : const Color(0xFFF0F2F5),
+                    suffixIcon: Obx(() {
+                      if (controller.isLocationLoading.value) {
+                        return Padding(
+                          padding: EdgeInsets.all(12.r),
+                          child: SizedBox(
+                            width: 20.r,
+                            height: 20.r,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primaryColor,
+                            ),
+                          ),
+                        );
+                      }
+                      return IconButton(
+                        icon: Icon(
+                          Icons.gps_fixed,
+                          color: AppColors.primaryColor,
+                          size: 20.r,
+                        ),
+                        onPressed: () => controller.fetchCurrentLocation(),
+                      );
+                    }),
                   ),
                 ],
               ],
@@ -119,7 +142,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                   ? null
                   : [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),

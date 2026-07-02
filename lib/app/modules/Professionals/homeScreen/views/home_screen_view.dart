@@ -74,8 +74,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                     child: _buildStatCard(
                                       icon: Icons.attach_money,
                                       iconBgColor: const Color(0x1900C950),
-                                      value: ((stats?.thisWeekEarning ?? 0) / 100)
-                                          .toStringAsFixed(2),
+                                      value:
+                                          ((stats?.thisWeekEarning ?? 0) / 100)
+                                              .toStringAsFixed(2),
                                       valueColor: const Color(0xFF00C950),
                                       label: 'Total Earning',
                                     ),
@@ -130,11 +131,16 @@ class HomeScreenView extends GetView<HomeScreenController> {
                             ),
                             const SizedBox(height: 14),
 
-                             // Pending Booking Cards
-                             Obx(() {
-                                final pendingBookings = controller
-                                        .dashboardData.value?.data?.bookings?.filteredPendingBookings ??
-                                    [];
+                            // Pending Booking Cards
+                            Obx(() {
+                              final pendingBookings =
+                                  controller
+                                      .dashboardData
+                                      .value
+                                      ?.data
+                                      ?.bookings
+                                      ?.filteredPendingBookings ??
+                                  [];
                               if (pendingBookings.isEmpty) {
                                 return const Center(
                                   child: Padding(
@@ -155,11 +161,13 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                     name: booking.client?.name ?? 'Unknown',
                                     date: booking.scheduledAt ?? '',
                                     invoiceNumber: booking.invoiceNumber ?? '',
-                                    service: booking.services
+                                    service:
+                                        booking.services
                                             ?.map((e) => e.title)
                                             .join(", ") ??
                                         '',
-                                    imagePath: booking.client?.profileImage ??
+                                    imagePath:
+                                        booking.client?.profileImage ??
                                         'assets/images/profile.png',
                                     bookingId: booking.id ?? "",
                                   );
@@ -175,7 +183,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
               ),
               if (controller.isLoading.value)
                 Container(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Colors.black.withValues(alpha: 0.3),
                   child: const Center(child: CircularProgressIndicator()),
                 ),
             ],
@@ -204,7 +212,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                 ? []
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -219,7 +227,9 @@ class HomeScreenView extends GetView<HomeScreenController> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: isDark ? iconBgColor : valueColor.withOpacity(0.1),
+                      color: isDark
+                          ? iconBgColor
+                          : valueColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: Icon(
@@ -283,7 +293,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                 ? []
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -349,7 +359,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                         decoration: BoxDecoration(
                           color: const Color(
                             0xFFFFA575,
-                          ).withOpacity(isDark ? 1 : 0.2),
+                          ).withValues(alpha: isDark ? 1 : 0.2),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: Text(

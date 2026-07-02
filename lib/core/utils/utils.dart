@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,7 +6,6 @@ import 'package:get/get.dart';
 import '../constants/app_colors.dart';
 
 class Utils {
-
   /// App bar back button
 
   static Widget backButton({VoidCallback? onTapAction, Color? iconColor}) {
@@ -18,10 +14,9 @@ class Utils {
         Get.back();
         onTapAction;
       },
-      child: Icon(Icons.arrow_back, color:iconColor ?? AppColors.primaryColor,),
+      child: Icon(Icons.arrow_back, color: iconColor ?? AppColors.primaryColor),
     );
   }
-
 
   /// primary button
   static Widget primaryButton({
@@ -50,29 +45,29 @@ class Utils {
           color: backgroundColor ?? AppColors.primaryColor,
           borderRadius: BorderRadius.circular(radius ?? 12.r),
           border: Border.all(
-              color: borderColor ?? Colors.transparent, width: borderWidth ?? 1.w),
+            color: borderColor ?? Colors.transparent,
+            width: borderWidth ?? 1.w,
+          ),
           gradient: gradient,
           boxShadow: [
             BoxShadow(
-              color: (backgroundColor ?? AppColors.primaryColor).withOpacity(0.2),
+              color: (backgroundColor ?? AppColors.primaryColor).withValues(
+                alpha: 0.2,
+              ),
               blurRadius: 8,
               offset: const Offset(0, 4),
-            )
+            ),
           ],
         ),
         child:
-        child ??
+            child ??
             Text(
               title ?? ' ',
-              style: Theme
-                  .of(context)
-                  .textTheme
-                  .bodyLarge
-                  ?.copyWith(
-                  color: textColor ?? Colors.white,
-                  fontSize: fontSize ?? 16.sp,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: 'Urbanist'
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: textColor ?? Colors.white,
+                fontSize: fontSize ?? 16.sp,
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Urbanist',
               ),
             ),
       ),
@@ -111,10 +106,13 @@ class Utils {
           Text(
             title,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: textColor ?? (isDark ? AppColors.white : const Color(0xFF001A51)),
-                fontWeight: titleWeight ?? FontWeight.w700,
-                fontSize: 14.sp,
-                fontFamily: "Urbanist"),
+              color:
+                  textColor ??
+                  (isDark ? AppColors.white : const Color(0xFF001A51)),
+              fontWeight: titleWeight ?? FontWeight.w700,
+              fontSize: 14.sp,
+              fontFamily: "Urbanist",
+            ),
           ),
           SizedBox(height: 8.h),
         ],
@@ -123,30 +121,44 @@ class Utils {
           readOnly: readOnly ?? false,
           obscureText: obscureText ?? false,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: textColor ?? (isDark ? Colors.white : const Color(0xFF001A51)),
-                fontFamily: 'Urbanist',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
-              ),
+            color:
+                textColor ?? (isDark ? Colors.white : const Color(0xFF001A51)),
+            fontFamily: 'Urbanist',
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w500,
+          ),
           decoration: InputDecoration(
             hintText: hintText,
             hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: isDark ? AppColors.inputTextColor : const Color(0xFF717182),
-                  fontWeight: FontWeight.w400,
-                  fontFamily: 'Urbanist',
-                  fontSize: hintFontSize ?? 14.sp,
-                ),
-            fillColor: filledColor ?? (isDark ? AppColors.surfaceColor : const Color(0xFFF0F2F5)),
+              color: isDark
+                  ? AppColors.inputTextColor
+                  : const Color(0xFF717182),
+              fontWeight: FontWeight.w400,
+              fontFamily: 'Urbanist',
+              fontSize: hintFontSize ?? 14.sp,
+            ),
+            fillColor:
+                filledColor ??
+                (isDark ? AppColors.surfaceColor : const Color(0xFFF0F2F5)),
             filled: true,
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 14.h,
+            ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                  color: borderColor ?? (isDark ? Colors.transparent : const Color(0xFFDCE2E9))),
+                color:
+                    borderColor ??
+                    (isDark ? Colors.transparent : const Color(0xFFDCE2E9)),
+              ),
               borderRadius: BorderRadius.circular(radius ?? 12.r),
             ),
             disabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                  color: borderColor ?? (isDark ? Colors.transparent : const Color(0xFFDCE2E9))),
+                color:
+                    borderColor ??
+                    (isDark ? Colors.transparent : const Color(0xFFDCE2E9)),
+              ),
               borderRadius: BorderRadius.circular(radius ?? 12.r),
             ),
             focusedBorder: OutlineInputBorder(
@@ -176,7 +188,6 @@ class Utils {
     return width != null ? SizedBox(width: width, child: widget) : widget;
   }
 
-
   /// custom drop down container
   static Widget customDropdownContainer({
     double? width,
@@ -202,10 +213,13 @@ class Utils {
           Text(
             title,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: isDark ? AppColors.inputTextColor : const Color(0xFF001A51),
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Urbanist',
-                fontSize: 14.sp),
+              color: isDark
+                  ? AppColors.inputTextColor
+                  : const Color(0xFF001A51),
+              fontWeight: FontWeight.w700,
+              fontFamily: 'Urbanist',
+              fontSize: 14.sp,
+            ),
           ),
           SizedBox(height: 8.h),
         ],
@@ -213,22 +227,27 @@ class Utils {
           height: height ?? 50.h,
           width: width ?? double.infinity,
           decoration: BoxDecoration(
-            color: backgroundColor ?? (isDark ? AppColors.surfaceColor : const Color(0xFFF0F2F5)),
+            color:
+                backgroundColor ??
+                (isDark ? AppColors.surfaceColor : const Color(0xFFF0F2F5)),
             borderRadius: BorderRadius.circular(radius ?? 12.r),
             border: isDark ? null : Border.all(color: const Color(0xFFDCE2E9)),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               hint: Padding(
-                padding: contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w),
+                padding:
+                    contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
                   hintText ?? 'Select',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: isDark ? AppColors.inputTextColor : const Color(0xFF717182),
-                        fontWeight: FontWeight.w500,
-                        fontFamily: 'Urbanist',
-                        fontSize: 14.sp,
-                      ),
+                    color: isDark
+                        ? AppColors.inputTextColor
+                        : const Color(0xFF717182),
+                    fontWeight: FontWeight.w500,
+                    fontFamily: 'Urbanist',
+                    fontSize: 14.sp,
+                  ),
                 ),
               ),
               value: value,
@@ -239,7 +258,9 @@ class Utils {
                 child: Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: 24.r,
-                  color: isDark ? AppColors.inputTextColor : const Color(0xFF717182),
+                  color: isDark
+                      ? AppColors.inputTextColor
+                      : const Color(0xFF717182),
                 ),
               ),
               borderRadius: BorderRadius.circular(12.r),
@@ -247,15 +268,17 @@ class Utils {
                 return items.map((String item) {
                   return Container(
                     alignment: Alignment.centerLeft,
-                    padding: contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w),
+                    padding:
+                        contentPadding ??
+                        EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
                       item,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: isDark ? Colors.white : const Color(0xFF001A51),
-                            fontWeight: FontWeight.w500,
-                            fontFamily: 'Urbanist',
-                            fontSize: 14.sp,
-                          ),
+                        color: isDark ? Colors.white : const Color(0xFF001A51),
+                        fontWeight: FontWeight.w500,
+                        fontFamily: 'Urbanist',
+                        fontSize: 14.sp,
+                      ),
                     ),
                   );
                 }).toList();
@@ -266,11 +289,11 @@ class Utils {
                   child: Text(
                     item,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: isDark ? Colors.white : const Color(0xFF001A51),
-                          fontWeight: FontWeight.w500,
-                          fontFamily: 'Urbanist',
-                          fontSize: 14.sp,
-                        ),
+                      color: isDark ? Colors.white : const Color(0xFF001A51),
+                      fontWeight: FontWeight.w500,
+                      fontFamily: 'Urbanist',
+                      fontSize: 14.sp,
+                    ),
                   ),
                 );
               }).toList(),
@@ -283,13 +306,14 @@ class Utils {
   }
 
   /// circle with gradient border
- static Widget gradientCircularIcon(
-      {String? iconPath,
-      VoidCallback? onTap,
-      IconData? icon,
-      List<Color>? gradientColors,
-      Color? iconColor,
-      BuildContext? themeContext}) {
+  static Widget gradientCircularIcon({
+    String? iconPath,
+    VoidCallback? onTap,
+    IconData? icon,
+    List<Color>? gradientColors,
+    Color? iconColor,
+    BuildContext? themeContext,
+  }) {
     final isDark = themeContext != null
         ? Theme.of(themeContext).brightness == Brightness.dark
         : true;
@@ -304,8 +328,11 @@ class Utils {
               return LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: gradientColors ??
-                    (isDark ? AppColors.gradientBorder : AppColors.gradientBorderLight),
+                colors:
+                    gradientColors ??
+                    (isDark
+                        ? AppColors.gradientBorder
+                        : AppColors.gradientBorderLight),
               ).createShader(bounds);
             },
             child: Container(
@@ -321,18 +348,21 @@ class Utils {
           iconPath != null
               ? Image.asset(
                   iconPath,
-                  color: iconColor ?? (isDark ? AppColors.white : const Color(0xFF001A51)),
+                  color:
+                      iconColor ??
+                      (isDark ? AppColors.white : const Color(0xFF001A51)),
                   width: 20.w,
                   height: 20.h,
                 )
               : Icon(
                   icon,
-                  color: iconColor ?? (isDark ? Colors.white : const Color(0xFF001A51)),
+                  color:
+                      iconColor ??
+                      (isDark ? Colors.white : const Color(0xFF001A51)),
                   size: 20.r,
-                )
+                ),
         ],
       ),
     );
   }
-
 }

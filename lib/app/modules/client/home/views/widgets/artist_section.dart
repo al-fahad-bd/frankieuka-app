@@ -110,7 +110,9 @@ class ArtistSection extends StatelessWidget {
               final specialization =
                   item.specialization?.join(', ') ?? 'No specialization';
               final rating = (item.rating ?? 0).toDouble();
-              final currency = item.services?.isNotEmpty == true ? item.services!.first.currency : null;
+              final currency = item.services?.isNotEmpty == true
+                  ? item.services!.first.currency
+                  : null;
 
               return GestureDetector(
                 onTap: () {
@@ -132,7 +134,7 @@ class ArtistSection extends StatelessWidget {
                         ? null
                         : [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),

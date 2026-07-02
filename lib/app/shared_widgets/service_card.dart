@@ -38,13 +38,13 @@ class ServiceCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
           ],
           border: Border.all(
-            color: AppColors.surfaceColor.withOpacity(0.5),
+            color: AppColors.surfaceColor.withValues(alpha: 0.5),
             width: 1,
           ),
         ),
@@ -63,23 +63,25 @@ class ServiceCard extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppColors.black,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.5,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
+                                color: AppColors.black,
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -0.5,
+                              ),
                         ),
                         SizedBox(height: 4.h),
                         Text(
                           description,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.appGrey,
-                            fontSize: 14.sp,
-                            height: 1.4,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: AppColors.appGrey,
+                                fontSize: 14.sp,
+                                height: 1.4,
+                              ),
                         ),
                       ],
                     ),
@@ -106,7 +108,10 @@ class ServiceCard extends StatelessWidget {
             ),
 
             // Divider
-            Divider(height: 1, color: AppColors.surfaceColor.withOpacity(0.5)),
+            Divider(
+              height: 1,
+              color: AppColors.surfaceColor.withValues(alpha: 0.5),
+            ),
 
             // Middle Section: Price, Duration and Locations
             Padding(
@@ -152,7 +157,9 @@ class ServiceCard extends StatelessWidget {
                             vertical: 5.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withOpacity(0.08),
+                            color: AppColors.primaryColor.withValues(
+                              alpha: 0.08,
+                            ),
                             borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
@@ -175,9 +182,9 @@ class ServiceCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               decoration: BoxDecoration(
-                color: isActive 
-                    ? const Color(0xFF00C950).withOpacity(0.05)
-                    : AppColors.appGrey.withOpacity(0.05),
+                color: isActive
+                    ? const Color(0xFF00C950).withValues(alpha: 0.05)
+                    : AppColors.appGrey.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(16.r),
                   bottomRight: Radius.circular(16.r),
@@ -193,14 +200,18 @@ class ServiceCard extends StatelessWidget {
                         height: 8.h,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isActive ? const Color(0xFF00C950) : AppColors.appGrey,
+                          color: isActive
+                              ? const Color(0xFF00C950)
+                              : AppColors.appGrey,
                         ),
                       ),
                       SizedBox(width: 8.w),
                       Text(
                         isActive ? 'Active' : 'Inactive',
                         style: TextStyle(
-                          color: isActive ? const Color(0xFF00C950) : AppColors.appGrey,
+                          color: isActive
+                              ? const Color(0xFF00C950)
+                              : AppColors.appGrey,
                           fontWeight: FontWeight.w600,
                           fontSize: 15.sp,
                         ),
@@ -215,7 +226,9 @@ class ServiceCard extends StatelessWidget {
                       activeThumbColor: AppColors.white,
                       activeTrackColor: const Color(0xFF00C950),
                       inactiveThumbColor: AppColors.white,
-                      inactiveTrackColor: AppColors.appGrey.withOpacity(0.4),
+                      inactiveTrackColor: AppColors.appGrey.withValues(
+                        alpha: 0.4,
+                      ),
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                   ),
@@ -252,14 +265,12 @@ class _ActionButton extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: isDelete ? color.withOpacity(0.1) : AppColors.surfaceColor.withOpacity(0.3),
+            color: isDelete
+                ? color.withValues(alpha: 0.1)
+                : AppColors.surfaceColor.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(8.r),
           ),
-          child: Icon(
-            icon,
-            color: color,
-            size: 20.sp,
-          ),
+          child: Icon(icon, color: color, size: 20.sp),
         ),
       ),
     );
@@ -282,7 +293,7 @@ class _InfoChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Row(

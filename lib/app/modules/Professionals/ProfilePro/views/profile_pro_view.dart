@@ -16,7 +16,9 @@ class ProfileProView extends GetView<ProfileProController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000C2B) : const Color(0xFFFBFBFB),
+      backgroundColor: isDark
+          ? const Color(0xFF000C2B)
+          : const Color(0xFFFBFBFB),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -337,7 +339,7 @@ class ProfileProView extends GetView<ProfileProController> {
               // Loading Overlay
               if (controller.isLoading.value)
                 Container(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Colors.black.withValues(alpha: 0.3),
                   child: const Center(child: CircularProgressIndicator()),
                 ),
             ],
@@ -362,7 +364,7 @@ class ProfileProView extends GetView<ProfileProController> {
                 ? []
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -380,7 +382,7 @@ class ProfileProView extends GetView<ProfileProController> {
                       label,
                       style: TextStyle(
                         color: isDark
-                            ? Colors.white.withOpacity(0.6)
+                            ? Colors.white.withValues(alpha: 0.6)
                             : const Color(0xFF717182),
                         fontSize: 13,
                         fontFamily: 'Urbanist',
@@ -416,7 +418,7 @@ class ProfileProView extends GetView<ProfileProController> {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: isDark
-                          ? Colors.white.withOpacity(0.1)
+                          ? Colors.white.withValues(alpha: 0.1)
                           : const Color(0xFFF0F2F5),
                       shape: BoxShape.circle,
                     ),
@@ -453,7 +455,7 @@ class ProfileProView extends GetView<ProfileProController> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.2),
+                color: Colors.black.withValues(alpha: 0.2),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),
@@ -481,12 +483,12 @@ class ProfileProView extends GetView<ProfileProController> {
                 ),
                 decoration: BoxDecoration(
                   color: isDark
-                      ? Colors.black.withOpacity(0.2)
+                      ? Colors.black.withValues(alpha: 0.2)
                       : const Color(0xFFF0F2F5),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isDark
-                        ? const Color(0xFFCCA76A).withOpacity(0.3)
+                        ? const Color(0xFFCCA76A).withValues(alpha: 0.3)
                         : const Color(0xFFE2E2E3),
                   ),
                 ),

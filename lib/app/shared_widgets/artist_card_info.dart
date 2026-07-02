@@ -74,7 +74,7 @@ class ArtistCardInfo extends StatelessWidget {
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w500,
                               color: isDark
-                                  ? AppColors.white.withOpacity(0.7)
+                                  ? AppColors.white.withValues(alpha: 0.7)
                                   : const Color(0xFF717182),
                             ),
                             maxLines: 1,
@@ -123,7 +123,7 @@ class ArtistCardInfo extends StatelessWidget {
                 height: 30.h,
                 margin: EdgeInsets.symmetric(horizontal: 10.w),
                 color: isDark
-                    ? AppColors.textColorWhite.withOpacity(0.2)
+                    ? AppColors.textColorWhite.withValues(alpha: 0.2)
                     : Colors.grey[300],
               ),
               // Rating
@@ -167,7 +167,7 @@ class ArtistCardInfo extends StatelessWidget {
                 style: textTheme.bodySmall?.copyWith(
                   fontSize: 10.sp,
                   color: isDark
-                      ? AppColors.white.withOpacity(0.7)
+                      ? AppColors.white.withValues(alpha: 0.7)
                       : const Color(0xFF717182),
                 ),
                 maxLines: 1,

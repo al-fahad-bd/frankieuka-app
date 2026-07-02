@@ -12,8 +12,6 @@ class CustomTimePicker extends StatelessWidget {
 
   const CustomTimePicker({super.key, required this.controller});
 
-
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -47,7 +45,9 @@ class CustomTimePicker extends StatelessWidget {
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: isDark ? AppColors.inputTextColor.withOpacity(0.3) : const Color(0xFFDCE2E9),
+                    color: isDark
+                        ? AppColors.inputTextColor.withValues(alpha: 0.3)
+                        : const Color(0xFFDCE2E9),
                     width: 1.1.w,
                   ),
                   borderRadius: BorderRadius.circular(12.r),
@@ -60,13 +60,13 @@ class CustomTimePicker extends StatelessWidget {
                       style: textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                         fontFamily: 'Urbanist',
-                        color: isDark ? AppColors.white : const Color(0xFF001A51),
+                        color: isDark
+                            ? AppColors.white
+                            : const Color(0xFF001A51),
                       ),
                     ),
                     SizedBox(height: 16.h),
-                    Expanded(
-                      child: Obx(() => _buildTimeGrid(context)),
-                    ),
+                    Expanded(child: Obx(() => _buildTimeGrid(context))),
                   ],
                 ),
               ),
@@ -80,8 +80,12 @@ class CustomTimePicker extends StatelessWidget {
                   child: Utils.primaryButton(
                     context: context,
                     title: 'Back',
-                    backgroundColor: isDark ? AppColors.backgroundColor : const Color(0xFFF0F2F5),
-                    textColor: isDark ? Colors.white70 : const Color(0xFF717182),
+                    backgroundColor: isDark
+                        ? AppColors.backgroundColor
+                        : const Color(0xFFF0F2F5),
+                    textColor: isDark
+                        ? Colors.white70
+                        : const Color(0xFF717182),
                     onTap: () => Navigator.pop(context),
                   ),
                 ),
@@ -96,7 +100,7 @@ class CustomTimePicker extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 24.h)
+          SizedBox(height: 24.h),
         ],
       ),
     );
@@ -130,20 +134,24 @@ class CustomTimePicker extends StatelessWidget {
                 border: Border.all(
                   color: isSelected
                       ? Colors.transparent
-                      : (isDark ? AppColors.inputTextColor.withOpacity(0.5) : const Color(0xFFDCE2E9)),
+                      : (isDark
+                            ? AppColors.inputTextColor.withValues(alpha: 0.5)
+                            : const Color(0xFFDCE2E9)),
                 ),
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Text(
                 time,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: isSelected
-                          ? Colors.white
-                          : (isDark ? AppColors.inputTextColor : const Color(0xFF717182)),
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                      fontFamily: 'Urbanist',
-                      fontSize: 13.sp,
-                    ),
+                  color: isSelected
+                      ? Colors.white
+                      : (isDark
+                            ? AppColors.inputTextColor
+                            : const Color(0xFF717182)),
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  fontFamily: 'Urbanist',
+                  fontSize: 13.sp,
+                ),
               ),
             ),
           );

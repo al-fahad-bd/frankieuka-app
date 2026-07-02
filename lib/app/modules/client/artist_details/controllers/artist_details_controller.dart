@@ -8,6 +8,7 @@ import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:lavishly/app/modules/client/artist_details/model/review_model.dart'
     as rm;
 
@@ -109,6 +110,9 @@ class ArtistDetailsController extends GetxController {
   }
 
   // ── Convenience getters ──────────────────────────────────────────────────
+
+  /// Artist's phone number
+  String get artistPhone => professional.value?.user?.phone ?? 'N/A';
 
   /// Artist's display name
   String get artistName => professional.value?.user?.name ?? 'Unknown Artist';
@@ -241,8 +245,69 @@ class ArtistDetailsController extends GetxController {
   final selectedServiceType = 'visit'.obs; // Default to visit
   final addressController = TextEditingController();
   final notesController = TextEditingController();
+  final RxBool isLocationLoading = false.obs;
+  final RxDouble latitude = 23.8103.obs;
+  final RxDouble longitude = 90.4125.obs;
 
   void updateServiceType(String type) => selectedServiceType.value = type;
+
+  Future<void> fetchCurrentLocation() async {
+    try {
+      isLocationLoading.value = true;
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        Get.snackbar('Error', 'Location services are disabled.',
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          Get.snackbar('Error', 'Location permissions are denied',
+              backgroundColor: Colors.red, colorText: Colors.white);
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        Get.snackbar('Error', 'Location permissions are permanently denied',
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
+      latitude.value = position.latitude;
+      longitude.value = position.longitude;
+
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        Placemark place = placemarks[0];
+        String address = [
+          place.street,
+          place.subLocality,
+          place.locality,
+          place.subAdministrativeArea,
+          place.administrativeArea,
+          place.country
+        ].where((e) => e != null && e.isNotEmpty).join(', ');
+        addressController.text = address;
+        Get.snackbar('Success', 'Location detected: ${place.locality}',
+            backgroundColor: Colors.green, colorText: Colors.white);
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to get location: $e',
+          backgroundColor: Colors.red, colorText: Colors.white);
+    } finally {
+      isLocationLoading.value = false;
+    }
+  }
 
   // ── Booking submission ───────────────────────────────────────────────────
   Future<void> submitBooking() async {
@@ -293,8 +358,8 @@ class ArtistDetailsController extends GetxController {
 
       final isHome = selectedServiceType.value == 'home';
 
-      double lat = 23.8103; // Default fallback
-      double lng = 90.4125;
+      double lat = latitude.value;
+      double lng = longitude.value;
 
       if (isHome && addressController.text.isNotEmpty) {
         try {
@@ -382,10 +447,17 @@ class ArtistDetailsController extends GetxController {
   void selectTime(String time) => selectedTime.value = time;
 
   void changeMonth(int monthOffset) {
-    currentMonth.value = DateTime(
+    final newMonth = DateTime(
       currentMonth.value.year,
       currentMonth.value.month + monthOffset,
     );
+    final today = DateTime.now();
+    final earliestMonth = DateTime(today.year, today.month);
+    
+    if (newMonth.isBefore(earliestMonth)) {
+      return;
+    }
+    currentMonth.value = newMonth;
   }
 
   String getFormattedDate() {

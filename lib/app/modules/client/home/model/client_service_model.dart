@@ -187,15 +187,27 @@ class User {
   String? name;
   String? profileImage;
   String? gender;
+  String? phone;
+  String? email;
   Location? location;
 
-  User({this.id, this.name, this.profileImage, this.gender, this.location});
+  User({
+    this.id,
+    this.name,
+    this.profileImage,
+    this.gender,
+    this.phone,
+    this.email,
+    this.location,
+  });
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     profileImage = json['profileImage'];
     gender = json['gender'];
+    phone = json['phone'];
+    email = json['email'];
     location = json['location'] != null ? Location.fromJson(json['location']) : null;
   }
 
@@ -205,6 +217,8 @@ class User {
     data['name'] = name;
     data['profileImage'] = profileImage;
     data['gender'] = gender;
+    data['phone'] = phone;
+    data['email'] = email;
     if (location != null) {
       data['location'] = location!.toJson();
     }

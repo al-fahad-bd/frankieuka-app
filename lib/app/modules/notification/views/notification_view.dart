@@ -102,7 +102,7 @@ class NotificationView extends GetView<NotificationController> {
                       ? null
                       : [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -116,7 +116,7 @@ class NotificationView extends GetView<NotificationController> {
                       height: 50.h,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.primaryColor.withOpacity(0.1),
+                        color: AppColors.primaryColor.withValues(alpha: 0.1),
                       ),
                       child: Center(
                         child: Icon(
@@ -166,7 +166,9 @@ class NotificationView extends GetView<NotificationController> {
                               fontSize: 13.sp,
                               fontFamily: 'Urbanist',
                               color: isDark
-                                  ? AppColors.textColorWhite.withOpacity(0.7)
+                                  ? AppColors.textColorWhite.withValues(
+                                      alpha: 0.7,
+                                    )
                                   : const Color(0xFF717182),
                             ),
                           ),

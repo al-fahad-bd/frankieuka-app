@@ -388,16 +388,16 @@ class _AddServiceDialogState extends State<AddServiceDialog> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: isPriceInvalid
-                                      ? Colors.red.withOpacity(0.08)
-                                      : AppColors.primaryColor.withOpacity(
-                                          0.08,
+                                      ? Colors.red.withValues(alpha: 0.08)
+                                      : AppColors.primaryColor.withValues(
+                                          alpha: 0.08,
                                         ),
                                   borderRadius: BorderRadius.circular(8.r),
                                   border: Border.all(
                                     color: isPriceInvalid
-                                        ? Colors.red.withOpacity(0.3)
-                                        : AppColors.primaryColor.withOpacity(
-                                            0.3,
+                                        ? Colors.red.withValues(alpha: 0.3)
+                                        : AppColors.primaryColor.withValues(
+                                            alpha: 0.3,
                                           ),
                                     width: 1,
                                   ),

@@ -160,14 +160,14 @@ class HomeController extends GetxController {
 
         currentLocation.value = location;
         log('✅ Current location: $location');
-        Get.snackbar(
-          'Location Updated',
-          'Current location: $location',
-          backgroundColor: Colors.green,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: const Duration(seconds: 2),
-        );
+        // Get.snackbar(
+        //   'Location Updated',
+        //   'Current location: $location',
+        //   backgroundColor: Colors.green,
+        //   colorText: Colors.white,
+        //   snackPosition: SnackPosition.TOP,
+        //   duration: const Duration(seconds: 2),
+        // );
       } else {
         currentLocation.value = 'Unknown Location';
         log('⚠️ No placemarks found');

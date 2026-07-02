@@ -136,17 +136,19 @@ class _BookingCardState extends State<BookingCard>
     Widget cardContent = Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
+        color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: isDark ? Colors.white.withOpacity(0.2) : Colors.grey.shade300,
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.2)
+              : Colors.grey.shade300,
           width: 1,
         ),
         boxShadow: isDark
             ? null
             : [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.03),
+                  color: Colors.black.withValues(alpha: 0.03),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -179,7 +181,9 @@ class _BookingCardState extends State<BookingCard>
                     Text(
                       displayDate,
                       style: TextStyle(
-                        color: isDark ? Colors.white70 : const Color(0xFF717182),
+                        color: isDark
+                            ? Colors.white70
+                            : const Color(0xFF717182),
                         fontSize: 14,
                       ),
                     ),

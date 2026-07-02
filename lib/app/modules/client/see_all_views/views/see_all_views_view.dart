@@ -30,7 +30,9 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
             margin: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: isDark ? Colors.white.withOpacity(0.1) : Colors.grey[100],
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.1)
+                  : Colors.grey[100],
             ),
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
@@ -58,7 +60,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
               height: 50.h,
               decoration: BoxDecoration(
                 color: isDark
-                    ? Colors.white.withOpacity(0.08)
+                    ? Colors.white.withValues(alpha: 0.08)
                     : const Color(0xFFF2F3F5),
                 borderRadius: BorderRadius.circular(14.r),
               ),
@@ -71,13 +73,13 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                   hintText: 'Search by name or profession…',
                   hintStyle: textTheme.bodyMedium?.copyWith(
                     color: isDark
-                        ? Colors.white.withOpacity(0.4)
+                        ? Colors.white.withValues(alpha: 0.4)
                         : const Color(0xFF9597A1),
                   ),
                   prefixIcon: Icon(
                     Icons.search_rounded,
                     color: isDark
-                        ? Colors.white.withOpacity(0.5)
+                        ? Colors.white.withValues(alpha: 0.5)
                         : const Color(0xFF9597A1),
                     size: 22.r,
                   ),
@@ -93,7 +95,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                         Icons.close_rounded,
                         size: 20.r,
                         color: isDark
-                            ? Colors.white.withOpacity(0.5)
+                            ? Colors.white.withValues(alpha: 0.5)
                             : const Color(0xFF9597A1),
                       ),
                     );
@@ -121,7 +123,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                     : '$count result${count != 1 ? 's' : ''} for "$query"',
                 style: textTheme.bodySmall?.copyWith(
                   color: isDark
-                      ? Colors.white.withOpacity(0.5)
+                      ? Colors.white.withValues(alpha: 0.5)
                       : const Color(0xFF9597A1),
                   fontWeight: FontWeight.w500,
                 ),
@@ -143,7 +145,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                         Icons.search_off_rounded,
                         size: 64.r,
                         color: isDark
-                            ? Colors.white.withOpacity(0.2)
+                            ? Colors.white.withValues(alpha: 0.2)
                             : Colors.grey[300],
                       ),
                       SizedBox(height: 16.h),
@@ -151,7 +153,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                         'No artists found',
                         style: textTheme.bodyLarge?.copyWith(
                           color: isDark
-                              ? Colors.white.withOpacity(0.5)
+                              ? Colors.white.withValues(alpha: 0.5)
                               : AppColors.paragraphColor,
                           fontWeight: FontWeight.w600,
                         ),
@@ -161,7 +163,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                         'Try a different name or profession',
                         style: textTheme.bodySmall?.copyWith(
                           color: isDark
-                              ? Colors.white.withOpacity(0.35)
+                              ? Colors.white.withValues(alpha: 0.35)
                               : const Color(0xFF9597A1),
                         ),
                       ),
@@ -181,7 +183,9 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                   final specialization =
                       item.specialization?.join(', ') ?? 'No specialization';
                   final rating = (item.rating ?? 0).toDouble();
-                  final currency = item.services?.isNotEmpty == true ? item.services!.first.currency : null;
+                  final currency = item.services?.isNotEmpty == true
+                      ? item.services!.first.currency
+                      : null;
 
                   return GestureDetector(
                     onTap: () {
@@ -202,7 +206,7 @@ class SeeAllViewsView extends GetView<SeeAllViewsController> {
                             ? null
                             : [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
+                                  color: Colors.black.withValues(alpha: 0.05),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
                                 ),

@@ -66,8 +66,9 @@ class Portfolios extends StatelessWidget {
                       url,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Image.asset(
-                          AppImages.makeupArtist,
-                          fit: BoxFit.cover),
+                        AppImages.makeupArtist,
+                        fit: BoxFit.cover,
+                      ),
                     )
                   : Image.asset(AppImages.makeupArtist, fit: BoxFit.cover),
             ),
@@ -88,7 +89,7 @@ class Portfolios extends StatelessWidget {
             GestureDetector(
               onTap: () => Get.back(),
               child: Container(
-                color: Colors.black.withOpacity(0.9),
+                color: Colors.black.withValues(alpha: 0.9),
                 width: double.infinity,
                 height: double.infinity,
               ),

@@ -82,7 +82,7 @@ class TotalServicePriceCard extends StatelessWidget {
                     ? null
                     : [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -91,7 +91,9 @@ class TotalServicePriceCard extends StatelessWidget {
               child: Column(
                 children: List.generate(selectedServices.length, (index) {
                   final service = selectedServices[index];
-                  final currency = (service.currency?.isNotEmpty == true) ? service.currency! : 'USD';
+                  final currency = (service.currency?.isNotEmpty == true)
+                      ? service.currency!
+                      : 'USD';
                   return Column(
                     children: [
                       Row(
@@ -164,7 +166,7 @@ class TotalServicePriceCard extends StatelessWidget {
                         Divider(
                           height: 1,
                           color: isDark
-                              ? AppColors.inputTextColor.withOpacity(0.2)
+                              ? AppColors.inputTextColor.withValues(alpha: 0.2)
                               : const Color(0xFFF0F2F5),
                         ),
                         SizedBox(height: 12.h),

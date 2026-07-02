@@ -294,7 +294,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                   ? []
                   : [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -370,7 +370,9 @@ class BookingInfoView extends GetView<BookingInfoController> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: statusColor.withOpacity(isDark ? 1 : 0.2),
+                            color: statusColor.withValues(
+                              alpha: isDark ? 1 : 0.2,
+                            ),
                             borderRadius: BorderRadius.circular(24),
                           ),
                           child: Text(
@@ -602,12 +604,15 @@ class BookingInfoView extends GetView<BookingInfoController> {
                 else if (controller.selectedTab.value == 1) // Upcoming tab
                   Builder(
                     builder: (context) {
-                      final bookingStatus = (booking.status ?? '').toUpperCase();
+                      final bookingStatus = (booking.status ?? '')
+                          .toUpperCase();
                       if (bookingStatus == 'ACCEPTED') {
                         return GestureDetector(
                           onTap: () {
                             if (booking.id != null) {
-                              Get.find<HomeScreenController>().startBooking(booking.id!);
+                              Get.find<HomeScreenController>().startBooking(
+                                booking.id!,
+                              );
                             }
                           },
                           child: Container(
@@ -636,25 +641,37 @@ class BookingInfoView extends GetView<BookingInfoController> {
                             if (booking.id != null) {
                               // Perform division of durationInMinutes by 2 and add to startedAt
                               int duration = 0;
-                              if (booking.services != null && booking.services!.isNotEmpty) {
-                                duration = booking.services!.first.durationInMinutes ?? 0;
+                              if (booking.services != null &&
+                                  booking.services!.isNotEmpty) {
+                                duration =
+                                    booking.services!.first.durationInMinutes ??
+                                    0;
                               }
                               int halfDuration = duration ~/ 2;
                               DateTime? resultTime;
                               if (booking.startedAt != null) {
                                 try {
-                                  resultTime = DateTime.parse(booking.startedAt!).toLocal().add(Duration(minutes: halfDuration));
+                                  resultTime =
+                                      DateTime.parse(booking.startedAt!)
+                                          .toLocal()
+                                          .add(Duration(minutes: halfDuration));
                                 } catch (_) {}
                               }
-                              
+
                               String formattedResultTime = 'N/A';
                               String remainingText = '';
                               if (resultTime != null) {
                                 final hour = resultTime.hour > 12
                                     ? resultTime.hour - 12
-                                    : (resultTime.hour == 0 ? 12 : resultTime.hour);
-                                final minute = resultTime.minute.toString().padLeft(2, '0');
-                                final period = resultTime.hour >= 12 ? 'PM' : 'AM';
+                                    : (resultTime.hour == 0
+                                          ? 12
+                                          : resultTime.hour);
+                                final minute = resultTime.minute
+                                    .toString()
+                                    .padLeft(2, '0');
+                                final period = resultTime.hour >= 12
+                                    ? 'PM'
+                                    : 'AM';
                                 formattedResultTime = '$hour:$minute $period';
 
                                 final now = DateTime.now();
@@ -663,28 +680,35 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                   final remainingHours = diff.inHours;
                                   final remainingMinutes = diff.inMinutes % 60;
                                   if (remainingHours > 0) {
-                                    remainingText = 'after $remainingHours hour${remainingHours > 1 ? 's' : ''} and $remainingMinutes minute${remainingMinutes > 1 ? 's' : ''}';
+                                    remainingText =
+                                        'after $remainingHours hour${remainingHours > 1 ? 's' : ''} and $remainingMinutes minute${remainingMinutes > 1 ? 's' : ''}';
                                   } else {
-                                    remainingText = 'after $remainingMinutes minute${remainingMinutes > 1 ? 's' : ''}';
+                                    remainingText =
+                                        'after $remainingMinutes minute${remainingMinutes > 1 ? 's' : ''}';
                                   }
                                 } else {
                                   remainingText = 'now';
                                 }
                               }
-                              
-                              debugPrint("Calculation: Duration is $duration min, half duration is $halfDuration min. Started at: ${booking.startedAt}. Result: $resultTime ($formattedResultTime)");
+
+                              debugPrint(
+                                "Calculation: Duration is $duration min, half duration is $halfDuration min. Started at: ${booking.startedAt}. Result: $resultTime ($formattedResultTime)",
+                              );
                               Get.snackbar(
                                 'Expected Completion Time',
-                                remainingText.isNotEmpty && remainingText != 'now'
+                                remainingText.isNotEmpty &&
+                                        remainingText != 'now'
                                     ? 'You can click the button $remainingText (at $formattedResultTime)'
                                     : 'You can click the button now (expected at $formattedResultTime)',
                                 backgroundColor: const Color(0xFFCCA76A),
                                 colorText: Colors.white,
                                 duration: const Duration(seconds: 4),
                               );
-                              
+
                               // Trigger complete booking PATCH API call
-                              Get.find<HomeScreenController>().completeBooking(booking.id!);
+                              Get.find<HomeScreenController>().completeBooking(
+                                booking.id!,
+                              );
                             }
                           },
                           child: Container(

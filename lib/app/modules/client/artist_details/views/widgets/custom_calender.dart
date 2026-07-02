@@ -52,8 +52,12 @@ class CustomCalender extends StatelessWidget {
                   child: Utils.primaryButton(
                     context: context,
                     title: 'Back',
-                    backgroundColor: isDark ? AppColors.backgroundColor : const Color(0xFFF0F2F5),
-                    textColor: isDark ? Colors.white70 : const Color(0xFF717182),
+                    backgroundColor: isDark
+                        ? AppColors.backgroundColor
+                        : const Color(0xFFF0F2F5),
+                    textColor: isDark
+                        ? Colors.white70
+                        : const Color(0xFF717182),
                     onTap: () => Navigator.pop(context),
                   ),
                 ),
@@ -68,7 +72,7 @@ class CustomCalender extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 20.h)
+          SizedBox(height: 20.h),
         ],
       ),
     );
@@ -80,7 +84,9 @@ class CustomCalender extends StatelessWidget {
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
         border: Border.all(
-          color: isDark ? AppColors.inputTextColor.withOpacity(0.3) : const Color(0xFFDCE2E9),
+          color: isDark
+              ? AppColors.inputTextColor.withValues(alpha: 0.3)
+              : const Color(0xFFDCE2E9),
           width: 1.1.w,
         ),
         borderRadius: BorderRadius.circular(12.r),
@@ -101,6 +107,10 @@ class CustomCalender extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final headerColor = isDark ? AppColors.white : const Color(0xFF001A51);
 
+    final today = DateTime.now();
+    final isEarliestMonth = controller.currentMonth.value.year <= today.year &&
+        controller.currentMonth.value.month <= today.month;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -109,10 +119,10 @@ class CustomCalender extends StatelessWidget {
             Text(
               DateFormat('MMMM yyyy').format(controller.currentMonth.value),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Urbanist',
-                    color: headerColor,
-                  ),
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Urbanist',
+                color: headerColor,
+              ),
             ),
             SizedBox(width: 4.w),
             Icon(
@@ -124,11 +134,14 @@ class CustomCalender extends StatelessWidget {
         ),
         Row(
           children: [
-            _buildHeaderNavButton(
-              icon: Icons.chevron_left,
-              onTap: () => controller.changeMonth(-1),
-              isDark: isDark,
-            ),
+            if (!isEarliestMonth)
+              _buildHeaderNavButton(
+                icon: Icons.chevron_left,
+                onTap: () => controller.changeMonth(-1),
+                isDark: isDark,
+              ),
+            if (isEarliestMonth)
+              SizedBox(width: 34.r), // Matches width/padding of the nav button
             SizedBox(width: 10.w),
             _buildHeaderNavButton(
               icon: Icons.chevron_right,
@@ -153,7 +166,9 @@ class CustomCalender extends StatelessWidget {
         padding: EdgeInsets.all(6.r),
         decoration: BoxDecoration(
           border: Border.all(
-            color: isDark ? AppColors.white.withOpacity(0.5) : const Color(0xFFDCE2E9),
+            color: isDark
+                ? AppColors.white.withValues(alpha: 0.5)
+                : const Color(0xFFDCE2E9),
             width: 1.w,
           ),
           borderRadius: BorderRadius.circular(8.r),
@@ -173,18 +188,22 @@ class CustomCalender extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: weekDays
-          .map((day) => Expanded(
-                child: Center(
-                  child: Text(
-                    day,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: isDark ? AppColors.subTitleColor : const Color(0xFF717182),
-                          fontFamily: 'Urbanist',
-                          fontWeight: FontWeight.w600,
-                        ),
+          .map(
+            (day) => Expanded(
+              child: Center(
+                child: Text(
+                  day,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: isDark
+                        ? AppColors.subTitleColor
+                        : const Color(0xFF717182),
+                    fontFamily: 'Urbanist',
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ))
+              ),
+            ),
+          )
           .toList(),
     );
   }
@@ -217,12 +236,9 @@ class CustomCalender extends StatelessWidget {
 
     // Previous month days
     for (int i = startWeekday - 1; i >= 0; i--) {
-      dayWidgets.add(_buildDayCell(
-        context,
-        daysInPreviousMonth - i,
-        false,
-        false,
-      ));
+      dayWidgets.add(
+        _buildDayCell(context, daysInPreviousMonth - i, false, false),
+      );
     }
 
     // Current month days
@@ -232,7 +248,8 @@ class CustomCalender extends StatelessWidget {
         controller.currentMonth.value.month,
         day,
       );
-      final isSelected = controller.selectedDate.value != null &&
+      final isSelected =
+          controller.selectedDate.value != null &&
           date.year == controller.selectedDate.value!.year &&
           date.month == controller.selectedDate.value!.month &&
           date.day == controller.selectedDate.value!.day;
@@ -265,19 +282,31 @@ class CustomCalender extends StatelessWidget {
     );
   }
 
-  Widget _buildDayCell(BuildContext context, int day, bool isCurrentMonth, bool isSelected) {
+  Widget _buildDayCell(
+    BuildContext context,
+    int day,
+    bool isCurrentMonth,
+    bool isSelected,
+  ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final today = DateTime.now();
+    final todayDate = DateTime(today.year, today.month, today.day);
+
+    final cellDate = DateTime(
+      controller.currentMonth.value.year,
+      controller.currentMonth.value.month,
+      day,
+    );
+
+    final isPastDate = isCurrentMonth && cellDate.isBefore(todayDate);
+    final isSelectable = isCurrentMonth && !isPastDate;
 
     return Expanded(
       child: InkWell(
-        onTap: isCurrentMonth
+        onTap: isSelectable
             ? () {
-                final date = DateTime(
-                  controller.currentMonth.value.year,
-                  controller.currentMonth.value.month,
-                  day,
-                );
-                controller.selectDate(date);
+                controller.selectDate(cellDate);
               }
             : null,
         borderRadius: BorderRadius.circular(10.r),
@@ -294,9 +323,9 @@ class CustomCalender extends StatelessWidget {
               fontFamily: 'Urbanist',
               color: isSelected
                   ? Colors.white
-                  : (isCurrentMonth
-                      ? (isDark ? Colors.white : const Color(0xFF001A51))
-                      : (isDark ? Colors.white24 : const Color(0xFFC4C4C7))),
+                  : (isSelectable
+                        ? (isDark ? Colors.white : const Color(0xFF001A51))
+                        : (isDark ? Colors.white24 : const Color(0xFFC4C4C7))),
               fontSize: 16.sp,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             ),

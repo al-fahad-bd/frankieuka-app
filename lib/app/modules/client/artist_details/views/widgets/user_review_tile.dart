@@ -8,10 +8,7 @@ import '../../model/review_model.dart';
 
 class UserReviewTile extends StatelessWidget {
   final Data review;
-  const UserReviewTile({
-    super.key,
-    required this.review,
-  });
+  const UserReviewTile({super.key, required this.review});
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +25,10 @@ class UserReviewTile extends StatelessWidget {
             ? null
             : [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
-                )
+                ),
               ],
       ),
       child: Column(
@@ -44,13 +41,15 @@ class UserReviewTile extends StatelessWidget {
                 width: 48.r,
                 height: 48.r,
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10.r),
-                    image: DecorationImage(
-                        image: review.reviewer?.profileImage != null
-                            ? NetworkImage(review.reviewer!.profileImage!)
-                                as ImageProvider
-                            : AssetImage(AppImages.makeupArtist),
-                        fit: BoxFit.cover)),
+                  borderRadius: BorderRadius.circular(10.r),
+                  image: DecorationImage(
+                    image: review.reviewer?.profileImage != null
+                        ? NetworkImage(review.reviewer!.profileImage!)
+                              as ImageProvider
+                        : AssetImage(AppImages.makeupArtist),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
               SizedBox(width: 12.w),
               Expanded(
@@ -60,11 +59,12 @@ class UserReviewTile extends StatelessWidget {
                     Text(
                       review.reviewer?.name ?? 'Anonymous User',
                       style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontFamily: 'Urbanist',
-                          color: isDark
-                              ? AppColors.white
-                              : const Color(0xFF001A51)),
+                        fontWeight: FontWeight.w700,
+                        fontFamily: 'Urbanist',
+                        color: isDark
+                            ? AppColors.white
+                            : const Color(0xFF001A51),
+                      ),
                     ),
                     SizedBox(height: 4.h),
                     RatingBar.builder(
@@ -74,10 +74,8 @@ class UserReviewTile extends StatelessWidget {
                       direction: Axis.horizontal,
                       itemCount: 5,
                       itemSize: 14.r,
-                      itemBuilder: (context, _) => const Icon(
-                        Icons.star_rounded,
-                        color: Colors.amber,
-                      ),
+                      itemBuilder: (context, _) =>
+                          const Icon(Icons.star_rounded, color: Colors.amber),
                       onRatingUpdate: (rating) {},
                     ),
                   ],
@@ -85,27 +83,30 @@ class UserReviewTile extends StatelessWidget {
               ),
               Text(
                 review.createdAt != null
-                    ? DateFormat('dd MMM, yyyy')
-                        .format(DateTime.parse(review.createdAt!))
+                    ? DateFormat(
+                        'dd MMM, yyyy',
+                      ).format(DateTime.parse(review.createdAt!))
                     : '',
                 style: textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontFamily: 'Urbanist',
-                    color: isDark
-                        ? AppColors.inputTextColor
-                        : const Color(0xFF717182)),
-              )
+                  fontWeight: FontWeight.w500,
+                  fontFamily: 'Urbanist',
+                  color: isDark
+                      ? AppColors.inputTextColor
+                      : const Color(0xFF717182),
+                ),
+              ),
             ],
           ),
           SizedBox(height: 12.h),
           Text(
             review.comment ?? '',
             style: textTheme.bodyLarge?.copyWith(
-                fontWeight: FontWeight.w500,
-                fontFamily: 'Urbanist',
-                fontSize: 13.sp,
-                color: isDark ? AppColors.white : const Color(0xFF717182)),
-          )
+              fontWeight: FontWeight.w500,
+              fontFamily: 'Urbanist',
+              fontSize: 13.sp,
+              color: isDark ? AppColors.white : const Color(0xFF717182),
+            ),
+          ),
         ],
       ),
     );

@@ -7,7 +7,7 @@ import '../../../../../core/utils/utils.dart';
 import '../../../../shared_widgets/artist_card_image_view.dart';
 import '../../../../shared_widgets/artist_card_info.dart';
 import '../controllers/category_controller.dart';
-import '../../../../../app/routes/app_pages.dart'; 
+import '../../../../../app/routes/app_pages.dart';
 
 class CategoryView extends GetView<CategoryController> {
   const CategoryView({super.key});
@@ -127,7 +127,7 @@ class CategoryView extends GetView<CategoryController> {
                               ? null
                               : [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
+                                    color: Colors.black.withValues(alpha: 0.05),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),

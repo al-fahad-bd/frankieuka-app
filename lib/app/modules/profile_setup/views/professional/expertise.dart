@@ -67,7 +67,9 @@ class ExpertiseView extends GetView<ExpertiseController> {
                 itemBuilder: (context, index) {
                   return Obx(() {
                     final item = controller.expertiseItems[index];
-                    final isSelected = controller.selectedIndexes.contains(index);
+                    final isSelected = controller.selectedIndexes.contains(
+                      index,
+                    );
                     return GestureDetector(
                       onTap: () {
                         controller.toggleSelectedIndex(index);
@@ -77,7 +79,7 @@ class ExpertiseView extends GetView<ExpertiseController> {
                         curve: Curves.easeInOut,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AppColors.primaryColor.withOpacity(0.08)
+                              ? AppColors.primaryColor.withValues(alpha: 0.08)
                               : AppColors.white,
                           border: Border.all(
                             color: isSelected
@@ -89,8 +91,10 @@ class ExpertiseView extends GetView<ExpertiseController> {
                           boxShadow: [
                             BoxShadow(
                               color: isSelected
-                                  ? AppColors.primaryColor.withOpacity(0.12)
-                                  : Colors.black.withOpacity(0.03),
+                                  ? AppColors.primaryColor.withValues(
+                                      alpha: 0.12,
+                                    )
+                                  : Colors.black.withValues(alpha: 0.03),
                               blurRadius: isSelected ? 10.r : 6.r,
                               offset: Offset(0, 4.h),
                             ),
@@ -105,7 +109,9 @@ class ExpertiseView extends GetView<ExpertiseController> {
                               height: 40.h,
                               color: isSelected
                                   ? AppColors.primaryColor
-                                  : AppColors.primaryColor.withOpacity(0.5),
+                                  : AppColors.primaryColor.withValues(
+                                      alpha: 0.5,
+                                    ),
                             ),
                             SizedBox(height: 8.h),
                             Padding(
@@ -120,7 +126,7 @@ class ExpertiseView extends GetView<ExpertiseController> {
                                   fontFamily: 'Black Sans',
                                   color: isSelected
                                       ? AppColors.primaryColor
-                                      : AppColors.black.withOpacity(0.8),
+                                      : AppColors.black.withValues(alpha: 0.8),
                                 ),
                               ),
                             ),
@@ -156,4 +162,3 @@ class ExpertiseView extends GetView<ExpertiseController> {
     );
   }
 }
-

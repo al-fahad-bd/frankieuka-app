@@ -95,7 +95,6 @@ class HomeView extends GetView<HomeController> {
             onTap: () => Get.toNamed(Routes.NOTIFICATION),
           ),
           SizedBox(width: 12.w),
-          
         ],
       ),
       body: RefreshIndicator(
@@ -137,7 +136,7 @@ class HomeView extends GetView<HomeController> {
         padding: EdgeInsets.all(10.r),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isDark ? Colors.white.withOpacity(0.1) : Colors.white,
+          color: isDark ? Colors.white.withValues(alpha: 0.1) : Colors.white,
           border: isDark ? null : Border.all(color: Colors.grey[200]!),
         ),
         child: Image.asset(

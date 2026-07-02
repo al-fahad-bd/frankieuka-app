@@ -44,7 +44,7 @@ class SpecialNote extends StatelessWidget {
           controller: controller.notesController,
           hintText: 'Write here',
           borderColor: isDark
-              ? AppColors.inputTextColor.withOpacity(0.3)
+              ? AppColors.inputTextColor.withValues(alpha: 0.3)
               : const Color(0xFFDCE2E9),
           radius: 12.r,
           maxLine: 4,

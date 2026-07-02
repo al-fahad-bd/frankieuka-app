@@ -102,7 +102,9 @@ class _ReusableAlertDialogState extends State<ReusableAlertDialog> {
                               obscureText: widget.textFields[i].obscureText,
                               keyboardType: widget.textFields[i].keyboardType,
                               style: TextStyle(
-                                color: isDark ? Colors.white : const Color(0xFF001A51),
+                                color: isDark
+                                    ? Colors.white
+                                    : const Color(0xFF001A51),
                                 fontSize: 14.sp,
                                 fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.w500,
@@ -110,13 +112,20 @@ class _ReusableAlertDialogState extends State<ReusableAlertDialog> {
                               decoration: InputDecoration(
                                 hintText: widget.textFields[i].hintText,
                                 hintStyle: TextStyle(
-                                  color: isDark ? Colors.white38 : const Color(0xFF717182),
+                                  color: isDark
+                                      ? Colors.white38
+                                      : const Color(0xFF717182),
                                   fontSize: 13.sp,
                                   fontFamily: 'Urbanist',
                                 ),
                                 filled: true,
-                                fillColor: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF0F2F5),
-                                contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                                fillColor: isDark
+                                    ? Colors.white.withValues(alpha: 0.05)
+                                    : const Color(0xFFF0F2F5),
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 16.w,
+                                  vertical: 12.h,
+                                ),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12.r),
                                   borderSide: BorderSide.none,
@@ -124,12 +133,17 @@ class _ReusableAlertDialogState extends State<ReusableAlertDialog> {
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12.r),
                                   borderSide: BorderSide(
-                                    color: isDark ? Colors.white12 : const Color(0xFFDCE2E9),
+                                    color: isDark
+                                        ? Colors.white12
+                                        : const Color(0xFFDCE2E9),
                                   ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12.r),
-                                  borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.5),
+                                  borderSide: const BorderSide(
+                                    color: AppColors.primaryColor,
+                                    width: 1.5,
+                                  ),
                                 ),
                               ),
                             ),
@@ -146,9 +160,13 @@ class _ReusableAlertDialogState extends State<ReusableAlertDialog> {
                     Expanded(
                       child: Utils.primaryButton(
                         context: context,
-                        backgroundColor: isDark ? Colors.white10 : const Color(0xFFF0F2F5),
+                        backgroundColor: isDark
+                            ? Colors.white10
+                            : const Color(0xFFF0F2F5),
                         title: widget.cancelButtonLabel,
-                        textColor: isDark ? Colors.white70 : const Color(0xFF717182),
+                        textColor: isDark
+                            ? Colors.white70
+                            : const Color(0xFF717182),
                         radius: 12.r,
                         onTap: () {
                           widget.onCancel();
@@ -165,7 +183,9 @@ class _ReusableAlertDialogState extends State<ReusableAlertDialog> {
                         textColor: Colors.white,
                         radius: 12.r,
                         onTap: () {
-                          final values = _controllers.map((c) => c.text).toList();
+                          final values = _controllers
+                              .map((c) => c.text)
+                              .toList();
                           widget.onSave(values);
                           Navigator.pop(context);
                         },

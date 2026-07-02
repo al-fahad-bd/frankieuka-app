@@ -13,8 +13,9 @@ class ChatbotView extends GetView<ChatbotController> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.backgroundColor : AppColors.lightBackgroundColor,
+      backgroundColor: isDark
+          ? AppColors.backgroundColor
+          : AppColors.lightBackgroundColor,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.h),
         child: AppBar(
@@ -69,7 +70,8 @@ class ChatbotView extends GetView<ChatbotController> {
               () => ListView.builder(
                 controller: controller.scrollController,
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-                itemCount: controller.messages.length +
+                itemCount:
+                    controller.messages.length +
                     (controller.isLoading.value ? 1 : 0),
                 itemBuilder: (context, index) {
                   if (index == controller.messages.length &&
@@ -80,8 +82,9 @@ class ChatbotView extends GetView<ChatbotController> {
                         margin: EdgeInsets.symmetric(vertical: 8.h),
                         padding: EdgeInsets.all(16.r),
                         decoration: BoxDecoration(
-                          color:
-                              isDark ? const Color(0xFF293A61) : Colors.white,
+                          color: isDark
+                              ? const Color(0xFF293A61)
+                              : Colors.white,
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(4.r),
                             topRight: Radius.circular(16.r),
@@ -92,10 +95,10 @@ class ChatbotView extends GetView<ChatbotController> {
                               ? null
                               : [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
+                                    color: Colors.black.withValues(alpha: 0.05),
                                     blurRadius: 5,
                                     offset: const Offset(0, 2),
-                                  )
+                                  ),
                                 ],
                           border: isDark
                               ? null
@@ -104,8 +107,9 @@ class ChatbotView extends GetView<ChatbotController> {
                         child: SizedBox(
                           width: 20.w,
                           height: 20.w,
-                          child:
-                              const CircularProgressIndicator(strokeWidth: 2),
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
                         ),
                       ),
                     );
@@ -122,7 +126,7 @@ class ChatbotView extends GetView<ChatbotController> {
               color: isDark ? AppColors.surfaceColor : Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, -2),
                 ),
@@ -138,7 +142,7 @@ class ChatbotView extends GetView<ChatbotController> {
                           : const Color(0xFFF0F2F5),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
-                        color: AppColors.primaryColor.withOpacity(0.5),
+                        color: AppColors.primaryColor.withValues(alpha: 0.5),
                         width: 1,
                       ),
                     ),
@@ -147,7 +151,9 @@ class ChatbotView extends GetView<ChatbotController> {
                         controller: controller.messageController,
                         enabled: !controller.isLoading.value,
                         style: TextStyle(
-                          color: isDark ? Colors.white : const Color(0xFF001A51),
+                          color: isDark
+                              ? Colors.white
+                              : const Color(0xFF001A51),
                           fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w500,
                         ),
@@ -163,7 +169,9 @@ class ChatbotView extends GetView<ChatbotController> {
                           ),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16.w, vertical: 12.h),
+                            horizontal: 16.w,
+                            vertical: 12.h,
+                          ),
                         ),
                         onSubmitted: controller.sendMessage,
                       ),
@@ -176,8 +184,9 @@ class ChatbotView extends GetView<ChatbotController> {
                     onTap: controller.isLoading.value
                         ? null
                         : () {
-                            controller
-                                .sendMessage(controller.messageController.text);
+                            controller.sendMessage(
+                              controller.messageController.text,
+                            );
                           },
                     child: Container(
                       width: 48.r,
@@ -189,11 +198,12 @@ class ChatbotView extends GetView<ChatbotController> {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFD4A574).withOpacity(
-                                controller.isLoading.value ? 0.0 : 0.3),
+                            color: const Color(0xFFD4A574).withValues(
+                              alpha: controller.isLoading.value ? 0.0 : 0.3,
+                            ),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
-                          )
+                          ),
                         ],
                       ),
                       child: Center(
@@ -230,8 +240,9 @@ class ChatBubble extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 8.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment:
-            isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment: isUser
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
         children: [
           // AI MESSAGE
           if (!isUser) ...[
@@ -246,14 +257,18 @@ class ChatBubble extends StatelessWidget {
                     bottomRight: Radius.circular(16.r),
                     bottomLeft: Radius.circular(16.r),
                   ),
-                  boxShadow: isDark ? null : [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 5,
-                      offset: const Offset(0, 2),
-                    )
-                  ],
-                  border: isDark ? null : Border.all(color: const Color(0xFFE8E8E8)),
+                  boxShadow: isDark
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 5,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                  border: isDark
+                      ? null
+                      : Border.all(color: const Color(0xFFE8E8E8)),
                 ),
                 child: Text(
                   message.text,
@@ -284,10 +299,10 @@ class ChatBubble extends StatelessWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primaryColor.withOpacity(0.2),
+                      color: AppColors.primaryColor.withValues(alpha: 0.2),
                       blurRadius: 8,
                       offset: const Offset(0, 4),
-                    )
+                    ),
                   ],
                 ),
                 child: Text(

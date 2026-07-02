@@ -12,7 +12,9 @@ class CustomSearchBar extends StatelessWidget {
     super.key,
     this.controller,
     this.onChanged,
-    this.onSubmitted, this.color, this.borderColor,
+    this.onSubmitted,
+    this.color,
+    this.borderColor,
   });
 
   @override
@@ -21,14 +23,18 @@ class CustomSearchBar extends StatelessWidget {
     return Container(
       height: 48.h,
       decoration: BoxDecoration(
-          color: color ??
-              (isDark
-                  ? const Color(0xFFE2E2E2).withAlpha(65)
-                  : const Color(0xFFE8E8E8)),
-          borderRadius: BorderRadius.circular(10.r),
-          border: Border.all(
-              color: borderColor ??
-                  (isDark ? const Color(0xFFE2E2E3) : Colors.transparent))),
+        color:
+            color ??
+            (isDark
+                ? const Color(0xFFE2E2E2).withAlpha(65)
+                : const Color(0xFFE8E8E8)),
+        borderRadius: BorderRadius.circular(10.r),
+        border: Border.all(
+          color:
+              borderColor ??
+              (isDark ? const Color(0xFFE2E2E3) : Colors.transparent),
+        ),
+      ),
       child: Row(
         children: [
           SizedBox(width: 12.w),
@@ -44,19 +50,19 @@ class CustomSearchBar extends StatelessWidget {
               onChanged: onChanged,
               onSubmitted: onSubmitted,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontFamily: 'Urbanist',
-                    color: isDark ? Colors.white : const Color(0xFF001A51),
-                  ),
+                fontWeight: FontWeight.w500,
+                fontFamily: 'Urbanist',
+                color: isDark ? Colors.white : const Color(0xFF001A51),
+              ),
               decoration: InputDecoration(
                 hintText: 'Search',
                 hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontFamily: 'Urbanist',
-                      color: isDark
-                          ? Colors.white.withOpacity(0.5)
-                          : const Color(0xFF717182),
-                    ),
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Urbanist',
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.5)
+                      : const Color(0xFF717182),
+                ),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,

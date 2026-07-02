@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
 import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ArtistAbout extends StatelessWidget {
   const ArtistAbout({super.key, required this.controller});
@@ -20,6 +21,22 @@ class ArtistAbout extends StatelessWidget {
           icon: Icons.work_outline,
           title: 'Experience',
           value: controller.experienceText,
+        ),
+        _InfoItem(
+          icon: Icons.phone_android_outlined,
+          title: 'Phone',
+          value: controller.artistPhone,
+          onActionTap: () async {
+            final phone = controller.artistPhone;
+            if (phone.isNotEmpty && phone != 'N/A') {
+              final Uri telUri = Uri(scheme: 'tel', path: phone);
+              if (await canLaunchUrl(telUri)) {
+                await launchUrl(telUri);
+              } else {
+                Get.snackbar('Error', 'Could not launch dialer');
+              }
+            }
+          },
         ),
         _InfoItem(
           icon: Icons.calendar_today_outlined,
@@ -97,33 +114,54 @@ class ArtistAbout extends StatelessWidget {
                         size: 20.r,
                       ),
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.title,
-                          style: textTheme.bodyLarge?.copyWith(
-                            color: isDark
-                                ? AppColors.inputTextColor
-                                : const Color(0xFF717182),
-                            fontFamily: 'Urbanist',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w400,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.title,
+                            style: textTheme.bodyLarge?.copyWith(
+                              color: isDark
+                                  ? AppColors.inputTextColor
+                                  : const Color(0xFF717182),
+                              fontFamily: 'Urbanist',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
-                        ),
-                        Text(
-                          item.value,
-                          style: textTheme.bodyLarge?.copyWith(
-                            color: isDark
-                                ? AppColors.white
-                                : const Color(0xFF001A51),
-                            fontFamily: 'Urbanist',
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w600,
+                          Text(
+                            item.value,
+                            style: textTheme.bodyLarge?.copyWith(
+                              color: isDark
+                                  ? AppColors.white
+                                  : const Color(0xFF001A51),
+                              fontFamily: 'Urbanist',
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+                    if (item.onActionTap != null)
+                      Container(
+                        width: 36.r,
+                        height: 36.r,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFF00B2AE).withValues(alpha: 0.1),
+                        ),
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          onPressed: item.onActionTap,
+                          icon: Icon(
+                            Icons.call,
+                            color: const Color(0xFF00B2AE),
+                            size: 18.r,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -139,9 +177,11 @@ class _InfoItem {
   final IconData icon;
   final String title;
   final String value;
+  final VoidCallback? onActionTap;
   const _InfoItem({
     required this.icon,
     required this.title,
     required this.value,
+    this.onActionTap,
   });
 }

@@ -35,7 +35,10 @@ class ChatWithProfView extends GetView<ChatWithProfController> {
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
                             color: AppColors.primaryColor,
-                            child: const Icon(Icons.person, color: Colors.white),
+                            child: const Icon(
+                              Icons.person,
+                              color: Colors.white,
+                            ),
                           );
                         },
                       ),
@@ -99,7 +102,7 @@ class ChatWithProfView extends GetView<ChatWithProfController> {
         children: [
           Expanded(
             child: Obx(
-                  () => ListView.builder(
+              () => ListView.builder(
                 controller: controller.scrollController,
                 padding: const EdgeInsets.all(16),
                 itemCount: controller.messages.length,
@@ -116,7 +119,7 @@ class ChatWithProfView extends GetView<ChatWithProfController> {
               color: const Color(0xFF1E3A5F),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withValues(alpha: 0.2),
                   blurRadius: 10,
                   offset: const Offset(0, -2),
                 ),
@@ -130,7 +133,7 @@ class ChatWithProfView extends GetView<ChatWithProfController> {
                       color: Colors.transparent,
                       borderRadius: BorderRadius.circular(25),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.3),
+                        color: Colors.white.withValues(alpha: 0.3),
                         width: 1.5,
                       ),
                     ),
@@ -192,8 +195,9 @@ class ChatBubble extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment:
-        isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment: isUser
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
         children: [
           if (!isUser)
             Flexible(

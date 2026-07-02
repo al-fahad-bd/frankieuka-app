@@ -11,17 +11,18 @@ import 'custom_calender.dart';
 class BookingDateTimePicker extends StatelessWidget {
   BookingDateTimePicker({super.key});
 
-  final ArtistDetailsController controller = Get.find<ArtistDetailsController>();
+  final ArtistDetailsController controller =
+      Get.find<ArtistDetailsController>();
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textTheme = Theme.of(context).textTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-          fontFamily: 'Urbanist',
-          fontSize: 16.sp,
-          color: AppColors.primaryColor,
-        );
+      fontWeight: FontWeight.w700,
+      fontFamily: 'Urbanist',
+      fontSize: 16.sp,
+      color: AppColors.primaryColor,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,10 +33,7 @@ class BookingDateTimePicker extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Select Date',
-                    style: textTheme,
-                  ),
+                  Text('Select Date', style: textTheme),
                   SizedBox(height: 12.h),
                   Obx(() => _buildDateField(context, isDark)),
                 ],
@@ -46,10 +44,7 @@ class BookingDateTimePicker extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Time',
-                    style: textTheme,
-                  ),
+                  Text('Time', style: textTheme),
                   SizedBox(height: 12.h),
                   Obx(() => _buildTimeField(context, isDark)),
                 ],
@@ -74,10 +69,10 @@ class BookingDateTimePicker extends StatelessWidget {
               ? null
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
-                  )
+                  ),
                 ],
         ),
         child: Row(
@@ -86,17 +81,18 @@ class BookingDateTimePicker extends StatelessWidget {
               child: Text(
                 controller.getFormattedDate(),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'Urbanist',
-                    fontSize: 13.sp,
-                    color: isDark ? AppColors.white : const Color(0xFF001A51)),
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Urbanist',
+                  fontSize: 13.sp,
+                  color: isDark ? AppColors.white : const Color(0xFF001A51),
+                ),
               ),
             ),
             ImageIcon(
               const AssetImage(AppIcons.calender),
               color: isDark ? AppColors.white : const Color(0xFF717182),
               size: 20.r,
-            )
+            ),
           ],
         ),
       ),
@@ -116,10 +112,10 @@ class BookingDateTimePicker extends StatelessWidget {
               ? null
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
-                  )
+                  ),
                 ],
         ),
         child: Row(
@@ -134,10 +130,11 @@ class BookingDateTimePicker extends StatelessWidget {
               child: Text(
                 controller.getFormattedTime(),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'Urbanist',
-                    fontSize: 13.sp,
-                    color: isDark ? AppColors.white : const Color(0xFF001A51)),
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Urbanist',
+                  fontSize: 13.sp,
+                  color: isDark ? AppColors.white : const Color(0xFF001A51),
+                ),
               ),
             ),
             Icon(
@@ -196,6 +193,3 @@ class BookingDateTimePicker extends StatelessWidget {
     }
   }
 }
-
-
-

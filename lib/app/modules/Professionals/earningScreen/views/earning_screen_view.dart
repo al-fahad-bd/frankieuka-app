@@ -54,7 +54,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                 ? []
                                 : [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.05),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.05,
+                                      ),
                                       blurRadius: 10,
                                       offset: const Offset(0, 4),
                                     ),
@@ -408,7 +410,7 @@ class EarningScreenView extends GetView<EarningScreenController> {
                 ? []
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -471,7 +473,7 @@ class EarningScreenView extends GetView<EarningScreenController> {
                       decoration: BoxDecoration(
                         color: const Color(
                           0xFF8E97FF,
-                        ).withOpacity(isDark ? 1 : 0.2),
+                        ).withValues(alpha: isDark ? 1 : 0.2),
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: Text(

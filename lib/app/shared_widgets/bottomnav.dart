@@ -17,7 +17,7 @@ class CustomBottomNavBar extends StatelessWidget {
         color: const Color(0xFF0A1628),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
@@ -39,10 +39,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 icon: 'assets/icons/locationNav.png',
                 label: 'Near By',
               ),
-              _buildCenterNavItem(
-                index: 2,
-                icon: 'assets/icons/chatNav.png',
-              ),
+              _buildCenterNavItem(index: 2, icon: 'assets/icons/chatNav.png'),
               _buildNavItem(
                 index: 3,
                 icon: 'assets/icons/bookingNav.png',
@@ -100,10 +97,7 @@ class CustomBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildCenterNavItem({
-    required int index,
-    required String icon,
-  }) {
+  Widget _buildCenterNavItem({required int index, required String icon}) {
     final isSelected = currentIndex == index;
 
     return GestureDetector(
@@ -113,21 +107,11 @@ class CustomBottomNavBar extends StatelessWidget {
         height: 60,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isSelected
-              ? const Color(0xFFD4AF37)
-              : const Color(0xFFB8936F),
-          border: Border.all(
-            color: const Color(0xFF0A1628),
-            width: 4,
-          ),
+          color: isSelected ? const Color(0xFFD4AF37) : const Color(0xFFB8936F),
+          border: Border.all(color: const Color(0xFF0A1628), width: 4),
         ),
         child: Center(
-          child: Image.asset(
-            icon,
-            width: 28,
-            height: 28,
-            color: Colors.white,
-          ),
+          child: Image.asset(icon, width: 28, height: 28, color: Colors.white),
         ),
       ),
     );

@@ -473,26 +473,29 @@ class SettingView extends GetView<SettingController> {
     required String title,
     required VoidCallback onTap,
   }) {
-    return ListTile(
-      onTap: onTap,
-      leading: Icon(
-        icon,
-        color: isDark ? Colors.white : const Color(0xFF717182),
-        size: 24,
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          color: isDark ? Colors.white : const Color(0xFF001A51),
-          fontSize: 16,
-          fontFamily: 'Urbanist',
-          fontWeight: FontWeight.w500,
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        onTap: onTap,
+        leading: Icon(
+          icon,
+          color: isDark ? Colors.white : const Color(0xFF717182),
+          size: 24,
         ),
-      ),
-      trailing: Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: isDark ? Colors.white : const Color(0xFF717182),
-        size: 16,
+        title: Text(
+          title,
+          style: TextStyle(
+            color: isDark ? Colors.white : const Color(0xFF001A51),
+            fontSize: 16,
+            fontFamily: 'Urbanist',
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        trailing: Icon(
+          Icons.arrow_forward_ios_rounded,
+          color: isDark ? Colors.white : const Color(0xFF717182),
+          size: 16,
+        ),
       ),
     );
   }
@@ -504,29 +507,32 @@ class SettingView extends GetView<SettingController> {
   //   required RxBool value,
   // }) {
   //   return Obx(
-  //     () => ListTile(
-  //       leading: Icon(
-  //         icon,
-  //         color: isDark ? Colors.white : const Color(0xFF717182),
-  //         size: 24,
-  //       ),
-  //       title: Text(
-  //         title,
-  //         style: TextStyle(
-  //           color: isDark ? Colors.white : const Color(0xFF001A51),
-  //           fontSize: 16,
-  //           fontFamily: 'Urbanist',
-  //           fontWeight: FontWeight.w500,
+  //     () => Material(
+  //       color: Colors.transparent,
+  //       child: ListTile(
+  //         leading: Icon(
+  //           icon,
+  //           color: isDark ? Colors.white : const Color(0xFF717182),
+  //           size: 24,
   //         ),
-  //       ),
-  //       trailing: Transform.scale(
-  //         scale: 0.8,
-  //         child: CupertinoSwitch(
-  //           value: value.value,
-  //           activeTrackColor: const Color(0xFF00C950),
-  //           onChanged: (bool newValue) {
-  //             value.value = newValue;
-  //           },
+  //         title: Text(
+  //           title,
+  //           style: TextStyle(
+  //             color: isDark ? Colors.white : const Color(0xFF001A51),
+  //             fontSize: 16,
+  //             fontFamily: 'Urbanist',
+  //             fontWeight: FontWeight.w500,
+  //           ),
+  //         ),
+  //         trailing: Transform.scale(
+  //           scale: 0.8,
+  //           child: CupertinoSwitch(
+  //             value: value.value,
+  //             activeTrackColor: const Color(0xFF00C950),
+  //             onChanged: (bool newValue) {
+  //               value.value = newValue;
+  //             },
+  //           ),
   //         ),
   //       ),
   //     ),

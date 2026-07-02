@@ -40,7 +40,7 @@ class UserCard extends StatelessWidget {
             ? null
             : [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.04),
+                  color: Colors.black.withValues(alpha: 0.04),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -116,8 +116,8 @@ class UserCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: isDark
-                              ? Colors.white.withOpacity(0.8)
-                              : const Color(0xFF001F54).withOpacity(0.8),
+                              ? Colors.white.withValues(alpha: 0.8)
+                              : const Color(0xFF001F54).withValues(alpha: 0.8),
                           fontSize: 12.sp,
                         ),
                       ),
@@ -138,8 +138,8 @@ class UserCard extends StatelessWidget {
                       'Rating : $rating',
                       style: TextStyle(
                         color: isDark
-                            ? Colors.white.withOpacity(0.8)
-                            : const Color(0xFF001F54).withOpacity(0.8),
+                            ? Colors.white.withValues(alpha: 0.8)
+                            : const Color(0xFF001F54).withValues(alpha: 0.8),
                         fontSize: 12.sp,
                       ),
                     ),

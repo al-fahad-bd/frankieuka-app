@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       builder: (_, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: "Social AI Wizard",
+          title: "Lavishly",
           theme: AppTheme.lightTheme,
           themeMode: ThemeMode.light,
 
