@@ -104,7 +104,7 @@ class Distribution {
 
 class Data {
   String? id;
-  Null bookingId;
+  dynamic bookingId;
   String? reviewerId;
   String? professionalId;
   num? rating;

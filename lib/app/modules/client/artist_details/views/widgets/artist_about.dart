@@ -25,7 +25,7 @@ class ArtistAbout extends StatelessWidget {
         _InfoItem(
           icon: Icons.phone_android_outlined,
           title: 'Phone',
-          value: controller.artistPhone,
+          value: _maskPhone(controller.artistPhone),
           onActionTap: () async {
             final phone = controller.artistPhone;
             if (phone.isNotEmpty && phone != 'N/A') {
@@ -170,6 +170,16 @@ class ArtistAbout extends StatelessWidget {
         ),
       );
     });
+  }
+
+  String _maskPhone(String phone) {
+    if (phone.isEmpty || phone == 'N/A') return phone;
+    if (phone.length <= 4) {
+      return '*' * phone.length;
+    }
+    final visiblePart = phone.substring(0, 4);
+    final maskedPart = '*' * (phone.length - 4);
+    return '$visiblePart$maskedPart';
   }
 }
 

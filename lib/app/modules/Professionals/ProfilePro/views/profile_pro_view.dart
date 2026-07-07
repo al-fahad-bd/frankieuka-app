@@ -776,58 +776,105 @@ class ProfileProView extends GetView<ProfileProController> {
     return Builder(
       builder: (context) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
-        return Container(
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF0E1836) : Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              width: 1,
-              color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+        return GestureDetector(
+          onTap: () => _showImagePreview(context, imagePath),
+          child: Container(
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF0E1836) : Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                width: 1,
+                color: isDark ? const Color(0xFF1F3265) : const Color(0xFFE2E2E3),
+              ),
             ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // Image
-                imagePath.startsWith('http')
-                    ? Image.network(
-                        imagePath,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const Icon(Icons.broken_image),
-                      )
-                    : Image.asset(imagePath, fit: BoxFit.cover),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Image
+                  imagePath.startsWith('http')
+                      ? Image.network(
+                          imagePath,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              const Icon(Icons.broken_image),
+                        )
+                      : Image.asset(imagePath, fit: BoxFit.cover),
 
-                // Delete Icon
-                // Positioned(
-                //   top: 8,
-                //   right: 8,
-                //   child: GestureDetector(
-                //     onTap: () {
-                //       // Delete logic
-                //       Get.snackbar('Delete', 'Delete photo functionality');
-                //     },
-                //     child: Container(
-                //       padding: const EdgeInsets.all(4),
-                //       decoration: BoxDecoration(
-                //         color: Colors.black.withOpacity(0.5),
-                //         borderRadius: BorderRadius.circular(20),
-                //       ),
-                //       child: const Icon(
-                //         Icons.delete_outline_rounded,
-                //         color: Colors.white,
-                //         size: 20,
-                //       ),
-                //     ),
-                //   ),
-                // ),
-              ],
+                  // Delete Icon
+                  // Positioned(
+                  //   top: 8,
+                  //   right: 8,
+                  //   child: GestureDetector(
+                  //     onTap: () {
+                  //       // Delete logic
+                  //       Get.snackbar('Delete', 'Delete photo functionality');
+                  //     },
+                  //     child: Container(
+                  //       padding: const EdgeInsets.all(4),
+                  //       decoration: BoxDecoration(
+                  //         color: Colors.black.withOpacity(0.5),
+                  //         borderRadius: BorderRadius.circular(20),
+                  //       ),
+                  //       child: const Icon(
+                  //         Icons.delete_outline_rounded,
+                  //         color: Colors.white,
+                  //         size: 20,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+                ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+
+  void _showImagePreview(BuildContext context, String imagePath) {
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            GestureDetector(
+              onTap: () => Get.back(),
+              child: Container(
+                color: Colors.black.withValues(alpha: 0.9),
+                width: double.infinity,
+                height: double.infinity,
+              ),
+            ),
+            InteractiveViewer(
+              panEnabled: true,
+              boundaryMargin: const EdgeInsets.all(20),
+              minScale: 0.5,
+              maxScale: 4,
+              child: imagePath.startsWith('http')
+                  ? Image.network(
+                      imagePath,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Icon(Icons.broken_image, color: Colors.white, size: 50),
+                    )
+                  : Image.asset(imagePath, fit: BoxFit.contain),
+            ),
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 16,
+              right: 16,
+              child: IconButton(
+                icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                onPressed: () => Get.back(),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
