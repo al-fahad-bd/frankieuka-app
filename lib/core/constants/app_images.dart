@@ -1,5 +1,5 @@
 class AppImages{
-  static const String appLogo = 'assets/images/app_logo.png';
+  static const String appLogo = 'assets/images/app_logo1.png';
   static const String securityAlert = 'assets/images/securityAlert.png';
 
   /// onboarding images
