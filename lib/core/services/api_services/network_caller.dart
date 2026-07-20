@@ -25,7 +25,6 @@ class NetworkCaller {
   final Logger _logger = Logger();
 
   Future<NetworkResponse> getRequest({required String url}) async {
-    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
@@ -33,13 +32,13 @@ class NetworkCaller {
 
       Map<String, String> headers = {
         'Accept': 'application/json',
-        'Connection': 'close',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
       _logger.i(
         'AccessToken attached from SharedPreferences: ${token != null ? "Yes" : "No"}',
       );
-      Response response = await client.get(uri, headers: headers);
+      Response response = await http.get(uri, headers: headers);
       _logResponse(url, response);
       final decodeResponse = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -61,8 +60,6 @@ class NetworkCaller {
       }
     } catch (e) {
       return NetworkResponse(statusCode: -1, isSuccess: false);
-    } finally {
-      client.close();
     }
   }
 
@@ -72,7 +69,6 @@ class NetworkCaller {
     bool useToken = true,
     Duration? customTimeout,
   }) async {
-    final client = http.Client();
     try {
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
       final token = rawToken?.replaceAll('"', '').trim();
@@ -87,12 +83,12 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Connection': 'close',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (useToken && token != null && token.isNotEmpty)
           'Authorization': 'Bearer $token',
       };
       _logRequest(url, headers, requestBody: body);
-      Response response = await client
+      Response response = await http
           .post(
             uri,
             headers: headers,
@@ -121,8 +117,6 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
-    } finally {
-      client.close();
     }
   }
 
@@ -130,7 +124,6 @@ class NetworkCaller {
     required String url,
     Map<String, dynamic>? body,
   }) async {
-    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
@@ -141,7 +134,7 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Connection': 'close',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -153,7 +146,7 @@ class NetworkCaller {
 
       _logRequest(url, headers, requestBody: body);
 
-      Response response = await client
+      Response response = await http
           .put(uri, headers: headers, body: jsonEncode(body))
           .timeout(const Duration(seconds: 60));
 
@@ -181,8 +174,6 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
-    } finally {
-      client.close();
     }
   }
 
@@ -190,7 +181,6 @@ class NetworkCaller {
     required String url,
     Map<String, dynamic>? body,
   }) async {
-    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
@@ -198,7 +188,7 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Connection': 'close',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -207,13 +197,13 @@ class NetworkCaller {
 
       Response response;
       if (body != null) {
-        response = await client.patch(
+        response = await http.patch(
           uri,
           headers: headers,
           body: jsonEncode(body),
         );
       } else {
-        response = await client.patch(uri, headers: headers);
+        response = await http.patch(uri, headers: headers);
       }
 
       _logger.i("Patch response: ${response.body}");
@@ -232,8 +222,6 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
-    } finally {
-      client.close();
     }
   }
 
@@ -241,7 +229,6 @@ class NetworkCaller {
     required String url,
     Map<String, dynamic>? body,
   }) async {
-    final client = http.Client();
     try {
       Uri uri = Uri.parse(url);
       String? rawToken = await SharedPreferencesHelper.getAccessToken();
@@ -250,7 +237,7 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Connection': 'close',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -258,11 +245,11 @@ class NetworkCaller {
 
       Response response;
       if (body != null) {
-        response = await client
+        response = await http
             .delete(uri, headers: headers, body: jsonEncode(body))
             .timeout(const Duration(seconds: 60));
       } else {
-        response = await client
+        response = await http
             .delete(uri, headers: headers)
             .timeout(const Duration(seconds: 60));
       }
@@ -283,8 +270,6 @@ class NetworkCaller {
         isSuccess: false,
         errorMessage: e.toString(),
       );
-    } finally {
-      client.close();
     }
   }
 

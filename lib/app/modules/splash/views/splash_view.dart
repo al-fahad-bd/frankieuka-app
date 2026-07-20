@@ -25,7 +25,7 @@ class SplashView extends GetView<SplashController> {
               //   fit: BoxFit.cover,
               // ),
               Image.asset(
-                'assets/images/spals_logo.png',
+                'assets/images/spalsh_logo1.png',
                 height: 200.h,
                 width: double.infinity,
                 fit: BoxFit.contain,
