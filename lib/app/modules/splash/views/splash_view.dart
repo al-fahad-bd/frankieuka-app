@@ -32,7 +32,7 @@ class SplashView extends GetView<SplashController> {
               ),
               10.verticalSpace,
               Text(
-                'Beauty. Delivered. Anytime, Anywhere.',
+                'Premium Living',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
               ),
