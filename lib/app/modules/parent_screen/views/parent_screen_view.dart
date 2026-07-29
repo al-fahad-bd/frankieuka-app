@@ -62,7 +62,7 @@ class ParentScreenView extends GetView<ParentScreenController> {
           ),
         ),
         bottomNavigationBar: Container(
-          height: 65.h,
+          height: 85.h,
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF101B37) : Colors.white,
             boxShadow: [
@@ -128,6 +128,7 @@ class ParentScreenView extends GetView<ParentScreenController> {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          SizedBox(height: 10.h),
           ImageIcon(
             AssetImage(controller.navIcons[index]['icon']),
             color: isSelected ? AppColors.primaryColor : unselectedColor,
