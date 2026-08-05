@@ -236,6 +236,58 @@ class ProfileController extends GetxController {
   //   }
   // }
 
+  Future<void> deleteAccount() async {
+    if (isLoading.value) return;
+    
+    final userId = homeController.clientData.value?.data?.id;
+    if (userId == null || userId.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Failed to retrieve User ID.',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
+    isLoading.value = true;
+    try {
+      final url = Urls.baseUrl + Urls.deleteAccount.replaceAll('userID', userId);
+
+      final response = await _networkCaller.deleteRequest(
+        url: url,
+      );
+
+      if (response.isSuccess) {
+        Get.snackbar(
+          'Success',
+          'Account deleted successfully.',
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+        await logout();
+      } else {
+        Get.snackbar(
+          'Error',
+          response.errorMessage.isNotEmpty
+              ? response.errorMessage
+              : 'Failed to delete account.',
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'An unexpected error occurred: ${e.toString()}',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   /// Logout method - Deletes token and navigates to sign in
   Future<void> logout() async {
     try {
