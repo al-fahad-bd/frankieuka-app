@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lavishly/core/constants/app_colors.dart';
 
+import 'package:get/get.dart';
+import 'package:lavishly/app/modules/auth/sign_in/controllers/sign_in_controller.dart';
 import '../../../../../../core/constants/app_icons.dart';
 import '../../../../../../core/utils/utils.dart';
 
@@ -40,7 +42,12 @@ class SignUpWithSocialMediaSection extends StatelessWidget {
         Utils.primaryButton(
             context: context,
             height: 44.h,
-            onTap: (){},
+            onTap: () {
+              final signInController = Get.isRegistered<SignInController>()
+                  ? Get.find<SignInController>()
+                  : Get.put(SignInController());
+              signInController.signInWithGoogle();
+            },
             radius: 8.r,
             backgroundColor: Colors.transparent,
             borderColor: AppColors.strokeColor,

@@ -123,6 +123,23 @@ class SignInController extends GetxController {
     }
   }
 
+  static bool _isGoogleInitialized = false;
+
+  Future<void> _ensureGoogleInitialized() async {
+    if (!_isGoogleInitialized) {
+      try {
+        await GoogleSignIn.instance.initialize(
+          serverClientId:
+              '161882925143-1hnuti3cop70s6q5otcqucv5hb0rcr7g.apps.googleusercontent.com',
+        );
+        _isGoogleInitialized = true;
+      } catch (e) {
+        debugPrint('GoogleSignIn initialize warning: $e');
+        _isGoogleInitialized = true;
+      }
+    }
+  }
+
   Future<void> signInWithGoogle() async {
     try {
       // 1. Show role selection dialog
@@ -131,10 +148,12 @@ class SignInController extends GetxController {
 
       isSignInLoading.value = true;
 
-      // 2. Trigger Google Sign-In
-      await GoogleSignIn.instance.initialize();
-      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
-          .authenticate();
+      // 2. Ensure Google Sign-In is initialized with serverClientId
+      await _ensureGoogleInitialized();
+
+      // 3. Trigger Google Sign-In
+      final GoogleSignInAccount googleUser =
+          await GoogleSignIn.instance.authenticate();
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
       final String? idToken = googleAuth.idToken;
@@ -145,7 +164,7 @@ class SignInController extends GetxController {
         return;
       }
 
-      // 3. Call backend API
+      // 4. Call backend API
       final requestBody = {"role": selectedRole, "idToken": idToken};
 
       final response = await _networkCaller.postRequest(
@@ -187,9 +206,16 @@ class SignInController extends GetxController {
           );
         }
       } else {
-        log("error login faild ${response.errorMessage}");
+        log("error login failed ${response.errorMessage}");
         Get.snackbar('Login Failed', response.errorMessage);
       }
+    } on GoogleSignInException catch (e) {
+      debugPrint('Google Sign-In Exception: ${e.code} - ${e.description}');
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        // User canceled sign-in flow cleanly
+        return;
+      }
+      Get.snackbar('Google Sign-In Error', e.description ?? 'Sign in failed');
     } catch (e, s) {
       debugPrint(
         '\nUnexpected error during Google Sign-In: $e \nStacktrace: $s',

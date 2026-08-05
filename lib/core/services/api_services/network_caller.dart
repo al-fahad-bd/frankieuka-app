@@ -32,7 +32,8 @@ class NetworkCaller {
 
       Map<String, String> headers = {
         'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
       _logger.i(
@@ -83,7 +84,8 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (useToken && token != null && token.isNotEmpty)
           'Authorization': 'Bearer $token',
       };
@@ -134,7 +136,8 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -188,7 +191,8 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -237,7 +241,8 @@ class NetworkCaller {
       Map<String, String> headers = {
         if (body != null) 'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -256,13 +261,26 @@ class NetworkCaller {
 
       _logResponse(url, response);
 
-      final decodeData = jsonDecode(response.body);
+      Map<String, dynamic>? decodeData;
+      if (response.body.isNotEmpty) {
+        try {
+          final decoded = jsonDecode(response.body);
+          if (decoded is Map<String, dynamic>) {
+            decodeData = decoded;
+          }
+        } catch (_) {}
+      }
+
+      final isSuccess = response.statusCode >= 200 && response.statusCode < 300;
 
       return NetworkResponse(
         statusCode: response.statusCode,
-        isSuccess: response.statusCode == 200 || response.statusCode == 201,
+        isSuccess: isSuccess,
         responseData: decodeData,
-        errorMessage: decodeData['message'] ?? '',
+        errorMessage:
+            decodeData?['message'] ??
+            decodeData?['detail'] ??
+            (isSuccess ? '' : 'Failed to delete account'),
       );
     } catch (e) {
       return NetworkResponse(

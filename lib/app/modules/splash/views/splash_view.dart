@@ -18,24 +18,18 @@ class SplashView extends GetView<SplashController> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Image.asset(
-              //   "assets/images/splashScreen.jpg",
-              //   height: 150.h,
-              //   width: double.infinity,
-              //   fit: BoxFit.cover,
-              // ),
               Image.asset(
-                'assets/images/spalsh_logo1.png',
-                height: 200.h,
+                'assets/images/splash_new.png',
+                height: 250.h,
                 width: double.infinity,
                 fit: BoxFit.contain,
               ),
               10.verticalSpace,
-              Text(
-                'Premium Living',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
-              ),
+              // Text(
+              //   'Premium Living',
+              //   textAlign: TextAlign.center,
+              //   style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
+              // ),
             ],
           ),
         ),

@@ -238,21 +238,28 @@ class ProfileController extends GetxController {
 
   Future<void> deleteAccount() async {
     if (isLoading.value) return;
-    
-    final userId = homeController.clientData.value?.data?.id;
-    if (userId == null || userId.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Failed to retrieve User ID.',
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
-      return;
-    }
 
     isLoading.value = true;
     try {
-      final url = Urls.baseUrl + Urls.deleteAccount.replaceAll('userID', userId);
+      String? userId = homeController.clientData.value?.data?.id;
+      if (userId == null || userId.isEmpty) {
+        await homeController.clientMyProfile();
+        userId = homeController.clientData.value?.data?.id;
+      }
+
+      if (userId == null || userId.isEmpty) {
+        Get.snackbar(
+          'Error',
+          'Failed to retrieve User ID.',
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+        return;
+      }
+
+      final url =
+          '${Urls.baseUrl}${Urls.deleteAccount}'.replaceAll('userID', userId);
+      debugPrint('🚨 [DELETE ACCOUNT] URL: $url');
 
       final response = await _networkCaller.deleteRequest(
         url: url,

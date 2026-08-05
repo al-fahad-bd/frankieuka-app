@@ -20,6 +20,8 @@ class SettingController extends GetxController {
   }
 
   Future<void> deleteAccount() async {
+    if (isLoading.value) return;
+
     isLoading.value = true;
     try {
       String? userID;
@@ -50,7 +52,8 @@ class SettingController extends GetxController {
       }
 
       final url =
-          Urls.baseUrl + Urls.deleteAccount.replaceAll('userID', userID);
+          '${Urls.baseUrl}${Urls.deleteAccount}'.replaceAll('userID', userID);
+      debugPrint('🚨 [DELETE ACCOUNT] URL: $url');
 
       final response = await _networkCaller.deleteRequest(url: url);
 
