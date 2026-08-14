@@ -84,9 +84,10 @@ class ProfileView extends GetView<ProfileController> {
                               child:
                                   (client?.profileImage == null ||
                                       client!.profileImage!.isEmpty)
-                                  ? Image.asset(
-                                      'assets/images/profile.png',
-                                      fit: BoxFit.cover,
+                                  ? const Icon(
+                                      Icons.person,
+                                      color: AppColors.primaryColor,
+                                      size: 40,
                                     )
                                   : Image.network(
                                       client.profileImage!,
@@ -108,7 +109,7 @@ class ProfileView extends GetView<ProfileController> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                client?.name ?? 'Cameron Williamson',
+                                client?.name ?? 'XYZ',
                                 style: textTheme.headlineSmall?.copyWith(
                                   fontSize: 22.sp,
                                   fontWeight: FontWeight.w800,
@@ -121,7 +122,7 @@ class ProfileView extends GetView<ProfileController> {
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                client?.email ?? 'michael.mitc@example.com',
+                                client?.email ?? 'xyz@gmail.com',
                                 style: textTheme.bodyMedium?.copyWith(
                                   fontSize: 14.sp,
                                   fontFamily: 'Urbanist',

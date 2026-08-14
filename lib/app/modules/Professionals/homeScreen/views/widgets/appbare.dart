@@ -4,6 +4,7 @@ import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_s
 import 'package:lavishly/app/modules/parent_screen/controllers/parent_screen_controller.dart';
 import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
+import 'package:lavishly/core/constants/app_colors.dart';
 
 class HomeHeaderWidget extends StatelessWidget {
   const HomeHeaderWidget({super.key});
@@ -163,15 +164,17 @@ class HomeHeaderWidget extends StatelessWidget {
               return Image.network(
                 profileImage,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Image.asset(
-                  'assets/icons/profilepro.png',
-                  fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => const Icon(
+                  Icons.person,
+                  color: AppColors.primaryColor,
+                  size: 40,
                 ),
               );
             } else {
-              return Image.asset(
-                'assets/icons/profilepro.png',
-                fit: BoxFit.cover,
+              return const Icon(
+                Icons.person,
+                color: AppColors.primaryColor,
+                size: 40,
               );
             }
           }),
