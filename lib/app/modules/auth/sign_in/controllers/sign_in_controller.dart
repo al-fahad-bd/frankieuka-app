@@ -184,6 +184,27 @@ class SignInController extends GetxController {
           final token = responseData['data']['token'];
           if (token == null) throw 'Token missing in Response';
 
+          // Extract actual user role from token or response data
+          final String? actualRole =
+              SharedPreferencesHelper.decodeTokenRole(token) ??
+                  responseData['data']?['user']?['role'] ??
+                  responseData['data']?['role'];
+
+          debugPrint('🔍 Selected Role: $selectedRole, Returned Role: $actualRole');
+
+          // If role doesn't match selected role, block navigation and show alert dialog
+          if (actualRole != null &&
+              actualRole.toString().toUpperCase() != selectedRole.toUpperCase()) {
+            debugPrint(
+              '⚠️ Role Mismatch! Registered: $actualRole, Selected: $selectedRole',
+            );
+            await _showRoleMismatchDialog(
+              registeredRole: actualRole.toString().toUpperCase(),
+              selectedRole: selectedRole.toUpperCase(),
+            );
+            return;
+          }
+
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Google token successfully');
 
@@ -199,15 +220,33 @@ class SignInController extends GetxController {
             Get.offAllNamed(Routes.PARENT_SCREEN);
           }
         } else {
-          log("error login ${responseData['message'] ?? 'Unknown error'}");
-          Get.snackbar(
-            'Login Error',
-            responseData['message'] ?? 'Unknown error',
-          );
+          final String msg = responseData['message'] ?? 'Unknown error';
+          log("error login $msg");
+          if (_isRoleErrorMessage(msg)) {
+            await _showRoleMismatchDialog(
+              registeredRole: msg.toUpperCase().contains('CLIENT')
+                  ? 'CLIENT'
+                  : 'PROFESSIONAL',
+              selectedRole: selectedRole,
+              customMessage: msg,
+            );
+          } else {
+            Get.snackbar('Login Error', msg);
+          }
         }
       } else {
         log("error login failed ${response.errorMessage}");
-        Get.snackbar('Login Failed', response.errorMessage);
+        if (_isRoleErrorMessage(response.errorMessage)) {
+          await _showRoleMismatchDialog(
+            registeredRole: response.errorMessage.toUpperCase().contains('CLIENT')
+                ? 'CLIENT'
+                : 'PROFESSIONAL',
+            selectedRole: selectedRole,
+            customMessage: response.errorMessage,
+          );
+        } else {
+          Get.snackbar('Login Failed', response.errorMessage);
+        }
       }
     } on GoogleSignInException catch (e) {
       debugPrint('Google Sign-In Exception: ${e.code} - ${e.description}');
@@ -270,6 +309,27 @@ class SignInController extends GetxController {
           final token = responseData['data']['token'];
           if (token == null) throw 'Token missing in Response';
 
+          // Extract actual user role from token or response data
+          final String? actualRole =
+              SharedPreferencesHelper.decodeTokenRole(token) ??
+                  responseData['data']?['user']?['role'] ??
+                  responseData['data']?['role'];
+
+          debugPrint('🔍 Selected Role: $selectedRole, Returned Role: $actualRole');
+
+          // If role doesn't match selected role, block navigation and show alert dialog
+          if (actualRole != null &&
+              actualRole.toString().toUpperCase() != selectedRole.toUpperCase()) {
+            debugPrint(
+              '⚠️ Role Mismatch! Registered: $actualRole, Selected: $selectedRole',
+            );
+            await _showRoleMismatchDialog(
+              registeredRole: actualRole.toString().toUpperCase(),
+              selectedRole: selectedRole.toUpperCase(),
+            );
+            return;
+          }
+
           await SharedPreferencesHelper.saveAccessToken(token);
           debugPrint('\n✅ Saved Apple token successfully');
 
@@ -285,13 +345,31 @@ class SignInController extends GetxController {
             Get.offAllNamed(Routes.PARENT_SCREEN);
           }
         } else {
-          Get.snackbar(
-            'Login Error',
-            responseData['message'] ?? 'Unknown error',
-          );
+          final String msg = responseData['message'] ?? 'Unknown error';
+          if (_isRoleErrorMessage(msg)) {
+            await _showRoleMismatchDialog(
+              registeredRole: msg.toUpperCase().contains('CLIENT')
+                  ? 'CLIENT'
+                  : 'PROFESSIONAL',
+              selectedRole: selectedRole,
+              customMessage: msg,
+            );
+          } else {
+            Get.snackbar('Login Error', msg);
+          }
         }
       } else {
-        Get.snackbar('Login Failed', response.errorMessage);
+        if (_isRoleErrorMessage(response.errorMessage)) {
+          await _showRoleMismatchDialog(
+            registeredRole: response.errorMessage.toUpperCase().contains('CLIENT')
+                ? 'CLIENT'
+                : 'PROFESSIONAL',
+            selectedRole: selectedRole,
+            customMessage: response.errorMessage,
+          );
+        } else {
+          Get.snackbar('Login Failed', response.errorMessage);
+        }
       }
     } catch (e, s) {
       debugPrint(
@@ -301,6 +379,107 @@ class SignInController extends GetxController {
     } finally {
       isSignInLoading.value = false;
     }
+  }
+
+  bool _isRoleErrorMessage(String message) {
+    final upperMsg = message.toUpperCase();
+    return upperMsg.contains('ROLE') ||
+        upperMsg.contains('CLIENT') ||
+        upperMsg.contains('PROFESSIONAL') ||
+        upperMsg.contains('ALREADY REGISTERED') ||
+        upperMsg.contains('EXISTS');
+  }
+
+  Future<void> _showRoleMismatchDialog({
+    required String registeredRole,
+    required String selectedRole,
+    String? customMessage,
+  }) async {
+    final String displayRegisteredRole =
+        registeredRole.toUpperCase() == 'CLIENT' ? 'CLIENT' : 'STYLIST';
+    final String displaySelectedRole =
+        selectedRole.toUpperCase() == 'CLIENT' ? 'CLIENT' : 'STYLIST';
+
+    String message = customMessage ??
+        'This email account is already registered as a "$displayRegisteredRole". You selected "$displaySelectedRole". Please select the "$displayRegisteredRole" role to sign in.';
+    message = message.replaceAll('PROFESSIONAL', 'STYLIST').replaceAll('professional', 'STYLIST');
+
+    await Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        elevation: 5,
+        backgroundColor: Colors.white,
+        child: Padding(
+          padding: EdgeInsets.all(20.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 60.w,
+                height: 60.w,
+                decoration: BoxDecoration(
+                  color: Colors.amber.shade50,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.warning_amber_rounded,
+                  color: Colors.amber.shade800,
+                  size: 34.sp,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Role Mismatch Warning',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Urbanist',
+                  color: const Color(0xFF001A51),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                message,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade700,
+                  fontFamily: 'Urbanist',
+                  height: 1.4,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20.h),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF001A51),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                  ),
+                  onPressed: () => Get.back(),
+                  child: Text(
+                    'OK',
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                      fontFamily: 'Urbanist',
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      barrierDismissible: false,
+    );
   }
 
   Future<String?> _showRoleSelectionDialog() async {

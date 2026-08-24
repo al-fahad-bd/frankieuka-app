@@ -229,13 +229,6 @@ class ProfileController extends GetxController {
     notificationsEnabled.value = value;
   }
 
-  // void toggleTheme(bool value) {
-  //   if (isDarkMode.value != value) {
-  //     _themeService.switchTheme();
-  //     isDarkMode.value = value;
-  //   }
-  // }
-
   Future<void> deleteAccount() async {
     if (isLoading.value) return;
 
