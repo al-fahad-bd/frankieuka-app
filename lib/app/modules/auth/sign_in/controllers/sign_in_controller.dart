@@ -237,8 +237,13 @@ class SignInController extends GetxController {
                 _showClientIncompleteProfileDialog();
               });
             } else {
-              debugPrint('📝 Navigating PROFESSIONAL to Profile Setup...');
-              Get.offAndToNamed(Routes.EDIT_PROFILE);
+              debugPrint(
+                '🏠 Navigating PROFESSIONAL with incomplete profile to Parent Screen with alert dialog...',
+              );
+              Get.offAllNamed(Routes.PARENT_SCREEN);
+              Future.delayed(const Duration(milliseconds: 500), () {
+                _showProfessionalIncompleteProfileDialog();
+              });
             }
           }
         } else {
@@ -385,8 +390,13 @@ class SignInController extends GetxController {
                 _showClientIncompleteProfileDialog();
               });
             } else {
-              debugPrint('📝 Navigating PROFESSIONAL to Profile Setup...');
-              Get.offAndToNamed(Routes.PROFILE_SETUP);
+              debugPrint(
+                '🏠 Navigating PROFESSIONAL with incomplete profile to Parent Screen with alert dialog...',
+              );
+              Get.offAllNamed(Routes.PARENT_SCREEN);
+              Future.delayed(const Duration(milliseconds: 500), () {
+                _showProfessionalIncompleteProfileDialog();
+              });
             }
           }
         } else {
@@ -627,6 +637,219 @@ class SignInController extends GetxController {
                       onPressed: () {
                         Get.back();
                         Get.toNamed(Routes.EDIT_PROFILE);
+                      },
+                      child: Text(
+                        'Update Profile',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                          fontFamily: 'Urbanist',
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      barrierDismissible: true,
+    );
+  }
+
+  Future<void> _showProfessionalIncompleteProfileDialog() async {
+    await Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        elevation: 8,
+        backgroundColor: Colors.white,
+        child: Padding(
+          padding: EdgeInsets.all(22.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64.w,
+                height: 64.w,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFCCA76A).withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.assignment_outlined,
+                  color: const Color(0xFFCCA76A),
+                  size: 32.sp,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Complete Account Setup',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Urbanist',
+                  color: const Color(0xFF001A51),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                'To start receiving bookings, please complete your account setup:',
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: Colors.grey.shade600,
+                  fontFamily: 'Urbanist',
+                  height: 1.4,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20.h),
+              Container(
+                padding: EdgeInsets.all(12.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF7F8FA),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(8.r),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF001A51),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '1',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '1st: Profile Update',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.sp,
+                              color: const Color(0xFF001A51),
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                          Text(
+                            'Provide your contact & professional details',
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: Colors.grey.shade600,
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Container(
+                padding: EdgeInsets.all(12.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF7F8FA),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(8.r),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFCCA76A),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '2',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '2nd: Payment Methods',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.sp,
+                              color: const Color(0xFF001A51),
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                          Text(
+                            'Add payment methods to manage transactions',
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: Colors.grey.shade600,
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 22.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: Colors.grey.shade300),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                      ),
+                      onPressed: () => Get.back(),
+                      child: Text(
+                        'Later',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: Colors.grey.shade700,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF001A51),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                      ),
+                      onPressed: () {
+                        Get.back();
+                        Get.toNamed(Routes.UPDATE_PROFILE);
                       },
                       child: Text(
                         'Update Profile',
