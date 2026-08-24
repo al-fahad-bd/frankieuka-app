@@ -14,7 +14,7 @@ import '../../../../../core/services/api_services/shared_preferences_helper.dart
 class ProfileController extends GetxController {
   //final ThemeService _themeService = ThemeService();
   final NetworkCaller _networkCaller = NetworkCaller();
-  final homeController = Get.find<HomeController>();
+  late final HomeController homeController;
 
   final RxBool isLoggingOut = false.obs;
   final RxBool isLoading = false.obs;
@@ -44,6 +44,9 @@ class ProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    homeController = Get.isRegistered<HomeController>()
+        ? Get.find<HomeController>()
+        : Get.put(HomeController());
     final client = homeController.clientData.value?.data;
     nameController = TextEditingController(text: client?.name ?? '');
     phoneController = TextEditingController(text: client?.phone ?? '');
@@ -132,7 +135,9 @@ class ProfileController extends GetxController {
           if (parts.length == 3) {
             formattedDob = "${parts[2]}-${parts[1]}-${parts[0]}";
           }
-        } catch (e) {}
+        } catch (e) {
+          debugPrint('DOB format error: $e');
+        }
       }
 
       final Map<String, dynamic> locationData = {

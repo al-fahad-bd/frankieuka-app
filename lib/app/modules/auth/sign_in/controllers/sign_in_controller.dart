@@ -152,8 +152,8 @@ class SignInController extends GetxController {
       await _ensureGoogleInitialized();
 
       // 3. Trigger Google Sign-In
-      final GoogleSignInAccount googleUser =
-          await GoogleSignIn.instance.authenticate();
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
       final String? idToken = googleAuth.idToken;
@@ -187,14 +187,17 @@ class SignInController extends GetxController {
           // Extract actual user role from token or response data
           final String? actualRole =
               SharedPreferencesHelper.decodeTokenRole(token) ??
-                  responseData['data']?['user']?['role'] ??
-                  responseData['data']?['role'];
+              responseData['data']?['user']?['role'] ??
+              responseData['data']?['role'];
 
-          debugPrint('🔍 Selected Role: $selectedRole, Returned Role: $actualRole');
+          debugPrint(
+            '🔍 Selected Role: $selectedRole, Returned Role: $actualRole',
+          );
 
           // If role doesn't match selected role, block navigation and show alert dialog
           if (actualRole != null &&
-              actualRole.toString().toUpperCase() != selectedRole.toUpperCase()) {
+              actualRole.toString().toUpperCase() !=
+                  selectedRole.toUpperCase()) {
             debugPrint(
               '⚠️ Role Mismatch! Registered: $actualRole, Selected: $selectedRole',
             );
@@ -209,15 +212,34 @@ class SignInController extends GetxController {
           debugPrint('\n✅ Saved Google token successfully');
 
           // Navigate based on profile completion status
+          final dataMap = responseData['data'];
           final bool isProfileComplete =
-              responseData['data']['isProfileComplete'] ?? false;
+              (dataMap is Map) &&
+              (dataMap['isProfileCompleted'] == true ||
+                  dataMap['isProfileComplete'] == true ||
+                  (dataMap['user'] is Map &&
+                      (dataMap['user']['isProfileCompleted'] == true ||
+                          dataMap['user']['isProfileComplete'] == true)));
+
+          final String userRole = actualRole ?? selectedRole;
+
           if (isProfileComplete) {
             debugPrint('🏠 Profile complete, navigating to Parent Screen...');
             Get.offAllNamed(Routes.PARENT_SCREEN);
           } else {
-            debugPrint('📝 Profile incomplete, navigating to Profile Setup...');
-            // Get.offAllNamed(Routes.PROFILE_SETUP);
-            Get.offAllNamed(Routes.PARENT_SCREEN);
+            debugPrint('📝 Profile incomplete (Role: $userRole)...');
+            if (userRole.toUpperCase() == 'CLIENT') {
+              debugPrint(
+                '🏠 Navigating CLIENT with incomplete profile to Parent Screen with alert dialog...',
+              );
+              Get.offAllNamed(Routes.PARENT_SCREEN);
+              Future.delayed(const Duration(milliseconds: 500), () {
+                _showClientIncompleteProfileDialog();
+              });
+            } else {
+              debugPrint('📝 Navigating PROFESSIONAL to Profile Setup...');
+              Get.offAndToNamed(Routes.EDIT_PROFILE);
+            }
           }
         } else {
           final String msg = responseData['message'] ?? 'Unknown error';
@@ -238,7 +260,8 @@ class SignInController extends GetxController {
         log("error login failed ${response.errorMessage}");
         if (_isRoleErrorMessage(response.errorMessage)) {
           await _showRoleMismatchDialog(
-            registeredRole: response.errorMessage.toUpperCase().contains('CLIENT')
+            registeredRole:
+                response.errorMessage.toUpperCase().contains('CLIENT')
                 ? 'CLIENT'
                 : 'PROFESSIONAL',
             selectedRole: selectedRole,
@@ -312,14 +335,17 @@ class SignInController extends GetxController {
           // Extract actual user role from token or response data
           final String? actualRole =
               SharedPreferencesHelper.decodeTokenRole(token) ??
-                  responseData['data']?['user']?['role'] ??
-                  responseData['data']?['role'];
+              responseData['data']?['user']?['role'] ??
+              responseData['data']?['role'];
 
-          debugPrint('🔍 Selected Role: $selectedRole, Returned Role: $actualRole');
+          debugPrint(
+            '🔍 Selected Role: $selectedRole, Returned Role: $actualRole',
+          );
 
           // If role doesn't match selected role, block navigation and show alert dialog
           if (actualRole != null &&
-              actualRole.toString().toUpperCase() != selectedRole.toUpperCase()) {
+              actualRole.toString().toUpperCase() !=
+                  selectedRole.toUpperCase()) {
             debugPrint(
               '⚠️ Role Mismatch! Registered: $actualRole, Selected: $selectedRole',
             );
@@ -334,15 +360,34 @@ class SignInController extends GetxController {
           debugPrint('\n✅ Saved Apple token successfully');
 
           // Navigate based on profile completion status
+          final dataMap = responseData['data'];
           final bool isProfileComplete =
-              responseData['data']['isProfileComplete'] ?? false;
+              (dataMap is Map) &&
+              (dataMap['isProfileCompleted'] == true ||
+                  dataMap['isProfileComplete'] == true ||
+                  (dataMap['user'] is Map &&
+                      (dataMap['user']['isProfileCompleted'] == true ||
+                          dataMap['user']['isProfileComplete'] == true)));
+
+          final String userRole = actualRole ?? selectedRole;
+
           if (isProfileComplete) {
             debugPrint('🏠 Profile complete, navigating to Parent Screen...');
             Get.offAllNamed(Routes.PARENT_SCREEN);
           } else {
-            debugPrint('📝 Profile incomplete, navigating to Profile Setup...');
-            // Get.offAllNamed(Routes.PROFILE_SETUP);
-            Get.offAllNamed(Routes.PARENT_SCREEN);
+            debugPrint('📝 Profile incomplete (Role: $userRole)...');
+            if (userRole.toUpperCase() == 'CLIENT') {
+              debugPrint(
+                '🏠 Navigating CLIENT with incomplete profile to Parent Screen with alert dialog...',
+              );
+              Get.offAllNamed(Routes.PARENT_SCREEN);
+              Future.delayed(const Duration(milliseconds: 500), () {
+                _showClientIncompleteProfileDialog();
+              });
+            } else {
+              debugPrint('📝 Navigating PROFESSIONAL to Profile Setup...');
+              Get.offAndToNamed(Routes.PROFILE_SETUP);
+            }
           }
         } else {
           final String msg = responseData['message'] ?? 'Unknown error';
@@ -361,7 +406,8 @@ class SignInController extends GetxController {
       } else {
         if (_isRoleErrorMessage(response.errorMessage)) {
           await _showRoleMismatchDialog(
-            registeredRole: response.errorMessage.toUpperCase().contains('CLIENT')
+            registeredRole:
+                response.errorMessage.toUpperCase().contains('CLIENT')
                 ? 'CLIENT'
                 : 'PROFESSIONAL',
             selectedRole: selectedRole,
@@ -390,6 +436,219 @@ class SignInController extends GetxController {
         upperMsg.contains('EXISTS');
   }
 
+  Future<void> _showClientIncompleteProfileDialog() async {
+    await Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        elevation: 8,
+        backgroundColor: Colors.white,
+        child: Padding(
+          padding: EdgeInsets.all(22.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64.w,
+                height: 64.w,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFCCA76A).withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.assignment_outlined,
+                  color: const Color(0xFFCCA76A),
+                  size: 32.sp,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Complete Account Setup',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Urbanist',
+                  color: const Color(0xFF001A51),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                'To enjoy seamless service booking, please complete your account setup:',
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: Colors.grey.shade600,
+                  fontFamily: 'Urbanist',
+                  height: 1.4,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20.h),
+              Container(
+                padding: EdgeInsets.all(12.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF7F8FA),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(8.r),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF001A51),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '1',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '1st: Update Your Profile',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.sp,
+                              color: const Color(0xFF001A51),
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                          Text(
+                            'Provide your contact & personal details',
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: Colors.grey.shade600,
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Container(
+                padding: EdgeInsets.all(12.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF7F8FA),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(8.r),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFCCA76A),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '2',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '2nd: Add Payment Card',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.sp,
+                              color: const Color(0xFF001A51),
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                          Text(
+                            'Add your card for fast & secure bookings',
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: Colors.grey.shade600,
+                              fontFamily: 'Urbanist',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 22.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: Colors.grey.shade300),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                      ),
+                      onPressed: () => Get.back(),
+                      child: Text(
+                        'Later',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: Colors.grey.shade700,
+                          fontFamily: 'Urbanist',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF001A51),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                      ),
+                      onPressed: () {
+                        Get.back();
+                        Get.toNamed(Routes.EDIT_PROFILE);
+                      },
+                      child: Text(
+                        'Update Profile',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                          fontFamily: 'Urbanist',
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      barrierDismissible: true,
+    );
+  }
+
   Future<void> _showRoleMismatchDialog({
     required String registeredRole,
     required String selectedRole,
@@ -397,12 +656,16 @@ class SignInController extends GetxController {
   }) async {
     final String displayRegisteredRole =
         registeredRole.toUpperCase() == 'CLIENT' ? 'CLIENT' : 'STYLIST';
-    final String displaySelectedRole =
-        selectedRole.toUpperCase() == 'CLIENT' ? 'CLIENT' : 'STYLIST';
+    final String displaySelectedRole = selectedRole.toUpperCase() == 'CLIENT'
+        ? 'CLIENT'
+        : 'STYLIST';
 
-    String message = customMessage ??
+    String message =
+        customMessage ??
         'This email account is already registered as a "$displayRegisteredRole". You selected "$displaySelectedRole". Please select the "$displayRegisteredRole" role to sign in.';
-    message = message.replaceAll('PROFESSIONAL', 'STYLIST').replaceAll('professional', 'STYLIST');
+    message = message
+        .replaceAll('PROFESSIONAL', 'STYLIST')
+        .replaceAll('professional', 'STYLIST');
 
     await Get.dialog(
       Dialog(

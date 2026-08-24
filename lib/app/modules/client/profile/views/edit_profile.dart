@@ -10,6 +10,7 @@ class EditProfile extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProfileController());
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
