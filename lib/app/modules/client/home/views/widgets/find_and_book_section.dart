@@ -19,7 +19,7 @@ class FindAndBookSection extends StatelessWidget {
             'Find and book best services',
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
               fontWeight: FontWeight.w700,
-              fontSize: 32.sp,
+              fontSize: 24.sp,
               fontFamily: 'Urbanist',
               color: isDark ? AppColors.white : const Color(0xFF001A51),
             ),
