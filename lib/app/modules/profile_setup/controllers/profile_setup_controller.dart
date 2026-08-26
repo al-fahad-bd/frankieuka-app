@@ -250,14 +250,6 @@ class ProfileSetupController extends GetxController {
 
   final isLoading = false.obs;
 
-  // // Location fields that will be sent to the API
-  // double? latitude;
-  // double? longitude;
-  // // String? address;
-  // // String? city;
-  // // String? state;
-  // // String? country;
-
   String? profileImage;
 
   // ============================
