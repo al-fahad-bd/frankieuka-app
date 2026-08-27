@@ -2,7 +2,7 @@ class Urls {
   Urls._();
 
   /// pejifag448@fivejm.com pass: 123456789 client,
-  /// cz4r54kl8k@ruutukf.com
+  /// sipero4169@ebflyai.com
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point

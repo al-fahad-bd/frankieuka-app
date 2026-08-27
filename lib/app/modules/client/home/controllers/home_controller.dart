@@ -9,8 +9,6 @@ import 'package:lavishly/app/modules/client/home/model/favourite_model.dart'
 import 'package:lavishly/core/constants/app_icons.dart';
 import 'package:lavishly/core/services/api_services/network_caller.dart';
 import 'package:lavishly/core/urls/urls.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
@@ -64,7 +62,6 @@ class HomeController extends GetxController {
 
   Future<void> onRefresh() async {
     await Future.wait([
-      refreshLocation(),
       clientMyProfile(),
       fetchProfessionals(),
       fetchFavorites(),
@@ -76,119 +73,51 @@ class HomeController extends GetxController {
     super.onInit();
     log('🏠 CLIENT HomeController initialized');
     clientMyProfile();
-    fetchCurrentLocation();
     fetchProfessionals();
     fetchFavorites();
   }
 
-  /// Fetch current location from device GPS
-  Future<void> fetchCurrentLocation() async {
-    try {
-      isLoadingLocation.value = true;
+  /// Update location string and coordinates from profile data
+  void _updateLocationFromProfile() {
+    final loc = clientData.value?.data?.location;
+    if (loc != null) {
+      if (loc.latitude != null) latitude.value = loc.latitude!;
+      if (loc.longitude != null) longitude.value = loc.longitude!;
 
-      log('📍 Fetching current location...');
-
-      // Check if location services are enabled
-      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-      if (!serviceEnabled) {
-        currentLocation.value = 'Location services disabled';
-        // Get.snackbar(
-        //   'Location Service',
-        //   'Location services are disabled. Please enable them.',
-        //   backgroundColor: Colors.red,
-        //   colorText: Colors.white,
-        // );
-        log('❌ Location services are disabled');
-        return;
-      }
-
-      // Check location permissions
-      LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          currentLocation.value = 'Location permission denied';
-          log('❌ Location permission denied');
-          return;
-        }
-      }
-
-      if (permission == LocationPermission.deniedForever) {
-        currentLocation.value = 'Location (Permanent Deny)';
-        // Get.snackbar(
-        //   'Location Permission',
-        //   'Location permissions are permanently denied. Please enable them from settings.',
-        //   backgroundColor: Colors.red,
-        //   colorText: Colors.white,
-        // );
-        log('❌ Location permissions are permanently denied');
-        return;
-      }
-
-      // Get current position
-      Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
-
-      latitude.value = position.latitude;
-      longitude.value = position.longitude;
-
-      log('✅ Position: ${position.latitude}, ${position.longitude}');
-
-      // Get address from coordinates
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-        position.latitude,
-        position.longitude,
-      );
-
-      if (placemarks.isNotEmpty) {
-        Placemark place = placemarks[0];
-
-        // Format location: City, Country or Locality
-        String location = '';
-        if (place.locality != null && place.locality!.isNotEmpty) {
-          location = place.locality!;
-        } else if (place.subAdministrativeArea != null &&
-            place.subAdministrativeArea!.isNotEmpty) {
-          location = place.subAdministrativeArea!;
-        } else if (place.administrativeArea != null &&
-            place.administrativeArea!.isNotEmpty) {
-          location = place.administrativeArea!;
-        } else {
-          location = 'Unknown Location';
-        }
-
-        currentLocation.value = location;
-        log('✅ Current location: $location');
-        // Get.snackbar(
-        //   'Location Updated',
-        //   'Current location: $location',
-        //   backgroundColor: Colors.green,
-        //   colorText: Colors.white,
-        //   snackPosition: SnackPosition.TOP,
-        //   duration: const Duration(seconds: 2),
-        // );
+      String formattedLocation = '';
+      if (loc.address != null && loc.address!.trim().isNotEmpty) {
+        formattedLocation = loc.address!.trim();
       } else {
-        currentLocation.value = 'Unknown Location';
-        log('⚠️ No placemarks found');
+        List<String> parts = [];
+        if (loc.city != null && loc.city!.trim().isNotEmpty) {
+          parts.add(loc.city!.trim());
+        }
+        if (loc.state != null && loc.state!.trim().isNotEmpty) {
+          parts.add(loc.state!.trim());
+        }
+        if (loc.country != null && loc.country!.trim().isNotEmpty) {
+          parts.add(loc.country!.trim());
+        }
+        if (parts.isNotEmpty) {
+          formattedLocation = parts.join(', ');
+        }
       }
-    } catch (e) {
-      currentLocation.value = 'San Francisco'; // Fallback
-      log('❌ Error fetching location: $e');
-      Get.snackbar(
-        'Location Error',
-        'Could not refresh location. Using fallback.',
-        backgroundColor: Colors.orange,
-        colorText: Colors.white,
-      );
-    } finally {
-      isLoadingLocation.value = false;
+
+      if (formattedLocation.isNotEmpty) {
+        currentLocation.value = formattedLocation;
+      } else {
+        currentLocation.value = 'No location set';
+      }
+    } else {
+      currentLocation.value = 'No location set';
     }
+    isLoadingLocation.value = false;
+    log('📍 Location updated from profile: ${currentLocation.value}');
   }
 
-  /// Refresh location
+  /// Refresh location by re-fetching profile
   Future<void> refreshLocation() async {
-    await fetchCurrentLocation();
+    await clientMyProfile();
   }
 
   /// Fetch professionals from API
@@ -238,6 +167,7 @@ class HomeController extends GetxController {
         final profileData = ClientProfileModel.fromJson(response.responseData!);
         clientData.value = profileData;
         log("Client Profile fetched successfully: $profileData");
+        _updateLocationFromProfile();
       } else {
         log('Client Profile fetch failed: ${response.errorMessage}');
       }
