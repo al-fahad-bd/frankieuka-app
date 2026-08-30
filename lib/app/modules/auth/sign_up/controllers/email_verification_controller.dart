@@ -44,6 +44,15 @@ class EmailVerificationController extends GetxController {
 
   final signUpController = Get.find<SignUpController>();
 
+  String get userEmail {
+    if (Get.arguments != null &&
+        Get.arguments is String &&
+        (Get.arguments as String).isNotEmpty) {
+      return Get.arguments as String;
+    }
+    return signUpController.userEmail ?? '';
+  }
+
   final TextEditingController otpController = TextEditingController();
   final isLoading = false.obs;
 
@@ -56,7 +65,7 @@ class EmailVerificationController extends GetxController {
       final otpText = otpController.text.trim();
       // prepare request body
       final Map<String, dynamic> requestBody = {
-        "email": signUpController.userEmail,
+        "email": userEmail,
         "otp": otpText,
       };
 
@@ -134,7 +143,7 @@ class EmailVerificationController extends GetxController {
     try {
       final response = await _networkCaller.postRequest(
         url: '${Urls.baseUrl}${Urls.resendOtp}',
-        body: {'email': signUpController.userEmail},
+        body: {'email': userEmail},
         useToken: false,
       );
 

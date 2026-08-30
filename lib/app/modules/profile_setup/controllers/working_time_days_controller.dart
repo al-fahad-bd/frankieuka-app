@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:lavishly/app/routes/app_pages.dart';
-import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:lavishly/core/services/api_services/network_caller.dart';
 import 'package:lavishly/core/urls/urls.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:get/get.dart';
 import '../../../../core/constants/api_fields.dart';
 
@@ -68,10 +68,9 @@ class WorkingTimeDaysController extends GetxController {
 
   Future<void> submitWorkingDays() async {
     if (selectedDays.isEmpty) {
-      Get.snackbar(
-        'Selection Required',
-        'Please select at least one working day',
-        colorText: AppColors.white,
+      Utils.showInfoSnackBar(
+        title: 'Selection Required',
+        message: 'Please select at least one working day',
       );
       return;
     }
@@ -102,25 +101,22 @@ class WorkingTimeDaysController extends GetxController {
         if (responseData['success'] == true) {
           Get.toNamed(Routes.UPLOAD_PORTFOLIO);
         } else {
-          Get.snackbar(
-            'Error',
-            responseData['message'] ?? 'Failed to update working days',
-            colorText: AppColors.white,
+          Utils.showErrorSnackBar(
+            title: 'Error',
+            message: responseData['message'] ?? 'Failed to update working days',
           );
         }
       } else {
-        Get.snackbar(
-          'Error',
-          response.errorMessage,
-          colorText: AppColors.white,
+        Utils.showErrorSnackBar(
+          title: 'Error',
+          message: response.errorMessage,
         );
       }
     } catch (e) {
       print('Unexpected error: $e');
-      Get.snackbar(
-        'Error',
-        'Something went wrong. Please try again later',
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Something went wrong. Please try again later',
       );
     } finally {
       isLoading.value = false;

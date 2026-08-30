@@ -69,17 +69,61 @@ class _EmailVerificationViewState extends State<EmailVerificationView> {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'Enter your OTP code here',
+                  'We have sent a verification code to',
                   style: TextStyle(
-                    fontSize: 16.sp,
+                    fontSize: 15.sp,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Urbanist',
                     color: isDark
                         ? const Color(0xFFC4C4C7)
                         : const Color(0xFF717182),
                   ),
+                  textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 56.h),
+                if (controller.userEmail.isNotEmpty) ...[
+                  SizedBox(height: 12.h),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? const Color(0xFF1E293B)
+                          : const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF334155)
+                            : const Color(0xFFE2E8F0),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.mark_email_read_outlined,
+                          size: 18.r,
+                          color: const Color(0xFFCCA76A),
+                        ),
+                        SizedBox(width: 8.w),
+                        Text(
+                          controller.userEmail,
+                          style: TextStyle(
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'Urbanist',
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF001A51),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                SizedBox(height: 40.h),
                 OtpField(controller: controller),
                 SizedBox(height: 40.h),
                 Image.asset(

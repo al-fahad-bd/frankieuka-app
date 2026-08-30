@@ -11,6 +11,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:lavishly/app/modules/client/artist_details/model/review_model.dart'
     as rm;
+import 'package:lavishly/core/utils/utils.dart';
 
 class ArtistDetailsController extends GetxController {
   final NetworkCaller _networkCaller = NetworkCaller();
@@ -256,8 +257,7 @@ class ArtistDetailsController extends GetxController {
       isLocationLoading.value = true;
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        Get.snackbar('Error', 'Location services are disabled.',
-            backgroundColor: Colors.red, colorText: Colors.white);
+        Utils.showErrorSnackBar(title: 'Error', message: 'Location services are disabled.');
         return;
       }
 
@@ -265,15 +265,13 @@ class ArtistDetailsController extends GetxController {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-          Get.snackbar('Error', 'Location permissions are denied',
-              backgroundColor: Colors.red, colorText: Colors.white);
+          Utils.showErrorSnackBar(title: 'Error', message: 'Location permissions are denied');
           return;
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-        Get.snackbar('Error', 'Location permissions are permanently denied',
-            backgroundColor: Colors.red, colorText: Colors.white);
+        Utils.showErrorSnackBar(title: 'Error', message: 'Location permissions are permanently denied');
         return;
       }
 
@@ -298,12 +296,10 @@ class ArtistDetailsController extends GetxController {
           place.country
         ].where((e) => e != null && e.isNotEmpty).join(', ');
         addressController.text = address;
-        Get.snackbar('Success', 'Location detected: ${place.locality}',
-            backgroundColor: Colors.green, colorText: Colors.white);
+        Utils.showSuccessSnackBar(title: 'Success', message: 'Location detected: ${place.locality}');
       }
     } catch (e) {
-      Get.snackbar('Error', 'Failed to get location: $e',
-          backgroundColor: Colors.red, colorText: Colors.white);
+      Utils.showErrorSnackBar(title: 'Error', message: 'Failed to get location: $e');
     } finally {
       isLocationLoading.value = false;
     }
@@ -312,22 +308,22 @@ class ArtistDetailsController extends GetxController {
   // ── Booking submission ───────────────────────────────────────────────────
   Future<void> submitBooking() async {
     if (selectedServiceIds.isEmpty) {
-      Get.snackbar('Error', 'Please select at least one service');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Please select at least one service');
       return;
     }
 
     if (selectedDate.value == null) {
-      Get.snackbar('Error', 'Please select a date');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Please select a date');
       return;
     }
 
     if (selectedTime.value == null) {
-      Get.snackbar('Error', 'Please select a time');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Please select a time');
       return;
     }
 
     if (selectedServiceType.value == 'home' && addressController.text.isEmpty) {
-      Get.snackbar('Error', 'Please enter your address for home service');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Please enter your address for home service');
       return;
     }
 
@@ -407,16 +403,16 @@ class ArtistDetailsController extends GetxController {
 
       if (response.isSuccess) {
         log('✅ Booking successful');
-        Get.snackbar('Success', 'Booking placed successfully');
+        Utils.showSuccessSnackBar(title: 'Success', message: 'Booking placed successfully');
         // Navigate or Clear form
         Get.offAllNamed(Routes.PARENT_SCREEN); // Or some success screen
       } else {
         log('❌ Booking failed: ${response.errorMessage}');
-        Get.snackbar('Error', response.errorMessage);
+        Utils.showErrorSnackBar(title: 'Error', message: response.errorMessage);
       }
     } catch (e) {
       log('❌ Unexpected Error during booking: $e');
-      Get.snackbar('Error', 'An unexpected error occurred');
+      Utils.showErrorSnackBar(title: 'Error', message: 'An unexpected error occurred');
     } finally {
       isLoading.value = false;
     }
@@ -471,13 +467,13 @@ class ArtistDetailsController extends GetxController {
   Future<void> postReview() async {
     final comment = reviewCommentController.text.trim();
     if (comment.isEmpty) {
-      Get.snackbar('Error', 'Please write a comment');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Please write a comment');
       return;
     }
 
     final profileId = professional.value?.id;
     if (profileId == null) {
-      Get.snackbar('Error', 'Professional profile not found');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Professional profile not found');
       return;
     }
 
@@ -499,21 +495,21 @@ class ArtistDetailsController extends GetxController {
 
       if (response.isSuccess) {
         log('✅ Review posted successfully');
-        Get.snackbar('Success', 'Review posted successfully');
+        Utils.showSuccessSnackBar(title: 'Success', message: 'Review posted successfully');
         reviewCommentController.clear();
         selectedReviewRating.value = 3.0; // Reset
         fetchProfessionalDetails();
         fetchReviews();
       } else {
         log('❌ Review failed: ${response.errorMessage}');
-        Get.snackbar(
-          'This Service is not booked yet',
-          'You can leave a review after your booking service is completed',
+        Utils.showInfoSnackBar(
+          title: 'This Service is not booked yet',
+          message: 'You can leave a review after your booking service is completed',
         );
       }
     } catch (e) {
       log('❌ Unexpected Error during review: $e');
-      Get.snackbar('Error', 'An unexpected error occurred');
+      Utils.showErrorSnackBar(title: 'Error', message: 'An unexpected error occurred');
     } finally {
       isLoading.value = false;
     }

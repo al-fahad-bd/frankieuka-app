@@ -15,10 +15,7 @@ class EnableLocationView extends GetView<EnableLocationController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -60,9 +57,7 @@ class EnableLocationView extends GetView<EnableLocationController> {
                   borderColor: AppColors.primaryColor,
                   title: 'Skip',
                   textColor: AppColors.primaryColor,
-                  onTap: () {
-
-                  },
+                  onTap: () {},
                 ),
                 SizedBox(height: 32.h),
               ],

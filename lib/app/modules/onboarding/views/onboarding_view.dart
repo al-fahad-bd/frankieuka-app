@@ -54,24 +54,25 @@ class OnboardingView extends GetView<OnboardingController> {
                   onTap: controller.skip,
                   borderRadius: BorderRadius.circular(20.r),
                   child: Container(
+                    alignment: Alignment.center,
                     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(20.r),
                       border: Border.all(
-                        color: AppColors.primaryColor.withValues(alpha: 0.4),
-                        width: 1.2,
+                        color: const Color(0xFFE2E8F0),
+                        width: 1,
                       ),
                     ),
-                    child: Center(
-                      child: Text(
-                        'Skip',
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          fontFamily: 'Urbanist',
-                          color: AppColors.primaryColor,
-                        ),
+                    child: Text(
+                      'Skip',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'Urbanist',
+                        color: const Color(0xFF0F172A),
+                        height: 1.2,
                       ),
                     ),
                   ),
@@ -114,37 +115,42 @@ class OnboardingView extends GetView<OnboardingController> {
                       ),
                       SizedBox(height: 16.h),
                       // Page Indicator
-                      Obx(() => Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(
-                          pages.length,
-                          (index) => AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            margin: EdgeInsets.symmetric(horizontal: 4.w),
-                            height: 6.h,
-                            width: controller.currentPage.value == index
-                                ? 24.w
-                                : 8.w,
-                            decoration: BoxDecoration(
-                              color: controller.currentPage.value == index
-                                  ? AppColors.primaryColor
-                                  : Colors.grey.shade300,
-                              borderRadius: BorderRadius.circular(3.r),
+                      Obx(
+                        () => Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(
+                            pages.length,
+                            (index) => AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              margin: EdgeInsets.symmetric(horizontal: 4.w),
+                              height: 6.h,
+                              width: controller.currentPage.value == index
+                                  ? 24.w
+                                  : 8.w,
+                              decoration: BoxDecoration(
+                                color: controller.currentPage.value == index
+                                    ? AppColors.primaryColor
+                                    : Colors.grey.shade300,
+                                borderRadius: BorderRadius.circular(3.r),
+                              ),
                             ),
                           ),
                         ),
-                      )),
+                      ),
                       SizedBox(height: 24.h),
                       // Next / Get Started Button
-                      Obx(() => Utils.primaryButton(
-                        context: context,
-                        height: 48.h,
-                        textColor: AppColors.backgroundColor,
-                        title: controller.currentPage.value == pages.length - 1
-                            ? 'Get Started'
-                            : 'Next',
-                        onTap: controller.nextPage,
-                      )),
+                      Obx(
+                        () => Utils.primaryButton(
+                          context: context,
+                          height: 48.h,
+                          textColor: AppColors.backgroundColor,
+                          title:
+                              controller.currentPage.value == pages.length - 1
+                              ? 'Get Started'
+                              : 'Next',
+                          onTap: controller.nextPage,
+                        ),
+                      ),
                       SizedBox(height: 30.h),
                     ],
                   ),

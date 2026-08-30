@@ -182,10 +182,7 @@ class UploadCertificatePortfolioView
               decoration: BoxDecoration(
                 color: const Color(0xFFFFFFFF),
                 borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(
-                  color: const Color(0xFFD4A574),
-                  width: 1.w,
-                ),
+                border: Border.all(color: const Color(0xFFD4A574), width: 1.w),
               ),
               child: Row(
                 children: [
@@ -226,10 +223,12 @@ class UploadCertificatePortfolioView
                   Expanded(
                     child: Text(
                       fileName,
-                      style: const TextStyle(fontSize: 14, color: Colors.black87),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.black87,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-
                     ),
                   ),
 
