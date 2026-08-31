@@ -421,7 +421,7 @@ class Utils {
       icon: Container(
         padding: EdgeInsets.all(8.r),
         decoration: BoxDecoration(
-          color: titleColor.withOpacity(0.12),
+          color: titleColor.withValues(alpha: 0.12),
           shape: BoxShape.circle,
         ),
         child: Icon(iconData, color: titleColor, size: 22.r),
@@ -446,7 +446,7 @@ class Utils {
       ),
       boxShadows: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.08),
+          color: Colors.black.withValues(alpha: 0.08),
           blurRadius: 15,
           offset: const Offset(0, 5),
         ),
