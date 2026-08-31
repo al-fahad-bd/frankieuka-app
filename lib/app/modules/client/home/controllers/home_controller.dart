@@ -9,6 +9,7 @@ import 'package:lavishly/app/modules/client/home/model/favourite_model.dart'
 import 'package:lavishly/core/constants/app_icons.dart';
 import 'package:lavishly/core/services/api_services/network_caller.dart';
 import 'package:lavishly/core/urls/urls.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
@@ -65,6 +66,7 @@ class HomeController extends GetxController {
       clientMyProfile(),
       fetchProfessionals(),
       fetchFavorites(),
+      fetchCurrentLocation(),
     ]);
   }
 
@@ -75,6 +77,30 @@ class HomeController extends GetxController {
     clientMyProfile();
     fetchProfessionals();
     fetchFavorites();
+    fetchCurrentLocation();
+  }
+
+  Future<void> fetchCurrentLocation() async {
+    try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) return;
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) return;
+      }
+      if (permission == LocationPermission.deniedForever) return;
+
+      Position position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      );
+      latitude.value = position.latitude;
+      longitude.value = position.longitude;
+      log('📍 Live GPS location fetched in HomeController: ${position.latitude}, ${position.longitude}');
+    } catch (e) {
+      log('Error fetching location in HomeController: $e');
+    }
   }
 
   /// Update location string and coordinates from profile data
