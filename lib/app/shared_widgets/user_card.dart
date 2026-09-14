@@ -8,6 +8,7 @@ class UserCard extends StatelessWidget {
   final double rating;
   final bool isVerified;
   final VoidCallback? onLikePressed;
+  final VoidCallback? onTap;
 
   const UserCard({
     super.key,
@@ -17,13 +18,16 @@ class UserCard extends StatelessWidget {
     required this.rating,
     this.isVerified = false,
     this.onLikePressed,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
@@ -169,6 +173,7 @@ class UserCard extends StatelessWidget {
           SizedBox(width: 4.w),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 }

@@ -6,6 +6,7 @@ import 'package:lavishly/app/modules/Professionals/homeScreen/model/dashboard_mo
 import 'package:lavishly/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
 import 'package:lavishly/app/modules/Professionals/bookingInfo/controllers/booking_info_controller.dart';
 import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
+import 'package:lavishly/core/utils/utils.dart';
 
 class BookingInfoView extends GetView<BookingInfoController> {
   const BookingInfoView({super.key});
@@ -268,7 +269,14 @@ class BookingInfoView extends GetView<BookingInfoController> {
         : 'N/A';
 
     // Total amount
-    final totalAmount = (booking.totalamountCents ?? 0) / 100;
+    final servicesSum = services.fold<num>(0, (sum, s) => sum + (s.price ?? 0));
+    final num totalAmount = servicesSum > 0
+        ? servicesSum
+        : (booking.totalamountCents ?? 0);
+
+    final displayAmountStr = (totalAmount % 1 == 0)
+        ? totalAmount.toInt().toString()
+        : totalAmount.toStringAsFixed(2);
 
     // Client info
     final clientName = booking.client?.name ?? 'Unknown';
@@ -511,7 +519,7 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 ? '${svc.duration}m'
                                 : 'N/A';
                             final priceStr = svc.price != null
-                                ? '${svc.currency ?? ''} ${(svc.price ?? 0)}'
+                                ? Utils.formatPrice(svc.price, svc.currency)
                                 : 'N/A';
                             return Column(
                               children: [
@@ -551,7 +559,12 @@ class BookingInfoView extends GetView<BookingInfoController> {
                                 const Expanded(child: SizedBox()),
                                 Expanded(
                                   child: Text(
-                                    '${booking.services?.isNotEmpty == true ? booking.services!.first.currency ?? '' : ''} ${totalAmount.toStringAsFixed(2)}',
+                                    Utils.formatPrice(
+                                      displayAmountStr,
+                                      booking.services?.isNotEmpty == true
+                                          ? booking.services!.first.currency
+                                          : null,
+                                    ),
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
                                       color: isDark

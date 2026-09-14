@@ -44,6 +44,9 @@ class Urls {
   static const String cancelBooking = '/professionals/bookings/id/decline';
   static const String completeBooking = '/professionals/bookings/id/complete';
   static const String startBooking = '/professionals/bookings/id/start';
+  static const String singleNotificationRead = '/notifications/:id/read';
+  static const String allNotificationRead = '/notifications/read-all';
+  static const String unReadCountNotification = '/notifications/unread-count';
 
   /// payment requests
   static const String createPaymentCard =

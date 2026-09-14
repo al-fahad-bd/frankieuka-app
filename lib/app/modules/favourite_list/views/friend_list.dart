@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lavishly/app/modules/favourite_list/controller/favourite_controller.dart';
 import 'package:lavishly/app/shared_widgets/user_card.dart';
 import 'package:lavishly/core/constants/app_colors.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/state_manager.dart';
+import 'package:get/get.dart';
+import 'package:lavishly/app/routes/app_pages.dart';
 
 class FriendList extends StatelessWidget {
   FriendList({super.key});
@@ -72,7 +72,16 @@ class FriendList extends StatelessWidget {
                 profession: profession,
                 rating: rating,
                 isVerified:
-                    true, // Assuming data from favorites are verified or check item.verification
+                    (item.verification == 'APPROVED') && (item.media?.isNotEmpty ?? false),
+                onTap: () {
+                  final profId = item.id ?? item.userId;
+                  if (profId != null) {
+                    Get.toNamed(
+                      Routes.ARTIST_DETAILS,
+                      arguments: {'professionalId': profId},
+                    );
+                  }
+                },
                 onLikePressed: () {
                   if (item.userId != null) {
                     controller.homeController.toggleFavorite(item.userId!);

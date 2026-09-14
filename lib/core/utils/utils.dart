@@ -500,4 +500,49 @@ class Utils {
       position: position,
     );
   }
+
+  /// Convert currency code (GBP, USD, EUR) to symbol (£, $, €)
+  static String getCurrencySymbol(String? code) {
+    if (code == null || code.trim().isEmpty) return '£';
+    final clean = code.trim().toUpperCase();
+    switch (clean) {
+      case 'GBP':
+        return '£';
+      case 'EUR':
+        return '€';
+      case 'USD':
+        return '\$';
+      case 'BDT':
+        return '৳';
+      case '£':
+      case '\$':
+      case '€':
+      case '৳':
+        return clean;
+      default:
+        return '£';
+    }
+  }
+
+  /// Format price with currency symbol, e.g. £100
+  static String formatPrice(dynamic price, [String? currency]) {
+    final symbol = getCurrencySymbol(currency);
+    if (price == null) return '${symbol}0';
+
+    num? parsedNum;
+    if (price is num) {
+      parsedNum = price;
+    } else if (price is String) {
+      parsedNum = num.tryParse(price);
+    }
+
+    if (parsedNum != null) {
+      final formatted = (parsedNum % 1 == 0)
+          ? parsedNum.toInt().toString()
+          : parsedNum.toStringAsFixed(2);
+      return '$symbol$formatted';
+    }
+
+    return '$symbol$price';
+  }
 }

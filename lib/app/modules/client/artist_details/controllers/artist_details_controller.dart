@@ -1,4 +1,6 @@
 import 'dart:developer';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:lavishly/app/modules/client/home/model/client_service_model.dart'
     hide Location;
@@ -23,6 +25,66 @@ class ArtistDetailsController extends GetxController {
 
   /// Review form data
   final RxDouble selectedReviewRating = 1.0.obs;
+
+  // ── Service-at-home type ─────────────────────────────────────────────────
+  final selectedServiceType = 'visit'.obs; // Default to visit
+  final addressController = TextEditingController();
+  final notesController = TextEditingController();
+  final RxBool isLocationLoading = false.obs;
+  final RxDouble latitude = 23.8103.obs;
+  final RxDouble longitude = 90.4125.obs;
+
+  final RxList<String> postcodeSuggestions = <String>[].obs;
+  final RxBool isPostcodeSearching = false.obs;
+
+  Future<void> searchPostcodeAddresses(String input) async {
+    if (input.trim().length < 2) {
+      postcodeSuggestions.clear();
+      return;
+    }
+    isPostcodeSearching.value = true;
+    try {
+      final url = 'https://api.postcodes.io/postcodes/${Uri.encodeComponent(input.trim())}/autocomplete';
+      final res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 5));
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        if (data['result'] != null && data['result'] is List) {
+          final list = (data['result'] as List).map((e) => e.toString()).toList();
+          postcodeSuggestions.assignAll(list);
+        }
+      }
+      if (postcodeSuggestions.isEmpty) {
+        final locations = await locationFromAddress(input.trim());
+        if (locations.isNotEmpty) {
+          final loc = locations.first;
+          final placemarks = await placemarkFromCoordinates(loc.latitude, loc.longitude);
+          if (placemarks.isNotEmpty) {
+            final p = placemarks.first;
+            final fullAddr = [p.street, p.subLocality, p.locality, p.postalCode, p.country]
+                .where((e) => e != null && e.isNotEmpty)
+                .join(', ');
+            if (fullAddr.isNotEmpty) postcodeSuggestions.add(fullAddr);
+          }
+        }
+      }
+    } catch (_) {
+    } finally {
+      isPostcodeSearching.value = false;
+    }
+  }
+
+  void selectPostcodeAddress(String selected) async {
+    addressController.text = selected;
+    postcodeSuggestions.clear();
+    try {
+      final locations = await locationFromAddress(selected);
+      if (locations.isNotEmpty) {
+        latitude.value = locations.first.latitude;
+        longitude.value = locations.first.longitude;
+      }
+    } catch (_) {}
+  }
+
   final TextEditingController reviewCommentController = TextEditingController();
   final RxList<rm.Data> reviews = <rm.Data>[].obs;
 
@@ -242,14 +304,6 @@ class ArtistDetailsController extends GetxController {
     return selectedServices.fold(0.0, (sum, s) => sum + (s.price ?? 0));
   }
 
-  // ── Service-at-home type ─────────────────────────────────────────────────
-  final selectedServiceType = 'visit'.obs; // Default to visit
-  final addressController = TextEditingController();
-  final notesController = TextEditingController();
-  final RxBool isLocationLoading = false.obs;
-  final RxDouble latitude = 23.8103.obs;
-  final RxDouble longitude = 90.4125.obs;
-
   void updateServiceType(String type) => selectedServiceType.value = type;
 
   Future<void> fetchCurrentLocation() async {
@@ -383,15 +437,17 @@ class ArtistDetailsController extends GetxController {
         "location": {
           "latitude": lat,
           "longitude": lng,
-          "address": addressController.text.isEmpty
-              ? "Default Address"
-              : addressController.text,
-          "city": isHome ? "" : "Dhaka",
-          "state": isHome ? "" : "Dhaka",
-          "country": isHome ? "" : "Bangladesh",
+          "address": isHome
+              ? (addressController.text.isEmpty ? "Client Location" : addressController.text)
+              : (professional.value?.user?.location?.address?.isNotEmpty == true
+                  ? professional.value!.user!.location!.address!
+                  : "Stylist Studio Location"),
+          "city": isHome ? "" : (professional.value?.user?.location?.city ?? ""),
+          "state": isHome ? "" : (professional.value?.user?.location?.state ?? ""),
+          "country": isHome ? "" : (professional.value?.user?.location?.country ?? "UK"),
         },
         "notes": notesController.text,
-        "currency": "USD",
+        "currency": artistCurrency ?? "GBP",
       };
 
       log('📡 Submitting booking: $body');
