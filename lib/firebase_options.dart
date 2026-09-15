@@ -52,28 +52,28 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCeMHU9oUC7Uz8qm2eLpfiuP2pFSgvMqEI',
-    appId: '1:161882925143:android:962ec7d6d5d15f5dc61b12',
+    appId: '1:161882925143:android:d601c6c0a02973e6c61b12',
     messagingSenderId: '161882925143',
     projectId: 'frankieuka-10dc4',
     storageBucket: 'frankieuka-10dc4.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBFQPFW-0-EMuH8HDfY6_pmeCgrNApZZts',
-    appId: '1:161882925143:ios:df6034f367ab65dac61b12',
+    appId: '1:161882925143:ios:1187dee1513c612dc61b12',
     messagingSenderId: '161882925143',
     projectId: 'frankieuka-10dc4',
     storageBucket: 'frankieuka-10dc4.firebasestorage.app',
-    iosBundleId: 'com.frankieuka.frankieukaapp',
+    androidClientId: '161882925143-fg0v82l8f6p1ktcpaauhhi7sk3g2s3oi.apps.googleusercontent.com',
+    iosClientId: '161882925143-rmnpqrdf8r41aoc282l4i471ipivgtaa.apps.googleusercontent.com',
+    iosBundleId: 'com.frankieuka1234.app',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyBFQPFW-0-EMuH8HDfY6_pmeCgrNApZZts',
     appId: '1:161882925143:ios:df6034f367ab65dac61b12',
     messagingSenderId: '161882925143',
     projectId: 'frankieuka-10dc4',
     storageBucket: 'frankieuka-10dc4.firebasestorage.app',
-    iosBundleId: 'com.frankieuka.frankieukaapp',
+    iosBundleId: 'com.frankieuka1234.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
