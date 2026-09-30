@@ -19,55 +19,48 @@ class OnboardingPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Stack(
+                alignment: Alignment.topCenter,
                 children: [
-                  // Align(
-                  //   alignment: Alignment.topCenter,
-                  //   child: Container(
-                  //     width: double.infinity,
-                  //     height: constraints.maxHeight * 0.85,
-                  //     decoration: BoxDecoration(
-                  //       image: DecorationImage(
-                  //         image: AssetImage(AppImages.eclipse,),
-                  //         fit: BoxFit.cover,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
                   SizedBox(height: 350.h, width: double.infinity),
-                  Image.asset(AppImages.eclipse),
+                  Image.asset(AppImages.eclipse, fit: BoxFit.contain),
                   Positioned(
-                    top: 50.h,
+                    top: 40.h,
                     left: 0,
                     right: 0,
                     child: Column(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Image.asset(data.image),
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Image.asset(
+                            data.image,
+                            height: 180.h,
+                            fit: BoxFit.contain,
+                          ),
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: 24.h),
                         // Title
                         Text(
                           data.title,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                fontSize: 29.sp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.primaryColor,
-                                fontFamily: 'Black Sans',
-                              ),
+                          style: TextStyle(
+                            fontSize: 26.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primaryColor,
+                            fontFamily: 'Urbanist',
+                          ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: 12.h),
                         // Subtitle
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 20.w),
+                          padding: EdgeInsets.symmetric(horizontal: 24.w),
                           child: Text(
                             data.subtitle,
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(
-                                  color: const Color.fromARGB(255, 34, 13, 13),
-                                ),
+                            style: TextStyle(
+                              fontSize: 15.sp,
+                              color: Colors.grey.shade600,
+                              fontFamily: 'Urbanist',
+                              height: 1.4,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ),

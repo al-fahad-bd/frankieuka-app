@@ -3,8 +3,6 @@ import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class OnboardingController extends GetxController {
-  //TODO: Implement OnboardingController
-
   final currentPage = 0.obs;
   final pageController = PageController();
 
@@ -15,9 +13,12 @@ class OnboardingController extends GetxController {
         curve: Curves.easeInOut,
       );
     } else {
-      // Navigate to home or complete onboarding
-      Get.offAllNamed(Routes.SIGN_IN);
+      skip();
     }
+  }
+
+  void skip() {
+    Get.offAllNamed(Routes.SIGN_IN);
   }
 
   @override
@@ -26,3 +27,4 @@ class OnboardingController extends GetxController {
     super.onClose();
   }
 }
+

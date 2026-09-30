@@ -28,7 +28,7 @@ class ServiceAtHomeSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Service at Individual Address',
+            'Select Service Location',
             style: themeText?.copyWith(
               fontFamily: 'Urbanist',
               color: AppColors.primaryColor,
@@ -75,15 +75,17 @@ class ServiceAtHomeSection extends StatelessWidget {
                                   : const Color(0xFFDCE2E9)),
                         size: 22.r,
                       ),
-                      Text(
-                        'Service at Individual Address',
-                        style: themeText?.copyWith(
-                          fontFamily: 'Urbanist',
-                          color: isDark
-                              ? AppColors.white
-                              : const Color(0xFF001A51),
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14.sp,
+                      Expanded(
+                        child: Text(
+                          'My Location (Client Address)',
+                          style: themeText?.copyWith(
+                            fontFamily: 'Urbanist',
+                            color: isDark
+                                ? AppColors.white
+                                : const Color(0xFF001A51),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14.sp,
+                          ),
                         ),
                       ),
                     ],
@@ -94,7 +96,8 @@ class ServiceAtHomeSection extends StatelessWidget {
                   Utils.customTextField(
                     context: context,
                     controller: controller.addressController,
-                    hintText: 'Enter your address',
+                    hintText: 'Enter your address or postcode',
+                    onChanged: (val) => controller.searchPostcodeAddresses(val),
                     borderColor: isDark
                         ? const Color(0xFF495882)
                         : const Color(0xFFDCE2E9),
@@ -104,7 +107,7 @@ class ServiceAtHomeSection extends StatelessWidget {
                         ? const Color(0xFF354674)
                         : const Color(0xFFF0F2F5),
                     suffixIcon: Obx(() {
-                      if (controller.isLocationLoading.value) {
+                      if (controller.isLocationLoading.value || controller.isPostcodeSearching.value) {
                         return Padding(
                           padding: EdgeInsets.all(12.r),
                           child: SizedBox(
@@ -127,6 +130,49 @@ class ServiceAtHomeSection extends StatelessWidget {
                       );
                     }),
                   ),
+                  Obx(() {
+                    if (controller.postcodeSuggestions.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+                    return Container(
+                      margin: EdgeInsets.only(top: 8.h),
+                      constraints: BoxConstraints(maxHeight: 180.h),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF354674) : Colors.white,
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(
+                          color: isDark ? const Color(0xFF495882) : const Color(0xFFDCE2E9),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.1),
+                            blurRadius: 6,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        itemCount: controller.postcodeSuggestions.length,
+                        separatorBuilder: (_, __) => Divider(height: 1, color: isDark ? Colors.white12 : Colors.black12),
+                        itemBuilder: (context, idx) {
+                          final item = controller.postcodeSuggestions[idx];
+                          return ListTile(
+                            dense: true,
+                            leading: Icon(Icons.location_on_outlined, size: 18.r, color: AppColors.primaryColor),
+                            title: Text(
+                              item,
+                              style: themeText?.copyWith(
+                                fontSize: 13.sp,
+                                color: isDark ? Colors.white : const Color(0xFF001A51),
+                              ),
+                            ),
+                            onTap: () => controller.selectPostcodeAddress(item),
+                          );
+                        },
+                      ),
+                    );
+                  }),
                 ],
               ],
             ),
@@ -164,13 +210,15 @@ class ServiceAtHomeSection extends StatelessWidget {
                         : (isDark ? AppColors.white : const Color(0xFFDCE2E9)),
                     size: 22.r,
                   ),
-                  Text(
-                    'Service at Indoor',
-                    style: themeText?.copyWith(
-                      fontFamily: 'Urbanist',
-                      color: isDark ? AppColors.white : const Color(0xFF001A51),
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14.sp,
+                  Expanded(
+                    child: Text(
+                      'Indoor Service Location (Stylist Address)',
+                      style: themeText?.copyWith(
+                        fontFamily: 'Urbanist',
+                        color: isDark ? AppColors.white : const Color(0xFF001A51),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14.sp,
+                      ),
                     ),
                   ),
                 ],

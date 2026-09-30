@@ -6,11 +6,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lavishly/app/modules/profile_setup/controllers/profile_setup_controller.dart';
-import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:lavishly/core/services/api_services/network_caller.dart';
 import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import '../../../../core/constants/api_fields.dart';
 import '../../../routes/app_pages.dart';
 
@@ -23,10 +23,9 @@ class UploadCertificatePorfolioController extends GetxController {
 
   Future<void> submitPortfolio() async {
     if (uploadedFiles.isEmpty) {
-      Get.snackbar(
-        'Notice',
-        'Please upload at least one certificate or skip.',
-        colorText: AppColors.white,
+      Utils.showInfoSnackBar(
+        title: 'Notice',
+        message: 'Please upload at least one certificate or skip.',
       );
       log('No certificates uploaded, prompting user to upload or skip');
       return;
@@ -81,10 +80,9 @@ class UploadCertificatePorfolioController extends GetxController {
       }
 
       if (mediaUrlsList.isEmpty && uploadedFiles.isNotEmpty) {
-        Get.snackbar(
-          'Error',
-          'Failed to upload files. Please check the network.',
-          colorText: AppColors.white,
+        Utils.showErrorSnackBar(
+          title: 'Error',
+          message: 'Failed to upload files. Please check the network.',
         );
         log('All file uploads failed');
         return;
@@ -120,35 +118,30 @@ class UploadCertificatePorfolioController extends GetxController {
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
         if (responseData['success'] == true) {
-          Get.snackbar(
-            'Success',
-            'Profile setup completed!',
-            colorText: AppColors.white,
+          Utils.showSuccessSnackBar(
+            title: 'Success',
+            message: 'Profile setup completed!',
           );
           log('Profile setup successful: ${response.responseData}');
           Get.offAllNamed(Routes.PARENT_SCREEN);
         } else {
-          Get.snackbar(
-            'Error',
-            responseData['message'] ?? 'Failed to update profile',
-            colorText: AppColors.white,
+          Utils.showErrorSnackBar(
+            title: 'Error',
+            message: responseData['message'] ?? 'Failed to update profile',
           );
-          log('Profile setup failed: ${responseData['message'] ?? 'Unknown error'}');
+          log(
+            'Profile setup failed: ${responseData['message'] ?? 'Unknown error'}',
+          );
         }
       } else {
-        Get.snackbar(
-          'Error',
-          response.errorMessage,
-          colorText: AppColors.white,
-        );
+        Utils.showErrorSnackBar(title: 'Error', message: response.errorMessage);
         log('Profile setup failed: ${response.errorMessage}');
       }
     } catch (e) {
       log('Unexpected error: $e');
-      Get.snackbar(
-        'Error',
-        'Something went wrong. Please try again later',
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Something went wrong. Please try again later',
       );
     } finally {
       isUploading.value = false;
@@ -164,11 +157,9 @@ class UploadCertificatePorfolioController extends GetxController {
 
   Future<void> uploadIndividualFile(File file) async {
     if (!isValidImage(file)) {
-      Get.snackbar(
-        'Invalid File',
-        'File must be under 5MB and a valid image/PDF format.',
-        colorText: Colors.white,
-        backgroundColor: Colors.red,
+      Utils.showErrorSnackBar(
+        title: 'Invalid File',
+        message: 'File must be under 5MB and a valid image/PDF format.',
       );
       log('Invalid file skipped: ${file.path.split('/').last}');
       uploadedFiles.remove(file);
@@ -211,11 +202,10 @@ class UploadCertificatePorfolioController extends GetxController {
       if (kDebugMode) {
         log('Error uploading picked file: $e');
       }
-      Get.snackbar(
-        'Upload Failed',
-        'Failed to upload ${file.path.split('/').last}. Please try again.',
-        colorText: Colors.white,
-        backgroundColor: Colors.red,
+      Utils.showErrorSnackBar(
+        title: 'Upload Failed',
+        message:
+            'Failed to upload ${file.path.split('/').last}. Please try again.',
       );
       log('Error uploading file: ${file.path.split('/').last}, error: $e');
       uploadedFiles.remove(file);
@@ -234,23 +224,16 @@ class UploadCertificatePorfolioController extends GetxController {
         uploadedFiles.add(file);
         await uploadIndividualFile(file); // Immediately upload and print URL
 
-        Get.snackbar(
-          'Success',
-          'Certificate added successfully',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFFD4A574),
-          colorText: const Color(0xFF0A1628),
-          duration: const Duration(seconds: 2),
+        Utils.showSuccessSnackBar(
+          title: 'Success',
+          message: 'Certificate added successfully',
         );
         log('Image picked from gallery: ${file.path.split('/').last}');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to pick image: $e',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Failed to pick image: $e',
       );
       log('Error picking image from gallery: $e');
     }
@@ -268,23 +251,16 @@ class UploadCertificatePorfolioController extends GetxController {
         uploadedFiles.add(file);
         await uploadIndividualFile(file); // Immediately upload and print URL
 
-        Get.snackbar(
-          'Success',
-          'Certificate added successfully',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFFD4A574),
-          colorText: const Color(0xFF0A1628),
-          duration: const Duration(seconds: 2),
+        Utils.showSuccessSnackBar(
+          title: 'Success',
+          message: 'Certificate added successfully',
         );
         log('Image captured from camera: ${file.path.split('/').last}');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to capture image: $e',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Failed to capture image: $e',
       );
       log('Error picking image from camera: $e');
     }
@@ -303,23 +279,16 @@ class UploadCertificatePorfolioController extends GetxController {
         uploadedFiles.add(file);
         await uploadIndividualFile(file); // Immediately upload and print URL
 
-        Get.snackbar(
-          'Success',
-          'File added successfully',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFFD4A574),
-          colorText: const Color(0xFF0A1628),
-          duration: const Duration(seconds: 2),
+        Utils.showSuccessSnackBar(
+          title: 'Success',
+          message: 'File added successfully',
         );
         log('File picked: ${file.path.split('/').last}');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to pick file: $e',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Failed to pick file: $e',
       );
       log('Error picking file: $e');
     }
@@ -406,10 +375,7 @@ class UploadCertificatePorfolioController extends GetxController {
         decoration: BoxDecoration(
           color: const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: const Color(0xFFD4A574),
-            width: 1.w,
-          ),
+          border: Border.all(color: const Color(0xFFD4A574), width: 1.w),
         ),
         child: Row(
           children: [
@@ -439,21 +405,15 @@ class UploadCertificatePorfolioController extends GetxController {
     if (hasUploadedFiles) {
       log('Continuing with ${uploadedFiles.length} files');
       // Navigate to next screen
-      Get.snackbar(
-        'Success',
-        'Processing ${uploadedFiles.length} certificates',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFFD4A574),
-        colorText: const Color(0xFF0A1628),
+      Utils.showSuccessSnackBar(
+        title: 'Success',
+        message: 'Processing ${uploadedFiles.length} certificates',
       );
       log('Continuing with ${uploadedFiles.length} files');
     } else {
-      Get.snackbar(
-        'Notice',
-        'No certificates uploaded yet',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF4A5A70),
-        colorText: Colors.white,
+      Utils.showInfoSnackBar(
+        title: 'Notice',
+        message: 'No certificates uploaded yet',
       );
       log('No certificates uploaded yet');
     }
@@ -464,12 +424,9 @@ class UploadCertificatePorfolioController extends GetxController {
       log('Skipping certificate upload');
     }
     // Navigate to next screen
-    Get.snackbar(
-      'Skipped',
-      'You can upload certificates later',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: const Color(0xFF4A5A70),
-      colorText: Colors.white,
+    Utils.showInfoSnackBar(
+      title: 'Skipped',
+      message: 'You can upload certificates later',
     );
     log('User chose to skip certificate upload');
   }

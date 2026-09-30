@@ -11,6 +11,11 @@ class PriceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    num? parsedNum = price != null ? num.tryParse(price!) : null;
+    final formattedPrice = (parsedNum != null)
+        ? ((parsedNum % 1 == 0) ? parsedNum.toInt().toString() : parsedNum.toStringAsFixed(2))
+        : (price ?? "0");
+
     return CustomPaint(
       painter: CornerBorderPainter(
         color: isDark ? Colors.white : const Color(0xFF001A51),
@@ -33,7 +38,7 @@ class PriceTile extends StatelessWidget {
               ),
             ),
             Text(
-              "${"Total"} ${price ?? "0"}".trim(),
+              "Total $formattedPrice",
               style: TextStyle(
                 color: isDark ? Colors.white : const Color(0xFF001A51),
                 fontSize: 12.sp,

@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:developer';
 import 'package:lavishly/app/modules/profile_setup/controllers/profile_setup_controller.dart';
 import 'package:lavishly/app/routes/app_pages.dart';
-import 'package:lavishly/core/constants/app_colors.dart';
 import 'package:lavishly/core/services/api_services/network_caller.dart';
 import 'package:lavishly/core/urls/urls.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:lavishly/core/constants/app_icons.dart';
 import 'package:lavishly/core/constants/api_fields.dart';
@@ -31,10 +31,9 @@ class ExpertiseController extends GetxController {
 
   Future<void> submitExpertise() async {
     if (selectedIndexes.isEmpty) {
-      Get.snackbar(
-        'Selection Required',
-        'Please select at least one expertise',
-        colorText: AppColors.white,
+      Utils.showInfoSnackBar(
+        title: 'Selection Required',
+        message: 'Please select at least one expertise',
       );
       return;
     }
@@ -80,25 +79,22 @@ class ExpertiseController extends GetxController {
         if (responseData['success'] == true) {
           Get.toNamed(Routes.WORKING_TIME);
         } else {
-          Get.snackbar(
-            'Error',
-            responseData['message'] ?? 'Failed to update expertise',
-            colorText: AppColors.white,
+          Utils.showErrorSnackBar(
+            title: 'Error',
+            message: responseData['message'] ?? 'Failed to update expertise',
           );
         }
       } else {
-        Get.snackbar(
-          'Error',
-          response.errorMessage,
-          colorText: AppColors.white,
+        Utils.showErrorSnackBar(
+          title: 'Error',
+          message: response.errorMessage,
         );
       }
     } catch (e) {
       log('Unexpected error: $e');
-      Get.snackbar(
-        'Error',
-        'Something went wrong. Please try again later',
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Something went wrong. Please try again later',
       );
     } finally {
       isLoading.value = false;

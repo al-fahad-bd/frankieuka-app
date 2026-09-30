@@ -44,6 +44,7 @@ class Data {
 }
 
 class Summary {
+  final String? currency;
   final num? availableBalance;
   final num? pendingBalance;
   final num? thisMonthEarning;
@@ -53,6 +54,7 @@ class Summary {
   final num? avgTransaction;
 
   Summary({
+    this.currency,
     this.availableBalance,
     this.pendingBalance,
     this.thisMonthEarning,
@@ -64,6 +66,7 @@ class Summary {
 
   factory Summary.fromJson(Map<String, dynamic> json) {
     return Summary(
+      currency: json['currency'] as String?,
       availableBalance: json['availableBalance'],
       pendingBalance: json['pendingBalance'],
       thisMonthEarning: json['thisMonthEarning'],
@@ -76,6 +79,7 @@ class Summary {
 
   Map<String, dynamic> toJson() {
     return {
+      'currency': currency,
       'availableBalance': availableBalance,
       'pendingBalance': pendingBalance,
       'thisMonthEarning': thisMonthEarning,
@@ -92,6 +96,7 @@ class RecentEarnings {
   final Client? client;
   final List<String>? services;
   final String? completedAt;
+  final String? currency;
   final num? totalAmount;
   final num? paidAmount;
 
@@ -100,6 +105,7 @@ class RecentEarnings {
     this.client,
     this.services,
     this.completedAt,
+    this.currency,
     this.totalAmount,
     this.paidAmount,
   });
@@ -110,7 +116,8 @@ class RecentEarnings {
       client: json['client'] != null ? Client.fromJson(json['client']) : null,
       services: (json['services'] as List?)?.map((e) => e.toString()).toList(),
       completedAt: json['completedAt'] as String?,
-      totalAmount: json['totalamount'],
+      currency: json['currency'] as String?,
+      totalAmount: json['totalamount'] ?? json['totalAmount'],
       paidAmount: json['paidAmount'],
     );
   }
@@ -121,6 +128,7 @@ class RecentEarnings {
       'client': client?.toJson(),
       'services': services,
       'completedAt': completedAt,
+      'currency': currency,
       'totalamount': totalAmount,
       'paidAmount': paidAmount,
     };
@@ -146,3 +154,4 @@ class Client {
     return {'id': id, 'name': name, 'profileImage': profileImage};
   }
 }
+

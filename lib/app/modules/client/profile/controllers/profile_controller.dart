@@ -9,12 +9,13 @@ import 'package:lavishly/core/urls/urls.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../../../core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
+import 'package:lavishly/core/utils/utils.dart';
 
 class ProfileController extends GetxController {
   //final ThemeService _themeService = ThemeService();
   final NetworkCaller _networkCaller = NetworkCaller();
-  final homeController = Get.find<HomeController>();
+  late final HomeController homeController;
 
   final RxBool isLoggingOut = false.obs;
   final RxBool isLoading = false.obs;
@@ -44,6 +45,9 @@ class ProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    homeController = Get.isRegistered<HomeController>()
+        ? Get.find<HomeController>()
+        : Get.put(HomeController());
     final client = homeController.clientData.value?.data;
     nameController = TextEditingController(text: client?.name ?? '');
     phoneController = TextEditingController(text: client?.phone ?? '');
@@ -118,7 +122,10 @@ class ProfileController extends GetxController {
 
           debugPrint("✅ Extracted image URL: $profileImageUrl");
         } else {
-          Get.snackbar('Upload Failed', response.errorMessage);
+          Utils.showErrorSnackBar(
+            title: 'Upload Failed',
+            message: response.errorMessage,
+          );
           isLoading.value = false;
           return;
         }
@@ -132,7 +139,9 @@ class ProfileController extends GetxController {
           if (parts.length == 3) {
             formattedDob = "${parts[2]}-${parts[1]}-${parts[0]}";
           }
-        } catch (e) {}
+        } catch (e) {
+          debugPrint('DOB format error: $e');
+        }
       }
 
       final Map<String, dynamic> locationData = {
@@ -167,16 +176,22 @@ class ProfileController extends GetxController {
       );
 
       if (updateResponse.isSuccess) {
-        Get.snackbar('Success', 'Profile updated successfully');
+        Get.back();
+        Utils.showSuccessSnackBar(
+          title: 'Success',
+          message: 'Profile updated successfully',
+        );
         // Refresh home data
         await homeController.clientMyProfile();
-        Get.back();
       } else {
-        Get.snackbar('Update Failed', updateResponse.errorMessage);
+        Utils.showErrorSnackBar(
+          title: 'Update Failed',
+          message: updateResponse.errorMessage,
+        );
       }
     } catch (e) {
       debugPrint('❌ Error in updateProfile: $e');
-      Get.snackbar('Error', 'Something went wrong');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Something went wrong');
     } finally {
       isLoading.value = false;
     }
@@ -198,14 +213,17 @@ class ProfileController extends GetxController {
       );
 
       if (response.isSuccess) {
-        Get.snackbar('Success', 'Password changed successfully');
         Get.back();
+        Utils.showSuccessSnackBar(
+          title: 'Success',
+          message: 'Password changed successfully',
+        );
       } else {
-        Get.snackbar('Error', response.errorMessage);
+        Utils.showErrorSnackBar(title: 'Error', message: response.errorMessage);
       }
     } catch (e) {
       debugPrint('❌ Error in changePassword: $e');
-      Get.snackbar('Error', 'Something went wrong');
+      Utils.showErrorSnackBar(title: 'Error', message: 'Something went wrong');
     } finally {
       isLoading.value = false;
     }
@@ -229,13 +247,6 @@ class ProfileController extends GetxController {
     notificationsEnabled.value = value;
   }
 
-  // void toggleTheme(bool value) {
-  //   if (isDarkMode.value != value) {
-  //     _themeService.switchTheme();
-  //     isDarkMode.value = value;
-  //   }
-  // }
-
   Future<void> deleteAccount() async {
     if (isLoading.value) return;
 
@@ -248,47 +259,39 @@ class ProfileController extends GetxController {
       }
 
       if (userId == null || userId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Failed to retrieve User ID.',
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
+        Utils.showErrorSnackBar(
+          title: 'Error',
+          message: 'Failed to retrieve User ID.',
         );
         return;
       }
 
-      final url =
-          '${Urls.baseUrl}${Urls.deleteAccount}'.replaceAll('userID', userId);
+      final url = '${Urls.baseUrl}${Urls.deleteAccount}'.replaceAll(
+        'userID',
+        userId,
+      );
       debugPrint('🚨 [DELETE ACCOUNT] URL: $url');
 
-      final response = await _networkCaller.deleteRequest(
-        url: url,
-      );
+      final response = await _networkCaller.deleteRequest(url: url);
 
       if (response.isSuccess) {
-        Get.snackbar(
-          'Success',
-          'Account deleted successfully.',
-          backgroundColor: Colors.green,
-          colorText: Colors.white,
+        Utils.showSuccessSnackBar(
+          title: 'Success',
+          message: 'Account deleted successfully.',
         );
         await logout();
       } else {
-        Get.snackbar(
-          'Error',
-          response.errorMessage.isNotEmpty
+        Utils.showErrorSnackBar(
+          title: 'Error',
+          message: response.errorMessage.isNotEmpty
               ? response.errorMessage
               : 'Failed to delete account.',
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
         );
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'An unexpected error occurred: ${e.toString()}',
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'An unexpected error occurred: ${e.toString()}',
       );
     } finally {
       isLoading.value = false;
@@ -301,17 +304,14 @@ class ProfileController extends GetxController {
       isLoggingOut.value = true;
       await SharedPreferencesHelper.logout();
       Get.offAllNamed(Routes.SIGN_IN);
-      Get.snackbar(
-        'Logged Out',
-        'You have been successfully logged out',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: Duration(seconds: 2),
+      Utils.showInfoSnackBar(
+        title: 'Logged Out',
+        message: 'You have been successfully logged out',
       );
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to logout. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Failed to logout. Please try again.',
       );
     } finally {
       isLoggingOut.value = false;

@@ -60,7 +60,7 @@ class SignUpController extends GetxController {
 
           userRole = role;
           userEmail = email;
-          Get.toNamed(Routes.EMAIL_VARIFICATION);
+          Get.toNamed(Routes.EMAIL_VARIFICATION, arguments: email);
 
           // Clear only on success
           emailController.clear();

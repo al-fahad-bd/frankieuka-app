@@ -141,7 +141,7 @@ class NearByView extends GetView<NearByController> {
                                     ],
                                   ),
                                   child: Text(
-                                    '${prof.user?.location?.address ?? ''} ($dist km)',
+                                    '${(prof.user?.name != null && prof.user!.name!.isNotEmpty) ? prof.user!.name! : (prof.user?.location?.address ?? '')} ($dist km)',
                                     style: TextStyle(
                                       fontSize: 10.sp,
                                       fontWeight: FontWeight.bold,

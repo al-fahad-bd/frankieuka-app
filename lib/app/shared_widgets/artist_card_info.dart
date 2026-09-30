@@ -11,6 +11,8 @@ class ArtistCardInfo extends StatelessWidget {
   final String? distance;
   final String? price;
   final String? currency;
+  final bool? isVerified;
+  final bool? hasPortfolio;
 
   const ArtistCardInfo({
     super.key,
@@ -20,12 +22,16 @@ class ArtistCardInfo extends StatelessWidget {
     this.distance,
     this.price,
     this.currency,
+    this.isVerified,
+    this.hasPortfolio,
   });
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final shouldShowBadge = (isVerified ?? false) && (hasPortfolio ?? true);
 
     return Padding(
       padding: EdgeInsets.all(15.r),
@@ -47,7 +53,8 @@ class ArtistCardInfo extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Image.asset(AppIcons.verifiedBadge, width: 20.r, height: 20.r),
+              if (shouldShowBadge)
+                Image.asset(AppIcons.verifiedBadge, width: 20.r, height: 20.r),
             ],
           ),
           SizedBox(height: 12.h),

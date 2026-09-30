@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as lat_lng;
 import 'package:image_picker/image_picker.dart';
 import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
-import '../../../../core/constants/app_colors.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import '../../../../core/services/api_services/network_caller.dart';
 import '../../../../core/urls/urls.dart';
 import '../../../../core/constants/api_fields.dart';
@@ -57,7 +57,10 @@ class ProfileSetupController extends GetxController {
   Future<void> searchAddressOnMap() async {
     final query = addressController.text.trim();
     if (query.isEmpty) {
-      Get.snackbar('Address required', 'Please enter house/road/area');
+      Utils.showErrorSnackBar(
+        title: 'Address required',
+        message: 'Please enter house/road/area',
+      );
       return;
     }
 
@@ -65,7 +68,10 @@ class ProfileSetupController extends GetxController {
     try {
       final locations = await locationFromAddress(query);
       if (locations.isEmpty) {
-        Get.snackbar('Not found', 'Unable to find this address');
+        Utils.showErrorSnackBar(
+          title: 'Not found',
+          message: 'Unable to find this address',
+        );
         return;
       }
 
@@ -82,7 +88,10 @@ class ProfileSetupController extends GetxController {
       /// STEP 2: Reverse geocode for city/state/country
       await _getAddressDetails(latitude.value, longitude.value);
     } catch (e) {
-      Get.snackbar('Error', 'Failed to locate address');
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Failed to locate address',
+      );
     } finally {
       isLocationLoading.value = false;
     }
@@ -98,11 +107,9 @@ class ProfileSetupController extends GetxController {
     // Check if location services are enabled
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      Get.snackbar(
-        'Location Service',
-        'Location services are disabled. Please enable them.',
-        backgroundColor: AppColors.primaryColor,
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Location Service',
+        message: 'Location services are disabled. Please enable them.',
       );
       return;
     }
@@ -112,22 +119,19 @@ class ProfileSetupController extends GetxController {
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        Get.snackbar(
-          'Permission Denied',
-          'Location permissions are denied.',
-          backgroundColor: AppColors.primaryColor,
-          colorText: AppColors.white,
+        Utils.showErrorSnackBar(
+          title: 'Permission Denied',
+          message: 'Location permissions are denied.',
         );
         return;
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      Get.snackbar(
-        'Permission Denied',
-        'Location permissions are permanently denied. Please enable them from settings.',
-        backgroundColor: AppColors.primaryColor,
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Permission Denied',
+        message:
+            'Location permissions are permanently denied. Please enable them from settings.',
       );
       return;
     }
@@ -145,11 +149,9 @@ class ProfileSetupController extends GetxController {
       await _getLiveAddressDetails(position.latitude, position.longitude);
     } catch (e) {
       log('Error getting live location: $e');
-      Get.snackbar(
-        'Error',
-        'Failed to get current location.',
-        backgroundColor: AppColors.primaryColor,
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Failed to get current location.',
       );
     } finally {
       isLocationLoading.value = false;
@@ -249,14 +251,6 @@ class ProfileSetupController extends GetxController {
   final NetworkCaller _networkCaller = NetworkCaller();
 
   final isLoading = false.obs;
-
-  // // Location fields that will be sent to the API
-  // double? latitude;
-  // double? longitude;
-  // // String? address;
-  // // String? city;
-  // // String? state;
-  // // String? country;
 
   String? profileImage;
 
@@ -359,11 +353,9 @@ class ProfileSetupController extends GetxController {
       if (selectedImage.value != null) {
         profileImageUrl = await _uploadSingleFile(selectedImage.value!);
         if (profileImageUrl == null) {
-          Get.snackbar(
-            'Upload Failed',
-            'Failed to upload profile image. Please try again.',
-            colorText: AppColors.white,
-            backgroundColor: AppColors.primaryColor,
+          Utils.showErrorSnackBar(
+            title: 'Upload Failed',
+            message: 'Failed to upload profile image. Please try again.',
           );
           log(
             'Profile image upload failed for file: ${selectedImage.value!.path}',
@@ -409,10 +401,9 @@ class ProfileSetupController extends GetxController {
       if (response.isSuccess && response.responseData != null) {
         final responseData = response.responseData!;
         if (responseData['success'] == true) {
-          Get.snackbar(
-            'Success',
-            responseData['message'] ?? 'Profile updated successfully',
-            colorText: AppColors.white,
+          Utils.showSuccessSnackBar(
+            title: 'Success',
+            message: responseData['message'] ?? 'Profile updated successfully',
           );
           log('Profile setup successful: ${response.responseData}');
 
@@ -422,29 +413,26 @@ class ProfileSetupController extends GetxController {
             Get.toNamed(Routes.EXPERTISE);
           }
         } else {
-          Get.snackbar(
-            'Error',
-            responseData['message'] ?? 'Something went wrong',
-            colorText: AppColors.white,
+          Utils.showErrorSnackBar(
+            title: 'Error',
+            message: responseData['message'] ?? 'Something went wrong',
           );
           log(
             'Profile setup failed: ${responseData['message'] ?? 'Unknown error'}',
           );
         }
       } else {
-        Get.snackbar(
-          'Error',
-          response.errorMessage,
-          colorText: AppColors.white,
+        Utils.showErrorSnackBar(
+          title: 'Error',
+          message: response.errorMessage,
         );
         log('Profile setup failed: ${response.errorMessage}');
       }
     } catch (e, s) {
       log('Unexpected error: $e\n$s');
-      Get.snackbar(
-        'Error',
-        'Something went wrong. Please try again later',
-        colorText: AppColors.white,
+      Utils.showErrorSnackBar(
+        title: 'Error',
+        message: 'Something went wrong. Please try again later',
       );
     } finally {
       isLoading.value = false;

@@ -1,8 +1,8 @@
 class Urls {
   Urls._();
 
-  /// pejifag448@fivejm.com pass: 123456789 client,
-  /// cz4r54kl8k@ruutukf.com
+  /// pajobe7651@mediseat.com pass: 123456789 client,
+  /// sipero4169@ebflyai.com
   static const String baseUrl = 'https://api.thelavishly.com/api/v1';
 
   /// end point
@@ -44,6 +44,9 @@ class Urls {
   static const String cancelBooking = '/professionals/bookings/id/decline';
   static const String completeBooking = '/professionals/bookings/id/complete';
   static const String startBooking = '/professionals/bookings/id/start';
+  static const String singleNotificationRead = '/notifications/:id/read';
+  static const String allNotificationRead = '/notifications/read-all';
+  static const String unReadCountNotification = '/notifications/unread-count';
 
   /// payment requests
   static const String createPaymentCard =

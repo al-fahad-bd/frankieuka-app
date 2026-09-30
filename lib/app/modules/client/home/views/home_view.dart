@@ -80,7 +80,7 @@ class HomeView extends GetView<HomeController> {
               "Client",
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w600,
-                fontSize: 20.sp,
+                fontSize: 18.sp,
                 color: isDark ? Colors.white : const Color(0xFF001A51),
               ),
             ),

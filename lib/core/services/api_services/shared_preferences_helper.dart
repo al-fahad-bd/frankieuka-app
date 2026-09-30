@@ -47,20 +47,25 @@ class SharedPreferencesHelper {
   }
 
   static bool isTokenValid(String token) {
+    if (token.isEmpty) return false;
     try {
       final parts = token.split('.');
-      if (parts.length != 3) return false;
+      // If it's an opaque token or not a standard 3-part JWT, assume valid if present
+      if (parts.length != 3) return true;
 
+      final normalizedPayload = base64Url.normalize(parts[1]);
       final payload = json.decode(
-        utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+        utf8.decode(base64Url.decode(normalizedPayload)),
       );
 
       final exp = payload['exp'] as int?;
-      if (exp == null) return false;
+      // If exp is not included in JWT, assume token doesn't expire client-side
+      if (exp == null) return true;
 
-      return exp > DateTime.now().millisecondsSinceEpoch ~/ 1000;
+      return exp > (DateTime.now().millisecondsSinceEpoch ~/ 1000);
     } catch (_) {
-      return false;
+      // If token decoding fails but token string exists, keep it active to avoid sudden logout
+      return true;
     }
   }
 

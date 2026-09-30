@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_icons.dart';
+import '../../../../../../core/utils/utils.dart';
 import 'package:lavishly/app/modules/client/artist_details/controllers/artist_details_controller.dart';
 import 'package:get/get.dart';
 
@@ -20,7 +21,9 @@ class TotalServicePriceCard extends StatelessWidget {
     return Obx(() {
       final selectedServices = controller.selectedServices;
       final totalPrice = controller.totalPriceOfSelectedServices;
-      final mainCurrency = controller.artistCurrency ?? 'USD';
+      final formattedTotal = (totalPrice % 1 == 0)
+          ? totalPrice.toInt().toString()
+          : totalPrice.toStringAsFixed(2);
 
       return Column(
         children: [
@@ -47,7 +50,7 @@ class TotalServicePriceCard extends StatelessWidget {
                   children: <TextSpan>[
                     const TextSpan(text: 'Total price: '),
                     TextSpan(
-                      text: '$totalPrice $mainCurrency',
+                      text: formattedTotal,
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: Color(0xFF00B2AE),
@@ -151,7 +154,7 @@ class TotalServicePriceCard extends StatelessWidget {
                           ),
                           SizedBox(width: 8.w),
                           Text(
-                            '${service.price ?? 0} $currency',
+                            Utils.formatPrice(service.price ?? 0, currency),
                             style: themeText?.copyWith(
                               fontWeight: FontWeight.w700,
                               fontSize: 16.sp,

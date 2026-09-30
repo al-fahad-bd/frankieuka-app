@@ -365,4 +365,184 @@ class Utils {
       ),
     );
   }
+
+  /// Professional Custom Snackbar
+  static void showSnackBar({
+    required String title,
+    required String message,
+    bool isError = false,
+    bool isSuccess = false,
+    Duration duration = const Duration(seconds: 3),
+    SnackPosition position = SnackPosition.TOP,
+  }) {
+    final bool isDark = Get.isDarkMode;
+
+    final Color bgColor = isError
+        ? (isDark ? const Color(0xFF2C1517) : const Color(0xFFFFF1F2))
+        : isSuccess
+            ? (isDark ? const Color(0xFF132A1C) : const Color(0xFFF0FDF4))
+            : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC));
+
+    final Color borderColor = isError
+        ? const Color(0xFFFECDD3)
+        : isSuccess
+            ? const Color(0xFFBBF7D0)
+            : const Color(0xFFE2E8F0);
+
+    final Color titleColor = isError
+        ? const Color(0xFFE11D48)
+        : isSuccess
+            ? const Color(0xFF16A34A)
+            : AppColors.primaryColor;
+
+    final Color messageColor = isError
+        ? (isDark ? const Color(0xFFFECDD3) : const Color(0xFF9F1239))
+        : isSuccess
+            ? (isDark ? const Color(0xFFBBF7D0) : const Color(0xFF14532D))
+            : (isDark ? Colors.white70 : const Color(0xFF334155));
+
+    final IconData iconData = isError
+        ? Icons.error_outline_rounded
+        : isSuccess
+            ? Icons.check_circle_outline_rounded
+            : Icons.info_outline_rounded;
+
+    Get.snackbar(
+      '',
+      '',
+      snackPosition: position,
+      duration: duration,
+      margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      borderRadius: 12.r,
+      backgroundColor: bgColor,
+      borderColor: borderColor,
+      borderWidth: 1.w,
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      icon: Container(
+        padding: EdgeInsets.all(8.r),
+        decoration: BoxDecoration(
+          color: titleColor.withValues(alpha: 0.12),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(iconData, color: titleColor, size: 22.r),
+      ),
+      titleText: Text(
+        title,
+        style: TextStyle(
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w700,
+          fontFamily: 'Urbanist',
+          color: titleColor,
+        ),
+      ),
+      messageText: Text(
+        message,
+        style: TextStyle(
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w500,
+          fontFamily: 'Urbanist',
+          color: messageColor,
+        ),
+      ),
+      boxShadows: [
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.08),
+          blurRadius: 15,
+          offset: const Offset(0, 5),
+        ),
+      ],
+      dismissDirection: DismissDirection.horizontal,
+      forwardAnimationCurve: Curves.easeOutCubic,
+      reverseAnimationCurve: Curves.easeInCubic,
+    );
+  }
+
+  static void showSuccessSnackBar({
+    required String title,
+    required String message,
+    Duration duration = const Duration(seconds: 3),
+    SnackPosition position = SnackPosition.TOP,
+  }) {
+    showSnackBar(
+      title: title,
+      message: message,
+      isSuccess: true,
+      duration: duration,
+      position: position,
+    );
+  }
+
+  static void showErrorSnackBar({
+    required String title,
+    required String message,
+    Duration duration = const Duration(seconds: 3),
+    SnackPosition position = SnackPosition.TOP,
+  }) {
+    showSnackBar(
+      title: title,
+      message: message,
+      isError: true,
+      duration: duration,
+      position: position,
+    );
+  }
+
+  static void showInfoSnackBar({
+    required String title,
+    required String message,
+    Duration duration = const Duration(seconds: 3),
+    SnackPosition position = SnackPosition.TOP,
+  }) {
+    showSnackBar(
+      title: title,
+      message: message,
+      duration: duration,
+      position: position,
+    );
+  }
+
+  /// Convert currency code (GBP, USD, EUR) to symbol (£, $, €)
+  static String getCurrencySymbol(String? code) {
+    if (code == null || code.trim().isEmpty) return '£';
+    final clean = code.trim().toUpperCase();
+    switch (clean) {
+      case 'GBP':
+        return '£';
+      case 'EUR':
+        return '€';
+      case 'USD':
+        return '\$';
+      case 'BDT':
+        return '৳';
+      case '£':
+      case '\$':
+      case '€':
+      case '৳':
+        return clean;
+      default:
+        return '£';
+    }
+  }
+
+  /// Format price with currency symbol, e.g. £100
+  static String formatPrice(dynamic price, [String? currency]) {
+    final symbol = getCurrencySymbol(currency);
+    if (price == null) return '${symbol}0';
+
+    num? parsedNum;
+    if (price is num) {
+      parsedNum = price;
+    } else if (price is String) {
+      parsedNum = num.tryParse(price);
+    }
+
+    if (parsedNum != null) {
+      final formatted = (parsedNum % 1 == 0)
+          ? parsedNum.toInt().toString()
+          : parsedNum.toStringAsFixed(2);
+      return '$symbol$formatted';
+    }
+
+    return '$symbol$price';
+  }
 }

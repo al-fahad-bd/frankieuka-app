@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lavishly/app/modules/client/Booking_Invoice/model/get_booking_model.dart';
 import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import 'package:intl/intl.dart';
 
 class BookingCard extends StatefulWidget {
@@ -408,7 +409,7 @@ class _BookingCardState extends State<BookingCard>
                           (item) => _buildServiceRow(
                             item.title ?? "",
                             '${item.durationInMinutes ?? 0}m',
-                            '${item.price ?? 0} ${item.currency?.isNotEmpty == true ? item.currency : "USD"}',
+                            Utils.formatPrice(item.price ?? 0, item.currency),
                             isDark,
                           ),
                         )
@@ -442,7 +443,12 @@ class _BookingCardState extends State<BookingCard>
                           ),
                           Text(
                             data != null
-                                ? '${((data.totalAmountCents ?? 0) / 100).toStringAsFixed(0)} ${data.items?.isNotEmpty == true && data.items!.first.currency?.isNotEmpty == true ? data.items!.first.currency : ""}'
+                                ? Utils.formatPrice(
+                                    (data.items != null && data.items!.isNotEmpty)
+                                        ? data.items!.fold<num>(0, (sum, item) => sum + (item.price ?? 0))
+                                        : (data.totalAmountCents ?? 0),
+                                    data.items?.isNotEmpty == true ? data.items!.first.currency : null,
+                                  )
                                 : (widget.totalAmount ?? ""),
                             style: TextStyle(
                               color: isDark

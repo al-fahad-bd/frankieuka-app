@@ -40,9 +40,48 @@ class OnboardingView extends GetView<OnboardingController> {
     final storage = StorageService();
     storage.markOnboardingSeen();
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        actions: [
+          Obx(() {
+            if (controller.currentPage.value < pages.length - 1) {
+              return Padding(
+                padding: EdgeInsets.only(right: 16.w, top: 8.h, bottom: 8.h),
+                child: InkWell(
+                  onTap: controller.skip,
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(
+                        color: const Color(0xFFE2E8F0),
+                        width: 1,
+                      ),
+                    ),
+                    child: Text(
+                      'Skip',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'Urbanist',
+                        color: const Color(0xFF0F172A),
+                        height: 1.2,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }
+            return const SizedBox.shrink();
+          }),
+        ],
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -51,23 +90,20 @@ class OnboardingView extends GetView<OnboardingController> {
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: Column(
                     children: [
-                      SizedBox(height: 20.h),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: MediaQuery.of(context).size.width * 0.35,
-                        ),
+                      SizedBox(height: 10.h),
+                      Center(
                         child: Image.asset(
                           AppImages.helix,
-                          width: 76.w,
-                          height: 76.h,
+                          width: 64.w,
+                          height: 64.h,
                         ),
                       ),
                       // Page View with fixed height
                       SizedBox(
-                        height: constraints.maxHeight * 0.75,
+                        height: constraints.maxHeight * 0.65,
                         child: PageView.builder(
                           controller: controller.pageController,
                           onPageChanged: (index) =>
@@ -77,35 +113,43 @@ class OnboardingView extends GetView<OnboardingController> {
                               OnboardingPage(data: pages[index]),
                         ),
                       ),
+                      SizedBox(height: 16.h),
                       // Page Indicator
-                      // Obx(() => Row(
-                      //   mainAxisAlignment: MainAxisAlignment.center,
-                      //   children: List.generate(
-                      //     pages.length,
-                      //         (index) => AnimatedContainer(
-                      //       duration: const Duration(milliseconds: 300),
-                      //       margin: EdgeInsets.symmetric(horizontal: 4.r),
-                      //       height: 4.h,
-                      //       width: controller.currentPage.value == index
-                      //           ? 32.w
-                      //           : 16.w,
-                      //       decoration: BoxDecoration(
-                      //         color: controller.currentPage.value == index
-                      //             ? AppColors.primaryColor
-                      //             : Colors.white24,
-                      //         borderRadius: BorderRadius.circular(2.r),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // )),
-
-                      // Next Button
-                      Utils.primaryButton(
-                        context: context,
-                        height: 45.h,
-                        textColor: AppColors.backgroundColor,
-                        title: 'Next',
-                        onTap: controller.nextPage,
+                      Obx(
+                        () => Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(
+                            pages.length,
+                            (index) => AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              margin: EdgeInsets.symmetric(horizontal: 4.w),
+                              height: 6.h,
+                              width: controller.currentPage.value == index
+                                  ? 24.w
+                                  : 8.w,
+                              decoration: BoxDecoration(
+                                color: controller.currentPage.value == index
+                                    ? AppColors.primaryColor
+                                    : Colors.grey.shade300,
+                                borderRadius: BorderRadius.circular(3.r),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 24.h),
+                      // Next / Get Started Button
+                      Obx(
+                        () => Utils.primaryButton(
+                          context: context,
+                          height: 48.h,
+                          textColor: AppColors.backgroundColor,
+                          title:
+                              controller.currentPage.value == pages.length - 1
+                              ? 'Get Started'
+                              : 'Next',
+                          onTap: controller.nextPage,
+                        ),
                       ),
                       SizedBox(height: 30.h),
                     ],

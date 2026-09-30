@@ -10,6 +10,7 @@ class EditProfile extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProfileController());
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -56,6 +57,15 @@ class EditProfile extends GetView<ProfileController> {
                 controller: controller.phoneController,
                 hintText: 'Contact number',
                 suffixIcon: Icons.phone_android_outlined,
+                isDark: isDark,
+              ),
+              SizedBox(height: 12.h),
+
+              // Address
+              _buildCustomTextField(
+                controller: controller.addressController,
+                hintText: 'Address',
+                suffixIcon: Icons.location_on_outlined,
                 isDark: isDark,
               ),
               SizedBox(height: 12.h),

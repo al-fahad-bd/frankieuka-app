@@ -6,12 +6,29 @@ class NearbyProfessionalResponse {
   NearbyProfessionalResponse({this.success, this.message, this.data});
 
   factory NearbyProfessionalResponse.fromJson(Map<String, dynamic> json) {
+    List<dynamic>? rawList;
+    if (json['data'] is List) {
+      rawList = json['data'];
+    } else if (json['data'] is Map) {
+      final mapData = json['data'] as Map<String, dynamic>;
+      if (mapData['professionals'] is List) {
+        rawList = mapData['professionals'];
+      } else if (mapData['data'] is List) {
+        rawList = mapData['data'];
+      } else if (mapData['result'] is List) {
+        rawList = mapData['result'];
+      } else {
+        rawList = [mapData];
+      }
+    }
+
     return NearbyProfessionalResponse(
       success: json['success'],
       message: json['message'],
-      data: json['data'] != null
-          ? (json['data'] as List).map((i) => NearbyProfessionalData.fromJson(i)).toList()
-          : null,
+      data: rawList?.map((i) => NearbyProfessionalData.fromJson(
+                    Map<String, dynamic>.from(i),
+                  ))
+              .toList(),
     );
   }
 }
@@ -56,24 +73,67 @@ class NearbyProfessionalData {
   });
 
   factory NearbyProfessionalData.fromJson(Map<String, dynamic> json) {
+    final Map<String, dynamic> item = (json['profile'] is Map<String, dynamic>)
+        ? json['profile']
+        : json;
+
+    NearbyUser? userObj;
+    if (item['user'] is Map<String, dynamic>) {
+      userObj = NearbyUser.fromJson(item['user']);
+    } else if (json['user'] is Map<String, dynamic>) {
+      userObj = NearbyUser.fromJson(json['user']);
+    }
+
+    if (userObj != null &&
+        (userObj.location?.latitude == null ||
+            userObj.location?.longitude == null)) {
+      final locJson = item['location'] ?? json['location'];
+      if (locJson is Map<String, dynamic>) {
+        userObj = NearbyUser(
+          id: userObj.id,
+          name: userObj.name,
+          profileImage: userObj.profileImage,
+          location: NearbyLocation.fromJson(locJson),
+        );
+      }
+    } else if (userObj == null) {
+      final locJson = item['location'] ?? json['location'];
+      if (locJson is Map<String, dynamic>) {
+        userObj = NearbyUser(
+          id: item['userId'] ?? json['userId'],
+          name: item['name'] ?? json['name'],
+          profileImage: item['profileImage'] ?? json['profileImage'],
+          location: NearbyLocation.fromJson(locJson),
+        );
+      }
+    }
+
     return NearbyProfessionalData(
-      id: json['id'],
-      userId: json['userId'],
-      specialization: json['specialization'] != null ? List<String>.from(json['specialization']) : null,
-      workingDays: json['workingDays'] != null ? List<String>.from(json['workingDays']) : null,
-      startTime: json['startTime'],
-      endTime: json['endTime'],
-      bio: json['bio'],
-      experience: json['experience'],
-      rating: json['rating'],
-      totalReviews: json['totalReviews'],
-      isAvailable: json['isAvailable'],
-      verification: json['verification'],
-      earnings: json['earnings'],
-      createdAt: json['createdAt'],
-      updatedAt: json['updatedAt'],
-      user: json['user'] != null ? NearbyUser.fromJson(json['user']) : null,
-      distance: json['distance'],
+      id: item['id'] ?? json['id'],
+      userId: item['userId'] ?? json['userId'],
+      specialization: item['specialization'] != null
+          ? List<String>.from(item['specialization'])
+          : (json['specialization'] != null
+              ? List<String>.from(json['specialization'])
+              : null),
+      workingDays: item['workingDays'] != null
+          ? List<String>.from(item['workingDays'])
+          : (json['workingDays'] != null
+              ? List<String>.from(json['workingDays'])
+              : null),
+      startTime: item['startTime'] ?? json['startTime'],
+      endTime: item['endTime'] ?? json['endTime'],
+      bio: item['bio'] ?? json['bio'],
+      experience: item['experience'] ?? json['experience'],
+      rating: item['rating'] ?? json['rating'],
+      totalReviews: item['totalReviews'] ?? json['totalReviews'],
+      isAvailable: item['isAvailable'] ?? json['isAvailable'],
+      verification: item['verification'] ?? json['verification'],
+      earnings: item['earnings'] ?? json['earnings'],
+      createdAt: item['createdAt'] ?? json['createdAt'],
+      updatedAt: item['updatedAt'] ?? json['updatedAt'],
+      user: userObj,
+      distance: json['distance'] ?? item['distance'],
     );
   }
 }
@@ -88,10 +148,12 @@ class NearbyUser {
 
   factory NearbyUser.fromJson(Map<String, dynamic> json) {
     return NearbyUser(
-      id: json['id'],
+      id: json['id'] ?? json['_id'],
       name: json['name'],
-      profileImage: json['profileImage'],
-      location: json['location'] != null ? NearbyLocation.fromJson(json['location']) : null,
+      profileImage: json['profileImage'] ?? json['image'],
+      location: json['location'] != null
+          ? NearbyLocation.fromJson(json['location'])
+          : null,
     );
   }
 }
@@ -104,12 +166,36 @@ class NearbyLocation {
   final String? state;
   final String? country;
 
-  NearbyLocation({this.latitude, this.longitude, this.address, this.city, this.state, this.country});
+  NearbyLocation({
+    this.latitude,
+    this.longitude,
+    this.address,
+    this.city,
+    this.state,
+    this.country,
+  });
 
   factory NearbyLocation.fromJson(Map<String, dynamic> json) {
+    double? lat;
+    double? lng;
+
+    if (json['latitude'] != null) {
+      lat = double.tryParse(json['latitude'].toString());
+    }
+    if (json['longitude'] != null) {
+      lng = double.tryParse(json['longitude'].toString());
+    }
+
+    if ((lat == null || lng == null) &&
+        json['coordinates'] is List &&
+        (json['coordinates'] as List).length >= 2) {
+      lng = double.tryParse(json['coordinates'][0].toString());
+      lat = double.tryParse(json['coordinates'][1].toString());
+    }
+
     return NearbyLocation(
-      latitude: json['latitude']?.toDouble(),
-      longitude: json['longitude']?.toDouble(),
+      latitude: lat,
+      longitude: lng,
       address: json['address'],
       city: json['city'],
       state: json['state'],

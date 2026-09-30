@@ -6,7 +6,6 @@ import 'package:lavishly/app/modules/profile_setup/views/widgets/terms_checkbox_
 import 'package:get/get.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/utils.dart';
-import '../../../routes/app_pages.dart';
 import '../controllers/profile_setup_controller.dart';
 
 class ProfileSetupView extends GetView<ProfileSetupController> {
@@ -16,11 +15,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Utils.backButton(
-          onTapAction: () {
-            Get.offAllNamed(Routes.PARENT_SCREEN);
-          },
-        ),
+        automaticallyImplyLeading: false,
         scrolledUnderElevation: 0,
         title: Text(
           'Profile Setup',

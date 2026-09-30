@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import 'package:lavishly/app/modules/Professionals/earningScreen/controllers/earning_screen_controller.dart';
+import 'package:lavishly/app/modules/Professionals/earningScreen/model/earning_model.dart';
+import 'package:lavishly/core/utils/utils.dart';
 import '../../homeScreen/views/widgets/appbare.dart';
 
 class EarningScreenView extends GetView<EarningScreenController> {
@@ -80,8 +82,7 @@ class EarningScreenView extends GetView<EarningScreenController> {
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                summary?.availableBalance?.toStringAsFixed(2) ??
-                                    '0.00',
+                                _formatAmountOnly(summary?.availableBalance),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: isDark
@@ -94,30 +95,6 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                 ),
                               ),
                               const SizedBox(height: 16),
-                              // GestureDetector(
-                              //   onTap: () => _showWithdrawDialog(context),
-                              //   child: Container(
-                              //     width: double.infinity,
-                              //     padding: const EdgeInsets.symmetric(
-                              //       vertical: 12,
-                              //     ),
-                              //     decoration: BoxDecoration(
-                              //       color: const Color(0xFFCCA76A),
-                              //       borderRadius: BorderRadius.circular(25),
-                              //     ),
-                              //     child: const Text(
-                              //       'Withdraw',
-                              //       textAlign: TextAlign.center,
-                              //       style: TextStyle(
-                              //         color: Colors.white,
-                              //         fontSize: 16,
-                              //         fontFamily: 'Urbanist',
-                              //         fontWeight: FontWeight.w700,
-                              //         letterSpacing: -0.50,
-                              //       ),
-                              //     ),
-                              //   ),
-                              // ),
                             ],
                           ),
                         ),
@@ -187,9 +164,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          summary?.thisMonthEarning
-                                                  ?.toStringAsFixed(2) ??
-                                              '0.00',
+                                          _formatAmountOnly(
+                                            summary?.thisMonthEarning,
+                                          ),
                                           style: const TextStyle(
                                             color: Color(0xFF00B546),
                                             fontSize: 20,
@@ -224,9 +201,9 @@ class EarningScreenView extends GetView<EarningScreenController> {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          summary?.lastMonthEarning
-                                                  ?.toStringAsFixed(2) ??
-                                              '0.00',
+                                          _formatAmountOnly(
+                                            summary?.lastMonthEarning,
+                                          ),
                                           style: TextStyle(
                                             color: isDark
                                                 ? const Color(0xFFE2E2E3)
@@ -362,10 +339,8 @@ class EarningScreenView extends GetView<EarningScreenController> {
                               itemBuilder: (context, index) {
                                 final earning = recentEarnings[index];
                                 return _buildEarningCard(
-                                  earning.client?.name ?? 'Unknown Client',
-                                  '\$${earning.totalAmount?.toStringAsFixed(2) ?? '0.00'}',
-                                  _formatDate(earning.completedAt),
-                                  earning.services ?? [],
+                                  earning,
+                                  summaryCurrency: summary?.currency,
                                 );
                               },
                             )
@@ -388,12 +363,16 @@ class EarningScreenView extends GetView<EarningScreenController> {
     );
   }
 
-  Widget _buildEarningCard(
-    String name,
-    String amount,
-    String date,
-    List<String> services,
-  ) {
+  Widget _buildEarningCard(RecentEarnings earning, {String? summaryCurrency}) {
+    final clientName = earning.client?.name ?? 'Unknown Client';
+    final profileImage = earning.client?.profileImage;
+    final amount = Utils.formatPrice(
+      earning.totalAmount ?? earning.paidAmount ?? 0,
+      earning.currency ?? summaryCurrency,
+    );
+    final date = _formatDate(earning.completedAt);
+    final services = earning.services ?? [];
+
     return Builder(
       builder: (context) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -438,28 +417,64 @@ class EarningScreenView extends GetView<EarningScreenController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: Column(
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            name,
-                            style: TextStyle(
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF001A51),
-                              fontSize: 18,
-                              fontFamily: 'Urbanist',
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.50,
-                            ),
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: const Color(
+                              0xFFCCA76A,
+                            ).withValues(alpha: 0.2),
+                            backgroundImage:
+                                (profileImage != null &&
+                                    profileImage.isNotEmpty)
+                                ? NetworkImage(profileImage)
+                                : null,
+                            child:
+                                (profileImage == null || profileImage.isEmpty)
+                                ? Text(
+                                    clientName.isNotEmpty
+                                        ? clientName[0].toUpperCase()
+                                        : 'C',
+                                    style: const TextStyle(
+                                      color: Color(0xFFCCA76A),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  )
+                                : null,
                           ),
-                          const SizedBox(height: 12),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: services
-                                .map((s) => _buildServiceTag(s, context))
-                                .toList(),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  clientName,
+                                  style: TextStyle(
+                                    color: isDark
+                                        ? Colors.white
+                                        : const Color(0xFF001A51),
+                                    fontSize: 18,
+                                    fontFamily: 'Urbanist',
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -0.50,
+                                  ),
+                                ),
+                                if (services.isNotEmpty) ...[
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: services
+                                        .map(
+                                          (s) => _buildServiceTag(s, context),
+                                        )
+                                        .toList(),
+                                  ),
+                                ],
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -708,5 +723,12 @@ class EarningScreenView extends GetView<EarningScreenController> {
     } catch (e) {
       return dateStr;
     }
+  }
+
+  String _formatAmountOnly(num? value) {
+    if (value == null) return '0';
+    return (value % 1 == 0)
+        ? value.toInt().toString()
+        : value.toStringAsFixed(2);
   }
 }
