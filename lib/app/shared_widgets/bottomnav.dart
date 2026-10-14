@@ -39,16 +39,19 @@ class CustomBottomNavBar extends StatelessWidget {
                 icon: 'assets/icons/locationNav.png',
                 label: 'Near By',
               ),
-              _buildCenterNavItem(index: 2, icon: 'assets/icons/chatNav.png'),
+              _buildCenterNavItem(
+                index: 2,
+                icon: 'assets/icons/bookingNav.png',
+              ),
               _buildNavItem(
                 index: 3,
-                icon: 'assets/icons/bookingNav.png',
-                label: 'Booking',
+                icon: 'assets/icons/chatbot.png',
+                label: 'AI Assistant',
               ),
               _buildNavItem(
                 index: 4,
                 icon: 'assets/icons/profileNav.png',
-                label: 'profile',
+                label: 'Profile',
               ),
             ],
           ),

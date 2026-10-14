@@ -9,6 +9,7 @@ import 'package:lavishly/app/modules/Professionals/homeScreen/model/get_my_profi
 import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:get/get.dart';
 import '../../../../routes/app_pages.dart';
+import '../../../../../core/utils/location_helper.dart';
 
 class ProfileProController extends GetxController {
   //final ThemeService _themeService = ThemeService();
@@ -123,8 +124,30 @@ class ProfileProController extends GetxController {
 
     isLoading.value = true;
     try {
+      // Auto-geocode address to latitude and longitude if location is being updated
+      if (body.containsKey(ApiFields.location) && body[ApiFields.location] is Map) {
+        final loc = Map<String, dynamic>.from(body[ApiFields.location] as Map);
+        final address = loc[ApiFields.address]?.toString() ?? loc['address']?.toString() ?? '';
+        if (address.trim().isNotEmpty && (loc['latitude'] == null || loc['longitude'] == null)) {
+          final geocoded = await LocationHelper.geocodeAddress(address.trim());
+          loc['latitude'] = geocoded['latitude'];
+          loc['longitude'] = geocoded['longitude'];
+          if (geocoded['city'] != null && (loc['city'] == null || loc['city'] == ' ' || loc['city'] == '')) {
+            loc['city'] = geocoded['city'];
+          }
+          if (geocoded['state'] != null && (loc['state'] == null || loc['state'] == ' ' || loc['state'] == '')) {
+            loc['state'] = geocoded['state'];
+          }
+          if (geocoded['country'] != null && (loc['country'] == null || loc['country'] == ' ' || loc['country'] == '')) {
+            loc['country'] = geocoded['country'];
+          }
+          body[ApiFields.location] = loc;
+        }
+      }
+
       // URL format: /users/:id
       final url = '${Urls.baseUrl}/users/$id';
+      log('📤 Updating profile at $url with body: $body');
 
       final response = await _networkCaller.patchRequest(url: url, body: body);
 

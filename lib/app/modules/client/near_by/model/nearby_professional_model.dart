@@ -50,7 +50,7 @@ class NearbyProfessionalData {
   final String? createdAt;
   final String? updatedAt;
   final NearbyUser? user;
-  final num? distance;
+  num? distance;
 
   NearbyProfessionalData({
     this.id,

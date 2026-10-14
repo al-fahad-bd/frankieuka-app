@@ -39,23 +39,34 @@ class ParentScreenView extends GetView<ParentScreenController> {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.primaryColor, width: 2.w),
+            boxShadow: (!isProfessional && controller.selectedIndex.value == 2)
+                ? [
+                    BoxShadow(
+                      color: AppColors.primaryColor.withValues(alpha: 0.5),
+                      blurRadius: 10,
+                      spreadRadius: 2,
+                    ),
+                  ]
+                : null,
           ),
           child: FloatingActionButton(
             backgroundColor: AppColors.primaryColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(100.r),
             ),
-            elevation: 4,
+            elevation: (!isProfessional && controller.selectedIndex.value == 2)
+                ? 6
+                : 4,
             onPressed: () {
               if (isProfessional) {
                 Get.toNamed(Routes.SERVICE);
               } else {
-                Get.toNamed(Routes.CHATBOT);
+                controller.changeIndex(2);
               }
             },
             child: ImageIcon(
               AssetImage(
-                isProfessional ? AppIcons.professional : AppIcons.aiChat,
+                isProfessional ? AppIcons.professional : AppIcons.booking,
               ),
               color: Colors.white,
             ),
@@ -83,7 +94,7 @@ class ParentScreenView extends GetView<ParentScreenController> {
                     child: buildNavItem(
                       context: context,
                       controller: controller,
-                      index: index,
+                      itemIndex: index,
                     ),
                   ),
                 ),
@@ -98,7 +109,7 @@ class ParentScreenView extends GetView<ParentScreenController> {
                     child: buildNavItem(
                       context: context,
                       controller: controller,
-                      index: i + 2,
+                      itemIndex: i + 2,
                     ),
                   ),
                 ),
@@ -111,31 +122,37 @@ class ParentScreenView extends GetView<ParentScreenController> {
   }
 
   Widget buildNavItem({
-    required int index,
+    required int itemIndex,
     required BuildContext context,
     required ParentScreenController controller,
   }) {
+    final navItem = controller.navIcons[itemIndex];
+    final targetIndex = (navItem['index'] as int?) ?? itemIndex;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isProfessional = controller.userRole.value != 'CLIENT';
-    final isSelected = controller.selectedIndex.value == index;
+    final isSelected = controller.selectedIndex.value == targetIndex;
     final unselectedColor = isProfessional
         ? const Color(0xFF8E98FF)
         : (isDark ? AppColors.inputTextColor : const Color(0xFF717182));
 
     return GestureDetector(
-      onTap: () => controller.changeIndex(index),
+      onTap: () => controller.changeIndex(targetIndex),
+      behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(height: 10.h),
           ImageIcon(
-            AssetImage(controller.navIcons[index]['icon']),
+            AssetImage(navItem['icon']),
             color: isSelected ? AppColors.primaryColor : unselectedColor,
           ),
           SizedBox(height: 4.h),
           Text(
-            controller.navIcons[index]['title'],
+            navItem['title'],
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               fontSize: 10.sp,

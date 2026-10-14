@@ -11,6 +11,9 @@ import 'package:lavishly/core/constants/api_fields.dart';
 import 'package:lavishly/app/modules/Professionals/homeScreen/controllers/home_screen_controller.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:lavishly/core/utils/location_helper.dart';
+
+import 'package:lavishly/app/modules/Professionals/homeScreen/model/get_my_profile.dart';
 
 class ExpertiseItem {
   final String title;
@@ -44,11 +47,164 @@ class UpdateProfileController extends GetxController {
   final RxBool isPasswordHidden = true.obs;
   final RxBool isConfirmPasswordHidden = true.obs;
   final RxBool isLoading = false.obs;
+  final RxBool isProfileLoading = false.obs;
   final RxBool isLocationLoading = false.obs;
   final RxDouble latitude = 23.8103.obs; // Default fallback
   final RxDouble longitude = 90.4125.obs; // Default fallback
 
   final Rx<File?> selectedImage = Rx<File?>(null);
+  final RxString existingProfileImageUrl = ''.obs;
+  bool _hasFetchedFromApi = false;
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadProfileDataIfNeeded();
+  }
+
+  void loadProfileDataIfNeeded() {
+    if (Get.isRegistered<HomeScreenController>()) {
+      final cached = Get.find<HomeScreenController>().myProfile.value?.data;
+      if (cached != null) {
+        _populateProfileData(cached);
+      }
+    }
+    if (!isProfileLoading.value && !_hasFetchedFromApi) {
+      fetchProfile();
+    }
+  }
+
+  String _formatDobFromBackend(String? backendDob) {
+    if (backendDob == null || backendDob.isEmpty) return '';
+    try {
+      DateTime parsedDate = DateTime.parse(backendDob);
+      String day = parsedDate.day.toString().padLeft(2, '0');
+      String month = parsedDate.month.toString().padLeft(2, '0');
+      String year = parsedDate.year.toString();
+      return "$day/$month/$year";
+    } catch (e) {
+      if (backendDob.contains('-')) {
+        List<String> parts = backendDob.split('T')[0].split('-');
+        if (parts.length == 3 && parts[0].length == 4) {
+          return "${parts[2]}/${parts[1]}/${parts[0]}";
+        }
+      }
+      return backendDob;
+    }
+  }
+
+  String _normalizeTime(String rawTime) {
+    final trimmed = rawTime.trim();
+    if (trimmed.isEmpty) return '10:00 am';
+    final options = generatePmTimeOptions();
+    for (final opt in options) {
+      if (opt.toLowerCase() == trimmed.toLowerCase()) {
+        return opt;
+      }
+    }
+    for (final opt in options) {
+      final cleanOpt = opt.replaceAll(RegExp(r'\s*[a-zA-Z]+'), '').trim();
+      final cleanRaw = trimmed.replaceAll(RegExp(r'\s*[a-zA-Z]+'), '').trim();
+      if (cleanOpt == cleanRaw || '0$cleanOpt' == cleanRaw || cleanOpt == '0$cleanRaw') {
+        return opt;
+      }
+    }
+    return trimmed.toLowerCase();
+  }
+
+  void _populateProfileData(Data data) {
+    if (data.name != null && data.name!.isNotEmpty) {
+      nameController.text = data.name!;
+    }
+    if (data.phone != null && data.phone!.isNotEmpty) {
+      phoneController.text = data.phone!;
+    }
+    if (data.dateOfBirth != null && data.dateOfBirth!.isNotEmpty) {
+      dobController.text = _formatDobFromBackend(data.dateOfBirth);
+    }
+    if (data.gender != null && data.gender!.isNotEmpty) {
+      genderController.text = data.gender!;
+    }
+    if (data.profileImage != null && data.profileImage!.isNotEmpty) {
+      existingProfileImageUrl.value = data.profileImage!;
+    }
+    if (data.location != null) {
+      if (data.location?.address != null && data.location!.address!.isNotEmpty) {
+        addressController.text = data.location!.address!;
+      }
+      if (data.location?.latitude != null && data.location!.latitude != 0.0) {
+        latitude.value = data.location!.latitude!;
+      }
+      if (data.location?.longitude != null && data.location!.longitude != 0.0) {
+        longitude.value = data.location!.longitude!;
+      }
+    }
+    if (data.professionalProfile != null) {
+      final prof = data.professionalProfile!;
+      if (prof.experience != null) {
+        experienceController.text = prof.experience.toString();
+      }
+      if (prof.bio != null && prof.bio!.isNotEmpty) {
+        bioController.text = prof.bio!;
+      }
+      if (prof.specialization != null && prof.specialization!.isNotEmpty) {
+        selectedIndexes.clear();
+        final serverSpecs = prof.specialization!
+            .map((s) => s.toUpperCase().trim())
+            .toSet();
+        for (int i = 0; i < expertiseItems.length; i++) {
+          if (serverSpecs.contains(expertiseItems[i].apiValue.toUpperCase())) {
+            selectedIndexes.add(i);
+            expertiseItems[i].isSelected = true;
+          } else {
+            expertiseItems[i].isSelected = false;
+          }
+        }
+      }
+      if (prof.workingDays != null && prof.workingDays!.isNotEmpty) {
+        selectedDays.clear();
+        for (final rawDay in prof.workingDays!) {
+          String? matchedDay;
+          for (final d in daysOfWeek) {
+            if (d.toLowerCase() == rawDay.trim().toLowerCase()) {
+              matchedDay = d;
+              break;
+            }
+          }
+          selectedDays.add(matchedDay ?? rawDay);
+        }
+      }
+      if (prof.startTime != null && prof.startTime!.isNotEmpty) {
+        startTime.value = _normalizeTime(prof.startTime!);
+      }
+      if (prof.endTime != null && prof.endTime!.isNotEmpty) {
+        endTime.value = _normalizeTime(prof.endTime!);
+      }
+    }
+  }
+
+  Future<void> fetchProfile() async {
+    isProfileLoading.value = true;
+    try {
+      final response = await _networkCaller.getRequest(
+        url: '${Urls.baseUrl}${Urls.getProfile}',
+      );
+      if (response.isSuccess && response.responseData != null) {
+        _hasFetchedFromApi = true;
+        final profileModel = GetMyProfile.fromJson(response.responseData!);
+        if (profileModel.data != null) {
+          _populateProfileData(profileModel.data!);
+          if (Get.isRegistered<HomeScreenController>()) {
+            Get.find<HomeScreenController>().myProfile.value = profileModel;
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Error fetching profile in UpdateProfileController: $e');
+    } finally {
+      isProfileLoading.value = false;
+    }
+  }
 
   // --------- 2. Expertise State ---------
   final RxList<int> selectedIndexes = <int>[].obs;
@@ -183,7 +339,8 @@ class UpdateProfileController extends GetxController {
       }
 
       Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.high));
       latitude.value = position.latitude;
       longitude.value = position.longitude;
 
@@ -318,6 +475,8 @@ class UpdateProfileController extends GetxController {
       String? profileImageUrl;
       if (selectedImage.value != null) {
         profileImageUrl = await _uploadSingleFile(selectedImage.value!);
+      } else if (existingProfileImageUrl.value.isNotEmpty) {
+        profileImageUrl = existingProfileImageUrl.value;
       }
 
       // 2. Upload Portfolio Media
@@ -335,16 +494,23 @@ class UpdateProfileController extends GetxController {
       }).toList();
 
       // 4. Construct Location
-      Map<String, dynamic> locationData = {
-        "latitude": latitude.value,
-        "longitude": longitude.value,
-        "address": addressController.text.isNotEmpty
-            ? addressController.text
-            : "Banani, Dhaka",
-        "city": "Dhaka",
-        "state": "Dhaka",
-        "country": "Bangladesh",
-      };
+      Map<String, dynamic> locationData;
+      if (addressController.text.trim().isNotEmpty) {
+        locationData = await LocationHelper.geocodeAddress(addressController.text.trim());
+        if (latitude.value != 0.0 && longitude.value != 0.0) {
+          locationData["latitude"] = latitude.value;
+          locationData["longitude"] = longitude.value;
+        }
+      } else {
+        locationData = {
+          "latitude": latitude.value != 0.0 ? latitude.value : null,
+          "longitude": longitude.value != 0.0 ? longitude.value : null,
+          "address": "",
+          "city": null,
+          "state": null,
+          "country": null,
+        };
+      }
 
       // Format date of birth to YYYY-MM-DD for Backend
       String formattedDob = dobController.text;
