@@ -10,6 +10,7 @@ import 'package:latlong2/latlong.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../controllers/near_by_controller.dart';
+import '../model/nearby_professional_model.dart';
 
 class NearByView extends GetView<NearByController> {
   const NearByView({super.key});
@@ -114,31 +115,42 @@ class NearByView extends GetView<NearByController> {
                       markers.add(
                         Marker(
                           point: pt,
-                          width: 120.w,
-                          height: 80.h,
+                          width: 130.w,
+                          height: 85.h,
                           alignment: Alignment.bottomCenter,
                           child: GestureDetector(
                             onTap: () {
-                              controller.selectedProfessional.value = prof;
+                              controller.selectProfessional(prof);
                             },
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 // Distance Badge
-                                Container(
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 250),
                                   padding: EdgeInsets.symmetric(
-                                    horizontal: 6.w,
-                                    vertical: 2.h,
+                                    horizontal: isSelected ? 8.w : 6.w,
+                                    vertical: isSelected ? 3.h : 2.h,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFCCA76A),
+                                    color: isSelected
+                                        ? const Color(0xFFCCA76A)
+                                        : (isDark
+                                              ? AppColors.surfaceColor
+                                              : const Color(0xFF1E293B)),
                                     borderRadius: BorderRadius.circular(10.r),
+                                    border: isSelected
+                                        ? Border.all(
+                                            color: Colors.white,
+                                            width: 1.5,
+                                          )
+                                        : null,
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black.withValues(
-                                          alpha: 0.2,
+                                          alpha: isSelected ? 0.35 : 0.2,
                                         ),
-                                        blurRadius: 4,
+                                        blurRadius: isSelected ? 6 : 4,
                                         offset: const Offset(0, 2),
                                       ),
                                     ],
@@ -157,12 +169,14 @@ class NearByView extends GetView<NearByController> {
                                 // Pin Icon
                                 Icon(
                                   Icons.location_on,
-                                  color: Colors.red,
-                                  size: 36.r,
+                                  color: isSelected
+                                      ? const Color(0xFFCCA76A)
+                                      : Colors.red,
+                                  size: isSelected ? 40.r : 34.r,
                                   shadows: [
                                     Shadow(
                                       color: Colors.black.withValues(
-                                        alpha: 0.3,
+                                        alpha: isSelected ? 0.35 : 0.25,
                                       ),
                                       offset: const Offset(0, 2),
                                       blurRadius: 4,
@@ -264,69 +278,68 @@ class NearByView extends GetView<NearByController> {
                     );
                   }),
                 ),
-                Positioned(
-                  bottom: 120.h,
-                  right: 20.w,
-                  child: GestureDetector(
-                    onTap: () => controller.moveToCurrentLocation(),
-                    child: Container(
-                      padding: EdgeInsets.all(12.r),
-                      decoration: BoxDecoration(
-                        color: isDark ? AppColors.surfaceColor : Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Obx(() {
-                        if (controller.isFetchingNearby.value) {
-                          return SizedBox(
-                            width: 24.r,
-                            height: 24.r,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.r,
-                              valueColor: const AlwaysStoppedAnimation<Color>(
-                                Color(0xFFCCA76A),
-                              ),
+                // Adaptive GPS Button positioned cleanly above bottom carousel
+                Obx(() {
+                  final isCardVisible =
+                      controller.selectedProfessional.value != null &&
+                      controller.nearbyProfessionals.isNotEmpty;
+                  return Positioned(
+                    bottom: isCardVisible ? 215.h : 85.h,
+                    right: 20.w,
+                    child: GestureDetector(
+                      onTap: () => controller.moveToCurrentLocation(),
+                      child: Container(
+                        padding: EdgeInsets.all(12.r),
+                        decoration: BoxDecoration(
+                          color: isDark ? AppColors.surfaceColor : Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.1),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
-                          );
-                        }
-                        return Icon(
-                          Icons.my_location,
-                          color: const Color(0xFFCCA76A),
-                          size: 24.r,
-                        );
-                      }),
+                          ],
+                        ),
+                        child: controller.isFetchingNearby.value
+                            ? SizedBox(
+                                width: 24.r,
+                                height: 24.r,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.r,
+                                  valueColor:
+                                      const AlwaysStoppedAnimation<Color>(
+                                        Color(0xFFCCA76A),
+                                      ),
+                                ),
+                              )
+                            : Icon(
+                                Icons.my_location,
+                                color: const Color(0xFFCCA76A),
+                                size: 24.r,
+                              ),
+                      ),
                     ),
-                  ),
-                ),
-                // Selected Professional Card or Empty Status Notice
+                  );
+                }),
+                // Horizontal Swipeable Professional Cards Carousel or Status Notice
                 Positioned(
-                  bottom: 20.h,
-                  left: 20.w,
-                  right: 20.w,
+                  bottom: 16.h,
+                  left: 0,
+                  right: 0,
                   child: Obx(() {
                     if (controller.isFetchingNearby.value) {
                       return const SizedBox.shrink();
                     }
 
-                    final prof = controller.selectedProfessional.value;
-                    if (prof != null) {
-                      return GestureDetector(
-                        onTap: () {
-                          if (prof.id != null) {
-                            Get.toNamed(
-                              Routes.ARTIST_DETAILS,
-                              arguments: {'professionalId': prof.id},
-                            );
-                          }
-                        },
+                    if (controller.nearbyProfessionals.isEmpty) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20.w),
                         child: Container(
-                          padding: EdgeInsets.all(12.r),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 14.h,
+                          ),
                           decoration: BoxDecoration(
                             color: isDark
                                 ? AppColors.surfaceColor
@@ -334,192 +347,62 @@ class NearByView extends GetView<NearByController> {
                             borderRadius: BorderRadius.circular(16.r),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.15),
+                                color: Colors.black.withValues(alpha: 0.12),
                                 blurRadius: 15,
-                                offset: const Offset(0, 8),
+                                offset: const Offset(0, 5),
                               ),
                             ],
+                            border: Border.all(
+                              color: isDark
+                                  ? Colors.white12
+                                  : const Color(0xFFE5E7EB),
+                            ),
                           ),
                           child: Row(
                             children: [
-                              // Profile Image
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(12.r),
-                                child: prof.user?.profileImage != null
-                                    ? Image.network(
-                                        prof.user!.profileImage!,
-                                        width: 80.w,
-                                        height: 80.h,
-                                        fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) => Image.asset(
-                                          'assets/images/makeup_artist.png', // Fallback
-                                          fit: BoxFit.cover,
-                                        ),
-                                      )
-                                    : Container(
-                                        width: 80.w,
-                                        height: 80.h,
-                                        color: Colors.grey[300],
-                                        child: Icon(
-                                          Icons.person,
-                                          size: 40.r,
-                                          color: Colors.grey[500],
-                                        ),
-                                      ),
+                              Container(
+                                padding: EdgeInsets.all(10.r),
+                                decoration: BoxDecoration(
+                                  color: const Color(
+                                    0xFFCCA76A,
+                                  ).withValues(alpha: 0.15),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.person_search_outlined,
+                                  color: const Color(0xFFCCA76A),
+                                  size: 24.r,
+                                ),
                               ),
-                              SizedBox(width: 12.w),
-                              // Professional Info
+                              SizedBox(width: 14.w),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            prof.user?.name ?? 'Unknown Artist',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleSmall
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                  color: isDark
-                                                      ? Colors.white
-                                                      : const Color(0xFF001A51),
-                                                ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                        GestureDetector(
-                                          onTap: () =>
-                                              controller
-                                                      .selectedProfessional
-                                                      .value =
-                                                  null,
-                                          child: Icon(
-                                            Icons.close,
-                                            size: 20.r,
-                                            color: Colors.grey[500],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 4.h),
                                     Text(
-                                      prof.specialization?.join(', ') ??
-                                          'No specialization',
+                                      'No services in this area',
                                       style: TextStyle(
-                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                        color: isDark
+                                            ? Colors.white
+                                            : const Color(0xFF001A51),
+                                        fontFamily: 'Urbanist',
+                                      ),
+                                    ),
+                                    SizedBox(height: 2.h),
+                                    Text(
+                                      'No Stylists found with location coordinates. Search or tap another area on the map.',
+                                      style: TextStyle(
+                                        fontSize: 11.sp,
                                         color: isDark
                                             ? Colors.grey[400]
                                             : Colors.grey[600],
                                         fontFamily: 'Urbanist',
                                       ),
-                                      maxLines: 1,
+                                      maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                    ),
-                                    if (prof.user?.location?.address != null &&
-                                        prof
-                                            .user!
-                                            .location!
-                                            .address!
-                                            .isNotEmpty) ...[
-                                      SizedBox(height: 3.h),
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            Icons.location_on_outlined,
-                                            size: 13.r,
-                                            color: const Color(0xFFCCA76A),
-                                          ),
-                                          SizedBox(width: 4.w),
-                                          Expanded(
-                                            child: Text(
-                                              prof.user!.location!.address!,
-                                              style: TextStyle(
-                                                fontSize: 11.sp,
-                                                color: isDark
-                                                    ? Colors.grey[300]
-                                                    : Colors.grey[700],
-                                                fontFamily: 'Urbanist',
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                    if (prof.user?.location?.latitude != null &&
-                                        prof.user?.location?.longitude !=
-                                            null) ...[
-                                      SizedBox(height: 2.h),
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            Icons.my_location,
-                                            size: 12.r,
-                                            color: Colors.grey[500],
-                                          ),
-                                          SizedBox(width: 4.w),
-                                          Text(
-                                            'Lat: ${prof.user!.location!.latitude!.toStringAsFixed(4)}, Lng: ${prof.user!.location!.longitude!.toStringAsFixed(4)}',
-                                            style: TextStyle(
-                                              fontSize: 10.sp,
-                                              color: Colors.grey[500],
-                                              fontFamily: 'Urbanist',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                    SizedBox(height: 8.h),
-                                    Row(
-                                      children: [
-                                        Icon(
-                                          Icons.star_rounded,
-                                          color: Colors.amber,
-                                          size: 18.r,
-                                        ),
-                                        SizedBox(width: 4.w),
-                                        Text(
-                                          prof.rating?.toStringAsFixed(1) ??
-                                              '0.0',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 13.sp,
-                                            color: isDark
-                                                ? Colors.white
-                                                : const Color(0xFF001A51),
-                                          ),
-                                        ),
-                                        const Spacer(),
-                                        Container(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 8.w,
-                                            vertical: 2.h,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: const Color(0x1A00B2AE),
-                                            borderRadius: BorderRadius.circular(
-                                              6.r,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            '${prof.distance?.toStringAsFixed(1)} km',
-                                            style: TextStyle(
-                                              color: const Color(0xFF00B2AE),
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 12.sp,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
                                     ),
                                   ],
                                 ),
@@ -530,154 +413,119 @@ class NearByView extends GetView<NearByController> {
                       );
                     }
 
-                    if (controller.nearbyProfessionals.isEmpty) {
-                      return Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 14.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isDark ? AppColors.surfaceColor : Colors.white,
-                          borderRadius: BorderRadius.circular(16.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.12),
-                              blurRadius: 15,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                          border: Border.all(
-                            color: isDark
-                                ? Colors.white12
-                                : const Color(0xFFE5E7EB),
+                    final selectedProf = controller.selectedProfessional.value;
+                    if (selectedProf == null) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 12.h,
                           ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.all(10.r),
-                              decoration: BoxDecoration(
-                                color: const Color(
-                                  0xFFCCA76A,
-                                ).withValues(alpha: 0.15),
-                                shape: BoxShape.circle,
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? AppColors.surfaceColor
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(16.r),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.12),
+                                blurRadius: 15,
+                                offset: const Offset(0, 5),
                               ),
-                              child: Icon(
-                                Icons.person_search_outlined,
-                                color: const Color(0xFFCCA76A),
-                                size: 24.r,
-                              ),
+                            ],
+                            border: Border.all(
+                              color: isDark
+                                  ? Colors.white12
+                                  : const Color(0xFFE5E7EB),
                             ),
-                            SizedBox(width: 14.w),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    'No services in this area',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14.sp,
-                                      color: isDark
-                                          ? Colors.white
-                                          : const Color(0xFF001A51),
-                                      fontFamily: 'Urbanist',
-                                    ),
-                                  ),
-                                  SizedBox(height: 2.h),
-                                  Text(
-                                    'No professionals found within ${NearByController.maxNearbyRadiusKm.toInt()} km. Search or tap another area.',
-                                    style: TextStyle(
-                                      fontSize: 11.sp,
-                                      color: isDark
-                                          ? Colors.grey[400]
-                                          : Colors.grey[600],
-                                      fontFamily: 'Urbanist',
-                                    ),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ],
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.all(8.r),
+                                decoration: const BoxDecoration(
+                                  color: Color(0x1A00B2AE),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.near_me_rounded,
+                                  color: const Color(0xFF00B2AE),
+                                  size: 20.r,
+                                ),
                               ),
-                            ),
-                          ],
+                              SizedBox(width: 12.w),
+                              Expanded(
+                                child: Text(
+                                  '${controller.nearbyProfessionals.length} professional${controller.nearbyProfessionals.length > 1 ? 's' : ''} available nearby',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13.sp,
+                                    color: isDark
+                                        ? Colors.white
+                                        : const Color(0xFF001A51),
+                                    fontFamily: 'Urbanist',
+                                  ),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  controller.selectProfessional(
+                                    controller.nearbyProfessionals.first,
+                                  );
+                                },
+                                style: TextButton.styleFrom(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10.w,
+                                    vertical: 4.h,
+                                  ),
+                                  minimumSize: Size.zero,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: Text(
+                                  'View',
+                                  style: TextStyle(
+                                    color: const Color(0xFFCCA76A),
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13.sp,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     }
 
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 12.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isDark ? AppColors.surfaceColor : Colors.white,
-                        borderRadius: BorderRadius.circular(16.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.12),
-                            blurRadius: 15,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                        border: Border.all(
-                          color: isDark
-                              ? Colors.white12
-                              : const Color(0xFFE5E7EB),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.all(8.r),
-                            decoration: const BoxDecoration(
-                              color: Color(0x1A00B2AE),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.near_me_rounded,
-                              color: const Color(0xFF00B2AE),
-                              size: 20.r,
-                            ),
-                          ),
-                          SizedBox(width: 12.w),
-                          Expanded(
-                            child: Text(
-                              '${controller.nearbyProfessionals.length} professional${controller.nearbyProfessionals.length > 1 ? 's' : ''} available nearby',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13.sp,
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFF001A51),
-                                fontFamily: 'Urbanist',
-                              ),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              controller.selectedProfessional.value =
-                                  controller.nearbyProfessionals.first;
-                            },
-                            style: TextButton.styleFrom(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10.w,
-                                vertical: 4.h,
-                              ),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            child: Text(
-                              'View',
-                              style: TextStyle(
-                                color: const Color(0xFFCCA76A),
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13.sp,
-                              ),
-                            ),
-                          ),
-                        ],
+                    // Swipeable PageView for professionals
+                    return SizedBox(
+                      height: 195.h,
+                      child: PageView.builder(
+                        controller: controller.pageController,
+                        itemCount: controller.nearbyProfessionals.length,
+                        physics: const BouncingScrollPhysics(),
+                        onPageChanged: (index) {
+                          if (index >= 0 &&
+                              index < controller.nearbyProfessionals.length) {
+                            controller.selectProfessional(
+                              controller.nearbyProfessionals[index],
+                              animatePage: false,
+                            );
+                          }
+                        },
+                        itemBuilder: (context, index) {
+                          final prof = controller.nearbyProfessionals[index];
+                          final isSelected = selectedProf.id == prof.id;
+                          return _buildProfessionalCard(
+                            context: context,
+                            prof: prof,
+                            index: index,
+                            total: controller.nearbyProfessionals.length,
+                            isSelected: isSelected,
+                            isDark: isDark,
+                          );
+                        },
                       ),
                     );
                   }),
@@ -686,6 +534,278 @@ class NearByView extends GetView<NearByController> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildProfessionalCard({
+    required BuildContext context,
+    required NearbyProfessionalData prof,
+    required int index,
+    required int total,
+    required bool isSelected,
+    required bool isDark,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
+      child: GestureDetector(
+        onTap: () {
+          if (prof.id != null) {
+            Get.toNamed(
+              Routes.ARTIST_DETAILS,
+              arguments: {'professionalId': prof.id},
+            );
+          }
+        },
+        child: Container(
+          padding: EdgeInsets.all(12.r),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.surfaceColor : Colors.white,
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: isSelected
+                  ? const Color(0xFFCCA76A)
+                  : (isDark
+                        ? Colors.white.withValues(alpha: 0.1)
+                        : const Color(0xFFE5E7EB)),
+              width: isSelected ? 1.5 : 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isSelected ? 0.18 : 0.10),
+                blurRadius: isSelected ? 16 : 10,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              // Profile Image
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12.r),
+                child:
+                    prof.user?.profileImage != null &&
+                        prof.user!.profileImage!.isNotEmpty
+                    ? Image.network(
+                        prof.user!.profileImage!,
+                        width: 78.w,
+                        height: 78.h,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Image.asset(
+                          'assets/images/makeup_artist.png',
+                          width: 78.w,
+                          height: 78.h,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : Container(
+                        width: 78.w,
+                        height: 78.h,
+                        color: isDark ? Colors.grey[800] : Colors.grey[200],
+                        child: Icon(
+                          Icons.person,
+                          size: 38.r,
+                          color: Colors.grey[500],
+                        ),
+                      ),
+              ),
+              SizedBox(width: 12.w),
+              // Professional Info Column
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            prof.user?.name ?? 'Unknown Artist',
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: isDark
+                                      ? Colors.white
+                                      : const Color(0xFF001A51),
+                                ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (total > 1) ...[
+                          Container(
+                            margin: EdgeInsets.only(right: 6.w),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                              vertical: 2.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(
+                                0xFFCCA76A,
+                              ).withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.swap_horiz_rounded,
+                                  size: 11.r,
+                                  color: const Color(0xFFCCA76A),
+                                ),
+                                SizedBox(width: 2.w),
+                                Text(
+                                  '${index + 1}/$total',
+                                  style: TextStyle(
+                                    fontSize: 10.sp,
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color(0xFFCCA76A),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        GestureDetector(
+                          onTap: () =>
+                              controller.selectedProfessional.value = null,
+                          child: Icon(
+                            Icons.close,
+                            size: 18.r,
+                            color: Colors.grey[500],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 3.h),
+                    Text(
+                      prof.specialization?.join(', ') ?? 'No specialization',
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: isDark ? Colors.grey[400] : Colors.grey[600],
+                        fontFamily: 'Urbanist',
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (prof.user?.location?.address != null &&
+                        prof.user!.location!.address!.isNotEmpty) ...[
+                      SizedBox(height: 2.h),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 12.r,
+                            color: const Color(0xFFCCA76A),
+                          ),
+                          SizedBox(width: 4.w),
+                          Expanded(
+                            child: Text(
+                              prof.user!.location!.address!,
+                              style: TextStyle(
+                                fontSize: 10.5.sp,
+                                color: isDark
+                                    ? Colors.grey[300]
+                                    : Colors.grey[700],
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.w500,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                    SizedBox(height: 4.h),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.star_rounded,
+                          color: Colors.amber,
+                          size: 16.r,
+                        ),
+                        SizedBox(width: 3.w),
+                        Text(
+                          prof.rating?.toStringAsFixed(1) ?? '0.0',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12.sp,
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF001A51),
+                          ),
+                        ),
+                        const Spacer(),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 7.w,
+                            vertical: 2.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0x1A00B2AE),
+                            borderRadius: BorderRadius.circular(6.r),
+                          ),
+                          child: Text(
+                            '${prof.distance?.toStringAsFixed(1)} km',
+                            style: TextStyle(
+                              color: const Color(0xFF00B2AE),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 11.sp,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 6.h),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 34.h,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          if (prof.id != null) {
+                            Get.toNamed(
+                              Routes.ARTIST_DETAILS,
+                              arguments: {'professionalId': prof.id},
+                            );
+                          }
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primaryColor,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          padding: EdgeInsets.zero,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.calendar_month_outlined,
+                              size: 14.r,
+                              color: Colors.white,
+                            ),
+                            SizedBox(width: 5.w),
+                            Text(
+                              'Connect with Professional',
+                              style: TextStyle(
+                                fontSize: 11.5.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

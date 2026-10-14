@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
 import 'package:lavishly/app/modules/client/home/model/client_service_model.dart';
+import 'package:lavishly/app/modules/client/home/model/client_profile_model.dart';
 
 import '../../../../data/models/near_by/artist_model.dart';
 import '../model/location_suggestion.dart';
@@ -19,8 +20,6 @@ import '../model/nearby_professional_model.dart';
 import 'package:lavishly/core/utils/location_helper.dart';
 
 class NearByController extends GetxController {
-  static const double maxNearbyRadiusKm = 30.0;
-
   final HomeController homeController = Get.find<HomeController>();
   final TextEditingController searchController = TextEditingController();
   final MapController mapController = MapController();
@@ -28,7 +27,8 @@ class NearByController extends GetxController {
 
   final artists = <Artist>[].obs;
   final nearbyProfessionals = <NearbyProfessionalData>[].obs;
-  final Rx<NearbyProfessionalData?> selectedProfessional = Rx<NearbyProfessionalData?>(null);
+  final Rx<NearbyProfessionalData?> selectedProfessional =
+      Rx<NearbyProfessionalData?>(null);
   final selectedArtistIndex = 0.obs;
   final isFetchingNearby = false.obs;
   final RxString currentAddress = ''.obs;
@@ -39,9 +39,20 @@ class NearByController extends GetxController {
   final Rx<LatLng> userPosition = const LatLng(23.8103, 90.4125).obs;
   bool isMapReady = false;
 
+  final Map<String, Map<String, dynamic>> _userLocationCache = {};
+  late final PageController pageController;
+
   void onMapReady() {
     isMapReady = true;
-    moveMap(userPosition.value);
+    if (selectedProfessional.value != null) {
+      _adjustMapCamera(
+        userPosition.value.latitude,
+        userPosition.value.longitude,
+        selectedProfessional.value!,
+      );
+    } else {
+      moveMap(userPosition.value);
+    }
   }
 
   void moveMap(LatLng position, [double? zoom]) {
@@ -50,7 +61,7 @@ class NearByController extends GetxController {
       double targetZoom = zoom ?? 15.0;
       try {
         final currentZoom = mapController.camera.zoom;
-        if (currentZoom > 0) targetZoom = currentZoom;
+        if (currentZoom > 0 && zoom == null) targetZoom = currentZoom;
       } catch (_) {}
       mapController.move(position, targetZoom);
     } catch (e) {
@@ -58,26 +69,151 @@ class NearByController extends GetxController {
     }
   }
 
+  void selectProfessional(
+    NearbyProfessionalData prof, {
+    bool animatePage = true,
+  }) {
+    selectedProfessional.value = prof;
+    _adjustMapCamera(
+      userPosition.value.latitude,
+      userPosition.value.longitude,
+      prof,
+    );
+
+    if (animatePage) {
+      final index = nearbyProfessionals.indexWhere((p) => p.id == prof.id);
+      if (index != -1) {
+        if (pageController.hasClients) {
+          if (pageController.page?.round() != index) {
+            pageController.animateToPage(
+              index,
+              duration: const Duration(milliseconds: 350),
+              curve: Curves.easeInOutCubic,
+            );
+          }
+        } else {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (pageController.hasClients) {
+              try {
+                pageController.jumpToPage(index);
+              } catch (_) {}
+            }
+          });
+        }
+      }
+    }
+  }
+
+  void _adjustMapCamera(
+    double userLat,
+    double userLng,
+    NearbyProfessionalData prof,
+  ) {
+    if (!isMapReady) return;
+    final pLat = prof.user?.location?.latitude;
+    final pLng = prof.user?.location?.longitude;
+    if (pLat != null && pLng != null && pLat != 0.0 && pLng != 0.0) {
+      final dist = prof.distance ?? 0.0;
+      double targetZoom;
+      if (dist <= 2.0) {
+        targetZoom = 15.0;
+      } else if (dist <= 6.0) {
+        targetZoom = 13.5;
+      } else if (dist <= 15.0) {
+        targetZoom = 12.0;
+      } else if (dist <= 40.0) {
+        targetZoom = 10.5;
+      } else {
+        targetZoom = 9.0;
+      }
+      final midLat = (userLat + pLat) / 2;
+      final midLng = (userLng + pLng) / 2;
+      moveMap(LatLng(midLat, midLng), targetZoom);
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
+    pageController = PageController(viewportFraction: 0.88);
+    _prefillFromCachedProfile();
     _setupPositionListener();
+    _listenToProfileChanges();
     _initializeLocation();
     loadArtists();
+  }
+
+  void _prefillFromCachedProfile() {
+    final cachedLoc = homeController.clientData.value?.data?.location;
+    if (cachedLoc?.latitude != null &&
+        cachedLoc?.longitude != null &&
+        cachedLoc!.latitude! != 0.0 &&
+        cachedLoc.longitude! != 0.0) {
+      userPosition.value = LatLng(cachedLoc.latitude!, cachedLoc.longitude!);
+      if (cachedLoc.address != null && cachedLoc.address!.trim().isNotEmpty) {
+        currentAddress.value = cachedLoc.address!.trim();
+      } else {
+        final parts = <String>[];
+        if (cachedLoc.city != null && cachedLoc.city!.trim().isNotEmpty) {
+          parts.add(cachedLoc.city!.trim());
+        }
+        if (cachedLoc.state != null && cachedLoc.state!.trim().isNotEmpty) {
+          parts.add(cachedLoc.state!.trim());
+        }
+        if (cachedLoc.country != null && cachedLoc.country!.trim().isNotEmpty) {
+          parts.add(cachedLoc.country!.trim());
+        }
+        if (parts.isNotEmpty) {
+          currentAddress.value = parts.join(', ');
+        }
+      }
+    }
+  }
+
+  void _listenToProfileChanges() {
+    ever(homeController.clientData, (profile) {
+      final loc = profile?.data?.location;
+      if (loc?.latitude != null &&
+          loc?.longitude != null &&
+          loc!.latitude! != 0.0 &&
+          loc.longitude! != 0.0) {
+        _applyProfileLocation(
+          loc.latitude!,
+          loc.longitude!,
+          loc.address,
+          loc.city,
+          loc.state,
+          loc.country,
+        );
+      }
+    });
   }
 
   void _setupPositionListener() {
     // Automatically move map when userPosition changes and map is mounted
     ever(userPosition, (LatLng position) {
-      moveMap(position);
+      if (selectedProfessional.value != null) {
+        _adjustMapCamera(
+          position.latitude,
+          position.longitude,
+          selectedProfessional.value!,
+        );
+      } else {
+        moveMap(position);
+      }
     });
   }
 
   void _initializeLocation() async {
-    await fetchProfileLocation();
+    // 1. Prioritize user profile location on entry (do not fetch live device GPS automatically)
+    bool hasProfileLoc = await fetchProfileLocation();
+    // 2. Only if the profile has no coordinates or address, fall back to device GPS
+    if (!hasProfileLoc) {
+      await fetchCurrentDeviceLocation(showErrors: false);
+    }
   }
 
-  Future<void> fetchProfileLocation() async {
+  Future<bool> fetchProfileLocation() async {
     try {
       // 1. Check if HomeController already cached clientData
       final cachedProfile = homeController.clientData.value?.data;
@@ -94,18 +230,26 @@ class NearByController extends GetxController {
           loc.state,
           loc.country,
         );
-        return;
       }
 
-      // 2. Fetch directly from GET /users/profile
-      log('📡 Fetching user profile location via GET ${Urls.baseUrl}${Urls.getProfile}');
+      // 2. Fetch directly from GET /users/profile to ensure freshest data
+      log(
+        '📡 Fetching user profile location via GET ${Urls.baseUrl}${Urls.getProfile}',
+      );
       final response = await _networkCaller.getRequest(
         url: '${Urls.baseUrl}${Urls.getProfile}',
       );
 
       if (response.isSuccess && response.responseData != null) {
+        try {
+          homeController.clientData.value = ClientProfileModel.fromJson(
+            response.responseData!,
+          );
+        } catch (_) {}
+
         final data = response.responseData!['data'];
-        if (data is Map<String, dynamic> && data['location'] is Map<String, dynamic>) {
+        if (data is Map<String, dynamic> &&
+            data['location'] is Map<String, dynamic>) {
           final loc = data['location'] as Map<String, dynamic>;
           double? lat;
           double? lng;
@@ -124,7 +268,9 @@ class NearByController extends GetxController {
           if ((lat == null || lng == null || (lat == 0.0 && lng == 0.0)) &&
               address != null &&
               address.trim().isNotEmpty) {
-            final geocoded = await LocationHelper.geocodeAddress(address.trim());
+            final geocoded = await LocationHelper.geocodeAddress(
+              address.trim(),
+            );
             lat = geocoded['latitude'];
             lng = geocoded['longitude'];
             city ??= geocoded['city'];
@@ -134,9 +280,16 @@ class NearByController extends GetxController {
 
           if (lat != null && lng != null && lat != 0.0 && lng != 0.0) {
             _applyProfileLocation(lat, lng, address, city, state, country);
-            return;
+            return true;
           }
         }
+      }
+
+      if (cachedProfile?.location?.latitude != null &&
+          cachedProfile?.location?.longitude != null &&
+          cachedProfile!.location!.latitude! != 0.0 &&
+          cachedProfile.location!.longitude! != 0.0) {
+        return true;
       }
     } catch (e) {
       log('Error fetching profile location: $e');
@@ -147,6 +300,7 @@ class NearByController extends GetxController {
       userPosition.value.latitude,
       userPosition.value.longitude,
     );
+    return false;
   }
 
   void _applyProfileLocation(
@@ -157,24 +311,47 @@ class NearByController extends GetxController {
     String? state,
     String? country,
   ) {
+    final bool positionChanged =
+        (userPosition.value.latitude != lat ||
+        userPosition.value.longitude != lng);
+
     userPosition.value = LatLng(lat, lng);
+    homeController.latitude.value = lat;
+    homeController.longitude.value = lng;
 
-    final parts = <String>[];
-    if (address != null && address.trim().isNotEmpty) parts.add(address.trim());
-    if (city != null && city.trim().isNotEmpty && !parts.contains(city.trim())) parts.add(city.trim());
-    if (state != null && state.trim().isNotEmpty && !parts.contains(state.trim())) parts.add(state.trim());
-    if (country != null && country.trim().isNotEmpty && !parts.contains(country.trim())) parts.add(country.trim());
-
-    if (parts.isNotEmpty) {
-      currentAddress.value = parts.join(', ');
+    if (address != null && address.trim().isNotEmpty) {
+      currentAddress.value = address.trim();
     } else {
-      updateAddressFromCoordinates(lat, lng);
+      final parts = <String>[];
+      if (city != null && city.trim().isNotEmpty) parts.add(city.trim());
+      if (state != null &&
+          state.trim().isNotEmpty &&
+          !parts.contains(state.trim())) {
+        parts.add(state.trim());
+      }
+      if (country != null &&
+          country.trim().isNotEmpty &&
+          !parts.contains(country.trim())) {
+        parts.add(country.trim());
+      }
+
+      if (parts.isNotEmpty) {
+        currentAddress.value = parts.join(', ');
+      } else {
+        updateAddressFromCoordinates(lat, lng);
+      }
+    }
+
+    if (currentAddress.value.isNotEmpty) {
+      homeController.currentLocation.value = currentAddress.value;
     }
 
     moveMap(userPosition.value);
-    log('📍 Initial location set from profile: $lat, $lng (${currentAddress.value})');
+    log('📍 Location set from profile: $lat, $lng (${currentAddress.value})');
 
-    fetchNearbyProfessionals(lat, lng);
+    if (positionChanged || nearbyProfessionals.isEmpty) {
+      fetchNearbyProfessionals(lat, lng);
+    }
   }
 
   /// Fetch live location using Geolocator
@@ -219,7 +396,9 @@ class NearByController extends GetxController {
       }
 
       Position position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
       );
 
       log('📍 Live GPS fetched: ${position.latitude}, ${position.longitude}');
@@ -281,16 +460,13 @@ class NearByController extends GetxController {
     selectedProfessional.value = null;
     userPosition.value = point;
     updateAddressFromCoordinates(point.latitude, point.longitude);
-    await fetchNearbyProfessionals(
-      point.latitude,
-      point.longitude,
-    );
+    await fetchNearbyProfessionals(point.latitude, point.longitude);
   }
 
   Future<void> updateAddressFromCoordinates(double lat, double lng) async {
     try {
-      List<geocoding.Placemark> placemarks =
-          await geocoding.placemarkFromCoordinates(lat, lng);
+      List<geocoding.Placemark> placemarks = await geocoding
+          .placemarkFromCoordinates(lat, lng);
       if (placemarks.isNotEmpty) {
         final place = placemarks.first;
         final parts = <String>[];
@@ -349,10 +525,7 @@ class NearByController extends GetxController {
 
     try {
       isFetchingNearby.value = true;
-      final body = {
-        "latitude": latitude,
-        "longitude": longitude,
-      };
+      final body = {"latitude": latitude, "longitude": longitude};
 
       log('📡 Fetching nearby professionals with body: $body');
 
@@ -363,36 +536,47 @@ class NearByController extends GetxController {
 
       if (response.isSuccess && response.responseData != null) {
         log('✅ Nearby professionals response received');
-        final responseData = NearbyProfessionalResponse.fromJson(response.responseData!);
+        final responseData = NearbyProfessionalResponse.fromJson(
+          response.responseData!,
+        );
         final rawList = responseData.data ?? [];
 
-        // STRICT FILTER: Only keep professionals within maxNearbyRadiusKm
         final filtered = <NearbyProfessionalData>[];
         for (var prof in rawList) {
           double? pLat = prof.user?.location?.latitude;
           double? pLng = prof.user?.location?.longitude;
           double dist = prof.distance?.toDouble() ?? 0.0;
           if (pLat != null && pLng != null && pLat != 0.0 && pLng != 0.0) {
-            dist = Geolocator.distanceBetween(latitude, longitude, pLat, pLng) / 1000;
+            dist =
+                Geolocator.distanceBetween(latitude, longitude, pLat, pLng) /
+                1000;
           }
-          if (dist <= maxNearbyRadiusKm) {
-            prof.distance = dist;
-            filtered.add(prof);
-          }
+          prof.distance = dist;
+          filtered.add(prof);
         }
 
-        filtered.sort((a, b) => (a.distance ?? 0.0).compareTo(b.distance ?? 0.0));
+        filtered.sort(
+          (a, b) => (a.distance ?? 0.0).compareTo(b.distance ?? 0.0),
+        );
 
         if (filtered.isNotEmpty) {
           nearbyProfessionals.value = filtered;
           selectedProfessional.value = filtered.first;
-          log('✅ Loaded ${filtered.length} professionals within $maxNearbyRadiusKm km from POST /nearby');
+          _adjustMapCamera(latitude, longitude, filtered.first);
+          if (pageController.hasClients) {
+            try {
+              pageController.jumpToPage(0);
+            } catch (_) {}
+          }
+          log('✅ Loaded ${filtered.length} professionals from POST /nearby');
         } else {
-          log('⚠️ No professionals within $maxNearbyRadiusKm km from POST /nearby. Checking fallback...');
+          log('⚠️ No professionals from POST /nearby. Checking fallback...');
           await _fetchFallbackProfessionals(latitude, longitude);
         }
       } else {
-        log('❌ Failed to fetch nearby professionals, trying fallback: ${response.errorMessage}');
+        log(
+          '❌ Failed to fetch nearby professionals, trying fallback: ${response.errorMessage}',
+        );
         await _fetchFallbackProfessionals(latitude, longitude);
       }
     } catch (e) {
@@ -403,7 +587,10 @@ class NearByController extends GetxController {
     }
   }
 
-  Future<void> _fetchFallbackProfessionals(double userLat, double userLng) async {
+  Future<void> _fetchFallbackProfessionals(
+    double userLat,
+    double userLng,
+  ) async {
     try {
       log('📡 Fetching all verified professionals via GET /professionals');
       final response = await _networkCaller.getRequest(
@@ -411,7 +598,9 @@ class NearByController extends GetxController {
       );
 
       if (response.isSuccess && response.responseData != null) {
-        final serviceResponse = ClientServiceModel.fromJson(response.responseData!);
+        final serviceResponse = ClientServiceModel.fromJson(
+          response.responseData!,
+        );
         final list = serviceResponse.data ?? [];
 
         List<NearbyProfessionalData> fallbackList = [];
@@ -423,29 +612,40 @@ class NearByController extends GetxController {
           String? pState = item.user?.location?.state;
           String? pCountry = item.user?.location?.country;
 
-          // If location is missing from GET /professionals, fetch user details via GET /users/:userId
-          if ((pLat == null || pLng == null || (pLat == 0.0 && pLng == 0.0) || pAddress == null) &&
+          // If location is missing from GET /professionals, fetch user details via GET /users/:userId (using cache if available)
+          if ((pLat == null ||
+                  pLng == null ||
+                  (pLat == 0.0 && pLng == 0.0) ||
+                  pAddress == null) &&
               item.userId != null &&
               item.userId!.isNotEmpty) {
             try {
-              final userRes = await _networkCaller.getRequest(
-                url: '${Urls.baseUrl}/users/${item.userId}',
-              );
-              if (userRes.isSuccess && userRes.responseData != null) {
-                final userData = userRes.responseData!['data'];
-                if (userData is Map<String, dynamic> &&
-                    userData['location'] is Map<String, dynamic>) {
-                  final locData = userData['location'] as Map<String, dynamic>;
-                  pAddress = locData['address']?.toString() ?? pAddress;
-                  pCity = locData['city']?.toString() ?? pCity;
-                  pState = locData['state']?.toString() ?? pState;
-                  pCountry = locData['country']?.toString() ?? pCountry;
-                  if (locData['latitude'] != null) {
-                    pLat = double.tryParse(locData['latitude'].toString());
+              Map<String, dynamic>? userData = _userLocationCache[item.userId!];
+              if (userData == null) {
+                final userRes = await _networkCaller.getRequest(
+                  url: '${Urls.baseUrl}/users/${item.userId}',
+                );
+                if (userRes.isSuccess && userRes.responseData != null) {
+                  final data = userRes.responseData!['data'];
+                  if (data is Map<String, dynamic>) {
+                    userData = data;
+                    _userLocationCache[item.userId!] = data;
                   }
-                  if (locData['longitude'] != null) {
-                    pLng = double.tryParse(locData['longitude'].toString());
-                  }
+                }
+              }
+
+              if (userData != null &&
+                  userData['location'] is Map<String, dynamic>) {
+                final locData = userData['location'] as Map<String, dynamic>;
+                pAddress = locData['address']?.toString() ?? pAddress;
+                pCity = locData['city']?.toString() ?? pCity;
+                pState = locData['state']?.toString() ?? pState;
+                pCountry = locData['country']?.toString() ?? pCountry;
+                if (locData['latitude'] != null) {
+                  pLat = double.tryParse(locData['latitude'].toString());
+                }
+                if (locData['longitude'] != null) {
+                  pLng = double.tryParse(locData['longitude'].toString());
                 }
               }
             } catch (e) {
@@ -458,8 +658,11 @@ class NearByController extends GetxController {
               pAddress != null &&
               pAddress.trim().isNotEmpty) {
             try {
-              final geocoded = await LocationHelper.geocodeAddress(pAddress.trim());
-              if (geocoded['latitude'] != null && geocoded['longitude'] != null) {
+              final geocoded = await LocationHelper.geocodeAddress(
+                pAddress.trim(),
+              );
+              if (geocoded['latitude'] != null &&
+                  geocoded['longitude'] != null) {
                 pLat = geocoded['latitude'];
                 pLng = geocoded['longitude'];
                 pCity ??= geocoded['city'];
@@ -478,60 +681,68 @@ class NearByController extends GetxController {
 
           double distance = 0.0;
           if (userLat != 0.0 && userLng != 0.0) {
-            distance = Geolocator.distanceBetween(userLat, userLng, pLat, pLng) / 1000;
+            distance =
+                Geolocator.distanceBetween(userLat, userLng, pLat, pLng) / 1000;
           }
 
-          log('📍 Professional "${item.user?.name}": Lat=$pLat, Lng=$pLng, Dist=${distance.toStringAsFixed(1)} km');
+          log(
+            '📍 Professional "${item.user?.name}": Lat=$pLat, Lng=$pLng, Dist=${distance.toStringAsFixed(1)} km',
+          );
 
-          // STRICT FILTER: Only show if within maxNearbyRadiusKm
-          if (distance <= maxNearbyRadiusKm) {
-            fallbackList.add(
-              NearbyProfessionalData(
-                id: item.id,
-                userId: item.userId,
-                specialization: item.specialization,
-                workingDays: item.workingDays,
-                startTime: item.startTime,
-                endTime: item.endTime,
-                bio: item.bio,
-                experience: item.experience,
-                rating: item.rating,
-                totalReviews: item.totalReviews,
-                isAvailable: item.isAvailable,
-                verification: item.verification,
-                earnings: item.earnings,
-                createdAt: item.createdAt,
-                updatedAt: item.updatedAt,
-                user: NearbyUser(
-                  id: item.user?.id,
-                  name: item.user?.name,
-                  profileImage: item.user?.profileImage,
-                  location: NearbyLocation(
-                    latitude: pLat,
-                    longitude: pLng,
-                    address: pAddress,
-                    city: pCity,
-                    state: pState,
-                    country: pCountry,
-                  ),
+          fallbackList.add(
+            NearbyProfessionalData(
+              id: item.id,
+              userId: item.userId,
+              specialization: item.specialization,
+              workingDays: item.workingDays,
+              startTime: item.startTime,
+              endTime: item.endTime,
+              bio: item.bio,
+              experience: item.experience,
+              rating: item.rating,
+              totalReviews: item.totalReviews,
+              isAvailable: item.isAvailable,
+              verification: item.verification,
+              earnings: item.earnings,
+              createdAt: item.createdAt,
+              updatedAt: item.updatedAt,
+              user: NearbyUser(
+                id: item.user?.id,
+                name: item.user?.name,
+                profileImage: item.user?.profileImage,
+                location: NearbyLocation(
+                  latitude: pLat,
+                  longitude: pLng,
+                  address: pAddress,
+                  city: pCity,
+                  state: pState,
+                  country: pCountry,
                 ),
-                distance: distance,
               ),
-            );
-          } else {
-            log('🚫 Professional "${item.user?.name}" is ${distance.toStringAsFixed(1)} km away (> $maxNearbyRadiusKm km). Skipped.');
-          }
+              distance: distance,
+            ),
+          );
         }
 
-        fallbackList.sort((a, b) => (a.distance ?? 0.0).compareTo(b.distance ?? 0.0));
+        fallbackList.sort(
+          (a, b) => (a.distance ?? 0.0).compareTo(b.distance ?? 0.0),
+        );
 
         nearbyProfessionals.value = fallbackList;
         if (fallbackList.isNotEmpty) {
           selectedProfessional.value = fallbackList.first;
+          _adjustMapCamera(userLat, userLng, fallbackList.first);
+          if (pageController.hasClients) {
+            try {
+              pageController.jumpToPage(0);
+            } catch (_) {}
+          }
         } else {
           selectedProfessional.value = null;
         }
-        log('✅ Loaded ${fallbackList.length} professionals within $maxNearbyRadiusKm km via fallback GET /professionals');
+        log(
+          '✅ Loaded ${fallbackList.length} professionals with locations via fallback GET /professionals',
+        );
       } else {
         nearbyProfessionals.value = [];
         selectedProfessional.value = null;
@@ -556,16 +767,18 @@ class NearByController extends GetxController {
       final url = Uri.parse(
         'https://nominatim.openstreetmap.org/search?q=${Uri.encodeComponent(trimmed)}&format=json&limit=5',
       );
-      final response = await http.get(
-        url,
-        headers: {'User-Agent': 'FrankieUkaApp/1.0'},
-      ).timeout(const Duration(seconds: 5));
+      final response = await http
+          .get(url, headers: {'User-Agent': 'FrankieUkaApp/1.0'})
+          .timeout(const Duration(seconds: 5));
 
       if (response.statusCode == 200) {
         final List data = jsonDecode(response.body);
-        searchSuggestions.value = data.map((item) {
-          return LocationSuggestion.fromJson(item as Map<String, dynamic>);
-        }).where((s) => s.latitude != 0.0 && s.longitude != 0.0).toList();
+        searchSuggestions.value = data
+            .map((item) {
+              return LocationSuggestion.fromJson(item as Map<String, dynamic>);
+            })
+            .where((s) => s.latitude != 0.0 && s.longitude != 0.0)
+            .toList();
       } else {
         await _fallbackGeocodingSuggestions(trimmed);
       }
@@ -579,8 +792,9 @@ class NearByController extends GetxController {
 
   Future<void> _fallbackGeocodingSuggestions(String query) async {
     try {
-      List<geocoding.Location> locations =
-          await geocoding.locationFromAddress(query);
+      List<geocoding.Location> locations = await geocoding.locationFromAddress(
+        query,
+      );
       if (locations.isNotEmpty) {
         searchSuggestions.value = locations.take(3).map((loc) {
           return LocationSuggestion(
@@ -598,7 +812,9 @@ class NearByController extends GetxController {
   }
 
   Future<void> selectLocationSuggestion(LocationSuggestion suggestion) async {
-    log('📍 Selected location: ${suggestion.displayName} (${suggestion.latitude}, ${suggestion.longitude})');
+    log(
+      '📍 Selected location: ${suggestion.displayName} (${suggestion.latitude}, ${suggestion.longitude})',
+    );
     searchSuggestions.clear();
     searchController.text = suggestion.displayName;
     currentAddress.value = suggestion.displayName;
@@ -609,10 +825,7 @@ class NearByController extends GetxController {
 
     moveMap(point);
 
-    await fetchNearbyProfessionals(
-      point.latitude,
-      point.longitude,
-    );
+    await fetchNearbyProfessionals(point.latitude, point.longitude);
   }
 
   Future<void> submitSearch(String query) async {
@@ -637,19 +850,13 @@ class NearByController extends GetxController {
         query,
       );
       if (locations.isNotEmpty) {
-        final point = LatLng(
-          locations[0].latitude,
-          locations[0].longitude,
-        );
+        final point = LatLng(locations[0].latitude, locations[0].longitude);
         userPosition.value = point;
         currentAddress.value = query;
         selectedProfessional.value = null;
         updateAddressFromCoordinates(point.latitude, point.longitude);
         moveMap(point);
-        await fetchNearbyProfessionals(
-          point.latitude,
-          point.longitude,
-        );
+        await fetchNearbyProfessionals(point.latitude, point.longitude);
       } else {
         Get.snackbar(
           'Error',
@@ -671,6 +878,7 @@ class NearByController extends GetxController {
   @override
   void onClose() {
     searchController.dispose();
+    pageController.dispose();
     super.onClose();
   }
 }
