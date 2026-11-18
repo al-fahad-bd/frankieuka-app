@@ -6,7 +6,7 @@ import 'package:lavishly/core/services/api_services/shared_preferences_helper.da
 import 'package:get_storage/get_storage.dart';
 import 'package:lavishly/my_app.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart'; // FlutterFire CLI generate করা file
+import 'firebase_options.dart';
 
 class MyHttpOverrides extends HttpOverrides {
   @override
