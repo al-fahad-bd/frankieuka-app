@@ -42,8 +42,9 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
         ? Colors.black.withValues(alpha: 0.45)
         : Colors.black.withValues(alpha: 0.08);
 
-    final isCenterSelected =
-        (!widget.isProfessional && widget.currentIndex == 2);
+    // Client centre button (Book Now) opens a new screen, so it is never a
+    // selected tab.
+    const isCenterSelected = false;
 
     return SizedBox(
       height: totalHeight,
@@ -82,20 +83,40 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
                     isDark: isDark,
                   ),
                 ),
+                // Client screens: 0 Home, 1 Near By, 2 Booking, 3 Profile.
+                // Professional screens: 0 Home, 1 Booking, 2 Earning, 3 Settings.
                 Expanded(
                   child: _buildItem(
                     index: 1,
-                    icon: widget.isProfessional
-                        ? AppIcons.booking
-                        : AppIcons.nearBy,
-                    label: widget.isProfessional ? 'Booking' : 'Near By',
-                    targetIndex: 1,
+                    icon: AppIcons.booking,
+                    label: 'Booking',
+                    targetIndex: widget.isProfessional ? 1 : 2,
                     isDark: isDark,
                   ),
                 ),
 
-                // Center cradle gap
-                SizedBox(width: 76.w),
+                // Center cradle gap (client: "Book Now" label under the button)
+                SizedBox(
+                  width: 76.w,
+                  child: widget.isProfessional
+                      ? null
+                      : Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: 8.h),
+                            child: Text(
+                              'Book Now',
+                              maxLines: 1,
+                              style: TextStyle(
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primaryColor,
+                                letterSpacing: 0.1,
+                              ),
+                            ),
+                          ),
+                        ),
+                ),
 
                 // Right 2 items
                 Expanded(
@@ -103,9 +124,9 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
                     index: 2,
                     icon: widget.isProfessional
                         ? AppIcons.earning
-                        : AppIcons.aiChat,
-                    label: widget.isProfessional ? 'Earning' : 'AI Assistant',
-                    targetIndex: widget.isProfessional ? 2 : 3,
+                        : AppIcons.nearBy,
+                    label: widget.isProfessional ? 'Earning' : 'Near By',
+                    targetIndex: widget.isProfessional ? 2 : 1,
                     isDark: isDark,
                   ),
                 ),
@@ -116,7 +137,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
                         ? AppIcons.setting
                         : AppIcons.profile,
                     label: widget.isProfessional ? 'Settings' : 'Profile',
-                    targetIndex: widget.isProfessional ? 3 : 4,
+                    targetIndex: 3,
                     isDark: isDark,
                   ),
                 ),

@@ -42,3 +42,5 @@ ios/build/
 .gradle/
 android/.gradle/
 local.properties
+config.bat
+node_modules

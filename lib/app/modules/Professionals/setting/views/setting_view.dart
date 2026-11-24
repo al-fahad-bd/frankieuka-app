@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lavishly/app/modules/Professionals/homeScreen/views/widgets/appbare.dart';
 import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:get/get.dart';
+import 'package:lavishly/core/utils/support_links.dart';
 import '../controllers/setting_controller.dart';
 
 class SettingView extends GetView<SettingController> {
@@ -256,7 +257,7 @@ class SettingView extends GetView<SettingController> {
                             isDark,
                             icon: Icons.contact_support_outlined,
                             title: 'Contact Support',
-                            onTap: () {},
+                            onTap: SupportLinks.contactSupport,
                           ),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 50),
@@ -271,7 +272,7 @@ class SettingView extends GetView<SettingController> {
                             isDark,
                             icon: Icons.shield_outlined,
                             title: 'Privacy Policy',
-                            onTap: () {},
+                            onTap: SupportLinks.openPrivacyPolicy,
                           ),
                         ],
                       ),

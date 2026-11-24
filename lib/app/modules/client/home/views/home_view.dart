@@ -97,6 +97,22 @@ class HomeView extends GetView<HomeController> {
           SizedBox(width: 12.w),
         ],
       ),
+      // AI Assistant: small chat icon in the corner (replaces the old
+      // centre AI button, which is now "Book Now").
+      floatingActionButton: FloatingActionButton.small(
+        heroTag: 'home_ai_chat',
+        tooltip: 'AI Assistant',
+        backgroundColor: AppColors.primaryColor,
+        elevation: 3,
+        shape: const CircleBorder(),
+        onPressed: () => Get.toNamed(Routes.CHATBOT),
+        child: Image.asset(
+          AppIcons.aiChat,
+          width: 20.r,
+          height: 20.r,
+          color: Colors.white,
+        ),
+      ),
       body: RefreshIndicator(
         onRefresh: () => controller.onRefresh(),
         color: AppColors.primaryColor,
