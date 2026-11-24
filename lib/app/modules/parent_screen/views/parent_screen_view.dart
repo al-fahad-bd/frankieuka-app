@@ -37,7 +37,8 @@ class ParentScreenView extends GetView<ParentScreenController> {
             if (isProfessional) {
               Get.toNamed(Routes.SERVICE);
             } else {
-              controller.changeIndex(2);
+              // Book Now: go straight to the artist list to pick and book.
+              Get.toNamed(Routes.SEE_ALL_VIEWS);
             }
           },
         ),

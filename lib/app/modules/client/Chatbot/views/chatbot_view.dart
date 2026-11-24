@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../core/constants/app_colors.dart';
-import 'package:lavishly/app/modules/parent_screen/controllers/parent_screen_controller.dart';
 import '../controllers/chatbot_controller.dart';
 
 class ChatbotView extends GetView<ChatbotController> {
@@ -30,16 +29,7 @@ class ChatbotView extends GetView<ChatbotController> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: IconButton(
-                  onPressed: () {
-                    if (Get.isRegistered<ParentScreenController>() &&
-                        Get.find<ParentScreenController>().selectedIndex.value == 3) {
-                      Get.find<ParentScreenController>().changeIndex(0);
-                    } else if (Navigator.of(context).canPop()) {
-                      Get.back();
-                    } else {
-                      Get.back();
-                    }
-                  },
+                  onPressed: () => Get.back(),
                   icon: Image.asset(
                     "assets/icons/back.png",
                     width: 24.w,

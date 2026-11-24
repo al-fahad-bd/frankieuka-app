@@ -4,6 +4,7 @@ import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:lavishly/app/shared_widgets/custom_alert_dialog.dart';
 import 'package:lavishly/app/shared_widgets/logout_alert_dialog.dart';
 import 'package:lavishly/core/constants/app_colors.dart';
+import 'package:lavishly/core/utils/support_links.dart';
 import 'package:lavishly/core/utils/utils.dart';
 import '../controllers/profile_controller.dart';
 import 'package:get/get.dart';
@@ -352,6 +353,30 @@ class ProfileView extends GetView<ProfileController> {
                   //     ],
                   //   ),
                   // ),
+                  Divider(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.05)
+                        : const Color(0xFFF0F2F5),
+                    height: 1,
+                  ),
+                  _buildSettingItem(
+                    context: context,
+                    icon: Icons.support_agent_outlined,
+                    title: 'Contact Support',
+                    onTap: SupportLinks.contactSupport,
+                  ),
+                  Divider(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.05)
+                        : const Color(0xFFF0F2F5),
+                    height: 1,
+                  ),
+                  _buildSettingItem(
+                    context: context,
+                    icon: Icons.shield_outlined,
+                    title: 'Privacy Policy',
+                    onTap: SupportLinks.openPrivacyPolicy,
+                  ),
                   Divider(
                     color: isDark
                         ? Colors.white.withValues(alpha: 0.05)
