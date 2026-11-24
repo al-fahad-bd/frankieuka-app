@@ -32,6 +32,11 @@ class HomeController extends GetxController {
   final RxDouble longitude = 0.0.obs;
   final isLoading = false.obs;
 
+  /// True when the client picked a location by searching (Home or Near By)
+  /// or tapping the map. While true, profile reloads don't overwrite it.
+  /// Cleared when they choose "Use my current location".
+  final RxBool isUsingSearchedLocation = false.obs;
+
   /// top categories controller
   final List<TopCategoryItem> categories = const [
     TopCategoryItem(
@@ -105,6 +110,10 @@ class HomeController extends GetxController {
 
   /// Update location string and coordinates from profile data
   void _updateLocationFromProfile() {
+    if (isUsingSearchedLocation.value) {
+      isLoadingLocation.value = false;
+      return;
+    }
     final loc = clientData.value?.data?.location;
     if (loc != null) {
       if (loc.latitude != null) latitude.value = loc.latitude!;

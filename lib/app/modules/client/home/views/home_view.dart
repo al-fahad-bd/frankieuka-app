@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lavishly/app/modules/client/home/views/widgets/artist_section.dart';
 import 'package:lavishly/app/modules/client/home/views/widgets/find_and_book_section.dart';
+import 'package:lavishly/app/modules/client/home/views/widgets/location_search_sheet.dart';
 import 'package:lavishly/app/modules/client/home/views/widgets/top_categories_section.dart';
 import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:lavishly/core/constants/app_colors.dart';
@@ -36,10 +37,8 @@ class HomeView extends GetView<HomeController> {
             // ),
             // SizedBox(height: 6.h),
             GestureDetector(
-              onTap: () {
-                // Tap to refresh location
-                controller.refreshLocation();
-              },
+              // Tap to search/change location (any address, not only GPS).
+              onTap: LocationSearchSheet.show,
               child: Obx(
                 () => Row(
                   spacing: 6.w,
@@ -70,6 +69,12 @@ class HomeView extends GetView<HomeController> {
                           strokeWidth: 2,
                           color: AppColors.primaryColor,
                         ),
+                      )
+                    else
+                      Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        size: 20.r,
+                        color: isDark ? Colors.white : const Color(0xFF001A51),
                       ),
                   ],
                 ),

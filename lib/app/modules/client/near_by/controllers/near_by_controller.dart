@@ -139,6 +139,7 @@ class NearByController extends GetxController {
     _prefillFromCachedProfile();
     _setupPositionListener();
     _listenToProfileChanges();
+    _syncAddressToHome();
     _initializeLocation();
     loadArtists();
   }
@@ -168,6 +169,24 @@ class NearByController extends GetxController {
         }
       }
     }
+  }
+
+  /// Keep the location shown on Home in sync with the one used here.
+  void _syncAddressToHome() {
+    ever(currentAddress, (String address) {
+      if (address.trim().isNotEmpty) {
+        homeController.currentLocation.value = address.trim();
+        homeController.isLoadingLocation.value = false;
+      }
+    });
+  }
+
+  /// Marks a location the client chose (search or map tap) so profile
+  /// reloads don't snap it back.
+  void _useChosenLocation(LatLng point) {
+    homeController.isUsingSearchedLocation.value = true;
+    homeController.latitude.value = point.latitude;
+    homeController.longitude.value = point.longitude;
   }
 
   void _listenToProfileChanges() {
@@ -208,7 +227,7 @@ class NearByController extends GetxController {
     // 1. Prioritize user profile location on entry (do not fetch live device GPS automatically)
     bool hasProfileLoc = await fetchProfileLocation();
     // 2. Only if the profile has no coordinates or address, fall back to device GPS
-    if (!hasProfileLoc) {
+    if (!hasProfileLoc && !homeController.isUsingSearchedLocation.value) {
       await fetchCurrentDeviceLocation(showErrors: false);
     }
   }
@@ -311,6 +330,9 @@ class NearByController extends GetxController {
     String? state,
     String? country,
   ) {
+    // The client picked another location; don't overwrite it with the profile.
+    if (homeController.isUsingSearchedLocation.value) return;
+
     final bool positionChanged =
         (userPosition.value.latitude != lat ||
         userPosition.value.longitude != lng);
@@ -456,6 +478,7 @@ class NearByController extends GetxController {
 
   Future<void> onMapTapped(LatLng point) async {
     log('🗺️ User tapped map at: ${point.latitude}, ${point.longitude}');
+    _useChosenLocation(point);
     searchSuggestions.clear();
     selectedProfessional.value = null;
     userPosition.value = point;
@@ -508,6 +531,7 @@ class NearByController extends GetxController {
   }
 
   Future<void> moveToCurrentLocation() async {
+    homeController.isUsingSearchedLocation.value = false;
     searchController.clear();
     searchSuggestions.clear();
     currentAddress.value = '';
@@ -815,11 +839,13 @@ class NearByController extends GetxController {
     log(
       '📍 Selected location: ${suggestion.displayName} (${suggestion.latitude}, ${suggestion.longitude})',
     );
+    final point = LatLng(suggestion.latitude, suggestion.longitude);
+    _useChosenLocation(point);
+
     searchSuggestions.clear();
     searchController.text = suggestion.displayName;
     currentAddress.value = suggestion.displayName;
 
-    final point = LatLng(suggestion.latitude, suggestion.longitude);
     userPosition.value = point;
     selectedProfessional.value = null;
 
@@ -851,6 +877,7 @@ class NearByController extends GetxController {
       );
       if (locations.isNotEmpty) {
         final point = LatLng(locations[0].latitude, locations[0].longitude);
+        _useChosenLocation(point);
         userPosition.value = point;
         currentAddress.value = query;
         selectedProfessional.value = null;

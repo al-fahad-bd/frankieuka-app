@@ -131,7 +131,10 @@ class _BookingCardState extends State<BookingCard>
       }
       displayStatus = data.status ?? "Pending";
       displayStatusColor = _getStatusColor(displayStatus);
-      displayShowComplete = displayStatus == 'Accepted';
+      // Bookings are completed by the professional (POST
+      // /professionals/bookings/:id/complete); there is no client endpoint, so
+      // the client never sees a "Complete Booking" button.
+      displayShowComplete = false;
     }
 
     Widget cardContent = Container(
