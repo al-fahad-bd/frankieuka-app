@@ -1,6 +1,7 @@
 import 'package:lavishly/app/modules/client/near_by/controllers/near_by_controller.dart';
 import 'package:get/get.dart';
 import '../../client/Booking_Invoice/controllers/booking_invoice_controller.dart';
+import '../../client/Chatbot/controllers/chatbot_controller.dart';
 import '../../client/home/controllers/home_controller.dart';
 import '../../client/profile/controllers/profile_controller.dart';
 import '../controllers/parent_screen_controller.dart';
@@ -20,6 +21,7 @@ class ParentScreenBinding extends Bindings {
     Get.lazyPut(() => BookingInvoiceController());
     Get.lazyPut(() => ProfileController());
     Get.lazyPut(() => NearByController());
+    Get.lazyPut(() => ChatbotController());
 
     // Professional Controllers
     Get.lazyPut(() => HomeScreenController());

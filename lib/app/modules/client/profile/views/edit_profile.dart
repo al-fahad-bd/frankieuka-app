@@ -62,12 +62,84 @@ class EditProfile extends GetView<ProfileController> {
               SizedBox(height: 12.h),
 
               // Address
-              _buildCustomTextField(
-                controller: controller.addressController,
-                hintText: 'Address',
-                suffixIcon: Icons.location_on_outlined,
-                isDark: isDark,
+              Obx(
+                () => _buildCustomTextField(
+                  controller: controller.addressController,
+                  hintText: 'Address',
+                  suffixIcon: Icons.location_on_outlined,
+                  isDark: isDark,
+                  onChanged: controller.onAddressChanged,
+                  isLoadingSuffix: controller.isDetectingLocation.value,
+                  onSuffixIconTap: () => controller.fetchCurrentLocation(),
+                ),
               ),
+              Obx(() {
+                if (controller.locationSuggestions.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return Container(
+                  margin: EdgeInsets.only(top: 4.h, bottom: 6.h),
+                  constraints: BoxConstraints(maxHeight: 180.h),
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF1F3265) : Colors.white,
+                    borderRadius: BorderRadius.circular(12.r),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.1),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                    border: Border.all(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.08)
+                          : const Color(0xFFDCE2E9),
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: ListView.separated(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap: true,
+                      itemCount: controller.locationSuggestions.length,
+                      separatorBuilder: (context, index) => Divider(
+                        height: 1,
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.08)
+                            : const Color(0xFFE5E7EB),
+                      ),
+                      itemBuilder: (context, index) {
+                        final suggestion = controller.locationSuggestions[index];
+                        return ListTile(
+                          dense: true,
+                          visualDensity: VisualDensity.compact,
+                          leading: Icon(
+                            Icons.location_on_outlined,
+                            color: const Color(0xFFCCA76A),
+                            size: 18.r,
+                          ),
+                          title: Text(
+                            suggestion.displayName,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13.sp,
+                              fontFamily: 'Urbanist',
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF001A51),
+                            ),
+                          ),
+                          onTap: () {
+                            FocusScope.of(context).unfocus();
+                            controller.selectLocationSuggestion(suggestion);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                );
+              }),
               SizedBox(height: 12.h),
 
               // Date of Birth
@@ -184,6 +256,9 @@ class EditProfile extends GetView<ProfileController> {
     required String hintText,
     required IconData suffixIcon,
     required bool isDark,
+    VoidCallback? onSuffixIconTap,
+    bool isLoadingSuffix = false,
+    ValueChanged<String>? onChanged,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -200,6 +275,7 @@ class EditProfile extends GetView<ProfileController> {
       ),
       child: TextField(
         controller: controller,
+        onChanged: onChanged,
         style: TextStyle(
           color: isDark ? Colors.white : const Color(0xFF001A51),
           fontSize: 15.sp,
@@ -219,11 +295,34 @@ class EditProfile extends GetView<ProfileController> {
             horizontal: 20.w,
             vertical: 16.h,
           ),
-          suffixIcon: Icon(
-            suffixIcon,
-            color: isDark ? Colors.white38 : const Color(0xFF717182),
-            size: 20.r,
-          ),
+          suffixIcon: isLoadingSuffix
+              ? Padding(
+                  padding: EdgeInsets.all(12.r),
+                  child: SizedBox(
+                    width: 16.r,
+                    height: 16.r,
+                    child: const CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Color(0xFFCCA76A),
+                      ),
+                    ),
+                  ),
+                )
+              : (onSuffixIconTap != null
+                  ? IconButton(
+                      icon: Icon(
+                        suffixIcon,
+                        color: const Color(0xFFCCA76A),
+                        size: 20.r,
+                      ),
+                      onPressed: onSuffixIconTap,
+                    )
+                  : Icon(
+                      suffixIcon,
+                      color: isDark ? Colors.white38 : const Color(0xFF717182),
+                      size: 20.r,
+                    )),
         ),
       ),
     );

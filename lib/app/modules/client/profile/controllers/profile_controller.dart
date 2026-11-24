@@ -1,6 +1,10 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart' as geocoding;
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
 import 'package:lavishly/app/modules/client/home/controllers/home_controller.dart';
 import 'package:lavishly/app/routes/app_pages.dart';
 import 'package:lavishly/core/constants/api_fields.dart';
@@ -11,6 +15,8 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:lavishly/core/services/api_services/shared_preferences_helper.dart';
 import 'package:lavishly/core/utils/utils.dart';
+import 'package:lavishly/core/utils/location_helper.dart';
+import '../../near_by/model/location_suggestion.dart';
 
 class ProfileController extends GetxController {
   //final ThemeService _themeService = ThemeService();
@@ -28,6 +34,11 @@ class ProfileController extends GetxController {
   late TextEditingController addressController;
   late TextEditingController emailController;
   final Rx<File?> selectedImage = Rx<File?>(null);
+
+  final RxDouble latitude = 0.0.obs;
+  final RxDouble longitude = 0.0.obs;
+  final RxBool isDetectingLocation = false.obs;
+  final RxList<LocationSuggestion> locationSuggestions = <LocationSuggestion>[].obs;
 
   String _formatDobFromBackend(String? backendDob) {
     if (backendDob == null || backendDob.isEmpty) return '';
@@ -62,6 +73,117 @@ class ProfileController extends GetxController {
       text: client?.location?.address ?? '',
     );
     emailController = TextEditingController(text: client?.email ?? '');
+
+    if (client?.location?.latitude != null) {
+      latitude.value = client!.location!.latitude!;
+    }
+    if (client?.location?.longitude != null) {
+      longitude.value = client!.location!.longitude!;
+    }
+  }
+
+  Future<void> onAddressChanged(String query) async {
+    final trimmed = query.trim();
+    if (trimmed.length < 2) {
+      locationSuggestions.clear();
+      return;
+    }
+    try {
+      final url = Uri.parse(
+        'https://nominatim.openstreetmap.org/search?q=${Uri.encodeComponent(trimmed)}&format=json&limit=4',
+      );
+      final response = await http
+          .get(url, headers: {'User-Agent': 'FrankieUkaApp/1.0'})
+          .timeout(const Duration(seconds: 4));
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = jsonDecode(response.body);
+        locationSuggestions.value = data.map((item) {
+          return LocationSuggestion.fromJson(item);
+        }).toList();
+      }
+    } catch (_) {
+      locationSuggestions.clear();
+    }
+  }
+
+  void selectLocationSuggestion(LocationSuggestion suggestion) {
+    addressController.text = suggestion.displayName;
+    latitude.value = suggestion.latitude;
+    longitude.value = suggestion.longitude;
+    locationSuggestions.clear();
+  }
+
+  Future<void> fetchCurrentLocation() async {
+    isDetectingLocation.value = true;
+    try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        Utils.showErrorSnackBar(
+          title: 'Location Service',
+          message: 'Please enable location services on your device.',
+        );
+        return;
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          Utils.showErrorSnackBar(
+            title: 'Permission Denied',
+            message: 'Location permissions are denied.',
+          );
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        Utils.showErrorSnackBar(
+          title: 'Permission Denied',
+          message: 'Location permissions are permanently denied. Please enable them in settings.',
+        );
+        return;
+      }
+
+      Position position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      );
+
+      latitude.value = position.latitude;
+      longitude.value = position.longitude;
+
+      try {
+        final placemarks = await geocoding.placemarkFromCoordinates(
+          position.latitude,
+          position.longitude,
+        );
+        if (placemarks.isNotEmpty) {
+          final place = placemarks.first;
+          final parts = <String>[];
+          if (place.name != null &&
+              place.name!.trim().isNotEmpty &&
+              place.name != place.street) {
+            parts.add(place.name!.trim());
+          }
+          if (place.street != null && place.street!.trim().isNotEmpty) {
+            parts.add(place.street!.trim());
+          }
+          if (place.subLocality != null &&
+              place.subLocality!.trim().isNotEmpty) {
+            parts.add(place.subLocality!.trim());
+          }
+          if (place.locality != null && place.locality!.trim().isNotEmpty) {
+            parts.add(place.locality!.trim());
+          }
+          addressController.text = parts.join(', ');
+        }
+      } catch (_) {}
+    } catch (e) {
+      log('Error getting current location: $e');
+    } finally {
+      isDetectingLocation.value = false;
+    }
   }
 
   Future<void> pickImage() async {
@@ -144,16 +266,32 @@ class ProfileController extends GetxController {
         }
       }
 
-      final Map<String, dynamic> locationData = {
-        "latitude": 0.0, // Mock fallback
-        "longitude": 0.0, // Mock fallback
-        "address": addressController.text.isNotEmpty
-            ? addressController.text
-            : " ",
-        "city": " ",
-        "state": " ",
-        "country": " ",
-      };
+      Map<String, dynamic> locationData;
+      final textAddress = addressController.text.trim();
+      if (textAddress.isNotEmpty) {
+        // Automatically geocode address to get real latitude and longitude
+        final geocoded = await LocationHelper.geocodeAddress(textAddress);
+        final finalLat = geocoded['latitude'] ?? (latitude.value != 0.0 ? latitude.value : 0.0);
+        final finalLng = geocoded['longitude'] ?? (longitude.value != 0.0 ? longitude.value : 0.0);
+
+        locationData = {
+          "address": textAddress,
+          "latitude": finalLat,
+          "longitude": finalLng,
+          "city": geocoded['city'] ?? " ",
+          "state": geocoded['state'] ?? " ",
+          "country": geocoded['country'] ?? " ",
+        };
+      } else {
+        locationData = {
+          "latitude": null,
+          "longitude": null,
+          "address": "",
+          "city": null,
+          "state": null,
+          "country": null,
+        };
+      }
 
       // 2. Put user data
       final Map<String, dynamic> body = {

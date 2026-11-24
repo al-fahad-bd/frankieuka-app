@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../../client/home/views/home_view.dart';
 import '../../client/near_by/views/near_by_view.dart';
 import '../../client/Booking_Invoice/views/booking_invoice_view.dart';
+import '../../client/Chatbot/views/chatbot_view.dart';
 import '../../client/profile/views/profile_view.dart';
 
 // PROFESSIONAL SCREENS
@@ -22,18 +23,18 @@ class ParentScreenController extends GetxController {
 
   // CLIENT Navigation Icons
   final List<Map<String, dynamic>> _clientNavIcons = const [
-    {'icon': AppIcons.home, 'title': 'Home'},
-    {'icon': AppIcons.booking, 'title': 'Booking'},
-    {'icon': AppIcons.nearBy, 'title': 'Near By'},
-    {'icon': AppIcons.profile, 'title': 'Profile'},
+    {'icon': AppIcons.home, 'title': 'Home', 'index': 0},
+    {'icon': AppIcons.nearBy, 'title': 'Near By', 'index': 1},
+    {'icon': AppIcons.aiChat, 'title': 'AI Assistant', 'index': 3},
+    {'icon': AppIcons.profile, 'title': 'Profile', 'index': 4},
   ];
 
   // PROFESSIONAL Navigation Icons
   final List<Map<String, dynamic>> _profNavIcons = const [
-    {'icon': AppIcons.home, 'title': 'Home'},
-    {'icon': AppIcons.booking, 'title': 'Booking'},
-    {'icon': AppIcons.earning, 'title': 'Earning'},
-    {'icon': AppIcons.setting, 'title': 'Settings'},
+    {'icon': AppIcons.home, 'title': 'Home', 'index': 0},
+    {'icon': AppIcons.booking, 'title': 'Booking', 'index': 1},
+    {'icon': AppIcons.earning, 'title': 'Earning', 'index': 2},
+    {'icon': AppIcons.setting, 'title': 'Settings', 'index': 3},
   ];
 
   void changeIndex(int index) {
@@ -43,8 +44,9 @@ class ParentScreenController extends GetxController {
   // CLIENT SCREENS
   final List<Widget> _clientScreens = [
     const HomeView(),
-    const BookingInvoiceView(),
     NearByView(),
+    const BookingInvoiceView(),
+    const ChatbotView(),
     ProfileView(),
   ];
 

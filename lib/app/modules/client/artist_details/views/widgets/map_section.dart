@@ -13,6 +13,8 @@ class MapSection extends StatelessWidget {
   final double? height;
 
   final String? label;
+  final void Function(TapPosition tapPosition, LatLng point)? onTap;
+  final VoidCallback? onMapReady;
 
   const MapSection({
     super.key,
@@ -22,6 +24,8 @@ class MapSection extends StatelessWidget {
     this.mapController,
     this.height,
     this.label,
+    this.onTap,
+    this.onMapReady,
   });
 
   static const LatLng defaultLocation = LatLng(23.8103, 90.4125);
@@ -56,6 +60,8 @@ class MapSection extends StatelessWidget {
           options: MapOptions(
             initialCenter: initialCenter ?? defaultLocation,
             initialZoom: initialZoom,
+            onTap: onTap,
+            onMapReady: onMapReady,
             interactionOptions: const InteractionOptions(
               flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
             ),

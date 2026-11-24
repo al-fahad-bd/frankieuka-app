@@ -13,6 +13,7 @@ import 'package:lavishly/core/utils/utils.dart';
 import '../../../../core/services/api_services/network_caller.dart';
 import '../../../../core/urls/urls.dart';
 import '../../../../core/constants/api_fields.dart';
+import '../../../../core/utils/location_helper.dart';
 import '../../../routes/app_pages.dart';
 
 class ProfileSetupController extends GetxController {
@@ -366,12 +367,35 @@ class ProfileSetupController extends GetxController {
         log('✅ Profile image uploaded successfully. URL: $profileImageUrl');
       }
 
+      Map<String, dynamic> locationPayload;
+      if (latitude.value != 0.0 && longitude.value != 0.0) {
+        locationPayload = {
+          ApiFields.address: addressController.text.trim(),
+          "latitude": latitude.value,
+          "longitude": longitude.value,
+          if (city.value.isNotEmpty) "city": city.value,
+          if (state.value.isNotEmpty) "state": state.value,
+          if (country.value.isNotEmpty) "country": country.value,
+        };
+      } else if (addressController.text.trim().isNotEmpty) {
+        locationPayload = await LocationHelper.geocodeAddress(addressController.text.trim());
+      } else {
+        locationPayload = {
+          ApiFields.address: "",
+          "latitude": null,
+          "longitude": null,
+          "city": null,
+          "state": null,
+          "country": null,
+        };
+      }
+
       final Map<String, dynamic> requestBody = {
         ApiFields.name: fullNameController.text.trim(),
         ApiFields.phone: phoneController.text.trim(),
         ApiFields.dateOfBirth: formattedDOB,
         ApiFields.gender: selectedGender.value,
-        ApiFields.location: {ApiFields.address: addressController.text.trim()},
+        ApiFields.location: locationPayload,
         ApiFields.password: passwordController.text.trim(),
         ApiFields.image: profileImageUrl, // Correctly assigning the URL here
         ApiFields.startTime: startTimeController.text.trim().isEmpty
